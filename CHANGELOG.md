@@ -1,5 +1,38 @@
 # Changelog
 
+## [5.3.0] – 2026-11-29
+
+Dieses Release enthält auch alle Änderungen aus 5.2.0 – vor allem: **Den Planner gibt es jetzt auch auf Englisch.** Er startet in der Sprache des Browsers, umstellbar unter Daten & Import › Sprache. Details im CHANGELOG, Abschnitt 5.2.0.
+
+### Neu
+- **Packkäufe eintragen (Protokoll):** Zeitpunkt, Pack (Stationspack oder Schiffs-Pack) und Anzahl. Der Planner zieht den gepflegten Packinhalt im passenden Abschnitt vom Einkommen ab. Käufe erscheinen als Ereignis „Pack gekauft“ und lassen sich wieder löschen.
+
+### Geändert
+- **Prognose rechnet mit deinem tatsächlichen Durchschnittseinkommen.** Bisher galten Abschnitte mit mehr als dem Dreifachen des Medians als „Pack“ und zählten nicht – bei Einkommen aus Events fiel so der Großteil heraus (in Bens Daten bis zu 96 % bei 7★ Uncommon Gas), die Termine lagen viel zu spät. Jetzt: realistisch = Durchschnitt der zählenden Abschnitte der letzten 6 Wochen, Event-Sprünge zählen mit („Sprung nach oben“), nur eingetragene Packkäufe werden abgezogen. Konservativ = schwache Wochen (unteres Viertel gleitender 7-Tage-Blöcke), optimistisch = starke Wochen (oberstes Zehntel).
+- **Verbautes nur noch bei Baufortschritt:** Sinkt die Cost beim Neuimport, ohne dass mehr Stufen erledigt sind (z. B. weil erstmals Effizienzen dabei sind), zählt das nicht mehr als verbaut. Der Bau wird dem Export vor dem Plan-Import zugeordnet und gilt für alle Pläne gleich – vorher rechnete jeder Plan mit eigenen Raten für dasselbe Material.
+- **„Immer mitrechnen“ entfällt:** Die Einstellung galt für alle Materialien eines Abschnitts und holte so auch Bau-Abschnitte herein. Vorhandene Einstellungen dieser Art werden entfernt (mit Protokolleintrag), „Nicht mitrechnen“ bleibt.
+- **Wochenbericht:** Einkommen = Bestandsänderung + Verbautes − eingetragene Packkäufe.
+- Gegenprobe mit Bens echten Daten (Oktober/November 2026): Abweichung zwischen Prognose und tatsächlichem Einkommen bis Datenende im Mittel Faktor 1,75 statt 2,6; das tatsächliche Einkommen lag in 15 statt 8 von 26 Fällen im Band konservativ–optimistisch.
+
+### Dokumentation
+- **Userguide neu, auf Deutsch und Englisch** (`STFC_Planner_Userguide.pdf`, `STFC_Planner_Userguide_EN.pdf`): mit den Kapiteln zu Sprache, Packkäufen und der neuen Prognose-Rechnung. Die Quellen liegen jetzt im Repository (`docs/userguide/`), die Bilder entstehen automatisch aus einem erfundenen Beispielstand (`tools/guide/`).
+- **README auf Englisch** (`README.en.md`), deutsche README auf 5.3 aktualisiert.
+
+### Behoben
+- Englische Oberfläche: Im Import-Assistenten stand bei Schritt 1 noch „SCHRITT 1 VON 3“, auf der Bildkarte „geschafft“, und Schiffs-Packs erschienen in Übersicht und Prognose mit dem deutschen Standardnamen.
+
+## [5.2.0] – 2026-11-29 (nicht einzeln veröffentlicht, enthalten in 5.3.0)
+
+### Neu
+- **Mehrsprachigkeit, Etappe 1 (Fundament):** Sprachdatei mit Textfunktion, Erkennung der Browsersprache, Umschalter unter „Daten & Import“ (erscheint, sobald mehr als eine Sprache fertig ist) und Datum/Zahlen nach Sprache. Noch ohne sichtbare Änderung: Es gilt weiterhin Deutsch, die englischen Texte folgen in den nächsten Etappen.
+- **Mehrsprachigkeit, Etappe 2 (Oberfläche):** Alle festen Texte der Oberfläche (Menü, Überschriften, Knöpfe, Hinweise) stammen jetzt aus den Sprachdateien, englische Übersetzung liegt bereit. Texte, die der Planner erst beim Rechnen erzeugt (Dashboard, Prognose, Dialoge, Bildkarten), folgen in den nächsten Etappen. Deutsch sieht unverändert aus (per Pixelvergleich geprüft); Test sichert ab, dass jeder Schlüssel Deutsch und Englisch hat.
+- **Mehrsprachigkeit, Etappe 3 (Texte aus dem Programm):** Alle Texte, die der Planner beim Rechnen erzeugt – Dashboard, Prognose, Bau-Reihenfolge, Wochenbericht, Was-wäre-wenn, Zieltermin, Effizienzen, Verlauf, Protokoll, Hinweise, Dialoge, Meldungen, Import-Prüfungen, Einführung, Begriffserklärungen und die Bildkarten – kommen jetzt aus den Sprachdateien (rund 1.200 Texte, Deutsch und Englisch). Datum und Zahlen folgen der Sprache. Gespeicherte Einträge (Protokoll, Plannamen, Pack-Namen) bleiben in der Sprache, in der sie entstanden sind. Englisch ist weiterhin noch nicht wählbar.
+- **Mehrsprachigkeit, Etappe 4 (Feinschliff):** Geprüft mit einer englischen Spock's-Kopie: Spock's Club zeigt Prozente auch im englischen Browser mit Punkt als Tausendertrennzeichen („3.370 %“) – der Effizienz-Import funktioniert damit unverändert, Hinweis und Fehlermeldung erklären das jetzt. Die Standardnamen der Schiffs-Packs folgen der Sprache (eigene Namen bleiben), Dateinamen der Bildkarten ebenso. Texte, die der Planner beim Öffnen von Dialogen selbst setzt, werden beim Sprachwechsel nicht mehr überschrieben.
+- **Englisch freigeschaltet:** Der Planner startet in der Sprache des Browsers – Deutsch bei deutschem Browser, sonst Englisch. Umstellen unter Daten & Import › Sprache („Automatisch“, Deutsch, English); die Wahl wird gespeichert. Gebäude- und Materialnamen bleiben englisch wie im Spiel.
+
+### Behoben
+- **Backup und „Neue Exporte einlesen“ blieben stumm hängen**, wenn die im Browser gemerkte Ordnerfreigabe nicht mehr antwortete: kein Dialog, keine Meldung. Jetzt meldet sich der Planner nach kurzer Zeit und empfiehlt „Ordner ändern“. Speichert er ein Backup ersatzweise als Download, nennt er den Grund, statt ihn zu verschlucken.
+
 ## [5.1.0] – 2026-11-19
 
 ### Neu

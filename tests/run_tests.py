@@ -55,10 +55,11 @@ def combined_text():
 class App:
     """Eine Browser-Seite mit dem Planner, festem Datum und Fehlersammlung."""
 
-    def __init__(self, browser, html, tmp, state=None, tutorial_seen=True, extra=None):
-        # Feste Zeitzone, damit die Tests überall gleich laufen (lokal wie in der GitHub-Action)
+    def __init__(self, browser, html, tmp, state=None, tutorial_seen=True, extra=None, locale="de-DE"):
+        # Feste Zeitzone und deutsche Browsersprache, damit die Tests überall gleich laufen (lokal wie in der
+        # GitHub-Action); ab 5.2 erkennt der Planner die Sprache am Browser
         self.ctx = browser.new_context(viewport={"width": 1440, "height": 900}, accept_downloads=True,
-                                       timezone_id="Europe/Berlin")
+                                       timezone_id="Europe/Berlin", locale=locale)
         self.p = self.ctx.new_page()
         self.p.set_default_timeout(5000)
         self.html, self.tmp, self.errors = html, tmp, []
@@ -1007,12 +1008,66 @@ def prognose_grenzfaelle_ohne_ungueltige_termine(b, html, tmp):
 
 
 @test
-def ausreisser_durch_pack_wird_markiert_und_nicht_gezaehlt(b, html, tmp):
+def sprung_zaehlt_mit_und_packkauf_wird_abgezogen(b, html, tmp):
+    """Ab 5.3: große Sprünge (Events) zählen als Einkommen; eingetragene Packkäufe werden abgezogen."""
     st = with_rare_ore([30000 + 2000 * i + (60000 if i >= 3 else 0) for i in range(6)])
     a = App(b, html, tmp, state=st)
-    r = a.js("()=>{const x=rateStats(s.plans[0],'7★ Rare Ore');return {flags:x.rows.map(r=>r.flag),inc:x.rows.map(r=>r.included),n:x.n,real:x.real}}")
-    check(r["flags"].count("pack") == 1, f"Pack-Sprung nicht markiert: {r['flags']}")
-    check(r["n"] == len(r["flags"]) - 1 and abs(r["real"] - 1000) < 1e-6, f"Sprung wird mitgezählt: {r}")
+    r = a.js("()=>{const x=rateStats(s.plans[0],'7★ Rare Ore');return {flags:x.rows.map(r=>r.flag),inc:x.rows.map(r=>r.included),n:x.n,real:x.real,days:x.span}}")
+    check(r["flags"].count("spike") == 1 and all(r["inc"]), f"Sprung nicht als zählender Sprung markiert: {r}")
+    check(abs(r["real"] - 70000 / r["days"]) < 1e-6, f"Realistisch ist nicht der Durchschnitt: {r}")
+    # Packkauf genau in diesem Abschnitt: 2 Stationspacks à 30.000 Rare Ore
+    a.js("""()=>{const x=rateStats(s.plans[0],'7★ Rare Ore').rows.find(r=>r.flag==='spike');
+      s.packs[0].contents['7★ Rare Ore']={amount:30000};
+      s.packBuys=[{id:'pb-1',t:new Date((+x.from + +x.to)/2).toISOString(),pack:'station',n:2}];}""")
+    r = a.js("()=>{const x=rateStats(s.plans[0],'7★ Rare Ore');return {flags:x.rows.map(r=>r.flag),real:x.real,days:x.span,packs:x.rows.map(r=>r.packs)}}")
+    check(not any(r["flags"]) and abs(r["real"] - 10000 / r["days"]) < 1e-6, f"Packkauf nicht abgezogen: {r}")
+    check(sum(r["packs"]) == 60000, f"Packmenge falsch: {r['packs']}")
+    a.done()
+
+
+@test
+def verbautes_nur_mit_baufortschritt(b, html, tmp):
+    """Ab 5.3: Kostensenkung ohne Baufortschritt (z. B. neue Effizienzen) ist kein Bau; Zuordnung zum Export vor dem Import."""
+    a = App(b, html, tmp, state=load_v10_state())
+    r = a.js("""()=>{const t=s.snapshots.map(x=>new Date(snapTime(x)).getTime()).sort((a,b)=>a-b),m='7★ Rare Ore';
+      const h=(at,c,done)=>({at:new Date(at).toISOString(),resources:{[m]:{cost:c}},progress:{done,total:10}});
+      s.plans.push({id:'x1',name:'Test',planData:{history:[h(t[1]+6e5,1000,0),h(t[2]+6e5,600,0),h(t[3]+6e5,400,2)]}});
+      s.plans.push({id:'x2',name:'Test2',planData:{history:[h(t[1]+6e5,900,1),h(t[3]+6e5,750,3)]}});
+      return {a:builtBetween(m,t[1],t[2]),b:builtBetween(m,t[2],t[3]),c:builtBetween(m,t[3],t[4]),steps:buildSteps(s.plans.at(-2),m).length}}""")
+    check(r["a"] == 0, f"Kostensenkung ohne Fortschritt als Bau gezählt: {r}")
+    check(r["b"] == 200, f"Bau mit Fortschritt falsch (Maximum über die Pläne erwartet): {r}")
+    check(r["c"] == 0 and r["steps"] == 1, f"Bau dem falschen Abschnitt zugeordnet: {r}")
+    a.done()
+
+
+@test
+def packkauf_eintragen_und_loeschen(b, html, tmp):
+    a = App(b, html, tmp, state=load_v10_state())
+    a.click("#navLog")
+    check(a.js("()=>document.getElementById('pbPack').options.length") == 5, "Pack-Auswahl unvollständig")
+    a.fill("#pbTime", "2026-10-24T12:00")
+    a.select_option("#pbPack", "station")
+    a.fill("#pbN", "2")
+    a.click("#pbAdd")
+    a.wait_for_timeout(200)
+    check(a.js("()=>s.packBuys.length") == 1 and a.js("()=>s.packBuys[0].n") == 2, "Packkauf nicht gespeichert")
+    check("Pack gekauft" in a.text("#evRows") and "2× Stationspack" in a.text("#evRows"), "Packkauf fehlt in den Ereignissen")
+    check(a.js("()=>s.logs.at(-1)").startswith("Packkauf eingetragen"), "Kein Protokolleintrag")
+    a.click("#evRows [data-pb]")
+    a.wait_for_timeout(200)
+    check(a.js("()=>s.packBuys.length") == 0 and a.js("()=>s.logs.at(-1)").startswith("Packkauf gelöscht"), "Löschen geht nicht")
+    a.fill("#pbN", "0")
+    a.click("#pbAdd")
+    check("Anzahl" in a.text("#pbMsg") and a.js("()=>s.packBuys.length") == 0, "Ungültige Anzahl wird gespeichert")
+    a.done()
+
+
+@test
+def alte_mitrechnen_einstellungen_werden_entfernt(b, html, tmp):
+    st = dict(load_v10_state(), rateOverrides={"a>b": "include", "c>d": "exclude"})
+    a = App(b, html, tmp, state=st)
+    check(a.js("()=>JSON.stringify(s.rateOverrides)") == '{"c>d":"exclude"}', "Migration der Abschnitts-Einstellungen falsch")
+    check(any("Immer mitrechnen" in l for l in a.js("()=>s.logs")), "Migration ohne Protokolleintrag")
     a.done()
 
 
@@ -1616,6 +1671,108 @@ def treffsicherheit_ziele_speichern_prognosen(b, html, tmp):
     a.wait_for_timeout(200)
     t = a.text("#goalList")
     check("zu wenig Daten" not in t.split("Prognose bei Planstart")[0] and "Ø ±" in t, f"Kennzahlen fehlen bei 2 Zielen: {t[:300]!r}")
+    a.done()
+
+
+@test
+def i18n_sprache_erkennen_und_umschalten(b, html, tmp):
+    a = App(b, html, tmp)
+    check(a.js("()=>curLang()") == "de" and a.js("()=>LOC()") == "de-DE", "Deutscher Browser muss Deutsch zeigen")
+    check(a.js("()=>document.getElementById('langPanel').style.display") == "", "Sprachwahl fehlt bei zwei fertigen Sprachen")
+    a.js("()=>{I18N().en.meta.complete=false;applyLang()}")
+    check(a.js("()=>document.getElementById('langPanel').style.display") == "none", "Sprachwahl darf mit nur einer Sprache nicht erscheinen")
+    a.js("()=>{I18N().en.meta.complete=true;applyLang()}")
+    det = a.js("""()=>{const set=l=>Object.defineProperty(navigator,'languages',{get:()=>l,configurable:true});
+      const r=[];for(const l of [['de-AT'],['en-GB'],['fr-FR'],['fr-FR','de-DE'],[]]){set(l);r.push(i18nDetect())}return r}""")
+    check(det == ["de", "en", "en", "de", "en"], f"Spracherkennung falsch: {det}")
+    a.js("()=>setLang('en')")
+    check(a.js("()=>LOC()") == "en-US" and a.js("()=>document.documentElement.lang") == "en", "Umschalten auf Englisch greift nicht")
+    check(a.js("()=>t('ui.sprache')") == "Language", "Englischer Text fehlt")
+    check(a.js("()=>JSON.parse(localStorage.getItem(K)).lang") == "en", "Sprache wird nicht gespeichert")
+    check(a.js("()=>fmt(30500000)") == "30.5M" and a.js("()=>fx(1234.5)") == "1,234.5", "Zahlenformat folgt der Sprache nicht")
+    check(a.js("()=>t('gibt.es.nicht')") == "gibt.es.nicht", "Fehlender Schlüssel muss als Schlüssel erscheinen")
+    a.js("()=>setLang('')")
+    check(a.js("()=>s.lang") is None, "Automatisch setzt die Sprache nicht zurück")
+    a.done()
+
+
+@test
+def i18n_schluessel_vollstaendig_und_englisch_sichtbar(b, html, tmp):
+    a = App(b, html, tmp)
+    r = a.js("""()=>{const d=I18N(),keys=new Set();
+      document.querySelectorAll('*').forEach(e=>{for(const k of ['i18n','i18nHtml','i18nTitle','i18nPh','i18nAria'])if(e.dataset[k])keys.add(e.dataset[k])});
+      const miss=k=>[...keys].filter(x=>d[k].t[x]==null);
+      const extra=Object.keys(d.de.t).filter(x=>d.en.t[x]==null);
+      return {n:keys.size,missDe:miss('de'),missEn:miss('en'),extra}}""")
+    check(r["n"] > 200, f"Zu wenige Schlüssel im HTML: {r['n']}")
+    check(not r["missDe"], f"Deutsche Texte fehlen: {r['missDe'][:5]}")
+    check(not r["missEn"], f"Englische Texte fehlen: {r['missEn'][:5]}")
+    check(not r["extra"], f"Deutsch ohne Englisch: {r['extra'][:5]}")
+    # ab 5.2 Etappe 3: jeder _t("…")-Schlüssel im Code hat Deutsch und Englisch
+    import re as _re
+    code_keys = sorted(set(_re.findall(r'_t\("([^"]+)"', pathlib.Path(html).read_text(encoding="utf-8"))))
+    check(len(code_keys) > 500, f"Zu wenige _t-Schlüssel im Code: {len(code_keys)}")
+    miss = a.js("(ks)=>{const d=I18N();return ks.filter(k=>d.de.t[k]==null||d.en.t[k]==null)}", code_keys)
+    check(not miss, f"Code-Schlüssel ohne Text: {miss[:5]}")
+    # Platzhalter {x} müssen in beiden Sprachen gleich sein
+    bad = a.js("""()=>{const d=I18N(),ph=s=>(String(s).match(/\\{\\w+\\}/g)||[]).sort().join();
+      return Object.keys(d.de.t).filter(k=>d.en.t[k]!=null&&ph(d.de.t[k])!==ph(d.en.t[k]))}""")
+    check(not bad, f"Platzhalter weichen ab: {bad[:5]}")
+    a.js("()=>{I18N().en.meta.complete=true;setLang('en')}")
+    txt = a.js("()=>[document.querySelector('[data-tab=bld]').textContent.trim(),document.querySelector('#navLog').textContent.trim(),document.querySelector('#langPanel h3').textContent]")
+    check(txt == ["Build order", "Log", "Language"], f"Englische Navigation falsch: {txt}")
+    a.js("()=>setLang('de')")
+    check(a.js("()=>document.querySelector('[data-tab=bld]').textContent.trim()") == "Bau-Reihenfolge", "Zurück auf Deutsch greift nicht")
+    a.done()
+
+
+@test
+def i18n_effizienzen_und_packnamen_englisch(b, html, tmp):
+    """Spock's Club zeigt Prozente auch im englischen Browser mit Punkt als Tausendertrennzeichen (Bens Kopie vom 21.11.2026)."""
+    a = App(b, html, tmp)
+    a.js("()=>{I18N().en.meta.complete=true;setLang('en')}")
+    r = a.js("()=>parseEfficiencyTable('Cost efficiencies\\nΣ-Parsteel\\n3.370 %\\n7★ Rare Refined Gas\\n2.511 %')")
+    check(sorted(r["rows"].values()) == [2511, 3370] and not r["errors"], f"Englische Kopie falsch gelesen: {r}")
+    r = a.js("()=>parseEfficiencyTable('Cost efficiencies\\nΣ-Parsteel\\n1,998 %')")
+    check(r["errors"] and "Spock's Club" in r["errors"][0], f"Komma-Format nicht erkannt: {r}")
+    names = a.js("()=>{ensureShipPacks();return [shipPackName('explorer',s.shipPacks.explorer),packPlural(shipPackName('explorer',s.shipPacks.explorer),3)]}")
+    check(names == ["Explorer pack", "Explorer packs"], f"Packname folgt der Sprache nicht: {names}")
+    a.js("()=>setLang('de')")
+    check(a.js("()=>shipPackName('explorer',s.shipPacks.explorer)") == "Ultra-Forschungsschiff-Machtpaket", "Deutscher Packname fehlt")
+    a.js("()=>{s.shipPacks.explorer.name='Mein Pack'}")
+    a.js("()=>setLang('en')")
+    check(a.js("()=>shipPackName('explorer',s.shipPacks.explorer)") == "Mein Pack", "Eigener Packname wurde übersetzt")
+    a.done()
+
+
+@test
+def i18n_englischer_browser_startet_englisch(b, html, tmp):
+    a = App(b, html, tmp, locale="en-US")
+    check(a.js("()=>curLang()") == "en" and a.js("()=>document.documentElement.lang") == "en", "Englischer Browser startet nicht auf Englisch")
+    check(a.text("[data-tab=bld]").strip() == "Build order", "Navigation nicht englisch")
+    a.import_exports(a.make_exports())
+    a.create_active_plan()
+    check("Bottleneck" in a.text("body") or "BOTTLENECK" in a.text("body"), "Dashboard nicht englisch")
+    a.js("()=>setLang('de')")
+    check(a.text("[data-tab=bld]").strip() == "Bau-Reihenfolge", "Manuelle Wahl Deutsch greift nicht")
+    a.done()
+
+
+@test
+def haengender_ordnerzugriff_meldet_sich(b, html, tmp):
+    """Bens Fund 21.11.2026: gemerkte Ordnerfreigabe hing, beide Knöpfe taten stumm nichts."""
+    a = App(b, html, tmp, state=load_v10_state())
+    a.js("""()=>{FS_TIMEOUT.ms=200;FS_TIMEOUT.perm=300;s.backup.folder='Backup';s.exportScan={folder:'STFC'};
+      const stuck={name:'X',queryPermission:()=>new Promise(()=>{}),requestPermission:()=>new Promise(()=>{})};
+      bkLoadDir=async()=>{bkDir=stuck};expLoadDir=async()=>{expDir=stuck;return stuck};}""")
+    a.click("#ni")
+    a.click("#backup")
+    a.wait_for_timeout(800)
+    check("Ordner ändern" in a.text("body") and "antwortet nicht" in a.js("()=>s.backup.lastErr"), "Hängendes Backup meldet sich nicht")
+    a.js("()=>{expLoadDir=async()=>new Promise(()=>{})}")
+    a.click("#impScan")
+    a.wait_for_timeout(800)
+    check("antwortet nicht" in a.js("()=>scanMsg"), "Hängender Exporte-Ordner meldet sich nicht")
     a.done()
 
 

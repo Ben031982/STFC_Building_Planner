@@ -1,0 +1,470 @@
+<!-- Userguide Deutsch – Inhalt. Bauen: python tools/guide/build_pdf.py de
+     Kapitel = <section class="chapter"> mit <h2>; Nummern und Inhaltsverzeichnis setzt das Bau-Skript. -->
+
+<section class="chapter">
+  <h2>Was der Planner macht</h2>
+  <p class="lead">Der Planner zeigt dir, wann du ein Ziel erreichst – ein Gebäude wie Operations 76 oder ein G7-Schiff wie die Snakehead auf Tier 3 – und welches Material dich dabei am meisten bremst.</p>
+  <p>Er rechnet nicht mit geschätzten Werten, sondern mit deinen echten Daten aus Spock's Club: deinem Ressourcenstand aus regelmäßigen Exporten und den Kosten deines Upgrade-Plans. Aus mehreren Exporten über die Zeit ermittelt er dein tatsächliches Einkommen pro Material und daraus eine Prognose.</p>
+  <div class="flow">
+    <div class="n"><b>STFC</b><span>auf PC mit Community Mod (oder Spock's-Club-App)</span></div>
+    <div class="a">→</div>
+    <div class="n"><b>Spock's Club</b><span>next.spocks.club – dein Konto mit synchronisierten Spieldaten</span></div>
+    <div class="a">→</div>
+    <div class="n"><b>Export &amp; Texte</b><span>JSON-Datei (Bestand) und Upgrade-Plan (Kosten)</span></div>
+    <div class="a">→</div>
+    <div class="n me"><b>Planner</b><span>eine HTML-Datei in deinem Browser, ohne Server</span></div>
+  </div>
+  <div class="box info"><b class="t">GUT ZU WISSEN</b>Der Planner ist eine einzelne Datei. Er braucht kein Internet und schickt keine Daten irgendwohin. Alles, was du einliest, bleibt in deinem Browser auf deinem PC.</div>
+
+  <h3>Neu in Version 5.3 und 5.2</h3>
+  <ul>
+    <li><b>Prognose mit deinem Durchschnittseinkommen (5.3).</b> Event-Belohnungen zählen jetzt mit. Gekaufte Packs trägst du selbst ein, der Planner zieht sie vom Einkommen ab (Kapitel 10).</li>
+    <li><b>Englisch (5.2).</b> Der Planner startet in der Sprache deines Browsers und lässt sich unter „Daten &amp; Import“ umstellen (Kapitel 4.2).</li>
+  </ul>
+</section>
+
+<section class="chapter">
+  <h2>Voraussetzungen</h2>
+  <p class="lead">Hake diese Liste ab, bevor du startest.</p>
+  <ul class="check">
+    <li>Ein Konto bei Spock's Club auf <a href="https://next.spocks.club">next.spocks.club</a>. Die Anmeldung läuft über deine E-Mail-Adresse und ein Einmalpasswort.</li>
+    <li>Ein Weg, dein Spielkonto mit Spock's Club zu synchronisieren:
+      <ul>
+        <li><b>Empfohlen:</b> STFC auf dem PC (Windows oder macOS) mit dem STFC Community Mod. Er hält Spock's Club automatisch aktuell, während du spielst.</li>
+        <li><b>Alternativ:</b> die Spock's-Club-App für Smartphone oder Desktop. Sie macht nur Momentaufnahmen – du musst sie vor jedem Export erneut ausführen.</li>
+      </ul></li>
+    <li>Chrome oder Edge auf deinem PC. Andere Browser funktionieren auch, aber nur Chrome und Edge können Exporte direkt aus deinem Download-Ordner einlesen und Backups automatisch in einen Ordner speichern.</li>
+    <li>Die Planner-Datei (<code>Bens_G7_STFC_Progress_Planner_v5.3.0.html</code>) an einem festen Ort auf deinem PC.</li>
+    <li>Etwas Geduld am Anfang: Für eine Prognose braucht der Planner mindestens drei Abschnitte zwischen Exporten, jeweils mindestens 20 Stunden auseinander. Mit Exporten an vier verschiedenen Tagen hast du deine erste Prognose.</li>
+  </ul>
+  <div class="box warn"><b class="t">WICHTIG</b>Benutze für den Planner immer denselben Browser. Die Daten liegen im Speicher dieses Browsers – in einem anderen Browser oder nach dem Löschen der Browserdaten ist der Planner leer. Dagegen hilft das Backup (Kapitel 13).</div>
+</section>
+
+<section class="chapter">
+  <h2>Einmalige Einrichtung</h2>
+  <p class="lead">Konto anlegen und dafür sorgen, dass Spock's Club deine Spieldaten bekommt.</p>
+  <h3>3.1 Bei Spock's Club anmelden</h3>
+  <ol class="steps">
+    <li>Öffne <a href="https://next.spocks.club">next.spocks.club</a> und wähle im Menü <span class="ui">„Login“</span>.</li>
+    <li>Bestätige den Cookie-Hinweis mit <span class="ui">„Accept Cookies“</span> – ohne Cookies ist keine Anmeldung möglich.</li>
+    <li>Gib deine E-Mail-Adresse ein und fordere das Einmalpasswort an (<span class="ui">„Get One-Time Password“</span>). Trage den Code aus der E-Mail ein und bestätige mit <span class="ui">„Verify“</span>.</li>
+  </ol>
+  <p>Spock's Club speichert die E-Mail-Adresse laut eigener Angabe nicht, sondern bildet daraus eine private Kennung.</p>
+
+  <h3>3.2 Synchronisierung über den Community Mod (PC)</h3>
+  <ol class="steps">
+    <li>Öffne in Spock's Club die Seite <span class="ui">„Syncing“</span> und dort den Reiter <span class="ui">„Community Mod“</span>.</li>
+    <li>Klicke auf <span class="ui">„Create Token“</span>. Kopiere den Sync-Token mit <span class="ui">„Copy to Clipboard“</span>. Gib diesen Token niemandem weiter – wer ihn hat, kann Daten in dein Konto schreiben.</li>
+    <li>Lade den Community Mod über <span class="ui">„Download latest release“</span> herunter (Quelle: github.com/netniv/stfc-mod). Unter Windows entpackst du <code>version.dll</code> aus dem ZIP und legst sie in den Spielordner, in dem auch <code>prime.exe</code> liegt. Standardpfad: <code>C:\Games\Star Trek Fleet Command\Star Trek Fleet Command\default\game</code>. Unter macOS installierst du den Mod über das DMG und startest das Spiel künftig über den Mod-Launcher.</li>
+    <li>Öffne im Spielordner die Datei <code>community_patch_settings.toml</code> (gibt es sie noch nicht, starte das Spiel einmal mit dem Mod – er legt sie an). Füge den Block ein, den Spock's Club auf der Syncing-Seite anzeigt, und ersetze den Token durch deinen eigenen. Vorhandene <code>[sync]</code>-Einträge überschreibst du dabei.</li>
+    <li>Starte das Spiel. Prüfe danach auf der Syncing-Seite unter <span class="ui">„Sync Log“</span>, ob <span class="ui">„Last sync“</span> eine aktuelle Zeit zeigt.</li>
+  </ol>
+<pre><span class="c"># Ausschnitt – den vollständigen, aktuellen Block kopierst du von der Syncing-Seite</span>
+[sync]
+buildings = true
+resources = true
+inventory = true
+<span class="c"># … weitere Einträge wie auf der Seite angezeigt …</span>
+[sync.targets.spocksclub-next]
+url   = 'https://next.spocks.club/sync/ingress/'
+token = 'DEIN-SYNC-TOKEN'</pre>
+  <div class="box info"><b class="t">FÜR DEN PLANNER ENTSCHEIDEND</b>Der Planner braucht von Spock's Club deine Gebäude und deine Ressourcen. Achte darauf, dass <code>buildings</code> und <code>resources</code> im <code>[sync]</code>-Block auf <code>true</code> stehen.</div>
+
+  <h3>3.3 Alternative: Spock's-Club-App (Smartphone oder Desktop)</h3>
+  <p>Auf der Syncing-Seite findest du unter <span class="ui">„Mobile“</span> und <span class="ui">„Desktop“</span> die Anleitung für die Spock's-Club-App. Du meldest dich dort mit deiner ScopelyID an und startest die Synchronisierung von Hand. Das meldet dich aus der laufenden Spielsitzung ab. Weil die App nur eine Momentaufnahme macht, musst du sie vor jedem Export erneut synchronisieren.</p>
+</section>
+
+<section class="chapter">
+  <h2>Den Planner öffnen</h2>
+  <h3>4.1 Erster Start</h3>
+  <ol class="steps">
+    <li>Speichere die Planner-Datei an einem festen Ort, zum Beispiel in einem Ordner <code>STFC Planner</code> auf dem Desktop.</li>
+    <li>Öffne sie per Doppelklick – oder per Rechtsklick › <span class="ui">„Öffnen mit“</span> › Chrome bzw. Edge.</li>
+    <li>Beim ersten Öffnen erklärt dir eine kurze Einführung die wichtigsten Schritte. Du findest sie später jederzeit wieder im Menü unter <span class="ui">„? Einführung“</span>.</li>
+  </ol>
+  <figure class="m"><img src="img/de/einfuehrung.jpg" alt=""><figcaption>Die Einführung erscheint einmalig beim ersten Öffnen.</figcaption></figure>
+  <p>Die Übersicht zeigt die Einrichtung mit fünf Schritten: Export einlesen, Zielplan aktiv, Stationspack eintragen, Backup-Ordner wählen und Prognose. Der Planner hakt jeden Schritt selbst ab, sobald er erledigt ist; der nächste offene Schritt ist blau umrandet und hat einen eigenen Knopf. Beim allerersten Start heißt der Kasten <span class="ui">„Willkommen – so startest du“</span>.</p>
+  <figure><img src="img/de/einrichtung_start.jpg" alt=""><figcaption>Der Startbildschirm: Einrichtung mit fünf Schritten.</figcaption></figure>
+  <p>Die Einrichtung bleibt sichtbar, bis alle Schritte erledigt sind. Mit <span class="ui">„Ausblenden“</span> wählst du „bis zum nächsten Öffnen“ oder „dauerhaft“; dauerhaft Ausgeblendetes holst du auf der Seite <span class="ui">„Daten &amp; Import“</span> mit <span class="ui">„Einrichtung wieder einblenden“</span> zurück.</p>
+  <figure><img src="img/de/einrichtung_4von5.jpg" alt=""><figcaption>Einrichtung mit vier von fünf erledigten Schritten – offen ist der Stationspack.</figcaption></figure>
+
+  <h3>4.2 Sprache <span class="new">NEU IN 5.2</span></h3>
+  <p>Der Planner startet in der Sprache deines Browsers: Deutsch bei deutschem Browser, sonst Englisch. Umstellen kannst du das auf der Seite <span class="ui">„Daten &amp; Import“</span> unter <span class="ui">„Sprache“</span>: „Automatisch (Browsersprache)“, Deutsch oder English. Deine Wahl merkt sich der Planner.</p>
+  <figure class="m"><img src="img/de/sprache.jpg" alt=""><figcaption>Sprachwahl auf der Seite Daten &amp; Import.</figcaption></figure>
+  <ul>
+    <li>Gebäude- und Materialnamen bleiben englisch, so wie im Spiel und in Spock's Club.</li>
+    <li>Datum und Zahlen folgen der Sprache (27.11.2026 bzw. 11/27/2026).</li>
+    <li>Was du schon gespeichert hast – Plannamen, eigene Ereignisse, Protokolleinträge –, bleibt in der Sprache, in der es entstanden ist.</li>
+    <li>Bildkarten zum Teilen (Kapitel 12) erscheinen in der eingestellten Sprache.</li>
+  </ul>
+  <div class="box info"><b class="t">NEUE VERSIONEN</b>Bekommst du eine neue Version der Datei, öffne einfach die neue Datei im selben Browser. Deine Pläne und Snapshots bleiben erhalten, weil sie im Browser gespeichert sind, nicht in der Datei. Sicherer ist es trotzdem, vorher ein Backup zu speichern.</div>
+</section>
+
+<section class="chapter">
+  <h2>Die Oberfläche im Überblick</h2>
+  <p class="lead">So sieht die Übersicht aus, sobald ein Plan aktiv ist und genug Exporte vorliegen.</p>
+  <figure class="tall"><img src="img/de/uebersicht_nummern.jpg" alt=""></figure>
+  <div class="legend">
+    <div><i>1</i><span><b>Menü.</b> Plan-Seiten (Übersicht, Bau-Reihenfolge, Ressourcen &amp; Effizienzen, Prognose &amp; Packs, Verlauf, Protokoll), Auswertung (Wochenbericht, Was-wäre-wenn) und „Daten &amp; Import“. Ein bernsteinfarbener Punkt dort heißt: Backup fällig oder Browser-Speicher knapp.</span></div>
+    <div><i>2</i><span><b>Zielpläne.</b> Klick wählt einen Plan. Reihenfolge per Ziehen oder ◀ ▶ (erscheinen beim Darüberfahren) – der erste Plan ist der Hauptplan.</span></div>
+    <div><i>3</i><span><b>+ Neuer Plan</b> legt einen weiteren Zielplan an.</span></div>
+    <div><i>4</i><span><b>Der gewählte Plan</b> mit Status, Fortschritt in Stufen, „Als Bild teilen“ (Kapitel 12) und „Plandaten verwalten“.</span></div>
+    <div><i>5</i><span><b>Voraussichtlich fertig</b> – realistisch, dazu konservativ und optimistisch. Die Plakette daneben sagt, wie belastbar das Datum ist: vorläufig, brauchbar oder stabil (Kapitel 10).</span></div>
+    <div><i>6</i><span><b>Engpass, Packs bis zum Ziel, Bauzeit.</b> Die Engpass-Karte zeigt die drei Materialien, die zuletzt gedeckt sind, und was ein Pack am Fertigstellungsdatum ändert.</span></div>
+    <div><i>7</i><span><b>Datenstand.</b> „alles aktuell“ oder „n Hinweise“, Stand von Export, Plan-Import und Backup, dazu „Neue Exporte einlesen“. Das „i“ erklärt, woher die Werte stammen.</span></div>
+    <div><i>8</i><span><b>Nächste Bauschritte</b> in der Reihenfolge deines Plans, mit „Alle anzeigen“ für die ganze Bau-Reihenfolge.</span></div>
+    <div><i>9</i><span><b>Ressourcenentwicklung</b> eines Materials mit Prognoselinie. Fährst du darüber, zeigt es Datum, Bestand und Veränderung pro Tag; ein Klick vergrößert es.</span></div>
+  </div>
+  <p><b>Farben haben eine Bedeutung:</b> Cyan steht für Daten und Aktionen, Bernstein für „hier aufpassen“ (Engpass, OPS-Stufen, fällige Dinge), Grün für „gedeckt“ und Rot nur für echte Probleme wie „Veraltet“ oder Löschen.</p>
+  <p><b>Begriffe erklärt:</b> Wo ein kleines „i“ steht – etwa bei Engpass, Prognose-Qualität oder Abschnitte –, erscheint beim Darüberfahren oder Anklicken eine kurze Erklärung.</p>
+  <figure class="m"><img src="img/de/begriff_engpass.jpg" alt=""><figcaption>Erklärung zum Begriff „Engpass“.</figcaption></figure>
+</section>
+
+<section class="chapter">
+  <h2>Account-Snapshot: der JSON-Export</h2>
+  <p class="lead">Der Export ist deine Bestandsaufnahme: Wie viel von jedem Material hast du gerade, und auf welcher Stufe stehen deine Gebäude?</p>
+  <ol class="steps">
+    <li><b>Erst synchronisieren.</b> Mit dem Community Mod heißt das: Spiel starten bzw. laufen lassen. Mit der App: Sync von Hand ausführen. Exportierst du vorher, bekommst du den alten Stand.</li>
+    <li>Öffne in Spock's Club die Seite <span class="ui">„Syncing“</span> und klicke unter <span class="ui">„Sync Management“</span> auf <span class="ui">„Export Data“</span>.</li>
+    <li>Wähle mindestens <span class="ui">„Buildings“</span> und <span class="ui">„Resources“</span>. Resources enthält auch deine Schiffsteile. Weitere Kategorien schaden nicht, machen die Datei aber größer.</li>
+    <li>Wähle das Format <span class="ui">„JSON“</span> und klicke auf <span class="ui">„Download Export“</span>. Die Datei heißt <code>spocksclub-data-export_…json</code> und landet in deinem Download-Ordner. Benenne sie nicht um – der Planner liest Datum und Uhrzeit aus dem Namen.</li>
+    <li>Im Planner: <span class="ui">„Neue Exporte einlesen“</span> – im Datenstand-Streifen der Übersicht oder auf der Seite <span class="ui">„Daten &amp; Import“</span>. Beim ersten Mal wählst du deinen Download-Ordner; danach findet der Planner neue Exporte dort selbst. Alternativ ziehst du die Datei auf das Importfeld der Seite Daten &amp; Import.</li>
+  </ol>
+  <figure><img src="img/de/import_seite.jpg" alt=""><figcaption>Seite Daten &amp; Import: Account-Snapshot mit Importfeld, Upgrade-Pläne und Sprache.</figcaption></figure>
+  <p>Findet der Planner neue Dateien, zeigt er sie in einer Liste an. Neue Exporte sind vorausgewählt. Ein Export mit identischen Werten zum Stand davor wird markiert – dann hast du vermutlich vor dem Sync exportiert.</p>
+  <figure class="m"><img src="img/de/exporte_uebernehmen.jpg" alt=""><figcaption>Exporte übernehmen: „neu“ ist vorausgewählt, „identisch“ nicht.</figcaption></figure>
+  <div class="box info"><b class="t">PRÜFUNGEN BEIM EINLESEN</b>Schon eingelesene Exporte und doppelte Dateien bietet der Planner nicht noch einmal an. Ein Export, der älter ist als dein neuester Snapshot, wird übernommen und verfeinert die Raten, ändert aber nicht deinen aktuellen Bestand. Eine Datei mit leeren, negativen oder unlesbaren Werten lehnt der Planner ab („Ungültiger Wert bei …“) – deine Daten bleiben dann unverändert. Exportiere in dem Fall in Spock's Club neu.</div>
+  <div class="box info"><b class="t">BEIM ÖFFNEN</b>Erlaubt dein Browser den Zugriff auf den Export-Ordner noch, sucht der Planner beim Öffnen selbst nach neuen Exporten und bietet sie direkt zum Übernehmen an. Gibt es nichts Neues, passiert nichts. Fragt Chrome nach einem Neustart wieder nach dem Zugriff, genügt ein Klick auf „Neue Exporte einlesen“.</div>
+  <div class="box info"><b class="t">WIE OFT?</b>Mehrmals pro Woche. Jeder Export ist ein Messpunkt. Je mehr Messpunkte, desto stabiler die Prognose. Abstände unter 20 Stunden zählen nicht als eigener Abschnitt.</div>
+</section>
+
+<section class="chapter">
+  <h2>Zielplan: Texte aus dem Upgrade-Planer</h2>
+  <p class="lead">Der Zielplan sagt dem Planner, was dein Ziel kostet und welche Gebäude auf dem Weg dorthin noch fällig sind.</p>
+  <h3>7.1 In Spock's Club: das Ziel in den Upgrade-Planer legen</h3>
+  <ol class="steps">
+    <li>Füge dein Ziel über die Rechner <span class="ui">„Cost“</span> oder <span class="ui">„Requirements“</span> zum <span class="ui">„Upgrade Plan“</span> hinzu – zum Beispiel Operations bis Stufe 76.</li>
+    <li>Öffne den <span class="ui">„Upgrade Plan“</span>. Er enthält automatisch alle offenen Vorstufen, die dein Ziel braucht.</li>
+  </ol>
+  <div class="box warn"><b class="t">NUR EIN ZIEL IM UPGRADE-PLANER</b>Lass immer nur ein Item im Upgrade-Planer, wenn du Texte für den Planner kopierst. Bei mehreren Items gilt „Total resources“ für alle zusammen. Der Planner warnt, wenn er den Zusatz „Cost counted under an earlier item“ im Text findet. Für ein zweites Ziel legst du einen zweiten Plan an und kopierst dessen Texte separat.</div>
+
+  <h3>7.2 Die drei Texte kopieren</h3>
+  <table>
+    <tr><th>Abschnitt im Upgrade-Planer</th><th>So kopierst du ihn</th><th>Daraus liest der Planner</th></tr>
+    <tr><td>Included upgrades</td><td>Text markieren, Strg + C</td><td>Ziel, Pflichtgebäude, Startstufen</td></tr>
+    <tr><td>Total resources</td><td>Copy-Button des Abschnitts</td><td>Kosten, Bestand, Fehlmenge, Bauzeit</td></tr>
+    <tr><td>Item costs &amp; efficiencies</td><td>Text markieren, Strg + C</td><td>Effizienzen (Prozentwerte)</td></tr>
+  </table>
+  <div class="box info"><b class="t">FEHLEN MATERIALIEN IM TEXT?</b>Das ist normal. Spock's Club listet nur Materialien, die für dein Ziel noch gebraucht werden. Was im Text fehlt, wertet der Planner als bereits erfüllt; im Importdialog steht es als „ohne Bedarf“.</div>
+
+  <h3>7.3 Im Planner: Plan anlegen, importieren, bestätigen</h3>
+  <ol class="steps">
+    <li>Lege mit <span class="ui">„+ Neuer Plan“</span> einen Plan an – oben ist „Gebäude“ vorgewählt –, etwa „Operations 77“, mit Start- und Ziellevel. Das Gebäudebild erkennt der Planner selbst; bei Bedarf wählst du es von Hand.</li>
+    <li>Öffne <span class="ui">„Plandaten verwalten“</span> › <span class="ui">„Upgrade-Plan importieren“</span>. Der Dialog führt dich in drei Schritten durch die drei Texte; rechts siehst du laufend, was erkannt wurde.</li>
+    <li>Übernimm die geprüften Daten. Setze danach unter „Plandaten verwalten“ das Häkchen <span class="ui">„Ich habe die importierten Daten geprüft“</span>. Erst dann ist der Plan aktiv und wird berechnet.</li>
+  </ol>
+  <figure class="m"><img src="img/de/neuer_plan.jpg" alt=""><figcaption>Neuen Zielplan als Entwurf anlegen.</figcaption></figure>
+  <figure><img src="img/de/import_schritt1.jpg" alt=""><figcaption>Upgrade-Plan importieren: Schritt 1 „Included upgrades“, rechts die Zusammenfassung.</figcaption></figure>
+  <div class="box info"><b class="t">ZIELGEBÄUDE UND PLANNAME</b>Als Ziel erkennt der Planner das Gebäude mit dem höchsten Ziellevel. Steht Operations auf derselben Stufe in der Liste – etwa bei Academy 76, die OPS 76 voraussetzt –, ist Operations nur Voraussetzung und das andere Gebäude das Ziel. Kommen mehrere Gebäude in Frage, schlägt der Planner das vor, das zu deinem Plannamen passt, und warnt; das Zielgebäude kannst du in Schritt 1 korrigieren. Deinen Plannamen ändert der Import nicht – nur eine Levelzahl am Ende folgt einem neuen Ziellevel („Operations 75“ wird „Operations 76“).</div>
+  <div class="box info"><b class="t">WANN NEU IMPORTIEREN?</b>Nur wenn sich am Plan etwas geändert hat: neues Ziel, ein Gebäude fertig gebaut oder geänderte Effizienzen. Nach einem Bau nimmst du immer auch „Total resources“ neu mit – erst dann weiß der Planner, was du verbaut hast, und rechnet es aus dem Einkommen heraus (Kapitel 10). Den Ressourcenstand liefert sonst der JSON-Export.</div>
+</section>
+
+<section class="chapter">
+  <h2>Schiffe planen</h2>
+  <p class="lead">Neben Gebäuden plant der Planner auch G7-Schiffe: einen Tier-Aufstieg oder den Neubau, mit Schiffsteilen, Prognose und Engpass.</p>
+  <h3>8.1 Schiffsplan anlegen</h3>
+  <ol class="steps">
+    <li>Klicke auf <span class="ui">„+ Neuer Plan“</span> und wähle oben <span class="ui">„Schiff“</span>.</li>
+    <li>Wähle das Schiff aus der Liste. Sie enthält die G7-Schiffe, gegliedert nach der Schiffswerft-Stufe, die sie voraussetzen – etwa „I.K.S. Ak'voh – Klingonen · Forschungsschiff · ab Schiffswerft 76“. Für ein Schiff, das nicht in der Liste steht, wählst du „Anderes Schiff …“ und gibst den Namen und die nötige Schiffswerft-Stufe ein.</li>
+    <li>Prüfe die <b>Klasse</b>: Kampfschiff, Abfangjäger, Forschungsschiff oder Miner. Sie bestimmt, welche Schiffsteile der Plan zählt. Bei Schiffen aus der Liste ist sie vorgewählt.</li>
+    <li>Trag „Tier von“ und „Tier bis“ ein. Für ein neues Schiff setzt du stattdessen das Häkchen „Schiff neu bauen“.</li>
+    <li>Fehlt dir die nötige Schiffswerft, wählst du unter <span class="ui">„Schiffswerft-Plan“</span> den passenden Plan (8.4). Dann <span class="ui">„Entwurf speichern“</span>.</li>
+  </ol>
+  <figure class="m"><img src="img/de/schiff_anlegen.jpg" alt=""><figcaption>Neuer Schiffsplan: Ak'voh von Tier 1 auf 4. Schiffswerft 76 fehlt noch, der passende Schiffswerft-Plan ist vorgeschlagen.</figcaption></figure>
+  <p>Unter den Tier-Feldern prüft der Planner die Voraussetzung: Er vergleicht die nötige Schiffswerft-Stufe mit deiner Stufe aus dem neuesten Export. Grün heißt erfüllt, rot noch nicht.</p>
+  <div class="box warn"><b class="t">SCHIFFSWERFT ZU NIEDRIG</b>Solange deine Schiffswerft niedriger ist als nötig und kein Schiffswerft-Plan verknüpft ist, zeigt der Planner kein Fertigdatum – nur, wann die Ressourcen gedeckt wären. Oben steht dann zum Beispiel „Schiffswerft 76 fehlt“. Ein Datum gibt es, sobald du einen Plan für die Schiffswerft anlegst, bestätigst und beim Schiff unter „Schiffswerft-Plan“ wählst (8.4).</div>
+
+  <h3>8.2 Upgrade-Plan importieren</h3>
+  <p>Leg das Schiffsziel wie gewohnt in den Upgrade-Planer von Spock's Club – auch hier nur ein Item. Für Schiffe braucht der Planner nur zwei Texte: <span class="ui">„Total resources“</span> (Copy-Button) und <span class="ui">„Item costs &amp; efficiencies“</span> (markieren, Strg + C). „Included upgrades“ entfällt, der Import-Assistent beginnt deshalb direkt bei den Ressourcen.</p>
+  <figure class="m"><img src="img/de/schiff_import.jpg" alt=""><figcaption>Import für ein Schiff: zwei Schritte, die Schiffsteile der Klasse werden erkannt.</figcaption></figure>
+  <p>Tier-Up Time und Ship Construction Time liest der Planner nicht ein – die Zeit fließt bei Schiffen nicht in die Rechnung ein. Danach wie bei Gebäuden unter „Plandaten verwalten“ bestätigen; erst dann ist der Plan aktiv.</p>
+
+  <h3>8.3 Was beim Schiff anders ist</h3>
+  <figure><img src="img/de/schiff_uebersicht.jpg" alt=""><figcaption>Ein aktiver Schiffsplan nach Shipyard 76: Klasse als Bild, Tier-Ziel, Engpass mit Schiffsteilen.</figcaption></figure>
+  <ul>
+    <li><b>Schiffsteile zählen mit.</b> Common, Uncommon und Rare Parts der gewählten Klasse erscheinen in Ressourcen, Prognose, Engpass und Zieltermin wie jedes andere Material. Die Bestände kommen aus dem JSON-Export (Kategorie „Resources“).</li>
+    <li><b>Eigene Packs je Klasse.</b> Statt mit dem Stationspack rechnet ein Schiffsplan mit dem Schiffs-Pack seiner Klasse (8.5). „Anderes Schiff“ hat keinen Pack.</li>
+    <li><b>Keine Bauzeit und keine Bau-Reihenfolge.</b> Beides gibt es nur für Gebäude.</li>
+    <li><b>Kein „Veraltet“ durch Gebäude.</b> Baust du ein Gebäude, bleibt ein Schiffsplan aktiv. Nach einem Tier-Aufstieg importierst du den Plan neu oder legst einen neuen an.</li>
+  </ul>
+
+  <h3>8.4 Schiffswerft-Plan: erst die Schiffswerft, dann das Schiff</h3>
+  <p>Viele Schiffe brauchen eine höhere Schiffswerft, als du gerade hast – die Snakehead etwa Schiffswerft 76. Lege dafür einen Gebäudeplan für die Schiffswerft an und wähle ihn beim Schiff unter <span class="ui">„Schiffswerft-Plan“</span> – beim Anlegen oder später unter „Plandaten verwalten“. Zur Wahl stehen nur Pläne, die die nötige Stufe erreichen. Reicht deine Schiffswerft schon, erscheint das Feld nicht.</p>
+  <p>Was die Schiffswerft kostet, ist dann <b>vorgemerkt</b>: Der Planner zieht es zuerst von deinem Bestand ab, und das Schiff rechnet mit dem Rest. Fehlmenge, Engpass, Prognose und Zieltermin des Schiffs enthalten damit auch das, was die Schiffswerft noch braucht.</p>
+  <figure><img src="img/de/schiff_kette.jpg" alt=""><figcaption>Der Kasten „… nach Shipyard 76“ in der Übersicht: Bestand, vorgemerkt für die Schiffswerft, verfügbar und was insgesamt fehlt.</figcaption></figure>
+  <ul>
+    <li>Gibt es einen passenden Schiffswerft-Plan, schlägt der Planner ihn beim Anlegen vor.</li>
+    <li>Gebäudepläne lassen sich nicht verketten: Spock's „Included upgrades“ enthält die Vorstufen ohnehin, eine Kette hätte gemeinsame Stufen doppelt gezählt.</li>
+    <li>Löschst oder schließt du den Schiffswerft-Plan ab, rechnet das Schiff wieder für sich allein.</li>
+    <li>Die Plankarte zeigt die Verknüpfung mit ⛓ nach …, die Prognose mit „· nach …“.</li>
+  </ul>
+  <figure><img src="img/de/schiff_prognose.jpg" alt=""><figcaption>Prognose des Schiffsplans: Die Materialien des Schiffswerft-Plans stehen mit in der Tabelle.</figcaption></figure>
+
+  <h3>8.5 Schiffs-Packs</h3>
+  <p>Für jede Klasse gibt es einen Schiffs-Pack – etwa das „Ultra-Abfangjäger-Machtpaket“. Trag einmal ein, was er enthält: Seite <span class="ui">„Daten &amp; Import“</span> › <span class="ui">„Schiffs-Packs“</span> › <span class="ui">„Bearbeiten“</span>. Erfasst werden Σ-Tritanium, die 7★ Materialien und die 7★ Teile der Klasse; Latinum, Parstahl, Dilithium und niedrigere Sterne zählen nicht. Werte, die das Spiel gerundet zeigt („14,3 Tsd.“), markierst du mit „ca.“. Der Inhalt hängt von deiner OPS-Stufe ab – nach einem OPS-Aufstieg also prüfen.</p>
+  <figure class="m"><img src="img/de/packs_daten.jpg" alt=""><figcaption>Stationspack und Schiffs-Packs auf der Seite Daten &amp; Import: ein Pack je Klasse.</figcaption></figure>
+  <figure class="s"><img src="img/de/schiffs_pack_bearbeiten.jpg" alt=""><figcaption>Inhalt des Abfangjäger-Packs bearbeiten.</figcaption></figure>
+  <p>Danach rechnet der Schiffsplan wie ein Gebäudeplan mit dem Stationspack: „Packs bis zum Ziel“, was ein Pack am Fertigdatum ändert, „1 Pack pro Woche“ und die Pack-Stellschrauben in Was-wäre-wenn. Hat das Schiff einen Schiffswerft-Plan, zählt dessen Bedarf mit („inkl. Shipyard 76“). Materialien, die nicht im Pack stecken, stehen als „nicht im Pack enthalten“ da.</p>
+  <figure><img src="img/de/schiff_packs_bis_ziel.jpg" alt=""><figcaption>Packs bis zum Ziel für die Snakehead, inklusive Shipyard 76.</figcaption></figure>
+
+  <h3>8.6 Schiffsteile aus älteren Exporten nachtragen</h3>
+  <p>Exporte, die du vor Version 3.0 eingelesen hast, enthalten im Planner noch keine Schiffsteile. Liest du die alten Export-Dateien noch einmal ein, trägt der Planner die Schiffsteile nach, ohne Snapshots doppelt anzulegen – mit „Neue Exporte einlesen“ im gewohnten Download-Ordner automatisch, oder du ziehst die alten Dateien auf das Importfeld. Der Planner meldet dann „Schiffsteile aus N älteren Exporten nachgetragen“.</p>
+</section>
+
+<section class="chapter">
+  <h2>Der regelmäßige Ablauf</h2>
+  <p class="lead">Ist alles eingerichtet, brauchst du nur noch wenige Minuten pro Woche.</p>
+  <div class="routine">
+    <div><b>Mehrmals pro Woche</b>Spiel starten (Sync), JSON-Export herunterladen, im Planner „Neue Exporte einlesen“.</div>
+    <div><b>Nach einem Bau oder Kauf</b>Upgrade-Planer öffnen, Texte neu kopieren und im Plan importieren. Gekaufte Packs im Protokoll eintragen.</div>
+    <div><b>Einmal pro Woche</b>Wochenbericht ansehen: Fortschritt, Fertigstellung im Vergleich zur Vorwoche, Engpass.</div>
+  </div>
+  <p>Die Zeile <b>Datenstand</b> im Kopf der Übersicht zeigt auf einen Blick, wie aktuell deine Daten sind. Ist etwas fällig – ein Export älter als drei Tage, ein Plan nicht aktiv, Gebäudestufen seit dem letzten Plan-Import gestiegen, ein fehlendes Backup –, steht dort „n Hinweise“; die Hinweise mit dem passenden Knopf findest du unter „Daten &amp; Import“ › „Was ist fällig“.</p>
+  <figure><img src="img/de/datenstand.jpg" alt=""><figcaption>Zeile Datenstand: alles aktuell.</figcaption></figure>
+  <p>Der Planner kennt die Gebäudenummern im Export und nennt Gebäude beim Namen. Steigt laut Export ein Gebäude, das in deinem Plan steht, erscheint ein Hinweis wie „Shipyard 74 → 75 – das Gebäude gehört zu Operations 76“: Dann sind die Kosten nicht mehr aktuell, und du importierst den Upgrade-Plan neu. Baust du etwas, das in keinem Plan steht, kommt kein Hinweis; die Ressourcen dafür fehlen trotzdem im nächsten Abschnitt. Einen großen Rückgang erkennt der Planner dann als „vermutlich Bau“ und rechnet ihn nicht mit (Kapitel 10).</p>
+  <p>Auch der Fortschritt („2 von 5 Stufen“) läuft mit jedem Export mit, nicht erst beim nächsten Plan-Import.</p>
+
+  <h3>Ziel erreicht</h3>
+  <p>Hast du ein Ziel gebaut, öffnest du „Plandaten verwalten“ und klickst <span class="ui">„Ziel erreicht – Plan abschließen“</span>. Nach einer Rückfrage verschwindet der Plan aus den Zielplänen; im Wochenbericht steht unter „Ereignisse der Woche“ ein Eintrag „Ziel erreicht“ mit dem Datum, seit wann du geplant hast, und der letzten Prognose. War es der Hauptplan, rückt der nächste Plan nach. Snapshots und Einkommen bleiben erhalten. Rückgängig machen geht nur über ein Backup.</p>
+  <figure><img src="img/de/plandaten_ziel_erreicht.jpg" alt=""><figcaption>„Ziel erreicht“ unter Plandaten verwalten.</figcaption></figure>
+  <figure><img src="img/de/wochenbericht_ziel.jpg" alt=""><figcaption>Der Eintrag im Wochenbericht.</figcaption></figure>
+  <p>Bei Gebäudeplänen erkennt der Planner das selbst: Zeigt der Export das Zielgebäude auf der Zielstufe, erscheint oben im Plan ein grüner Kasten „Ziel erreicht“ mit „Plan abschließen“. Bei Schiffen geht das nicht – dort schließt du über die Plandaten ab.</p>
+  <figure><img src="img/de/ziel_erreicht_export.jpg" alt=""><figcaption>Der Export zeigt Operations auf Stufe 76 – der Plan kann abgeschlossen werden.</figcaption></figure>
+  <p>Damit du das Abschließen nicht vergisst: Sind alle Ressourcen gedeckt, steht in der Übersicht unter „Gedeckt“ der Hinweis „Sobald gebaut: Plandaten verwalten › Ziel erreicht“. Gedeckt heißt noch nicht gebaut; abschließen musst du selbst. Alle abgeschlossenen Ziele stehen dauerhaft unter „Verlauf“ › „Erreichte Ziele“ (Kapitel 11).</p>
+
+  <h3>Pläne aktualisieren</h3>
+  <p>Hast du ein Gebäude gebaut, das auch in anderen Plänen vorkommt, setzt der Planner diese Pläne auf <b>Veraltet</b>. Dann erscheint in der Übersicht und auf der Seite Daten &amp; Import die Leiste „N Pläne brauchen ein Update“. Ein Klick auf „Nacheinander aktualisieren“ öffnet für jeden betroffenen Plan den gewohnten Import-Assistenten; oben steht, der wievielte Plan es ist. Mit „Plan überspringen“ geht es zum nächsten, „Schließen“ oder „Verwerfen“ beendet den Durchlauf.</p>
+  <figure><img src="img/de/plan_veraltet.jpg" alt=""><figcaption>Ein Plan ist veraltet – die Leiste führt direkt zum Import.</figcaption></figure>
+
+  <h3>Bau-Reihenfolge</h3>
+  <p>Unter <span class="ui">„Bau-Reihenfolge“</span> siehst du alle Pflichtgebäude in einer sinnvollen Reihenfolge, gegliedert nach OPS-Stufen. Mit ↑ ↓ oder per Ziehen passt du sie an; der Planner prüft nur, dass kein Gebäude über der OPS-Stufe liegt und Stufen desselben Gebäudes aufsteigend bleiben.</p>
+  <p>Die Spalte <b>„Kosten gedeckt“</b> beantwortet: Wie weit komme ich in dieser Reihenfolge mit meinem Bestand, und ab wann reicht es für den Rest?</p>
+  <ul>
+    <li><b>✓ grün:</b> Der Schritt ist mit deinem aktuellen Bestand gedeckt.</li>
+    <li><b>! gelb mit „ab Datum“:</b> Hier geht dir vermutlich eine Ressource aus. Das Datum rechnet Bestand plus Einkommen aus der Prognose.</li>
+    <li><b>✗ rot mit „ab Datum“:</b> Alle Schritte danach, ebenfalls mit Datum.</li>
+  </ul>
+  <figure><img src="img/de/bau_reihenfolge.jpg" alt=""><figcaption>Bau-Reihenfolge mit OPS-Abschnitten und der Spalte „Kosten gedeckt“.</figcaption></figure>
+  <div class="box info"><b class="t">GUT ZU WISSEN</b>„Kosten gedeckt“ ist eine Schätzung. Der Planner kennt nur die Gesamtkosten je Material, nicht die Kosten jedes einzelnen Schritts. Er verteilt sie nach Level auf die offenen Schritte, einmal mit „jedes Level gleich teuer“ und einmal mit „+30 % je Level“, und zeigt die Spanne. Latinum und 7★ Common sind ausgenommen. Fehlt für ein Material das Einkommen, steht „–“ statt eines Datums.</div>
+
+  <h3>Wochenbericht</h3>
+  <figure class="tall"><img src="img/de/wochenbericht.jpg" alt=""><figcaption>Wochenbericht für den Hauptplan: Fortschritt, Fertigstellung, Engpass, Ressourcen der Woche und Ausblick.</figcaption></figure>
+  <p>Der Wochenbericht bezieht sich auf deinen Hauptplan. Einkommen heißt dort: Bestandsänderung plus Verbautes minus eingetragene Packkäufe. Die Spalten „Ø Vorwoche“ und „Trend“ vergleichen dein Einkommen pro Tag mit der Woche davor; fehlen dort zwei Snapshots, steht „kein Vergleich“. Unter der Tabelle stehen die Effizienzänderungen der Woche. In der laufenden Woche folgt ein Ausblick: welche Materialien bis Ende nächster Woche voraussichtlich gedeckt sind, welcher Engpass bleibt und wann du fertig wärst, wenn dein Einkommen gleich bleibt.</p>
+</section>
+
+<section class="chapter">
+  <h2>Prognose, Packs und Was-wäre-wenn</h2>
+  <p class="lead">Unter „Prognose &amp; Packs“ findest du die Fertigstellung in drei Szenarien, wie belastbar sie ist, und was Packs daran ändern.</p>
+
+  <h3>10.1 So rechnet die Prognose <span class="new">NEU IN 5.3</span></h3>
+  <p>Der Planner teilt die Zeit zwischen deinen Exporten in <b>Abschnitte</b> (mindestens 20 Stunden). In jedem Abschnitt ist das Einkommen eines Materials: Bestandsänderung plus das, was du verbaut hast, minus eingetragene Packkäufe. Daraus entstehen drei Szenarien:</p>
+  <table>
+    <tr><th>Szenario</th><th>Grundlage</th></tr>
+    <tr><td>Realistisch</td><td>Dein Durchschnittseinkommen der letzten 6 Wochen. Längere Abschnitte zählen mehr als kurze. Event-Belohnungen zählen mit – sie sind Teil dessen, was du tatsächlich bekommst.</td></tr>
+    <tr><td>Konservativ</td><td>Deine schwachen Wochen: das untere Viertel gleitender 7-Tage-Blöcke.</td></tr>
+    <tr><td>Optimistisch</td><td>Deine starken Wochen: das oberste Zehntel gleitender 7-Tage-Blöcke.</td></tr>
+  </table>
+  <figure><img src="img/de/prognose_kopf.jpg" alt=""><figcaption>Prognose-Qualität und die drei Szenarien.</figcaption></figure>
+  <ul>
+    <li><b>Verbautes</b> rechnet der Planner heraus, sobald ein Plan-Import mehr erledigte Stufen zeigt. Er ordnet den Bau dem Export vor dem Import zu und rechnet für alle Pläne gleich. Sinkt die Cost beim Neuimport, ohne dass mehr Stufen erledigt sind (etwa durch höhere Effizienzen), zählt das nicht als verbaut.</li>
+    <li><b>Packkäufe</b> trägst du selbst ein (10.3). Sonst sähe ein gekaufter Pack wie Einkommen aus, und die Prognose wäre zu optimistisch.</li>
+    <li><b>7★ Common</b> zählt nicht für die Gesamtprognose, weil es per Latinum kaufbar ist.</li>
+  </ul>
+  <div class="box info"><b class="t">GUT ZU WISSEN</b>Weil Events im Durchschnitt stecken, reagiert die Prognose auf eine starke Event-Woche und wird danach wieder vorsichtiger. Eine Event-Woche wirkt so lange mit, bis sie aus dem 6-Wochen-Fenster fällt. Das Band zwischen konservativ und optimistisch zeigt, wie weit dein Einkommen von Woche zu Woche schwankt.</div>
+
+  <h3>10.2 Abschnitte: vermutlich Bau und Sprung nach oben</h3>
+  <p>Unter <span class="ui">„Abschnitte“</span> steht jeder Abschnitt mit Zeitraum, Länge und Markierung. Zwei Fälle markiert der Planner selbst:</p>
+  <ul>
+    <li><b>„vermutlich Bau“</b> (rot): ein großer Rückgang, den kein Plan-Import erklärt – meist ein Gebäude, das in keinem Plan steht. Dieser Abschnitt zählt nicht.</li>
+    <li><b>„Sprung nach oben“</b>: deutlich mehr als sonst, typisch für Event-Belohnungen. Dieser Abschnitt zählt mit.</li>
+  </ul>
+  <p>Unter „Behandlung“ kannst du jeden Abschnitt auf <span class="ui">„Nicht mitrechnen“</span> stellen, etwa wenn du weißt, dass ein Sprung eine einmalige Ausnahme war. „Automatisch“ stellt die Markierung des Planners wieder her.</p>
+  <figure><img src="img/de/abschnitte.jpg" alt=""><figcaption>Abschnitte: „vermutlich Bau“ zählt nicht, „Sprung nach oben“ zählt mit.</figcaption></figure>
+
+  <h3>10.3 Packkäufe eintragen <span class="new">NEU IN 5.3</span></h3>
+  <p>Hast du einen Stationspack oder Schiffs-Pack gekauft, trägst du ihn unter <span class="ui">„Protokoll“</span> › <span class="ui">„Packkäufe“</span> ein: Zeitpunkt, Pack und Anzahl, dann <span class="ui">„Kauf eintragen“</span>. Der Planner zieht den gepflegten Packinhalt im passenden Abschnitt vom Einkommen ab. Der Kauf erscheint unter Ereignisse als „Pack gekauft“ und lässt sich dort mit ✕ wieder löschen.</p>
+  <figure><img src="img/de/packkaeufe.jpg" alt=""><figcaption>Packkäufe im Protokoll.</figcaption></figure>
+  <div class="box warn"><b class="t">WICHTIG</b>Der Abzug funktioniert nur, wenn der Inhalt des Packs gepflegt ist (Stationspack: 10.6, Schiffs-Packs: 8.5). Trag Käufe möglichst zeitnah ein; die Uhrzeit muss nur so genau sein, dass der Kauf zwischen den richtigen zwei Exporten liegt.</div>
+
+  <h3>10.4 Wie belastbar ist das Datum?</h3>
+  <p>Neben „Voraussichtlich fertig“ steht die Prognose-Qualität. Gezählt wird beim Material mit den wenigsten Daten:</p>
+  <table>
+    <tr><th>Stufe</th><th>Bedeutung</th></tr>
+    <tr><td>Vorläufig</td><td>Unter 6 Abschnitten oder unter 14 Tagen. Das Datum kann sich noch deutlich verschieben.</td></tr>
+    <tr><td>Brauchbar</td><td>Ab 6 Abschnitten über mindestens 14 Tage.</td></tr>
+    <tr><td>Stabil</td><td>Ab 10 Abschnitten über mindestens 28 Tage.</td></tr>
+  </table>
+  <figure><img src="img/de/qualitaet_vorlaeufig.jpg" alt=""><figcaption>Prognose-Qualität „vorläufig“ mit dem, was bis „brauchbar“ fehlt.</figcaption></figure>
+  <p>Fehlen für ein Material noch Abschnitte, steht dort „zu wenig Daten“. Liegt ein Termin mehr als ein Jahr entfernt, zeigt der Planner nur Monat und Jahr, etwa „ca. Mai 2032 (~5,5 Jahre)“. Über 100 Jahre steht dort „nicht absehbar“. Mehr Exporte verbessern die Prognose bis zum Zeitfenster von 6 Wochen; ältere Abschnitte fallen dann heraus – die Prognose bleibt aktuell.</p>
+
+  <h3>10.5 Engpass und was ein Pack bringt</h3>
+  <p>Die Engpass-Karte in der Übersicht listet die drei Materialien, die zuletzt gedeckt sind, mit „gedeckt in N Tagen“. Darunter steht, um wie viele Tage du mit einem Stationspack früher fertig wärst und welches Material danach bremst. Liegen mehrere Materialien gleichauf, bringt ein einzelner Pack oft kaum etwas – genau das zeigt die Karte. Eine Kaufempfehlung gibt der Planner bewusst nicht.</p>
+  <figure class="m"><img src="img/de/engpass_karte.jpg" alt=""><figcaption>Engpass-Karte: Ein Stationspack bringt hier nur einen Tag.</figcaption></figure>
+  <figure class="tall"><img src="img/de/prognose.jpg" alt=""><figcaption>Prognose je Material mit Datenbasis.</figcaption></figure>
+
+  <h3>10.6 Stationspack pflegen</h3>
+  <p>Damit der Planner ausrechnen kann, wie viele Packs bis zum Ziel nötig wären, trägst du einmal ein, was dein Stationspack enthält (gilt für Gebäudepläne, Schiffe haben eigene Packs, 8.5): Seite <span class="ui">„Daten &amp; Import“</span> › <span class="ui">„Stationspack“</span> › <span class="ui">„Bearbeiten“</span>. Der Inhalt hängt von deiner OPS-Stufe ab – nach einem OPS-Aufstieg also prüfen. Solange der Pack leer ist, erinnert dich die Einrichtung daran. Derselbe Inhalt dient auch dem Abzug eingetragener Packkäufe (10.3).</p>
+
+  <h3>10.7 Was-wäre-wenn</h3>
+  <p>Hier spielst du durch, was Stationspacks (sofort oder pro Woche), ein anderer Packinhalt oder einmalige Zuwächse an der Fertigstellung ändern. Nichts davon wird gespeichert. Bei Schiffsplänen rechnen die Pack-Stellschrauben mit dem Schiffs-Pack der Klasse.</p>
+  <figure><img src="img/de/was_waere_wenn.jpg" alt=""><figcaption>Was-wäre-wenn: ein Stationspack pro Woche – Stellschrauben links, Ergebnis rechts.</figcaption></figure>
+
+  <h3>10.8 Zieltermin prüfen</h3>
+  <p>Unter den Stellschrauben stehen deine Zielpläne als Karten, jede mit einem eigenen Feld „Fertig bis“. Trag ein Wunschdatum ein, und die Karte zeigt sofort, ob es erreichbar, knapp oder nicht erreichbar ist. Ein Klick auf eine Karte zeigt darunter die Details: je Material, was fehlt, wie viel du pro Tag bräuchtest (fehlende Menge ÷ verbleibende Tage), wie viel du bisher pro Tag bekommst und die Differenz. Das Datum bleibt je Plan gespeichert.</p>
+  <table>
+    <tr><th>Bewertung</th><th>Bedeutung</th></tr>
+    <tr><td>Reicht sicher</td><td>Auch dein konservatives Einkommen genügt.</td></tr>
+    <tr><td>Reicht</td><td>Dein realistisches Einkommen genügt.</td></tr>
+    <tr><td>Knapp</td><td>Nur dein optimistisches Einkommen genügt.</td></tr>
+    <tr><td>Reicht nicht</td><td>Bei keinem Szenario.</td></tr>
+  </table>
+  <figure><img src="img/de/zieltermin.jpg" alt=""><figcaption>Zieltermin 24.12. für Operations 76: knapp, kritisch ist 7★ Rare Ore.</figcaption></figure>
+  <div class="box info"><b class="t">GUT ZU WISSEN</b>Die Bauzeit und die Stellschrauben (Packs) fließen in die Bewertung nicht ein. Pläne, die nicht aktiv sind, erscheinen ausgegraut. Fehlen für ein Material noch Abschnitte, lautet die Bewertung „nicht bewertbar“. Bei einem Schiff mit Schiffswerft-Plan zählt mit, was die Schiffswerft noch braucht.</div>
+
+  <h3>10.9 Ressourcen und Effizienzen</h3>
+  <p>Unter <span class="ui">„Ressourcen &amp; Effizienzen“</span> steht eine gemeinsame Tabelle: je Material Aktuell, Benötigt, Fehlt, Fortschritt, deine Effizienz, die Änderung seit dem letzten Plan-Import, die Grundkosten und die Ersparnis. Spock's Club rechnet Kosten = Grundkosten ÷ (1 + Effizienz). Der Planner merkt sich die Effizienzen bei jedem Plan-Import und zeigt ab dem zweiten Import, welche Effizienzen gestiegen sind und wie viele Tage dich das früher ans Ziel bringt.</p>
+  <p><b>Effizienzrechner:</b> Mit „Rechner“ oberhalb der Tabelle blendest du eine Spalte „Zusatz (%-P.)“ ein. Trägst du dort bei einem Material eine zusätzliche Effizienz ein, rechnet der Planner sofort neu – im Spiel heißt „+50 % Effizienz“, dass sich diese 50 Prozentpunkte auf deine bisherige Effizienz aufaddieren. Darüber stehen drei Kacheln: der Einfluss auf den Termin, die Ersparnis bei den Kosten und das Material, das danach bremst. „Zurücksetzen“ leert alle Felder. Es wird nichts gespeichert.</p>
+  <figure><img src="img/de/ressourcen_rechner.jpg" alt=""><figcaption>Rechner an: 10 %-Punkte Zusatz bei Σ-Parsteel.</figcaption></figure>
+  <p>Darunter fasst <b>„Effizienzen: Wirkung“</b> zusammen, was deine Effizienzen sparen, was sich seit dem vorigen Import geändert hat und wie viele Tage das den Termin verschiebt.</p>
+  <figure><img src="img/de/effizienzen_wirkung.jpg" alt=""><figcaption>Wirkung der Effizienzen seit dem vorigen Plan-Import.</figcaption></figure>
+</section>
+
+<section class="chapter">
+  <h2>Verlauf und Protokoll</h2>
+  <p class="lead">Wie sich deine Ziele, dein Einkommen und die Prognose entwickeln – und was wann passiert ist.</p>
+  <h3>Zeitleiste aller Ziele</h3>
+  <p>Oben unter <span class="ui">„Verlauf“</span> steht jeder aktive Plan in einer eigenen Reihe. Erreichte Ziele sind blasse Balken mit ✓ und dem Datum, an dem du sie abgeschlossen hast. Aktive Pläne zeigen den Fortschritt bis zum voraussichtlichen Fertigdatum; der gelbe Streifen darunter reicht von der konservativen bis zur optimistischen Prognose. Pläne, die noch nicht aktiv sind, stehen gestrichelt da. Die gelbe Linie ist heute.</p>
+  <figure><img src="img/de/zeitleiste.jpg" alt=""><figcaption>Zeitleiste: erreichte Ziele mit ✓, aktive Pläne mit Fortschritt und Band.</figcaption></figure>
+  <div class="box info"><b class="t">GUT ZU WISSEN</b>Jeder Plan ist einzeln gerechnet, so als bekäme er dein gesamtes Einkommen. Baust du mehrere Pläne nacheinander, dauert das entsprechend länger, als die Balken zeigen. Die Achse reicht höchstens drei Jahre.</div>
+
+  <h3>Einkommen je Woche</h3>
+  <p>Darunter siehst du dein durchschnittliches Tageseinkommen je Kalenderwoche für ein Material, das du oben rechts wählst. Gerechnet wird aus denselben Abschnitten wie die Prognose; als Bau markierte Abschnitte zählen nicht. Die drei Kacheln zeigen die laufende Woche, den Durchschnitt und den Trend.</p>
+  <p>Eine grüne Linie markiert einen Ausbau, der zu diesem Material gehört (zum Beispiel ein Tritanium Generator). Baust du dagegen ein Nebengebäude, das mit deinen Plänen nichts zu tun hat, wäre das Einkommen dieser Woche scheinbar zu niedrig. Solche Wochen sind deshalb blass und gestrichelt („Nebengebäude, Wert unsicher“) und zählen nicht in Durchschnitt und Trend. Ein Klick auf den Balken zählt die Woche trotzdem mit.</p>
+  <figure><img src="img/de/einkommen_woche.jpg" alt=""><figcaption>Einkommen je Woche für Σ-Tritanium; blasse Wochen enthalten ein Nebengebäude.</figcaption></figure>
+
+  <h3>Ressourcenentwicklung</h3>
+  <p>Unter dem Wochendiagramm zeigt „Ressourcenentwicklung“ den Bestand eines Materials über die Zeit, mit gestrichelter Prognose bis zum Bedarf (konservativ, realistisch, optimistisch). Markierungen sind Gebäudeänderungen, Plan-Importe, Packkäufe und eigene Ereignisse.</p>
+  <figure><img src="img/de/ressourcenentwicklung.jpg" alt=""><figcaption>Ressourcenentwicklung für 7★ Rare Ore.</figcaption></figure>
+
+  <h3>Verlauf der Prognose</h3>
+  <p>Unter „Prognose &amp; Packs“ zeigt ein Diagramm, wann der Plan an jedem Tag voraussichtlich fertig gewesen wäre. Die Linie ist das realistische Datum, das Band reicht von konservativ bis optimistisch. Senkrechte Linien markieren Plan-Importe und geänderte Packs. Die Kacheln darunter nennen das aktuelle Datum, den Vergleich zur Vorwoche und die früheste und späteste Prognose im Zeitraum.</p>
+  <figure><img src="img/de/prognoseverlauf.jpg" alt=""><figcaption>Verlauf der Prognose. Der Sprung am 10.11. kommt vom Bau der Academy: Sie hat Material verbraucht, das auch Operations 76 braucht.</figcaption></figure>
+  <p>Der Planner schreibt dafür einmal pro Tag einen Eintrag für jeden aktiven Plan, solange du ihn öffnest. Für einen frischen Plan gibt es den Verlauf also erst nach zwei Tagen.</p>
+
+  <h3>Erreichte Ziele und Treffsicherheit</h3>
+  <p>Unter „Verlauf“ › „Erreichte Ziele“ siehst du, wie gut die Prognose war. Schließt du einen Plan mit „Ziel erreicht“ ab, speichert der Planner die Prognose zu Planstart, zur Hälfte der Bauzeit und kurz vor Ende. Die Tabelle nennt je Ziel das Datum jeder Prognose und die Abweichung in Tagen: tatsächliches Erreichen minus damalige Prognose, ein Plus heißt „später als prognostiziert“. Grün sind bis 3 Tage Abweichung, gelb bis 7, rot darüber.</p>
+  <p>Drei Kacheln fassen das zusammen: die Treffsicherheit bei 50 % der Bauzeit, die Tendenz („meist zu optimistisch“ oder „meist zu vorsichtig“) und die Treffsicherheit bei Planstart. Sie erscheinen ab zwei Zielen mit gespeicherter Prognose. Mit ✕ löschst du einen Eintrag nach einer Rückfrage; der Plan kommt dadurch nicht zurück. „Bild“ erzeugt eine „Ziel erreicht“-Karte (Kapitel 12).</p>
+  <figure><img src="img/de/erreichte_ziele.jpg" alt=""><figcaption>Treffsicherheit: Kennzahlen oben, je Ziel die Prognosen zu Start, Hälfte und Ende.</figcaption></figure>
+  <div class="box info"><b class="t">GUT ZU WISSEN</b>Ändert das Spiel die Grundkosten (etwa durch ein Update), sind gespeicherte Prognosen nicht mehr mit den neuen vergleichbar. Betroffene Ziele löschst du unter „Erreichte Ziele“ mit ✕, damit sie die Kennzahlen nicht verzerren.</div>
+
+  <h3>Protokoll</h3>
+  <p>Unter <span class="ui">„Protokoll“</span> stehen ganz oben die Packkäufe (Kapitel 10.3). Darunter folgen die Ereignisse: automatisch erkannte (Plan-Importe, Sprünge, vermutliche Bauten, Gebäudeänderungen laut Export, Packkäufe) und deine eigenen Markierungen, etwa „Event-Woche“. Eigene Ereignisse trägst du mit Datum und Text ein. Ganz unten steht der Plan-Verlauf mit jedem gespeicherten Messpunkt des Upgrade-Plans.</p>
+  <figure class="tall"><img src="img/de/protokoll.jpg" alt=""><figcaption>Protokoll: Packkäufe, Ereignisse und Plan-Verlauf.</figcaption></figure>
+</section>
+
+<section class="chapter">
+  <h2>Als Bild teilen</h2>
+  <p class="lead">Mit „Als Bild teilen“ in der Übersicht erzeugst du eine quadratische Karte für den Allianz-Chat. Das Bild entsteht komplett in deinem Browser; es wird nichts hochgeladen.</p>
+  <figure><img src="img/de/teilen_dialog.jpg" alt=""><figcaption>Der Dialog: Auswahl links, Vorschau rechts.</figcaption></figure>
+  <ol class="steps">
+    <li>Wähle oben, was aufs Bild soll: ein einzelner aktiver Plan, <b>Alle Ziele</b> (eine Zeile je aktivem Plan), der <b>Wochenbericht</b> der laufenden Woche oder ein <b>erreichtes Ziel</b>.</li>
+    <li>Wähle den Detailgrad: <b>Genaue Zahlen</b> zeigt Prozent mit Nachkomma, das Datum und die Fehlmengen. <b>Nur Prozent &amp; Datum</b> zeigt gerundete Prozent und ein grobes Datum wie „Ende Dez.“ – keine Mengen, keine Packs.</li>
+    <li>Setze bei einem einzelnen Plan die Häkchen: Ziel und Fortschritt, Fertigdatum, Engpass, Ressourcen (Fehlmengen), Packs bis zum Ziel und eine Mini-Zeitleiste deiner Ziele.</li>
+    <li>Trag deinen Spielernamen ein (er steht auf der Karte, solange das Häkchen gesetzt ist).</li>
+    <li>Klicke <span class="ui">„Bild speichern“</span> oder <span class="ui">„Kopieren“</span>, dann füge das Bild im Chat ein. Kopieren funktioniert nur, wenn dein Browser es bei einer lokalen Datei erlaubt – sonst speichern.</li>
+  </ol>
+  <div class="row">
+    <figure><img src="img/de/teilen_karte.jpg" alt=""><figcaption>Einzelkarte mit genauen Zahlen.</figcaption></figure>
+    <figure><img src="img/de/teilen_grob.jpg" alt=""><figcaption>Dieselbe Karte mit „Nur Prozent &amp; Datum“.</figcaption></figure>
+    <figure><img src="img/de/teilen_alle.jpg" alt=""><figcaption>Übersichtskarte „Alle Ziele“.</figcaption></figure>
+  </div>
+  <h3>Wochenbericht und „Ziel erreicht“ als Bild</h3>
+  <p>Die Wochenkarte zeigt die laufende Woche deines Hauptplans: die Stufen dieser Woche im Ring, das voraussichtliche Fertigdatum mit Vergleich zum Wochenbeginn, den Engpass und das Einkommen pro Tag mit Trend zur Vorwoche. Du erreichst sie über „Als Bild teilen“ im Wochenbericht oder im Dialog. Bei „Nur Prozent &amp; Datum“ fehlen die Einkommenszahlen. Die Ziel-erreicht-Karte nennt das Datum, die Dauer und, falls gespeichert, wie die Prognose zur Hälfte der Bauzeit lag.</p>
+  <div class="row">
+    <figure><img src="img/de/teilen_woche.jpg" alt=""><figcaption>Wochenkarte.</figcaption></figure>
+    <figure><img src="img/de/teilen_ziel.jpg" alt=""><figcaption>Karte „Ziel erreicht“.</figcaption></figure>
+  </div>
+  <div class="box info"><b class="t">GUT ZU WISSEN</b>Termine, die mehr als ein Jahr entfernt liegen, erscheinen als „später als Q4 27“, weil sich so weit nichts vorhersagen lässt. Der Vergleich „x Tage früher als vor einer Woche“ erscheint nur bei genauen Zahlen und nur, wenn das Prognose-Protokoll eine Woche zurückreicht. Bei „Alle Ziele“ gilt nur der Detailgrad; jeder Plan ist einzeln gerechnet, das steht auch auf der Karte. Die Karten erscheinen in der Sprache, die im Planner eingestellt ist. Deine Auswahl merkt sich der Planner.</div>
+</section>
+
+<section class="chapter">
+  <h2>Daten sichern</h2>
+  <ol class="steps">
+    <li>Öffne <span class="ui">„Daten &amp; Import“</span> und klicke unter „Sicherung“ einmal auf <span class="ui">„Backup jetzt speichern“</span>. Wähle einen Ordner, zum Beispiel einen Unterordner <code>BackUp</code> neben der Planner-Datei.</li>
+    <li>Danach speichert der Planner nach jedem Import automatisch ein Backup in diesen Ordner. Die letzten zehn bleiben erhalten.</li>
+    <li>Hast du 14 Tage kein Backup gespeichert, erinnern dich der Datenstand und ein Punkt im Menü.</li>
+  </ol>
+  <figure class="xs"><img src="img/de/sicherung.jpg" alt=""><figcaption>Sicherung auf der Seite Daten &amp; Import, darunter die Belegung des Browser-Speichers.</figcaption></figure>
+  <p><b>Browser-Speicher:</b> Unter der Sicherung siehst du, wie viel des Browser-Speichers belegt ist (ca. 5 MB). Ein Export belegt rund 1,6 KB – bei einem Export pro Tag reicht der Platz für Jahre. Ab 70 % weist dich der Datenstand darauf hin. Kann der Planner einmal nicht speichern, erscheint oben eine rote Leiste mit „Backup jetzt speichern“, damit nichts verloren geht.</p>
+  <p><b>Wiederherstellen</b> ersetzt alle Daten im Planner durch die des Backups. Vorher legt der Planner automatisch eine Sicherung des aktuellen Stands an. So ziehst du auch auf einen neuen PC oder Browser um: Backup-Datei mitnehmen, Planner dort öffnen, „Backup wiederherstellen“.</p>
+  <div class="box warn"><b class="t">WENN DER ORDNER NICHT ANTWORTET</b>Chrome und Edge merken sich die Freigabe für deinen Backup- und Export-Ordner. Hängt diese Freigabe, meldet sich der Planner nach kurzer Zeit: „Der Backup-Ordner antwortet nicht …“. Klicke dann auf <span class="ui">„Ordner ändern“</span> und wähle den Ordner neu. Speichert der Planner ein Backup ersatzweise als Download, nennt er den Grund.</div>
+  <div class="box stop"><b class="t">ACHTUNG</b>„Browserdaten löschen“ in Chrome oder Edge löscht auch alle Daten des Planners. Ohne Backup sind sie dann weg. Die App selbst löscht nur über die eingeklappte „Gefahrenzone“ unten auf der Seite Daten &amp; Import.</div>
+</section>
+
+<section class="chapter">
+  <h2>Begriffe in der App</h2>
+  <table class="terms">
+    <tr><th>Begriff</th><th>Bedeutung</th></tr>
+    <tr><td>Hauptplan</td><td>Der Plan an erster Stelle. Der Wochenbericht bezieht sich immer auf ihn; Was-wäre-wenn rechnet mit dem gerade gewählten Plan.</td></tr>
+    <tr><td>Entwurf</td><td>Plan angelegt, aber noch kein Upgrade-Plan importiert.</td></tr>
+    <tr><td>Unvollständig</td><td>Es fehlen noch Teile des Upgrade-Plans.</td></tr>
+    <tr><td>Prüfbereit</td><td>Alle Daten sind da und warten auf deine Bestätigung.</td></tr>
+    <tr><td>Aktiv</td><td>Bestätigt – der Plan wird berechnet.</td></tr>
+    <tr><td>Veraltet</td><td>Der Plan passt nicht mehr, etwa weil ein Gebäude inzwischen gebaut wurde. Neu importieren, dann ist er wieder aktiv.</td></tr>
+    <tr><td>Engpass</td><td>Das Material, das bei deinem aktuellen Einkommen zuletzt gedeckt ist – es bestimmt die Fertigstellung. Ohne Prognose zeigt die App vorläufig das Material mit dem höchsten fehlenden Anteil.</td></tr>
+    <tr><td>Abschnitt</td><td>Die Zeit zwischen zwei Exporten mit mindestens 20 Stunden Abstand. Daraus ergibt sich dein Tageseinkommen je Material.</td></tr>
+    <tr><td>Vermutlich Bau</td><td>Ein Abschnitt mit großem Rückgang, den kein Plan-Import erklärt. Zählt nicht für die Prognose.</td></tr>
+    <tr><td>Sprung nach oben</td><td>Ein Abschnitt mit deutlich mehr Einkommen als sonst, typisch für Events. Zählt mit.</td></tr>
+    <tr><td>Packkauf</td><td>Ein gekaufter Pack, den du im Protokoll eingetragen hast. Sein Inhalt wird vom Einkommen abgezogen.</td></tr>
+    <tr><td>Klasse</td><td>Kampfschiff, Abfangjäger, Forschungsschiff oder Miner. Bestimmt, welche Schiffsteile ein Schiffsplan zählt.</td></tr>
+    <tr><td>Schiffswerft-Plan</td><td>Der Gebäudeplan für die Schiffswerft, nach dem ein Schiff kommt. Was er kostet, ist vorgemerkt und wird zuerst vom Bestand abgezogen.</td></tr>
+    <tr><td>Zeitleiste</td><td>Alle Ziele in einer Übersicht unter Verlauf: erreichte mit ✓, aktive mit Fortschritt und Band, noch nicht aktive gestrichelt.</td></tr>
+    <tr><td>Nebengebäude-Woche</td><td>Eine Woche, in der du ein Gebäude gebaut hast, das nicht zum Material oder zu deinen Plänen gehört. Ihr Einkommen ist unsicher und zählt nicht in Durchschnitt und Trend.</td></tr>
+    <tr><td>Ziel erreicht</td><td>Ein gebauter Plan, den du abgeschlossen hast. Er steht danach im Wochenbericht und unter Erreichte Ziele.</td></tr>
+    <tr><td>Zieltermin</td><td>Dein Wunschdatum für einen Plan. Der Planner prüft, ob dein Einkommen bis dahin reicht.</td></tr>
+    <tr><td>Snapshot</td><td>Ein eingelesener Export: Ressourcenstand und Gebäudestufen zu einem Zeitpunkt.</td></tr>
+    <tr><td>Prognose-Qualität</td><td>Vorläufig, brauchbar oder stabil – je nach Zahl der Abschnitte und abgedecktem Zeitraum.</td></tr>
+    <tr><td>Packs bis zum Ziel</td><td>Wie viele Packs nötig wären – Stationspacks bei Gebäuden, der Schiffs-Pack der Klasse bei Schiffen; bestimmt durch das Material, das die meisten Packs braucht.</td></tr>
+    <tr><td>Schiffs-Pack</td><td>Ein Pack je Schiffsklasse, gepflegt unter Daten &amp; Import. „Anderes Schiff“ hat keinen.</td></tr>
+    <tr><td>Σ-Werte</td><td>Parsteel, Tritanium und Dilithium inklusive der Ressourcen-Token, so wie Spock's Club sie zählt.</td></tr>
+    <tr><td>7★ Common</td><td>Zählt nicht für Prognose und Packs, weil es per Latinum kaufbar ist.</td></tr>
+  </table>
+  <h3>Links</h3>
+  <ul>
+    <li>Spock's Club, Synchronisierung und Export: <a href="https://next.spocks.club/syncing">next.spocks.club/syncing</a></li>
+    <li>STFC Community Mod, Downloads und Installationsanleitung: <a href="https://github.com/netniv/stfc-mod/releases">github.com/netniv/stfc-mod/releases</a></li>
+    <li>Ben's G7 STFC Progress Planner auf GitHub: <a href="https://github.com/Ben031982/STFC_Building_Planner">github.com/Ben031982/STFC_Building_Planner</a></li>
+  </ul>
+</section>
+
+<section class="chapter">
+  <h2>Wenn etwas nicht klappt</h2>
+  <div class="faq"><b>„Alle Werte sind identisch zum letzten Snapshot.“</b>Du hast exportiert, bevor Spock's Club synchronisiert hat. Spiel starten bzw. App-Sync ausführen, auf der Syncing-Seite „Last sync“ prüfen, dann neu exportieren.</div>
+  <div class="faq"><b>Die Synchronisierung läuft nicht („Last sync: never“).</b>Liegt <code>version.dll</code> im richtigen Ordner – dort, wo <code>prime.exe</code> liegt, nicht im Launcher-Ordner? Unter Windows: Rechtsklick auf die Datei › Eigenschaften › „Zulassen“ anhaken. Heißt die Einstellungsdatei genau <code>community_patch_settings.toml</code>, und steht dein Token korrekt darin? Hilfe gibt es im Discord des Community Mod.</div>
+  <div class="faq"><b>„Backup jetzt speichern“ oder „Neue Exporte einlesen“ reagiert nicht.</b>Die gemerkte Ordnerfreigabe im Browser hängt. Der Planner meldet das nach wenigen Sekunden. Klicke „Ordner ändern“ und wähle den Ordner neu – danach klappt es wieder.</div>
+  <div class="faq"><b>Der Planner ist auf Englisch (oder Deutsch), ich möchte die andere Sprache.</b>Daten &amp; Import › Sprache. „Automatisch“ folgt der Sprache deines Browsers.</div>
+  <div class="faq"><b>Der Importdialog warnt vor „Cost counted under an earlier item“.</b>Im Upgrade-Planer liegen mehrere Ziele. Alle bis auf eins entfernen und die Texte neu kopieren.</div>
+  <div class="faq"><b>Ein Plan steht auf „Veraltet“.</b>Ein Schritt aus diesem Plan wurde erledigt, oder das Ziel hat sich geändert. Upgrade-Planer neu kopieren und importieren.</div>
+  <div class="faq"><b>Ein Plan bekommt das falsche Zielgebäude.</b>Kommen mehrere Gebäude mit dem höchsten Ziellevel in Frage, warnt Schritt 1 des Imports. Trag dort unter „Erkanntes Ziel“ das richtige Gebäude ein, bevor du übernimmst.</div>
+  <div class="faq"><b>Rote Leiste „Speichern im Browser fehlgeschlagen“.</b>Der Browser-Speicher ist voll oder gesperrt. Sofort „Backup jetzt speichern“ klicken, danach alte Snapshots in der Snapshot-Historie löschen.</div>
+  <div class="faq"><b>Es gibt noch keine Prognose.</b>Der Planner braucht drei Abschnitte mit je mindestens 20 Stunden Abstand. Exportiere an mehreren Tagen. Abschnitte mit „vermutlich Bau“ oder „Nicht mitrechnen“ zählen nicht.</div>
+  <div class="faq"><b>Die Prognose springt nach einem Bau nach hinten.</b>Steht das gebaute Gebäude in einem Plan, importiere den Upgrade-Plan neu: Erst dann rechnet der Planner das Verbaute heraus. Steht es in keinem Plan, markiert er den Abschnitt als „vermutlich Bau“. Hat der Bau Material verbraucht, das auch dein Ziel braucht, rückt das Datum zu Recht nach hinten.</div>
+  <div class="faq"><b>Die Prognose ist nach einem Pack-Kauf zu optimistisch.</b>Trag den Kauf unter Protokoll › Packkäufe ein und prüfe, ob der Packinhalt gepflegt ist.</div>
+  <div class="faq"><b>Der „Verlauf der Prognose“ zeigt keine Linie.</b>Er braucht Einträge von mindestens zwei Tagen. Der Planner schreibt einen pro Tag und aktivem Plan, sobald du ihn öffnest.</div>
+  <div class="faq"><b>In der Zeitleiste fehlt ein Plan oder er ist gestrichelt.</b>Nur aktive Pläne haben ein Datum. Bestätige den Plan unter Plandaten verwalten; bei einem Schiff ohne passende Schiffswerft steht „wartet auf Schiffswerft …“.</div>
+  <div class="faq"><b>Bei Schiffsteilen steht „zu wenig Daten“.</b>Schiffsteile gibt es im Planner erst ab Version 3.0. Lies ältere Exporte noch einmal ein (Kapitel 8.6) oder warte auf drei neue Abschnitte.</div>
+  <div class="faq"><b>Eine Datei wird mit „Ungültiger Wert bei …“ abgelehnt.</b>Im Export fehlt ein Wert oder er ist negativ. Deine Daten bleiben unverändert. In Spock's Club synchronisieren und neu exportieren.</div>
+  <div class="faq"><b>„Packs bis zum Ziel“ zeigt nichts.</b>Der Stationspack ist noch leer; bei einem Schiff der Schiffs-Pack der Klasse. Inhalt unter Daten &amp; Import eintragen (10.6 bzw. 8.5). „Anderes Schiff“ hat keinen Pack.</div>
+  <div class="faq"><b>„Neue Exporte einlesen“ findet nichts.</b>Liegt der Export wirklich im gewählten Ordner, und heißt er noch <code>spocksclub-data-export_…json</code>? Firefox und Safari können keinen Ordner lesen – ziehe die Datei dort auf das Importfeld.</div>
+  <div class="faq"><b>Der Planner ist plötzlich leer.</b>Anderer Browser, privates Fenster oder gelöschte Browserdaten. Im gewohnten Browser öffnen oder „Backup wiederherstellen“.</div>
+</section>
