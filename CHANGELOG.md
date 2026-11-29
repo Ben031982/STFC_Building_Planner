@@ -1,6 +1,8 @@
 # Changelog
 
-## [5.3.0] – in Arbeit
+## [5.3.0] – 2026-11-29
+
+Dieses Release enthält auch alle Änderungen aus 5.2.0 – vor allem: **Den Planner gibt es jetzt auch auf Englisch.** Er startet in der Sprache des Browsers, umstellbar unter Daten & Import › Sprache. Details im CHANGELOG, Abschnitt 5.2.0.
 
 ### Neu
 - **Packkäufe eintragen (Protokoll):** Zeitpunkt, Pack (Stationspack oder Schiffs-Pack) und Anzahl. Der Planner zieht den gepflegten Packinhalt im passenden Abschnitt vom Einkommen ab. Käufe erscheinen als Ereignis „Pack gekauft“ und lassen sich wieder löschen.
@@ -12,7 +14,14 @@
 - **Wochenbericht:** Einkommen = Bestandsänderung + Verbautes − eingetragene Packkäufe.
 - Gegenprobe mit Bens echten Daten (Oktober/November 2026): Abweichung zwischen Prognose und tatsächlichem Einkommen bis Datenende im Mittel Faktor 1,75 statt 2,6; das tatsächliche Einkommen lag in 15 statt 8 von 26 Fällen im Band konservativ–optimistisch.
 
-## [5.2.0] – in Arbeit
+### Dokumentation
+- **Userguide neu, auf Deutsch und Englisch** (`STFC_Planner_Userguide.pdf`, `STFC_Planner_Userguide_EN.pdf`): mit den Kapiteln zu Sprache, Packkäufen und der neuen Prognose-Rechnung. Die Quellen liegen jetzt im Repository (`docs/userguide/`), die Bilder entstehen automatisch aus einem erfundenen Beispielstand (`tools/guide/`).
+- **README auf Englisch** (`README.en.md`), deutsche README auf 5.3 aktualisiert.
+
+### Behoben
+- Englische Oberfläche: Im Import-Assistenten stand bei Schritt 1 noch „SCHRITT 1 VON 3“, auf der Bildkarte „geschafft“, und Schiffs-Packs erschienen in Übersicht und Prognose mit dem deutschen Standardnamen.
+
+## [5.2.0] – 2026-11-29 (nicht einzeln veröffentlicht, enthalten in 5.3.0)
 
 ### Neu
 - **Mehrsprachigkeit, Etappe 1 (Fundament):** Sprachdatei mit Textfunktion, Erkennung der Browsersprache, Umschalter unter „Daten & Import“ (erscheint, sobald mehr als eine Sprache fertig ist) und Datum/Zahlen nach Sprache. Noch ohne sichtbare Änderung: Es gilt weiterhin Deutsch, die englischen Texte folgen in den nächsten Etappen.

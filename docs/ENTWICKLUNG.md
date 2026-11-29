@@ -13,6 +13,8 @@ src/
   assets/fonts/        Schriften (woff2), eingebunden über url("../assets/fonts/…")
   assets/img/          Gebäudebilder (webp), eingebunden über asset("img/…")
 tools/build.py         Build: eine HTML-Datei nach dist/
+tools/guide/           Userguide: Beispielstand (demo.py), Bilder (shots.py), PDF (build_pdf.py)
+docs/userguide/        Userguide-Quellen: de.html, en.html, guide.css, demo_state.json, img/de, img/en
 tools/release_notes.py Release-Text aus dem CHANGELOG
 .github/workflows/     GitHub-Action „Release erstellen“
 tests/run_tests.py     automatische Tests (Playwright)
@@ -23,16 +25,18 @@ Die JS-Dateien sind **klassische Skripte ohne Module**: Sie teilen sich einen ge
 
 | Datei | Inhalt |
 |---|---|
+| `00-i18n` | Sprachen: Erkennung der Browsersprache, `_t("schlüssel", {werte})`, `applyLang()` für `data-i18n`-Attribute, Umschalter |
+| `00-lang-de`, `00-lang-en` | Texte je Sprache (`langDe()`, `langEn()`), Schlüssel nach Bereich; Platzhalter `{x}` müssen in beiden gleich sein |
 | `00-assets` | Gebäude- und Schiffsbilder, Material- und Schiffsteil-IDs, Schiffsliste, Konstanten |
 | `01-store` | Laden, Speichern, Migration, Speicher-Absicherung |
 | `02-util` | Hilfsfunktionen, Σ-Werte, Snapshot-Zeiten |
 | `03-plan-model` | Planressourcen, Fortschritt, Planhistorie |
-| `04-forecast-packs` | Prognose (gewichtete Quantile, Qualität), Engpass, Packs, Engpass-Karte |
+| `04-forecast-packs` | Prognose (ab 5.3: Durchschnitt der zählenden Abschnitte, Band aus 7-Tage-Blöcken; Verbautes nur bei Baufortschritt, Packkäufe abgezogen), Qualität, Engpass, Packs, Engpass-Karte |
 | `05-plan-order-sequence` | Reihenfolge von Plänen und Bauschritten |
 | `06-import-page` | Seite „Daten & Import“ |
 | `07-weekly` | Wochenbericht mit Vorwochen-Vergleich und Ausblick |
 | `08-what-if` | Was-wäre-wenn |
-| `09-outdated-events` | Veraltete Pläne, Ereignisse |
+| `09-outdated-events` | Veraltete Pläne, Ereignisse, Packkäufe (ab 5.3, `s.packBuys`) |
 | `10-care` | Datenpflege-Hinweise |
 | `11-export-scan` | Spock's-Exporte einlesen und prüfen, Bestand aus dem neuesten Snapshot |
 | `12-backup` | Backups, Wiederherstellen, Belegungsanzeige |
@@ -51,6 +55,10 @@ Die JS-Dateien sind **klassische Skripte ohne Module**: Sie teilen sich einen ge
 | `25-ships` | Schiffe: Schiffsplan anlegen, Schiffswerft-Stufe (Gebäude 15) |
 | `26-chain` | Schiffswerft-Plan (ab 3.1, vorher „Startet nach“): Kosten der Schiffswerft zuerst vom Bestand abziehen, Kasten in der Übersicht |
 | `27-ship-packs` | Schiffs-Packs je Klasse: Daten, Editor-Anbindung, Daten & Import; `planPack(p)` liefert Stationspack oder Schiffs-Pack |
+| `28-verlauf` | Seite Verlauf: Zeitleiste, Einkommen je Woche, Treffsicherheit |
+| `29-share` | Als Bild teilen: Karten für Plan, alle Ziele, Wochenbericht, Ziel erreicht |
+
+**Texte:** Feste Texte im Seitengerüst tragen `data-i18n="schlüssel"` (bzw. `-html`, `-title`, `-ph`, `-aria`), Texte aus dem Programm kommen aus `_t("schlüssel")`. Ein Test prüft, dass jeder benutzte Schlüssel auf Deutsch und Englisch existiert und die Platzhalter übereinstimmen. Gespeicherte Daten bleiben intern deutsch (z. B. Pack-Standardnamen), angezeigt wird über `shipPackName()`, `histKindLabel()` usw.
 
 ## Bauen
 
@@ -78,8 +86,8 @@ Hinweise für neue Tests: Die Uhr steht im Test fest (25.10.2026, 09:00 UTC) –
 
 1. `src/VERSION` hochzählen (z. B. `2.1.0`).
 2. Im `CHANGELOG.md` den Abschnitt `## [2.1.0] – <Datum>` fertig schreiben (nicht „in Arbeit“).
-3. Userguide aktualisieren (`STFC_Planner_Userguide.pdf` im Hauptverzeichnis), die gebaute Datei aus `dist/` ins Hauptverzeichnis kopieren, die alte Version entfernen, README-Links anpassen. Alles auf `main` pushen.
-4. Auf GitHub: **Actions › Release erstellen › Run workflow**. Die Action baut, lässt alle Tests laufen, setzt den Tag `v<VERSION>` und legt das Release mit Planner-Datei und Userguide an. Der Text kommt aus dem CHANGELOG-Abschnitt.
+3. Userguide aktualisieren (siehe unten), die gebaute Datei aus `dist/` ins Hauptverzeichnis kopieren, die alte Version entfernen, Links in `README.md` und `README.en.md` anpassen. Alles auf `main` pushen.
+4. Auf GitHub: **Actions › Release erstellen › Run workflow**. Die Action baut, lässt alle Tests laufen, setzt den Tag `v<VERSION>` und legt das Release mit Planner-Datei und beiden Userguides an. Der Text kommt aus dem CHANGELOG-Abschnitt.
 
 Die Action bricht ohne Release ab, wenn ein Test fehlschlägt, der Tag schon existiert oder der CHANGELOG-Abschnitt fehlt bzw. noch „in Arbeit“ ist.
 
@@ -87,3 +95,16 @@ Die Action bricht ohne Release ab, wenn ein Test fehlschlägt, der Tag schon exi
 ## Eigener Build mit Startwerten
 
 `python tools/build.py --seed pfad/zu/schiffs-packs.json --out pfad.html` setzt Startwerte für die Schiffs-Packs ein (Format wie `s.shipPacks`: je Klasse `name`, `priceEUR`, `validFrom`, `contents`). Sie greifen nur, solange noch kein Schiffs-Pack gepflegt ist. Die veröffentlichte Datei und die Release-Action bauen ohne `--seed`.
+
+
+## Userguide
+
+Der Userguide (Deutsch und Englisch) entsteht aus Quelltext, damit er sich mit jeder Version neu bauen lässt:
+
+```
+python tools/guide/demo.py       # nur wenn sich der Beispielstand ändern soll: docs/userguide/demo_state.json
+python tools/guide/shots.py      # Bilder nach docs/userguide/img/de und img/en (Playwright, ca. 5 Minuten)
+python tools/guide/build_pdf.py  # STFC_Planner_Userguide.pdf und STFC_Planner_Userguide_EN.pdf
+```
+
+`demo.py` spielt sechs Wochen erfundenen Spielbetrieb im Planner nach (Exporte, zwei Events, ein Packkauf, drei Bauten, Plan-Importe, ein erreichtes Ziel). Alle Werte sind erfunden. Den Text pflegst du in `docs/userguide/de.html` und `en.html`: Kapitel sind `<section class="chapter">` mit `<h2>`, Nummern, Titelseite und Inhaltsverzeichnis setzt `build_pdf.py`. Die README-Bilder kommen ebenfalls aus `docs/userguide/img/`.

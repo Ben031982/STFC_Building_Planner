@@ -1,0 +1,3312 @@
+{
+ "active": "plan-1792138380000",
+ "plans": [
+  {
+   "id": "plan-1792138380000",
+   "name": "Operations 76",
+   "kind": "operations",
+   "art": "auto",
+   "start": 75,
+   "target": 76,
+   "done": 0,
+   "total": 1,
+   "isMain": true,
+   "sources": [
+    {
+     "id": "src-1792138380000",
+     "name": "Upgrade-Planer-Textimport",
+     "type": "text",
+     "addedAt": "2026-10-16T08:13:00.000Z",
+     "size": 1652,
+     "role": "text-import"
+    },
+    {
+     "id": "src-1793694600000",
+     "name": "Upgrade-Planer-Textimport",
+     "type": "text",
+     "addedAt": "2026-11-03T08:30:00.000Z",
+     "size": 1610,
+     "role": "text-import"
+    },
+    {
+     "id": "src-1794733200000",
+     "name": "Upgrade-Planer-Textimport",
+     "type": "text",
+     "addedAt": "2026-11-15T09:00:00.000Z",
+     "size": 1555,
+     "role": "text-import"
+    }
+   ],
+   "planData": {
+    "importedAt": "2026-11-15T09:00:00.000Z",
+    "target": {
+     "building": "Operations",
+     "start": 75,
+     "target": 76
+    },
+    "requiredBuildings": [
+     {
+      "name": "Operations",
+      "start": 75,
+      "target": 76
+     },
+     {
+      "name": "Science Lab",
+      "start": 74,
+      "target": 75
+     },
+     {
+      "name": "R&D Department",
+      "start": 74,
+      "target": 75
+     }
+    ],
+    "resources": {
+     "Σ-Parsteel": {
+      "needed": 56408406076,
+      "cost": 97088136669,
+      "onHand": 40679730593,
+      "base": 3407793597081
+     },
+     "Σ-Tritanium": {
+      "needed": 21823664127,
+      "cost": 38602506727,
+      "onHand": 16778842600,
+      "base": 1277742972663
+     },
+     "Σ-Dilithium": {
+      "needed": 0,
+      "cost": 3395420996,
+      "onHand": 3684551268,
+      "base": 103560340378
+     },
+     "7★ Common Ore": {
+      "needed": 2999031,
+      "cost": 7696617,
+      "onHand": 4697586,
+      "base": 192415425
+     },
+     "7★ Common Gas": {
+      "needed": 2444197,
+      "cost": 6905879,
+      "onHand": 4461682,
+      "base": 172646975
+     },
+     "7★ Common Crystal": {
+      "needed": 2509112,
+      "cost": 6591107,
+      "onHand": 4081995,
+      "base": 164777675
+     },
+     "7★ Uncommon Ore": {
+      "needed": 1364803,
+      "cost": 2288844,
+      "onHand": 924041,
+      "base": 44632458
+     },
+     "7★ Uncommon Gas": {
+      "needed": 1306991,
+      "cost": 2089433,
+      "onHand": 782442,
+      "base": 40743943
+     },
+     "7★ Uncommon Crystal": {
+      "needed": 1064348,
+      "cost": 1806821,
+      "onHand": 742473,
+      "base": 35233009
+     },
+     "7★ Rare Ore": {
+      "needed": 488689,
+      "cost": 656441,
+      "onHand": 167752,
+      "base": 10634344
+     },
+     "7★ Rare Gas": {
+      "needed": 393861,
+      "cost": 523232,
+      "onHand": 129371,
+      "base": 8476358
+     },
+     "7★ Rare Crystal": {
+      "needed": 366333,
+      "cost": 404492,
+      "onHand": 38159,
+      "base": 6310075
+     }
+    },
+    "construction": {
+     "base": 61560000,
+     "cost": 1620000,
+     "onHand": 1750000,
+     "needed": 0
+    },
+    "efficiencies": {
+     "Σ-Parsteel": 3410,
+     "Σ-Tritanium": 3210,
+     "Σ-Dilithium": 2950,
+     "7★ Common Ore": 2400,
+     "7★ Common Gas": 2400,
+     "7★ Common Crystal": 2400,
+     "7★ Uncommon Ore": 1850,
+     "7★ Uncommon Gas": 1850,
+     "7★ Uncommon Crystal": 1850,
+     "7★ Rare Ore": 1520,
+     "7★ Rare Gas": 1520,
+     "7★ Rare Crystal": 1460,
+     "Σ-Construction Time": 3700
+    },
+    "baseline": {
+     "at": "2026-10-16T08:13:00.000Z",
+     "building": "Operations",
+     "start": 75,
+     "target": 76,
+     "buildings": [
+      {
+       "name": "Operations",
+       "start": 75,
+       "target": 76
+      },
+      {
+       "name": "Refinery",
+       "start": 74,
+       "target": 75
+      },
+      {
+       "name": "Science Lab",
+       "start": 74,
+       "target": 75
+      },
+      {
+       "name": "R&D Department",
+       "start": 74,
+       "target": 75
+      },
+      {
+       "name": "Tritanium Generator A",
+       "start": 74,
+       "target": 75
+      }
+     ]
+    },
+    "customOrder": null,
+    "history": [
+     {
+      "at": "2026-10-16T08:13:00.000Z",
+      "kind": "Ausgangsstand",
+      "progress": {
+       "done": 0,
+       "total": 5
+      },
+      "resources": {
+       "Σ-Parsteel": {
+        "cost": 112288136669,
+        "onHand": 38400000000,
+        "needed": 73888136669
+       },
+       "Σ-Tritanium": {
+        "cost": 45727506727,
+        "onHand": 18000000000,
+        "needed": 27727506727
+       },
+       "Σ-Dilithium": {
+        "cost": 3917920996,
+        "onHand": 3300000000,
+        "needed": 617920996
+       },
+       "7★ Common Ore": {
+        "cost": 9216617,
+        "onHand": 3840000,
+        "needed": 5376617
+       },
+       "7★ Common Gas": {
+        "cost": 8330879,
+        "onHand": 3600000,
+        "needed": 4730879
+       },
+       "7★ Common Crystal": {
+        "cost": 7921107,
+        "onHand": 3360000,
+        "needed": 4561107
+       },
+       "7★ Uncommon Ore": {
+        "cost": 2668844,
+        "onHand": 960000,
+        "needed": 1708844
+       },
+       "7★ Uncommon Gas": {
+        "cost": 2431433,
+        "onHand": 864000,
+        "needed": 1567433
+       },
+       "7★ Uncommon Crystal": {
+        "cost": 2167821,
+        "onHand": 912000,
+        "needed": 1255821
+       },
+       "7★ Rare Ore": {
+        "cost": 746691,
+        "onHand": 228000,
+        "needed": 518691
+       },
+       "7★ Rare Gas": {
+        "cost": 606832,
+        "onHand": 211200,
+        "needed": 395632
+       },
+       "7★ Rare Crystal": {
+        "cost": 482392,
+        "onHand": 196800,
+        "needed": 285592
+       }
+      },
+      "construction": {
+       "cost": 2160000,
+       "onHand": 1700000,
+       "needed": 460000
+      },
+      "efficiencies": {
+       "Σ-Parsteel": 3370,
+       "Σ-Tritanium": 3210,
+       "Σ-Dilithium": 2950,
+       "7★ Common Ore": 2400,
+       "7★ Common Gas": 2400,
+       "7★ Common Crystal": 2400,
+       "7★ Uncommon Ore": 1850,
+       "7★ Uncommon Gas": 1850,
+       "7★ Uncommon Crystal": 1850,
+       "7★ Rare Ore": 1460,
+       "7★ Rare Gas": 1460,
+       "7★ Rare Crystal": 1460,
+       "Σ-Construction Time": 3700
+      }
+     },
+     {
+      "at": "2026-11-03T08:30:00.000Z",
+      "kind": "Fortschreibung",
+      "progress": {
+       "done": 1,
+       "total": 5
+      },
+      "resources": {
+       "Σ-Parsteel": {
+        "cost": 102688136669,
+        "onHand": 64796563173,
+        "needed": 37891573496
+       },
+       "Σ-Tritanium": {
+        "cost": 41227506727,
+        "onHand": 29830582204,
+        "needed": 11396924523
+       },
+       "Σ-Dilithium": {
+        "cost": 3587920996,
+        "onHand": 4166661698,
+        "needed": 0
+       },
+       "7★ Common Ore": {
+        "cost": 8256617,
+        "onHand": 6375004,
+        "needed": 1881613
+       },
+       "7★ Common Gas": {
+        "cost": 7430879,
+        "onHand": 6035965,
+        "needed": 1394914
+       },
+       "7★ Common Crystal": {
+        "cost": 7081107,
+        "onHand": 5614596,
+        "needed": 1466511
+       },
+       "7★ Uncommon Ore": {
+        "cost": 2428844,
+        "onHand": 1633330,
+        "needed": 795514
+       },
+       "7★ Uncommon Gas": {
+        "cost": 2215433,
+        "onHand": 1459323,
+        "needed": 756110
+       },
+       "7★ Uncommon Crystal": {
+        "cost": 1939821,
+        "onHand": 1511569,
+        "needed": 428252
+       },
+       "7★ Rare Ore": {
+        "cost": 689691,
+        "onHand": 384539,
+        "needed": 305152
+       },
+       "7★ Rare Gas": {
+        "cost": 554032,
+        "onHand": 346868,
+        "needed": 207164
+       },
+       "7★ Rare Crystal": {
+        "cost": 433192,
+        "onHand": 326653,
+        "needed": 106539
+       }
+      },
+      "construction": {
+       "cost": 1840000,
+       "onHand": 1700000,
+       "needed": 140000
+      },
+      "efficiencies": {
+       "Σ-Parsteel": 3370,
+       "Σ-Tritanium": 3210,
+       "Σ-Dilithium": 2950,
+       "7★ Common Ore": 2400,
+       "7★ Common Gas": 2400,
+       "7★ Common Crystal": 2400,
+       "7★ Uncommon Ore": 1850,
+       "7★ Uncommon Gas": 1850,
+       "7★ Uncommon Crystal": 1850,
+       "7★ Rare Ore": 1460,
+       "7★ Rare Gas": 1460,
+       "7★ Rare Crystal": 1460,
+       "Σ-Construction Time": 3700
+      }
+     },
+     {
+      "at": "2026-11-15T09:00:00.000Z",
+      "kind": "Fortschreibung",
+      "progress": {
+       "done": 2,
+       "total": 5
+      },
+      "resources": {
+       "Σ-Parsteel": {
+        "cost": 97088136669,
+        "onHand": 40679730593,
+        "needed": 56408406076
+       },
+       "Σ-Tritanium": {
+        "cost": 38602506727,
+        "onHand": 16778842600,
+        "needed": 21823664127
+       },
+       "Σ-Dilithium": {
+        "cost": 3395420996,
+        "onHand": 3684551268,
+        "needed": 0
+       },
+       "7★ Common Ore": {
+        "cost": 7696617,
+        "onHand": 4697586,
+        "needed": 2999031
+       },
+       "7★ Common Gas": {
+        "cost": 6905879,
+        "onHand": 4461682,
+        "needed": 2444197
+       },
+       "7★ Common Crystal": {
+        "cost": 6591107,
+        "onHand": 4081995,
+        "needed": 2509112
+       },
+       "7★ Uncommon Ore": {
+        "cost": 2288844,
+        "onHand": 924041,
+        "needed": 1364803
+       },
+       "7★ Uncommon Gas": {
+        "cost": 2089433,
+        "onHand": 782442,
+        "needed": 1306991
+       },
+       "7★ Uncommon Crystal": {
+        "cost": 1806821,
+        "onHand": 742473,
+        "needed": 1064348
+       },
+       "7★ Rare Ore": {
+        "cost": 656441,
+        "onHand": 167752,
+        "needed": 488689
+       },
+       "7★ Rare Gas": {
+        "cost": 523232,
+        "onHand": 129371,
+        "needed": 393861
+       },
+       "7★ Rare Crystal": {
+        "cost": 404492,
+        "onHand": 38159,
+        "needed": 366333
+       }
+      },
+      "construction": {
+       "cost": 1620000,
+       "onHand": 1750000,
+       "needed": 0
+      },
+      "efficiencies": {
+       "Σ-Parsteel": 3410,
+       "Σ-Tritanium": 3210,
+       "Σ-Dilithium": 2950,
+       "7★ Common Ore": 2400,
+       "7★ Common Gas": 2400,
+       "7★ Common Crystal": 2400,
+       "7★ Uncommon Ore": 1850,
+       "7★ Uncommon Gas": 1850,
+       "7★ Uncommon Crystal": 1850,
+       "7★ Rare Ore": 1520,
+       "7★ Rare Gas": 1520,
+       "7★ Rare Crystal": 1460,
+       "Σ-Construction Time": 3700
+      }
+     }
+    ]
+   },
+   "confirmation": {
+    "at": "2026-10-16T08:13:00.000Z",
+    "dataHash": "1a2ab14d",
+    "start": 75,
+    "target": 76,
+    "updatedAt": "2026-11-15T09:00:00.000Z"
+   }
+  },
+  {
+   "id": "plan-1793217000000",
+   "name": "Shipyard 76",
+   "kind": "ship",
+   "art": "auto",
+   "start": 74,
+   "target": 76,
+   "done": 0,
+   "total": 1,
+   "isMain": false,
+   "sources": [
+    {
+     "id": "src-1793217000000",
+     "name": "Upgrade-Planer-Textimport",
+     "type": "text",
+     "addedAt": "2026-10-28T19:50:00.000Z",
+     "size": 1053,
+     "role": "text-import"
+    }
+   ],
+   "planData": {
+    "importedAt": "2026-10-28T19:50:00.000Z",
+    "target": {
+     "building": "Shipyard",
+     "start": 74,
+     "target": 76
+    },
+    "requiredBuildings": [
+     {
+      "name": "Shipyard",
+      "start": 74,
+      "target": 76
+     }
+    ],
+    "resources": {
+     "Σ-Parsteel": {
+      "needed": 31789137553,
+      "cost": 88000000000,
+      "onHand": 56210862447,
+      "base": 3053600000000
+     },
+     "Σ-Tritanium": {
+      "needed": 8461566626,
+      "cost": 33750000000,
+      "onHand": 25288433374,
+      "base": 1117125000000
+     },
+     "Σ-Dilithium": {
+      "needed": 0,
+      "cost": 550000000,
+      "onHand": 3886769137,
+      "base": 16775000000
+     },
+     "7★ Uncommon Ore": {
+      "needed": 601036,
+      "cost": 2000000,
+      "onHand": 1398964,
+      "base": 39000000
+     },
+     "7★ Uncommon Crystal": {
+      "needed": 517176,
+      "cost": 1824000,
+      "onHand": 1306824,
+      "base": 35568000
+     },
+     "7★ Rare Ore": {
+      "needed": 203159,
+      "cost": 532000,
+      "onHand": 328841,
+      "base": 8299200
+     },
+     "7★ Rare Crystal": {
+      "needed": 146376,
+      "cost": 426400,
+      "onHand": 280024,
+      "base": 6651840
+     },
+     "7★ Common Ore": {
+      "needed": 0,
+      "cost": 4800000,
+      "onHand": 5476369,
+      "base": 120000000
+     },
+     "7★ Common Gas": {
+      "needed": 0,
+      "cost": 0,
+      "onHand": 5137154,
+      "base": 0
+     },
+     "7★ Common Crystal": {
+      "needed": 0,
+      "cost": 0,
+      "onHand": 4872549,
+      "base": 0
+     },
+     "7★ Uncommon Gas": {
+      "needed": 0,
+      "cost": 0,
+      "onHand": 1243599,
+      "base": 0
+     },
+     "7★ Rare Gas": {
+      "needed": 0,
+      "cost": 0,
+      "onHand": 296517,
+      "base": 0
+     }
+    },
+    "construction": {
+     "base": 37240000,
+     "cost": 980000,
+     "onHand": 400000,
+     "needed": 580000
+    },
+    "efficiencies": {
+     "Σ-Parsteel": 3370,
+     "Σ-Tritanium": 3210,
+     "Σ-Dilithium": 2950,
+     "7★ Uncommon Ore": 1850,
+     "7★ Uncommon Crystal": 1850,
+     "7★ Rare Ore": 1460,
+     "7★ Rare Crystal": 1460,
+     "7★ Common Ore": 2400,
+     "Σ-Construction Time": 3700
+    },
+    "baseline": {
+     "at": "2026-10-28T19:50:00.000Z",
+     "building": "Shipyard",
+     "start": 74,
+     "target": 76,
+     "buildings": [
+      {
+       "name": "Shipyard",
+       "start": 74,
+       "target": 76
+      }
+     ]
+    },
+    "customOrder": null,
+    "history": [
+     {
+      "at": "2026-10-28T19:50:00.000Z",
+      "kind": "Ausgangsstand",
+      "progress": {
+       "done": 0,
+       "total": 2
+      },
+      "resources": {
+       "Σ-Parsteel": {
+        "cost": 88000000000,
+        "onHand": 56210862447,
+        "needed": 31789137553
+       },
+       "Σ-Tritanium": {
+        "cost": 33750000000,
+        "onHand": 25288433374,
+        "needed": 8461566626
+       },
+       "Σ-Dilithium": {
+        "cost": 550000000,
+        "onHand": 3886769137,
+        "needed": 0
+       },
+       "7★ Common Ore": {
+        "cost": 4800000,
+        "onHand": 5476369,
+        "needed": 0
+       },
+       "7★ Common Gas": {
+        "cost": 0,
+        "onHand": 5137154,
+        "needed": 0
+       },
+       "7★ Common Crystal": {
+        "cost": 0,
+        "onHand": 4872549,
+        "needed": 0
+       },
+       "7★ Uncommon Ore": {
+        "cost": 2000000,
+        "onHand": 1398964,
+        "needed": 601036
+       },
+       "7★ Uncommon Gas": {
+        "cost": 0,
+        "onHand": 1243599,
+        "needed": 0
+       },
+       "7★ Uncommon Crystal": {
+        "cost": 1824000,
+        "onHand": 1306824,
+        "needed": 517176
+       },
+       "7★ Rare Ore": {
+        "cost": 532000,
+        "onHand": 328841,
+        "needed": 203159
+       },
+       "7★ Rare Gas": {
+        "cost": 0,
+        "onHand": 296517,
+        "needed": 0
+       },
+       "7★ Rare Crystal": {
+        "cost": 426400,
+        "onHand": 280024,
+        "needed": 146376
+       }
+      },
+      "construction": {
+       "cost": 980000,
+       "onHand": 400000,
+       "needed": 580000
+      },
+      "efficiencies": {
+       "Σ-Parsteel": 3370,
+       "Σ-Tritanium": 3210,
+       "Σ-Dilithium": 2950,
+       "7★ Uncommon Ore": 1850,
+       "7★ Uncommon Crystal": 1850,
+       "7★ Rare Ore": 1460,
+       "7★ Rare Crystal": 1460,
+       "7★ Common Ore": 2400,
+       "Σ-Construction Time": 3700
+      }
+     }
+    ]
+   },
+   "confirmation": {
+    "at": "2026-10-28T19:50:00.000Z",
+    "dataHash": "6cfc551d",
+    "start": 74,
+    "target": 76
+   }
+  },
+  {
+   "id": "plan-1793217300000",
+   "name": "Snakehead T3",
+   "kind": "ship",
+   "art": "auto",
+   "type": "ship",
+   "ship": {
+    "key": "snakehead",
+    "name": "Snakehead",
+    "cls": "interceptor",
+    "yard": 76,
+    "build": false
+   },
+   "start": 1,
+   "target": 3,
+   "done": 0,
+   "total": 1,
+   "isMain": false,
+   "sources": [
+    {
+     "id": "src-1793217300000",
+     "name": "Upgrade-Planer-Textimport",
+     "type": "text",
+     "addedAt": "2026-10-28T19:55:00.000Z",
+     "size": 924,
+     "role": "text-import"
+    }
+   ],
+   "planData": {
+    "importedAt": "2026-10-28T19:55:00.000Z",
+    "target": null,
+    "requiredBuildings": [],
+    "resources": {
+     "Σ-Tritanium": {
+      "needed": 0,
+      "cost": 15000000000,
+      "onHand": 25288433374,
+      "base": 262500000000
+     },
+     "Σ-Dilithium": {
+      "needed": 0,
+      "cost": 330000000,
+      "onHand": 3886769137,
+      "base": 5775000000
+     },
+     "7★ Common Gas": {
+      "needed": 0,
+      "cost": 1800000,
+      "onHand": 5137154,
+      "base": 31500000
+     },
+     "7★ Uncommon Gas": {
+      "needed": 0,
+      "cost": 504000,
+      "onHand": 1243599,
+      "base": 8820000
+     },
+     "7★ Rare Gas": {
+      "needed": 0,
+      "cost": 132000,
+      "onHand": 296517,
+      "base": 2310000
+     },
+     "7★ Common Interceptor Parts": {
+      "needed": 992111,
+      "cost": 1848000,
+      "onHand": 855889,
+      "base": 32340000
+     },
+     "7★ Uncommon Interceptor Parts": {
+      "needed": 325884,
+      "cost": 562600,
+      "onHand": 236716,
+      "base": 9845500
+     },
+     "7★ Rare Interceptor Parts": {
+      "needed": 35787,
+      "cost": 53320,
+      "onHand": 17533,
+      "base": 933100
+     },
+     "Σ-Parsteel": {
+      "needed": 0,
+      "cost": 0,
+      "onHand": 56210862447,
+      "base": 0
+     },
+     "7★ Common Ore": {
+      "needed": 0,
+      "cost": 0,
+      "onHand": 5476369,
+      "base": 0
+     },
+     "7★ Common Crystal": {
+      "needed": 0,
+      "cost": 0,
+      "onHand": 4872549,
+      "base": 0
+     },
+     "7★ Uncommon Ore": {
+      "needed": 0,
+      "cost": 0,
+      "onHand": 1398964,
+      "base": 0
+     },
+     "7★ Uncommon Crystal": {
+      "needed": 0,
+      "cost": 0,
+      "onHand": 1306824,
+      "base": 0
+     },
+     "7★ Rare Ore": {
+      "needed": 0,
+      "cost": 0,
+      "onHand": 328841,
+      "base": 0
+     },
+     "7★ Rare Crystal": {
+      "needed": 0,
+      "cost": 0,
+      "onHand": 280024,
+      "base": 0
+     }
+    },
+    "construction": {
+     "base": 0,
+     "cost": 0,
+     "onHand": 0,
+     "needed": 0,
+     "assumed": true
+    },
+    "efficiencies": {
+     "Σ-Tritanium": 1650,
+     "Σ-Dilithium": 1650,
+     "7★ Common Gas": 1650,
+     "7★ Uncommon Gas": 1650,
+     "7★ Rare Gas": 1650,
+     "7★ Common Interceptor Parts": 1650,
+     "7★ Uncommon Interceptor Parts": 1650,
+     "7★ Rare Interceptor Parts": 1650
+    },
+    "history": [
+     {
+      "at": "2026-10-28T19:55:00.000Z",
+      "kind": "Import",
+      "progress": null,
+      "resources": {
+       "Σ-Parsteel": {
+        "cost": 0,
+        "onHand": 56210862447,
+        "needed": 0
+       },
+       "Σ-Tritanium": {
+        "cost": 15000000000,
+        "onHand": 25288433374,
+        "needed": 0
+       },
+       "Σ-Dilithium": {
+        "cost": 330000000,
+        "onHand": 3886769137,
+        "needed": 0
+       },
+       "7★ Common Ore": {
+        "cost": 0,
+        "onHand": 5476369,
+        "needed": 0
+       },
+       "7★ Common Gas": {
+        "cost": 1800000,
+        "onHand": 5137154,
+        "needed": 0
+       },
+       "7★ Common Crystal": {
+        "cost": 0,
+        "onHand": 4872549,
+        "needed": 0
+       },
+       "7★ Uncommon Ore": {
+        "cost": 0,
+        "onHand": 1398964,
+        "needed": 0
+       },
+       "7★ Uncommon Gas": {
+        "cost": 504000,
+        "onHand": 1243599,
+        "needed": 0
+       },
+       "7★ Uncommon Crystal": {
+        "cost": 0,
+        "onHand": 1306824,
+        "needed": 0
+       },
+       "7★ Rare Ore": {
+        "cost": 0,
+        "onHand": 328841,
+        "needed": 0
+       },
+       "7★ Rare Gas": {
+        "cost": 132000,
+        "onHand": 296517,
+        "needed": 0
+       },
+       "7★ Rare Crystal": {
+        "cost": 0,
+        "onHand": 280024,
+        "needed": 0
+       },
+       "7★ Common Interceptor Parts": {
+        "cost": 1848000,
+        "onHand": 855889,
+        "needed": 992111
+       },
+       "7★ Uncommon Interceptor Parts": {
+        "cost": 562600,
+        "onHand": 236716,
+        "needed": 325884
+       },
+       "7★ Rare Interceptor Parts": {
+        "cost": 53320,
+        "onHand": 17533,
+        "needed": 35787
+       }
+      },
+      "construction": {
+       "cost": 0,
+       "onHand": 0,
+       "needed": 0
+      },
+      "efficiencies": {
+       "Σ-Tritanium": 1650,
+       "Σ-Dilithium": 1650,
+       "7★ Common Gas": 1650,
+       "7★ Uncommon Gas": 1650,
+       "7★ Rare Gas": 1650,
+       "7★ Common Interceptor Parts": 1650,
+       "7★ Uncommon Interceptor Parts": 1650,
+       "7★ Rare Interceptor Parts": 1650
+      }
+     }
+    ]
+   },
+   "confirmation": {
+    "at": "2026-10-28T19:55:00.000Z",
+    "dataHash": "230dd42a",
+    "start": 1,
+    "target": 3
+   },
+   "after": "plan-1793217000000"
+  }
+ ],
+ "snapshots": [
+  {
+   "id": "6a6e0ffa-262c-4e3d-b545-533e57ee63f3",
+   "createdAt": "2026-10-16T07:30:00.000Z",
+   "exportedAt": "2026-10-16T07:30:00.000Z",
+   "fileName": "spocksclub-data-export_2026-10-16T07-30-00-000Z.json",
+   "hash": "3b30e11de98a5aa28d81f7cade55b63158ba00ce0a268b0294e7cb78a894de1a",
+   "values": {
+    "7★ Common Ore": 3840000,
+    "7★ Common Gas": 3600000,
+    "7★ Common Crystal": 3360000,
+    "7★ Uncommon Ore": 960000,
+    "7★ Uncommon Gas": 864000,
+    "7★ Uncommon Crystal": 912000,
+    "7★ Rare Ore": 228000,
+    "7★ Rare Gas": 211200,
+    "7★ Rare Crystal": 196800,
+    "7★ Common Battleship Parts": 360000,
+    "7★ Uncommon Battleship Parts": 93000,
+    "7★ Rare Battleship Parts": 6300,
+    "7★ Common Interceptor Parts": 630000,
+    "7★ Uncommon Interceptor Parts": 174000,
+    "7★ Rare Interceptor Parts": 12900,
+    "7★ Common Explorer Parts": 330000,
+    "7★ Uncommon Explorer Parts": 87000,
+    "7★ Rare Explorer Parts": 5700,
+    "7★ Common Survey Parts": 270000,
+    "7★ Uncommon Survey Parts": 72000,
+    "7★ Rare Survey Parts": 4500,
+    "Σ-Parsteel": 38400000000,
+    "Σ-Tritanium": 18000000000,
+    "Σ-Dilithium": 3300000000
+   },
+   "bld": {
+    "0": 75,
+    "4": 75,
+    "5": 74,
+    "13": 75,
+    "15": 74,
+    "24": 74,
+    "25": 74,
+    "29": 74,
+    "31": 74
+   },
+   "resourceCount": 24,
+   "buildingCount": 9,
+   "sigmaParts": {
+    "Σ-Parsteel": {
+     "606960769": 0,
+     "3569229621": 0,
+     "raw": 38400000000
+    },
+    "Σ-Tritanium": {
+     "155492671": 0,
+     "2516876655": 0,
+     "raw": 18000000000
+    },
+    "Σ-Dilithium": {
+     "101891666": 0,
+     "1970361654": 0,
+     "3016797203": 0,
+     "raw": 3300000000
+    }
+   },
+   "sigmaWarn": []
+  },
+  {
+   "id": "c90fe27c-8cc1-46e8-93a4-f63e2178b123",
+   "createdAt": "2026-10-18T08:20:00.000Z",
+   "exportedAt": "2026-10-18T08:20:00.000Z",
+   "fileName": "spocksclub-data-export_2026-10-18T08-20-00-000Z.json",
+   "hash": "b5db48d71c1b16b0c183e9e4b15c395437edd85f7e67d81c8eb06bc2d93fa444",
+   "values": {
+    "7★ Common Ore": 4133115,
+    "7★ Common Gas": 3931190,
+    "7★ Common Crystal": 3662981,
+    "7★ Uncommon Ore": 1052879,
+    "7★ Uncommon Gas": 926357,
+    "7★ Uncommon Crystal": 987146,
+    "7★ Rare Ore": 244057,
+    "7★ Rare Gas": 227291,
+    "7★ Rare Crystal": 213516,
+    "7★ Common Battleship Parts": 384811,
+    "7★ Uncommon Battleship Parts": 98672,
+    "7★ Rare Battleship Parts": 6741,
+    "7★ Common Interceptor Parts": 665446,
+    "7★ Uncommon Interceptor Parts": 184521,
+    "7★ Rare Interceptor Parts": 13822,
+    "7★ Common Explorer Parts": 354875,
+    "7★ Uncommon Explorer Parts": 91852,
+    "7★ Rare Explorer Parts": 6129,
+    "7★ Common Survey Parts": 289618,
+    "7★ Uncommon Survey Parts": 76602,
+    "7★ Rare Survey Parts": 4767,
+    "Σ-Parsteel": 41818963763,
+    "Σ-Tritanium": 19265094450,
+    "Σ-Dilithium": 3402846215
+   },
+   "bld": {
+    "0": 75,
+    "4": 75,
+    "5": 74,
+    "13": 75,
+    "15": 74,
+    "24": 74,
+    "25": 74,
+    "29": 74,
+    "31": 74
+   },
+   "resourceCount": 24,
+   "buildingCount": 9,
+   "sigmaParts": {
+    "Σ-Parsteel": {
+     "606960769": 0,
+     "3569229621": 0,
+     "raw": 41818963763
+    },
+    "Σ-Tritanium": {
+     "155492671": 0,
+     "2516876655": 0,
+     "raw": 19265094450
+    },
+    "Σ-Dilithium": {
+     "101891666": 0,
+     "1970361654": 0,
+     "3016797203": 0,
+     "raw": 3402846215
+    }
+   },
+   "sigmaWarn": []
+  },
+  {
+   "id": "a4891941-bca2-424e-be0d-438cdb632500",
+   "createdAt": "2026-10-19T07:40:00.000Z",
+   "exportedAt": "2026-10-19T07:40:00.000Z",
+   "fileName": "spocksclub-data-export_2026-10-19T07-40-00-000Z.json",
+   "hash": "c1c931a7b20f362b75492fc014ea07ff0421f9a48187c4012d41405da6b9d3b5",
+   "values": {
+    "7★ Common Ore": 4266087,
+    "7★ Common Gas": 4095267,
+    "7★ Common Crystal": 3804175,
+    "7★ Uncommon Ore": 1096068,
+    "7★ Uncommon Gas": 964252,
+    "7★ Uncommon Crystal": 1024572,
+    "7★ Rare Ore": 254867,
+    "7★ Rare Gas": 235473,
+    "7★ Rare Crystal": 221638,
+    "7★ Common Battleship Parts": 396803,
+    "7★ Uncommon Battleship Parts": 101908,
+    "7★ Rare Battleship Parts": 6911,
+    "7★ Common Interceptor Parts": 688283,
+    "7★ Uncommon Interceptor Parts": 190401,
+    "7★ Rare Interceptor Parts": 14294,
+    "7★ Common Explorer Parts": 364522,
+    "7★ Uncommon Explorer Parts": 94458,
+    "7★ Rare Explorer Parts": 6285,
+    "7★ Common Survey Parts": 297527,
+    "7★ Uncommon Survey Parts": 78600,
+    "7★ Rare Survey Parts": 4901,
+    "Σ-Parsteel": 43630558639,
+    "Σ-Tritanium": 19951367185,
+    "Σ-Dilithium": 3448478795
+   },
+   "bld": {
+    "0": 75,
+    "4": 75,
+    "5": 74,
+    "13": 75,
+    "15": 74,
+    "24": 74,
+    "25": 74,
+    "29": 74,
+    "31": 74
+   },
+   "resourceCount": 24,
+   "buildingCount": 9,
+   "sigmaParts": {
+    "Σ-Parsteel": {
+     "606960769": 0,
+     "3569229621": 0,
+     "raw": 43630558639
+    },
+    "Σ-Tritanium": {
+     "155492671": 0,
+     "2516876655": 0,
+     "raw": 19951367185
+    },
+    "Σ-Dilithium": {
+     "101891666": 0,
+     "1970361654": 0,
+     "3016797203": 0,
+     "raw": 3448478795
+    }
+   },
+   "sigmaWarn": []
+  },
+  {
+   "id": "75c3d2e4-e552-41cf-98e8-792492d25bc1",
+   "createdAt": "2026-10-20T17:40:00.000Z",
+   "exportedAt": "2026-10-20T17:40:00.000Z",
+   "fileName": "spocksclub-data-export_2026-10-20T17-40-00-000Z.json",
+   "hash": "b29a7690049a5934e49bdde135dfc4b9ee27ed4e74c87fea7a4663756983be93",
+   "values": {
+    "7★ Common Ore": 4469049,
+    "7★ Common Gas": 4289941,
+    "7★ Common Crystal": 4033685,
+    "7★ Uncommon Ore": 1155755,
+    "7★ Uncommon Gas": 1017255,
+    "7★ Uncommon Crystal": 1072032,
+    "7★ Rare Ore": 269435,
+    "7★ Rare Gas": 246429,
+    "7★ Rare Crystal": 232751,
+    "7★ Common Battleship Parts": 414933,
+    "7★ Uncommon Battleship Parts": 106842,
+    "7★ Rare Battleship Parts": 7238,
+    "7★ Common Interceptor Parts": 723276,
+    "7★ Uncommon Interceptor Parts": 199032,
+    "7★ Rare Interceptor Parts": 14916,
+    "7★ Common Explorer Parts": 378585,
+    "7★ Uncommon Explorer Parts": 97874,
+    "7★ Rare Explorer Parts": 6537,
+    "7★ Common Survey Parts": 309210,
+    "7★ Uncommon Survey Parts": 81646,
+    "7★ Rare Survey Parts": 5147,
+    "Σ-Parsteel": 46007943812,
+    "Σ-Tritanium": 20962165493,
+    "Σ-Dilithium": 3522754038
+   },
+   "bld": {
+    "0": 75,
+    "4": 75,
+    "5": 74,
+    "13": 75,
+    "15": 74,
+    "24": 74,
+    "25": 74,
+    "29": 74,
+    "31": 74
+   },
+   "resourceCount": 24,
+   "buildingCount": 9,
+   "sigmaParts": {
+    "Σ-Parsteel": {
+     "606960769": 0,
+     "3569229621": 0,
+     "raw": 46007943812
+    },
+    "Σ-Tritanium": {
+     "155492671": 0,
+     "2516876655": 0,
+     "raw": 20962165493
+    },
+    "Σ-Dilithium": {
+     "101891666": 0,
+     "1970361654": 0,
+     "3016797203": 0,
+     "raw": 3522754038
+    }
+   },
+   "sigmaWarn": []
+  },
+  {
+   "id": "d3427350-0744-40cc-a732-301c162f6eb8",
+   "createdAt": "2026-10-21T20:05:00.000Z",
+   "exportedAt": "2026-10-21T20:05:00.000Z",
+   "fileName": "spocksclub-data-export_2026-10-21T20-05-00-000Z.json",
+   "hash": "7b47c1e66c0ccec24cee7c456eafc1de43bbca9daee90ef19a460bb68299c944",
+   "values": {
+    "7★ Common Ore": 4638544,
+    "7★ Common Gas": 4479685,
+    "7★ Common Crystal": 4185500,
+    "7★ Uncommon Ore": 1196056,
+    "7★ Uncommon Gas": 1053266,
+    "7★ Uncommon Crystal": 1114782,
+    "7★ Rare Ore": 278998,
+    "7★ Rare Gas": 256410,
+    "7★ Rare Crystal": 243069,
+    "7★ Common Battleship Parts": 428186,
+    "7★ Uncommon Battleship Parts": 109752,
+    "7★ Rare Battleship Parts": 7432,
+    "7★ Common Interceptor Parts": 745554,
+    "7★ Uncommon Interceptor Parts": 204771,
+    "7★ Rare Interceptor Parts": 15474,
+    "7★ Common Explorer Parts": 388991,
+    "7★ Uncommon Explorer Parts": 101212,
+    "7★ Rare Explorer Parts": 6768,
+    "7★ Common Survey Parts": 318839,
+    "7★ Uncommon Survey Parts": 83873,
+    "7★ Rare Survey Parts": 5305,
+    "Σ-Parsteel": 48007671998,
+    "Σ-Tritanium": 21732610909,
+    "Σ-Dilithium": 3586679824
+   },
+   "bld": {
+    "0": 75,
+    "4": 75,
+    "5": 74,
+    "13": 75,
+    "15": 74,
+    "24": 74,
+    "25": 74,
+    "29": 74,
+    "31": 74
+   },
+   "resourceCount": 24,
+   "buildingCount": 9,
+   "sigmaParts": {
+    "Σ-Parsteel": {
+     "606960769": 0,
+     "3569229621": 0,
+     "raw": 48007671998
+    },
+    "Σ-Tritanium": {
+     "155492671": 0,
+     "2516876655": 0,
+     "raw": 21732610909
+    },
+    "Σ-Dilithium": {
+     "101891666": 0,
+     "1970361654": 0,
+     "3016797203": 0,
+     "raw": 3586679824
+    }
+   },
+   "sigmaWarn": []
+  },
+  {
+   "id": "ee21171e-779e-482c-8f80-d50bc9c2c95d",
+   "createdAt": "2026-10-22T07:20:00.000Z",
+   "exportedAt": "2026-10-22T07:20:00.000Z",
+   "fileName": "spocksclub-data-export_2026-10-22T07-20-00-000Z.json",
+   "hash": "deece10532c367af1bfe62b668a297a8f2693de569a665149d4709968155f683",
+   "values": {
+    "7★ Common Ore": 4723285,
+    "7★ Common Gas": 4537631,
+    "7★ Common Crystal": 4256339,
+    "7★ Uncommon Ore": 1216032,
+    "7★ Uncommon Gas": 1070366,
+    "7★ Uncommon Crystal": 1131100,
+    "7★ Rare Ore": 283678,
+    "7★ Rare Gas": 259958,
+    "7★ Rare Crystal": 246822,
+    "7★ Common Battleship Parts": 433332,
+    "7★ Uncommon Battleship Parts": 111205,
+    "7★ Rare Battleship Parts": 7519,
+    "7★ Common Interceptor Parts": 755233,
+    "7★ Uncommon Interceptor Parts": 207934,
+    "7★ Rare Interceptor Parts": 15703,
+    "7★ Common Explorer Parts": 394913,
+    "7★ Uncommon Explorer Parts": 102753,
+    "7★ Rare Explorer Parts": 6850,
+    "7★ Common Survey Parts": 323269,
+    "7★ Uncommon Survey Parts": 85042,
+    "7★ Rare Survey Parts": 5367,
+    "Σ-Parsteel": 48891624771,
+    "Σ-Tritanium": 22087858193,
+    "Σ-Dilithium": 3616833270
+   },
+   "bld": {
+    "0": 75,
+    "4": 75,
+    "5": 74,
+    "13": 75,
+    "15": 74,
+    "24": 74,
+    "25": 74,
+    "29": 74,
+    "31": 74
+   },
+   "resourceCount": 24,
+   "buildingCount": 9,
+   "sigmaParts": {
+    "Σ-Parsteel": {
+     "606960769": 0,
+     "3569229621": 0,
+     "raw": 48891624771
+    },
+    "Σ-Tritanium": {
+     "155492671": 0,
+     "2516876655": 0,
+     "raw": 22087858193
+    },
+    "Σ-Dilithium": {
+     "101891666": 0,
+     "1970361654": 0,
+     "3016797203": 0,
+     "raw": 3616833270
+    }
+   },
+   "sigmaWarn": []
+  },
+  {
+   "id": "ae024918-3305-4b98-a55e-b7e1128ab5c5",
+   "createdAt": "2026-10-24T07:05:00.000Z",
+   "exportedAt": "2026-10-24T07:05:00.000Z",
+   "fileName": "spocksclub-data-export_2026-10-24T07-05-00-000Z.json",
+   "hash": "6d82e3735ad2316f35bea0df29a33754e0a027714611e13c4bf474dab3fa468c",
+   "values": {
+    "7★ Common Ore": 5045097,
+    "7★ Common Gas": 4782412,
+    "7★ Common Crystal": 4517248,
+    "7★ Uncommon Ore": 1281849,
+    "7★ Uncommon Gas": 1153055,
+    "7★ Uncommon Crystal": 1217012,
+    "7★ Rare Ore": 304835,
+    "7★ Rare Gas": 276253,
+    "7★ Rare Crystal": 260540,
+    "7★ Common Battleship Parts": 457087,
+    "7★ Uncommon Battleship Parts": 116416,
+    "7★ Rare Battleship Parts": 7976,
+    "7★ Common Interceptor Parts": 802700,
+    "7★ Uncommon Interceptor Parts": 221330,
+    "7★ Rare Interceptor Parts": 16431,
+    "7★ Common Explorer Parts": 418893,
+    "7★ Uncommon Explorer Parts": 107751,
+    "7★ Rare Explorer Parts": 7225,
+    "7★ Common Survey Parts": 341496,
+    "7★ Uncommon Survey Parts": 89413,
+    "7★ Rare Survey Parts": 5705,
+    "Σ-Parsteel": 52375795481,
+    "Σ-Tritanium": 23601199616,
+    "Σ-Dilithium": 3737236495
+   },
+   "bld": {
+    "0": 75,
+    "4": 75,
+    "5": 74,
+    "13": 75,
+    "15": 74,
+    "24": 74,
+    "25": 74,
+    "29": 74,
+    "31": 74
+   },
+   "resourceCount": 24,
+   "buildingCount": 9,
+   "sigmaParts": {
+    "Σ-Parsteel": {
+     "606960769": 0,
+     "3569229621": 0,
+     "raw": 52375795481
+    },
+    "Σ-Tritanium": {
+     "155492671": 0,
+     "2516876655": 0,
+     "raw": 23601199616
+    },
+    "Σ-Dilithium": {
+     "101891666": 0,
+     "1970361654": 0,
+     "3016797203": 0,
+     "raw": 3737236495
+    }
+   },
+   "sigmaWarn": []
+  },
+  {
+   "id": "4803ea3e-e0b6-4397-be3e-2b121d6d8369",
+   "createdAt": "2026-10-25T20:20:00.000Z",
+   "exportedAt": "2026-10-25T20:20:00.000Z",
+   "fileName": "spocksclub-data-export_2026-10-25T20-20-00-000Z.json",
+   "hash": "55440032c879fb70d7bbeaef85e5035914760d3cc7f84f0676bf89cbcd2d675e",
+   "values": {
+    "7★ Common Ore": 5313986,
+    "7★ Common Gas": 4990177,
+    "7★ Common Crystal": 4719811,
+    "7★ Uncommon Ore": 1354998,
+    "7★ Uncommon Gas": 1211945,
+    "7★ Uncommon Crystal": 1274677,
+    "7★ Rare Ore": 319673,
+    "7★ Rare Gas": 288048,
+    "7★ Rare Crystal": 272006,
+    "7★ Common Battleship Parts": 473836,
+    "7★ Uncommon Battleship Parts": 120485,
+    "7★ Rare Battleship Parts": 8317,
+    "7★ Common Interceptor Parts": 833394,
+    "7★ Uncommon Interceptor Parts": 230618,
+    "7★ Rare Interceptor Parts": 17033,
+    "7★ Common Explorer Parts": 434300,
+    "7★ Uncommon Explorer Parts": 112909,
+    "7★ Rare Explorer Parts": 7558,
+    "7★ Common Survey Parts": 353307,
+    "7★ Uncommon Survey Parts": 92787,
+    "7★ Rare Survey Parts": 5952,
+    "Σ-Parsteel": 54790414133,
+    "Σ-Tritanium": 24644487552,
+    "Σ-Dilithium": 3823808696
+   },
+   "bld": {
+    "0": 75,
+    "4": 75,
+    "5": 74,
+    "13": 75,
+    "15": 74,
+    "24": 74,
+    "25": 74,
+    "29": 74,
+    "31": 74
+   },
+   "resourceCount": 24,
+   "buildingCount": 9,
+   "sigmaParts": {
+    "Σ-Parsteel": {
+     "606960769": 0,
+     "3569229621": 0,
+     "raw": 54790414133
+    },
+    "Σ-Tritanium": {
+     "155492671": 0,
+     "2516876655": 0,
+     "raw": 24644487552
+    },
+    "Σ-Dilithium": {
+     "101891666": 0,
+     "1970361654": 0,
+     "3016797203": 0,
+     "raw": 3823808696
+    }
+   },
+   "sigmaWarn": []
+  },
+  {
+   "id": "537226da-1194-4099-8e73-35bfd3dcacfc",
+   "createdAt": "2026-10-26T20:05:00.000Z",
+   "exportedAt": "2026-10-26T20:05:00.000Z",
+   "fileName": "spocksclub-data-export_2026-10-26T20-05-00-000Z.json",
+   "hash": "bd4f831d95c26b3dfdf7b605c4c4afa34534a59ab9be44e033a1f1ac081c579e",
+   "values": {
+    "7★ Common Ore": 5476369,
+    "7★ Common Gas": 5137154,
+    "7★ Common Crystal": 4872549,
+    "7★ Uncommon Ore": 1398964,
+    "7★ Uncommon Gas": 1243599,
+    "7★ Uncommon Crystal": 1306824,
+    "7★ Rare Ore": 328841,
+    "7★ Rare Gas": 296517,
+    "7★ Rare Crystal": 280024,
+    "7★ Common Battleship Parts": 483994,
+    "7★ Uncommon Battleship Parts": 123445,
+    "7★ Rare Battleship Parts": 8513,
+    "7★ Common Interceptor Parts": 855889,
+    "7★ Uncommon Interceptor Parts": 236716,
+    "7★ Rare Interceptor Parts": 17533,
+    "7★ Common Explorer Parts": 446603,
+    "7★ Uncommon Explorer Parts": 115519,
+    "7★ Rare Explorer Parts": 7725,
+    "7★ Common Survey Parts": 362048,
+    "7★ Uncommon Survey Parts": 95095,
+    "7★ Rare Survey Parts": 6089,
+    "Σ-Parsteel": 56210862447,
+    "Σ-Tritanium": 25288433374,
+    "Σ-Dilithium": 3886769137
+   },
+   "bld": {
+    "0": 75,
+    "4": 75,
+    "5": 74,
+    "13": 75,
+    "15": 74,
+    "24": 74,
+    "25": 74,
+    "29": 74,
+    "31": 74
+   },
+   "resourceCount": 24,
+   "buildingCount": 9,
+   "sigmaParts": {
+    "Σ-Parsteel": {
+     "606960769": 0,
+     "3569229621": 0,
+     "raw": 56210862447
+    },
+    "Σ-Tritanium": {
+     "155492671": 0,
+     "2516876655": 0,
+     "raw": 25288433374
+    },
+    "Σ-Dilithium": {
+     "101891666": 0,
+     "1970361654": 0,
+     "3016797203": 0,
+     "raw": 3886769137
+    }
+   },
+   "sigmaWarn": []
+  },
+  {
+   "id": "cb51e626-cfad-4488-afa0-0d6e5a8178e1",
+   "createdAt": "2026-10-28T20:05:00.000Z",
+   "exportedAt": "2026-10-28T20:05:00.000Z",
+   "fileName": "spocksclub-data-export_2026-10-28T20-05-00-000Z.json",
+   "hash": "da39275acd43eb019b52b0d293242df405e2c458a346ea3652da8a51564c8fde",
+   "values": {
+    "7★ Common Ore": 5837996,
+    "7★ Common Gas": 5442589,
+    "7★ Common Crystal": 5107248,
+    "7★ Uncommon Ore": 1493343,
+    "7★ Uncommon Gas": 1324309,
+    "7★ Uncommon Crystal": 1395656,
+    "7★ Rare Ore": 350758,
+    "7★ Rare Gas": 316326,
+    "7★ Rare Crystal": 294454,
+    "7★ Common Battleship Parts": 504181,
+    "7★ Uncommon Battleship Parts": 129375,
+    "7★ Rare Battleship Parts": 9006,
+    "7★ Common Interceptor Parts": 897672,
+    "7★ Uncommon Interceptor Parts": 247121,
+    "7★ Rare Interceptor Parts": 18362,
+    "7★ Common Explorer Parts": 466743,
+    "7★ Uncommon Explorer Parts": 121912,
+    "7★ Rare Explorer Parts": 8099,
+    "7★ Common Survey Parts": 379549,
+    "7★ Uncommon Survey Parts": 100685,
+    "7★ Rare Survey Parts": 6443,
+    "Σ-Parsteel": 59122639475,
+    "Σ-Tritanium": 27016996797,
+    "Σ-Dilithium": 3994517114
+   },
+   "bld": {
+    "0": 75,
+    "4": 75,
+    "5": 74,
+    "13": 75,
+    "15": 74,
+    "24": 74,
+    "25": 74,
+    "29": 74,
+    "31": 74
+   },
+   "resourceCount": 24,
+   "buildingCount": 9,
+   "sigmaParts": {
+    "Σ-Parsteel": {
+     "606960769": 0,
+     "3569229621": 0,
+     "raw": 59122639475
+    },
+    "Σ-Tritanium": {
+     "155492671": 0,
+     "2516876655": 0,
+     "raw": 27016996797
+    },
+    "Σ-Dilithium": {
+     "101891666": 0,
+     "1970361654": 0,
+     "3016797203": 0,
+     "raw": 3994517114
+    }
+   },
+   "sigmaWarn": []
+  },
+  {
+   "id": "b73c4c6c-a79d-498d-8894-1c96756b9e12",
+   "createdAt": "2026-10-31T20:20:00.000Z",
+   "exportedAt": "2026-10-31T20:20:00.000Z",
+   "fileName": "spocksclub-data-export_2026-10-31T20-20-00-000Z.json",
+   "hash": "8a5563bd43efffd030d90d2399a002d5aa079dc9d341c54d528c640d4fc80d24",
+   "values": {
+    "7★ Common Ore": 6284412,
+    "7★ Common Gas": 5970346,
+    "7★ Common Crystal": 5540720,
+    "7★ Uncommon Ore": 1615589,
+    "7★ Uncommon Gas": 1442359,
+    "7★ Uncommon Crystal": 1491815,
+    "7★ Rare Ore": 380223,
+    "7★ Rare Gas": 342845,
+    "7★ Rare Crystal": 322274,
+    "7★ Common Battleship Parts": 536220,
+    "7★ Uncommon Battleship Parts": 139026,
+    "7★ Rare Battleship Parts": 9678,
+    "7★ Common Interceptor Parts": 953095,
+    "7★ Uncommon Interceptor Parts": 267477,
+    "7★ Rare Interceptor Parts": 19461,
+    "7★ Common Explorer Parts": 496701,
+    "7★ Uncommon Explorer Parts": 129448,
+    "7★ Rare Explorer Parts": 8751,
+    "7★ Common Survey Parts": 404168,
+    "7★ Uncommon Survey Parts": 108156,
+    "7★ Rare Survey Parts": 6914,
+    "Σ-Parsteel": 64036008414,
+    "Σ-Tritanium": 29452334274,
+    "Σ-Dilithium": 4139513764
+   },
+   "bld": {
+    "0": 75,
+    "4": 75,
+    "5": 74,
+    "13": 75,
+    "15": 74,
+    "24": 74,
+    "25": 74,
+    "29": 74,
+    "31": 74
+   },
+   "resourceCount": 24,
+   "buildingCount": 9,
+   "sigmaParts": {
+    "Σ-Parsteel": {
+     "606960769": 0,
+     "3569229621": 0,
+     "raw": 64036008414
+    },
+    "Σ-Tritanium": {
+     "155492671": 0,
+     "2516876655": 0,
+     "raw": 29452334274
+    },
+    "Σ-Dilithium": {
+     "101891666": 0,
+     "1970361654": 0,
+     "3016797203": 0,
+     "raw": 4139513764
+    }
+   },
+   "sigmaWarn": []
+  },
+  {
+   "id": "07d1387a-5e7f-48d0-94d6-305149efce57",
+   "createdAt": "2026-11-01T08:05:00.000Z",
+   "exportedAt": "2026-11-01T08:05:00.000Z",
+   "fileName": "spocksclub-data-export_2026-11-01T08-05-00-000Z.json",
+   "hash": "df5d1545cd9ee47ee180f67712d70ddd2790c6a4886249d0719b761308d044f3",
+   "values": {
+    "7★ Common Ore": 6375004,
+    "7★ Common Gas": 6035965,
+    "7★ Common Crystal": 5614596,
+    "7★ Uncommon Ore": 1633330,
+    "7★ Uncommon Gas": 1459323,
+    "7★ Uncommon Crystal": 1511569,
+    "7★ Rare Ore": 384539,
+    "7★ Rare Gas": 346868,
+    "7★ Rare Crystal": 326653,
+    "7★ Common Battleship Parts": 543144,
+    "7★ Uncommon Battleship Parts": 140311,
+    "7★ Rare Battleship Parts": 9771,
+    "7★ Common Interceptor Parts": 961794,
+    "7★ Uncommon Interceptor Parts": 270274,
+    "7★ Rare Interceptor Parts": 19709,
+    "7★ Common Explorer Parts": 501631,
+    "7★ Uncommon Explorer Parts": 131089,
+    "7★ Rare Explorer Parts": 8857,
+    "7★ Common Survey Parts": 409176,
+    "7★ Uncommon Survey Parts": 109276,
+    "7★ Rare Survey Parts": 6978,
+    "Σ-Parsteel": 64796563173,
+    "Σ-Tritanium": 29830582204,
+    "Σ-Dilithium": 4166661698
+   },
+   "bld": {
+    "0": 75,
+    "4": 75,
+    "5": 74,
+    "13": 75,
+    "15": 74,
+    "24": 74,
+    "25": 74,
+    "29": 74,
+    "31": 74
+   },
+   "resourceCount": 24,
+   "buildingCount": 9,
+   "sigmaParts": {
+    "Σ-Parsteel": {
+     "606960769": 0,
+     "3569229621": 0,
+     "raw": 64796563173
+    },
+    "Σ-Tritanium": {
+     "155492671": 0,
+     "2516876655": 0,
+     "raw": 29830582204
+    },
+    "Σ-Dilithium": {
+     "101891666": 0,
+     "1970361654": 0,
+     "3016797203": 0,
+     "raw": 4166661698
+    }
+   },
+   "sigmaWarn": []
+  },
+  {
+   "id": "596e194d-233d-4988-9f27-af38890089f4",
+   "createdAt": "2026-11-04T08:20:00.000Z",
+   "exportedAt": "2026-11-04T08:20:00.000Z",
+   "fileName": "spocksclub-data-export_2026-11-04T08-20-00-000Z.json",
+   "hash": "58788cf766ca7ed7080643a259f32c2c465a302362f4bf8b8c9f7862d0a1acc2",
+   "values": {
+    "7★ Common Ore": 5981157,
+    "7★ Common Gas": 5612558,
+    "7★ Common Crystal": 5121379,
+    "7★ Uncommon Ore": 1527493,
+    "7★ Uncommon Gas": 1343870,
+    "7★ Uncommon Crystal": 1404693,
+    "7★ Rare Ore": 360657,
+    "7★ Rare Gas": 317072,
+    "7★ Rare Crystal": 298721,
+    "7★ Common Battleship Parts": 580632,
+    "7★ Uncommon Battleship Parts": 150374,
+    "7★ Rare Battleship Parts": 10335,
+    "7★ Common Interceptor Parts": 1016069,
+    "7★ Uncommon Interceptor Parts": 288069,
+    "7★ Rare Interceptor Parts": 20898,
+    "7★ Common Explorer Parts": 536346,
+    "7★ Uncommon Explorer Parts": 139077,
+    "7★ Rare Explorer Parts": 9427,
+    "7★ Common Survey Parts": 440223,
+    "7★ Uncommon Survey Parts": 117401,
+    "7★ Rare Survey Parts": 7363,
+    "Σ-Parsteel": 60591943591,
+    "Σ-Tritanium": 27753834500,
+    "Σ-Dilithium": 4008891307
+   },
+   "bld": {
+    "0": 75,
+    "4": 75,
+    "5": 74,
+    "13": 75,
+    "15": 74,
+    "24": 74,
+    "25": 74,
+    "29": 74,
+    "31": 75
+   },
+   "resourceCount": 24,
+   "buildingCount": 9,
+   "sigmaParts": {
+    "Σ-Parsteel": {
+     "606960769": 0,
+     "3569229621": 0,
+     "raw": 60591943591
+    },
+    "Σ-Tritanium": {
+     "155492671": 0,
+     "2516876655": 0,
+     "raw": 27753834500
+    },
+    "Σ-Dilithium": {
+     "101891666": 0,
+     "1970361654": 0,
+     "3016797203": 0,
+     "raw": 4008891307
+    }
+   },
+   "sigmaWarn": []
+  },
+  {
+   "id": "d5098c87-a2e1-4492-ba6e-7af7a2d0ed6e",
+   "createdAt": "2026-11-06T08:40:00.000Z",
+   "exportedAt": "2026-11-06T08:40:00.000Z",
+   "fileName": "spocksclub-data-export_2026-11-06T08-40-00-000Z.json",
+   "hash": "76c5f6ff0d91a6c809a3c400ca47f32a05e6b08047e507e8e3e039955408c2ea",
+   "values": {
+    "7★ Common Ore": 6334829,
+    "7★ Common Gas": 5929553,
+    "7★ Common Crystal": 5379162,
+    "7★ Uncommon Ore": 1748031,
+    "7★ Uncommon Gas": 1533710,
+    "7★ Uncommon Crystal": 1619680,
+    "7★ Rare Ore": 412217,
+    "7★ Rare Gas": 362308,
+    "7★ Rare Crystal": 346905,
+    "7★ Common Battleship Parts": 605517,
+    "7★ Uncommon Battleship Parts": 167467,
+    "7★ Rare Battleship Parts": 11507,
+    "7★ Common Interceptor Parts": 1064511,
+    "7★ Uncommon Interceptor Parts": 318839,
+    "7★ Rare Interceptor Parts": 23502,
+    "7★ Common Explorer Parts": 556970,
+    "7★ Uncommon Explorer Parts": 156537,
+    "7★ Rare Explorer Parts": 10566,
+    "7★ Common Survey Parts": 460702,
+    "7★ Uncommon Survey Parts": 130530,
+    "7★ Rare Survey Parts": 8184,
+    "Σ-Parsteel": 63725513710,
+    "Σ-Tritanium": 29142821038,
+    "Σ-Dilithium": 4099859080
+   },
+   "bld": {
+    "0": 75,
+    "4": 75,
+    "5": 74,
+    "13": 75,
+    "15": 74,
+    "24": 74,
+    "25": 74,
+    "29": 74,
+    "31": 75
+   },
+   "resourceCount": 24,
+   "buildingCount": 9,
+   "sigmaParts": {
+    "Σ-Parsteel": {
+     "606960769": 0,
+     "3569229621": 0,
+     "raw": 63725513710
+    },
+    "Σ-Tritanium": {
+     "155492671": 0,
+     "2516876655": 0,
+     "raw": 29142821038
+    },
+    "Σ-Dilithium": {
+     "101891666": 0,
+     "1970361654": 0,
+     "3016797203": 0,
+     "raw": 4099859080
+    }
+   },
+   "sigmaWarn": []
+  },
+  {
+   "id": "a8e5cf8f-88c2-4bf0-ba01-798aeb8dfe65",
+   "createdAt": "2026-11-07T20:20:00.000Z",
+   "exportedAt": "2026-11-07T20:20:00.000Z",
+   "fileName": "spocksclub-data-export_2026-11-07T20-20-00-000Z.json",
+   "hash": "b3bfaef78dbbf98c4a2b27f6d01791f422eac94e97d92fb5b76d92aefa2dd02a",
+   "values": {
+    "7★ Common Ore": 6603770,
+    "7★ Common Gas": 6177407,
+    "7★ Common Crystal": 5569751,
+    "7★ Uncommon Ore": 1813625,
+    "7★ Uncommon Gas": 1579661,
+    "7★ Uncommon Crystal": 1683718,
+    "7★ Rare Ore": 428157,
+    "7★ Rare Gas": 374079,
+    "7★ Rare Crystal": 360480,
+    "7★ Common Battleship Parts": 621601,
+    "7★ Uncommon Battleship Parts": 171284,
+    "7★ Rare Battleship Parts": 11784,
+    "7★ Common Interceptor Parts": 1095273,
+    "7★ Uncommon Interceptor Parts": 326854,
+    "7★ Rare Interceptor Parts": 24209,
+    "7★ Common Explorer Parts": 572306,
+    "7★ Uncommon Explorer Parts": 161412,
+    "7★ Rare Explorer Parts": 10896,
+    "7★ Common Survey Parts": 473013,
+    "7★ Uncommon Survey Parts": 134279,
+    "7★ Rare Survey Parts": 8398,
+    "Σ-Parsteel": 65959642248,
+    "Σ-Tritanium": 30430269246,
+    "Σ-Dilithium": 4190488460
+   },
+   "bld": {
+    "0": 75,
+    "4": 75,
+    "5": 74,
+    "13": 75,
+    "15": 74,
+    "24": 74,
+    "25": 74,
+    "29": 74,
+    "31": 75
+   },
+   "resourceCount": 24,
+   "buildingCount": 9,
+   "sigmaParts": {
+    "Σ-Parsteel": {
+     "606960769": 0,
+     "3569229621": 0,
+     "raw": 65959642248
+    },
+    "Σ-Tritanium": {
+     "155492671": 0,
+     "2516876655": 0,
+     "raw": 30430269246
+    },
+    "Σ-Dilithium": {
+     "101891666": 0,
+     "1970361654": 0,
+     "3016797203": 0,
+     "raw": 4190488460
+    }
+   },
+   "sigmaWarn": []
+  },
+  {
+   "id": "03b39f61-c361-41e9-a9cf-bc78d5ef8977",
+   "createdAt": "2026-11-10T08:05:00.000Z",
+   "exportedAt": "2026-11-10T08:05:00.000Z",
+   "fileName": "spocksclub-data-export_2026-11-10T08-05-00-000Z.json",
+   "hash": "ddb9ef0d17f095df0e8d95ccb5a45d6fed4c1530198c3a1711bf9a7996d388f0",
+   "values": {
+    "7★ Common Ore": 4168166,
+    "7★ Common Gas": 3968450,
+    "7★ Common Crystal": 3526776,
+    "7★ Uncommon Ore": 771916,
+    "7★ Uncommon Gas": 664687,
+    "7★ Uncommon Crystal": 617745,
+    "7★ Rare Ore": 135375,
+    "7★ Rare Gas": 99447,
+    "7★ Rare Crystal": 11385,
+    "7★ Common Battleship Parts": 652300,
+    "7★ Uncommon Battleship Parts": 178321,
+    "7★ Rare Battleship Parts": 12346,
+    "7★ Common Interceptor Parts": 1149553,
+    "7★ Uncommon Interceptor Parts": 341353,
+    "7★ Rare Interceptor Parts": 25236,
+    "7★ Common Explorer Parts": 594779,
+    "7★ Uncommon Explorer Parts": 169738,
+    "7★ Rare Explorer Parts": 11375,
+    "7★ Common Survey Parts": 497189,
+    "7★ Uncommon Survey Parts": 140774,
+    "7★ Rare Survey Parts": 8795,
+    "Σ-Parsteel": 35316472116,
+    "Σ-Tritanium": 14544810228,
+    "Σ-Dilithium": 3479253752
+   },
+   "bld": {
+    "0": 75,
+    "4": 75,
+    "5": 74,
+    "13": 75,
+    "15": 74,
+    "24": 75,
+    "25": 74,
+    "29": 74,
+    "31": 75
+   },
+   "resourceCount": 24,
+   "buildingCount": 9,
+   "sigmaParts": {
+    "Σ-Parsteel": {
+     "606960769": 0,
+     "3569229621": 0,
+     "raw": 35316472116
+    },
+    "Σ-Tritanium": {
+     "155492671": 0,
+     "2516876655": 0,
+     "raw": 14544810228
+    },
+    "Σ-Dilithium": {
+     "101891666": 0,
+     "1970361654": 0,
+     "3016797203": 0,
+     "raw": 3479253752
+    }
+   },
+   "sigmaWarn": []
+  },
+  {
+   "id": "7898ddb1-b136-4e96-bfea-8c805c3626a8",
+   "createdAt": "2026-11-13T20:40:00.000Z",
+   "exportedAt": "2026-11-13T20:40:00.000Z",
+   "fileName": "spocksclub-data-export_2026-11-13T20-40-00-000Z.json",
+   "hash": "80aa78e6dc803a351f24ec21ffd32e16fc629e668f2b5c3ffa7a6321fbfc921f",
+   "values": {
+    "7★ Common Ore": 4697586,
+    "7★ Common Gas": 4461682,
+    "7★ Common Crystal": 4081995,
+    "7★ Uncommon Ore": 924041,
+    "7★ Uncommon Gas": 782442,
+    "7★ Uncommon Crystal": 742473,
+    "7★ Rare Ore": 167752,
+    "7★ Rare Gas": 129371,
+    "7★ Rare Crystal": 38159,
+    "7★ Common Battleship Parts": 697291,
+    "7★ Uncommon Battleship Parts": 190830,
+    "7★ Rare Battleship Parts": 13117,
+    "7★ Common Interceptor Parts": 1213633,
+    "7★ Uncommon Interceptor Parts": 361208,
+    "7★ Rare Interceptor Parts": 26991,
+    "7★ Common Explorer Parts": 630768,
+    "7★ Uncommon Explorer Parts": 180135,
+    "7★ Rare Explorer Parts": 11925,
+    "7★ Common Survey Parts": 526475,
+    "7★ Uncommon Survey Parts": 149019,
+    "7★ Rare Survey Parts": 9339,
+    "Σ-Parsteel": 40679730593,
+    "Σ-Tritanium": 16778842600,
+    "Σ-Dilithium": 3684551268
+   },
+   "bld": {
+    "0": 75,
+    "4": 75,
+    "5": 74,
+    "13": 75,
+    "15": 74,
+    "24": 75,
+    "25": 74,
+    "29": 74,
+    "31": 75
+   },
+   "resourceCount": 24,
+   "buildingCount": 9,
+   "sigmaParts": {
+    "Σ-Parsteel": {
+     "606960769": 0,
+     "3569229621": 0,
+     "raw": 40679730593
+    },
+    "Σ-Tritanium": {
+     "155492671": 0,
+     "2516876655": 0,
+     "raw": 16778842600
+    },
+    "Σ-Dilithium": {
+     "101891666": 0,
+     "1970361654": 0,
+     "3016797203": 0,
+     "raw": 3684551268
+    }
+   },
+   "sigmaWarn": []
+  },
+  {
+   "id": "5f1cdd35-494a-43a2-95cf-c9aba99224e6",
+   "createdAt": "2026-11-15T17:05:00.000Z",
+   "exportedAt": "2026-11-15T17:05:00.000Z",
+   "fileName": "spocksclub-data-export_2026-11-15T17-05-00-000Z.json",
+   "hash": "afff94cfb53324696cd1a7a0004c1e42ce7350377cfe908eb4a41eae8f40654e",
+   "values": {
+    "7★ Common Ore": 4403177,
+    "7★ Common Gas": 4211606,
+    "7★ Common Crystal": 3888513,
+    "7★ Uncommon Ore": 865957,
+    "7★ Uncommon Gas": 715145,
+    "7★ Uncommon Crystal": 669288,
+    "7★ Rare Ore": 152181,
+    "7★ Rare Gas": 115637,
+    "7★ Rare Crystal": 23734,
+    "7★ Common Battleship Parts": 717298,
+    "7★ Uncommon Battleship Parts": 195946,
+    "7★ Rare Battleship Parts": 13439,
+    "7★ Common Interceptor Parts": 1256953,
+    "7★ Uncommon Interceptor Parts": 372913,
+    "7★ Rare Interceptor Parts": 27837,
+    "7★ Common Explorer Parts": 649256,
+    "7★ Uncommon Explorer Parts": 185454,
+    "7★ Rare Explorer Parts": 12320,
+    "7★ Common Survey Parts": 540570,
+    "7★ Uncommon Survey Parts": 153324,
+    "7★ Rare Survey Parts": 9629,
+    "Σ-Parsteel": 38205757899,
+    "Σ-Tritanium": 15524368469,
+    "Σ-Dilithium": 3591719981
+   },
+   "bld": {
+    "0": 75,
+    "4": 75,
+    "5": 75,
+    "13": 75,
+    "15": 74,
+    "24": 75,
+    "25": 74,
+    "29": 74,
+    "31": 75
+   },
+   "resourceCount": 24,
+   "buildingCount": 9,
+   "sigmaParts": {
+    "Σ-Parsteel": {
+     "606960769": 0,
+     "3569229621": 0,
+     "raw": 38205757899
+    },
+    "Σ-Tritanium": {
+     "155492671": 0,
+     "2516876655": 0,
+     "raw": 15524368469
+    },
+    "Σ-Dilithium": {
+     "101891666": 0,
+     "1970361654": 0,
+     "3016797203": 0,
+     "raw": 3591719981
+    }
+   },
+   "sigmaWarn": []
+  },
+  {
+   "id": "214ffc7b-b962-41af-bb1e-4a2897fe83b6",
+   "createdAt": "2026-11-18T07:40:00.000Z",
+   "exportedAt": "2026-11-18T07:40:00.000Z",
+   "fileName": "spocksclub-data-export_2026-11-18T07-40-00-000Z.json",
+   "hash": "8d2dd9be283feb980f4f696954ec1b0fb7dcf7414568601353affe6658c9f6dd",
+   "values": {
+    "7★ Common Ore": 4781946,
+    "7★ Common Gas": 4624727,
+    "7★ Common Crystal": 4188598,
+    "7★ Uncommon Ore": 979687,
+    "7★ Uncommon Gas": 818146,
+    "7★ Uncommon Crystal": 754344,
+    "7★ Rare Ore": 176286,
+    "7★ Rare Gas": 135906,
+    "7★ Rare Crystal": 48642,
+    "7★ Common Battleship Parts": 752514,
+    "7★ Uncommon Battleship Parts": 203903,
+    "7★ Rare Battleship Parts": 14046,
+    "7★ Common Interceptor Parts": 1312067,
+    "7★ Uncommon Interceptor Parts": 385588,
+    "7★ Rare Interceptor Parts": 28857,
+    "7★ Common Explorer Parts": 679670,
+    "7★ Uncommon Explorer Parts": 194345,
+    "7★ Rare Explorer Parts": 12833,
+    "7★ Common Survey Parts": 567841,
+    "7★ Uncommon Survey Parts": 160464,
+    "7★ Rare Survey Parts": 10036,
+    "Σ-Parsteel": 41919021847,
+    "Σ-Tritanium": 17618343301,
+    "Σ-Dilithium": 3734849806
+   },
+   "bld": {
+    "0": 75,
+    "4": 75,
+    "5": 75,
+    "13": 75,
+    "15": 74,
+    "24": 75,
+    "25": 74,
+    "29": 74,
+    "31": 75
+   },
+   "resourceCount": 24,
+   "buildingCount": 9,
+   "sigmaParts": {
+    "Σ-Parsteel": {
+     "606960769": 0,
+     "3569229621": 0,
+     "raw": 41919021847
+    },
+    "Σ-Tritanium": {
+     "155492671": 0,
+     "2516876655": 0,
+     "raw": 17618343301
+    },
+    "Σ-Dilithium": {
+     "101891666": 0,
+     "1970361654": 0,
+     "3016797203": 0,
+     "raw": 3734849806
+    }
+   },
+   "sigmaWarn": []
+  },
+  {
+   "id": "d1328613-703e-4ec1-ba19-c10d64b25a21",
+   "createdAt": "2026-11-19T20:05:00.000Z",
+   "exportedAt": "2026-11-19T20:05:00.000Z",
+   "fileName": "spocksclub-data-export_2026-11-19T20-05-00-000Z.json",
+   "hash": "a958985548952028b02303e3c36f34d986059a71a881c3f1b8191540215a62c8",
+   "values": {
+    "7★ Common Ore": 5028908,
+    "7★ Common Gas": 4884877,
+    "7★ Common Crystal": 4419663,
+    "7★ Uncommon Ore": 1196871,
+    "7★ Uncommon Gas": 1013263,
+    "7★ Uncommon Crystal": 956197,
+    "7★ Rare Ore": 227187,
+    "7★ Rare Gas": 185175,
+    "7★ Rare Crystal": 96635,
+    "7★ Common Battleship Parts": 769318,
+    "7★ Uncommon Battleship Parts": 221505,
+    "7★ Rare Battleship Parts": 15229,
+    "7★ Common Interceptor Parts": 1345386,
+    "7★ Uncommon Interceptor Parts": 417265,
+    "7★ Rare Interceptor Parts": 31197,
+    "7★ Common Explorer Parts": 696603,
+    "7★ Uncommon Explorer Parts": 209495,
+    "7★ Rare Explorer Parts": 13778,
+    "7★ Common Survey Parts": 582450,
+    "7★ Uncommon Survey Parts": 173692,
+    "7★ Rare Survey Parts": 10859,
+    "Σ-Parsteel": 44538445067,
+    "Σ-Tritanium": 18758321688,
+    "Σ-Dilithium": 3828236204
+   },
+   "bld": {
+    "0": 75,
+    "4": 75,
+    "5": 75,
+    "13": 75,
+    "15": 74,
+    "24": 75,
+    "25": 74,
+    "29": 74,
+    "31": 75
+   },
+   "resourceCount": 24,
+   "buildingCount": 9,
+   "sigmaParts": {
+    "Σ-Parsteel": {
+     "606960769": 0,
+     "3569229621": 0,
+     "raw": 44538445067
+    },
+    "Σ-Tritanium": {
+     "155492671": 0,
+     "2516876655": 0,
+     "raw": 18758321688
+    },
+    "Σ-Dilithium": {
+     "101891666": 0,
+     "1970361654": 0,
+     "3016797203": 0,
+     "raw": 3828236204
+    }
+   },
+   "sigmaWarn": []
+  },
+  {
+   "id": "a2532c33-7d70-44e1-acc0-3aaf2545c027",
+   "createdAt": "2026-11-21T20:20:00.000Z",
+   "exportedAt": "2026-11-21T20:20:00.000Z",
+   "fileName": "spocksclub-data-export_2026-11-21T20-20-00-000Z.json",
+   "hash": "2c5c463e6a59b9bd4af6e7c88969fd03f22e5d0ff0fd72ed677f0c7f6dfab9dd",
+   "values": {
+    "7★ Common Ore": 5379237,
+    "7★ Common Gas": 5191448,
+    "7★ Common Crystal": 4711583,
+    "7★ Uncommon Ore": 1294197,
+    "7★ Uncommon Gas": 1103327,
+    "7★ Uncommon Crystal": 1055828,
+    "7★ Rare Ore": 250548,
+    "7★ Rare Gas": 209323,
+    "7★ Rare Crystal": 121684,
+    "7★ Common Battleship Parts": 790209,
+    "7★ Uncommon Battleship Parts": 228011,
+    "7★ Rare Battleship Parts": 15579,
+    "7★ Common Interceptor Parts": 1386150,
+    "7★ Uncommon Interceptor Parts": 427519,
+    "7★ Rare Interceptor Parts": 32051,
+    "7★ Common Explorer Parts": 717874,
+    "7★ Uncommon Explorer Parts": 215460,
+    "7★ Rare Explorer Parts": 14095,
+    "7★ Common Survey Parts": 601474,
+    "7★ Uncommon Survey Parts": 177884,
+    "7★ Rare Survey Parts": 11156,
+    "Σ-Parsteel": 50664404460,
+    "Σ-Tritanium": 21712261844,
+    "Σ-Dilithium": 3935585662
+   },
+   "bld": {
+    "0": 75,
+    "4": 75,
+    "5": 75,
+    "13": 75,
+    "15": 74,
+    "24": 75,
+    "25": 74,
+    "29": 74,
+    "31": 75
+   },
+   "resourceCount": 24,
+   "buildingCount": 9,
+   "sigmaParts": {
+    "Σ-Parsteel": {
+     "606960769": 0,
+     "3569229621": 0,
+     "raw": 50664404460
+    },
+    "Σ-Tritanium": {
+     "155492671": 0,
+     "2516876655": 0,
+     "raw": 21712261844
+    },
+    "Σ-Dilithium": {
+     "101891666": 0,
+     "1970361654": 0,
+     "3016797203": 0,
+     "raw": 3935585662
+    }
+   },
+   "sigmaWarn": []
+  },
+  {
+   "id": "b6b1f8ec-cf18-4879-8371-976236e63ca7",
+   "createdAt": "2026-11-23T19:40:00.000Z",
+   "exportedAt": "2026-11-23T19:40:00.000Z",
+   "fileName": "spocksclub-data-export_2026-11-23T19-40-00-000Z.json",
+   "hash": "95c721670d431a582d0acd0b8485dc1b62a91365643a1a10971e7b1f8858e509",
+   "values": {
+    "7★ Common Ore": 5675122,
+    "7★ Common Gas": 5515102,
+    "7★ Common Crystal": 4975679,
+    "7★ Uncommon Ore": 1380243,
+    "7★ Uncommon Gas": 1182811,
+    "7★ Uncommon Crystal": 1124089,
+    "7★ Rare Ore": 266464,
+    "7★ Rare Gas": 223675,
+    "7★ Rare Crystal": 138086,
+    "7★ Common Battleship Parts": 816271,
+    "7★ Uncommon Battleship Parts": 234459,
+    "7★ Rare Battleship Parts": 16031,
+    "7★ Common Interceptor Parts": 1435021,
+    "7★ Uncommon Interceptor Parts": 438340,
+    "7★ Rare Interceptor Parts": 32945,
+    "7★ Common Explorer Parts": 743079,
+    "7★ Uncommon Explorer Parts": 220560,
+    "7★ Rare Explorer Parts": 14405,
+    "7★ Common Survey Parts": 617003,
+    "7★ Uncommon Survey Parts": 181980,
+    "7★ Rare Survey Parts": 11470,
+    "Σ-Parsteel": 53309083359,
+    "Σ-Tritanium": 23127051318,
+    "Σ-Dilithium": 4032798218
+   },
+   "bld": {
+    "0": 75,
+    "4": 75,
+    "5": 75,
+    "13": 75,
+    "15": 74,
+    "24": 75,
+    "25": 74,
+    "29": 74,
+    "31": 75
+   },
+   "resourceCount": 24,
+   "buildingCount": 9,
+   "sigmaParts": {
+    "Σ-Parsteel": {
+     "606960769": 0,
+     "3569229621": 0,
+     "raw": 53309083359
+    },
+    "Σ-Tritanium": {
+     "155492671": 0,
+     "2516876655": 0,
+     "raw": 23127051318
+    },
+    "Σ-Dilithium": {
+     "101891666": 0,
+     "1970361654": 0,
+     "3016797203": 0,
+     "raw": 4032798218
+    }
+   },
+   "sigmaWarn": []
+  },
+  {
+   "id": "b6fea97f-7eb1-4b73-b497-5ea7247cf8cd",
+   "createdAt": "2026-11-25T17:20:00.000Z",
+   "exportedAt": "2026-11-25T17:20:00.000Z",
+   "fileName": "spocksclub-data-export_2026-11-25T17-20-00-000Z.json",
+   "hash": "028f6198f01ca2c9c0d10b981ec2b88e5b207b75b09f22e9680f5d6a1c5eade2",
+   "values": {
+    "7★ Common Ore": 6008818,
+    "7★ Common Gas": 5766384,
+    "7★ Common Crystal": 5252353,
+    "7★ Uncommon Ore": 1463148,
+    "7★ Uncommon Gas": 1241805,
+    "7★ Uncommon Crystal": 1204706,
+    "7★ Rare Ore": 287565,
+    "7★ Rare Gas": 238058,
+    "7★ Rare Crystal": 151024,
+    "7★ Common Battleship Parts": 838255,
+    "7★ Uncommon Battleship Parts": 240815,
+    "7★ Rare Battleship Parts": 16370,
+    "7★ Common Interceptor Parts": 1472274,
+    "7★ Uncommon Interceptor Parts": 450081,
+    "7★ Rare Interceptor Parts": 33899,
+    "7★ Common Explorer Parts": 765446,
+    "7★ Uncommon Explorer Parts": 226331,
+    "7★ Rare Explorer Parts": 14715,
+    "7★ Common Survey Parts": 635808,
+    "7★ Uncommon Survey Parts": 187123,
+    "7★ Rare Survey Parts": 11766,
+    "Σ-Parsteel": 56423638465,
+    "Σ-Tritanium": 24409238935,
+    "Σ-Dilithium": 4144965839
+   },
+   "bld": {
+    "0": 75,
+    "4": 75,
+    "5": 75,
+    "13": 75,
+    "15": 74,
+    "24": 75,
+    "25": 74,
+    "29": 74,
+    "31": 75
+   },
+   "resourceCount": 24,
+   "buildingCount": 9,
+   "sigmaParts": {
+    "Σ-Parsteel": {
+     "606960769": 0,
+     "3569229621": 0,
+     "raw": 56423638465
+    },
+    "Σ-Tritanium": {
+     "155492671": 0,
+     "2516876655": 0,
+     "raw": 24409238935
+    },
+    "Σ-Dilithium": {
+     "101891666": 0,
+     "1970361654": 0,
+     "3016797203": 0,
+     "raw": 4144965839
+    }
+   },
+   "sigmaWarn": []
+  },
+  {
+   "id": "8cb31a6c-59c1-498d-ab47-98727d157273",
+   "createdAt": "2026-11-27T08:40:00.000Z",
+   "exportedAt": "2026-11-27T08:40:00.000Z",
+   "fileName": "spocksclub-data-export_2026-11-27T08-40-00-000Z.json",
+   "hash": "3f43cb9384a20f094c8fd35b63f75007a1a023d6aa87be39547034bb8111e3ae",
+   "values": {
+    "7★ Common Ore": 6256617,
+    "7★ Common Gas": 6005879,
+    "7★ Common Crystal": 5471107,
+    "7★ Uncommon Ore": 1528844,
+    "7★ Uncommon Gas": 1297433,
+    "7★ Uncommon Crystal": 1274821,
+    "7★ Rare Ore": 304941,
+    "7★ Rare Gas": 250432,
+    "7★ Rare Crystal": 166692,
+    "7★ Common Battleship Parts": 857465,
+    "7★ Uncommon Battleship Parts": 246323,
+    "7★ Rare Battleship Parts": 16772,
+    "7★ Common Interceptor Parts": 1508370,
+    "7★ Uncommon Interceptor Parts": 460711,
+    "7★ Rare Interceptor Parts": 34656,
+    "7★ Common Explorer Parts": 781982,
+    "7★ Uncommon Explorer Parts": 231611,
+    "7★ Rare Explorer Parts": 15031,
+    "7★ Common Survey Parts": 650470,
+    "7★ Uncommon Survey Parts": 190965,
+    "7★ Rare Survey Parts": 12032,
+    "Σ-Parsteel": 58688136669,
+    "Σ-Tritanium": 25852506727,
+    "Σ-Dilithium": 4244276245
+   },
+   "bld": {
+    "0": 75,
+    "4": 75,
+    "5": 75,
+    "13": 75,
+    "15": 74,
+    "24": 75,
+    "25": 74,
+    "29": 74,
+    "31": 75
+   },
+   "resourceCount": 24,
+   "buildingCount": 9,
+   "sigmaParts": {
+    "Σ-Parsteel": {
+     "606960769": 0,
+     "3569229621": 0,
+     "raw": 58688136669
+    },
+    "Σ-Tritanium": {
+     "155492671": 0,
+     "2516876655": 0,
+     "raw": 25852506727
+    },
+    "Σ-Dilithium": {
+     "101891666": 0,
+     "1970361654": 0,
+     "3016797203": 0,
+     "raw": 4244276245
+    }
+   },
+   "sigmaWarn": []
+  }
+ ],
+ "logs": [
+  "Snapshot: spocksclub-data-export_2026-10-16T07-30-00-000Z.json",
+  "Zielplan als Entwurf angelegt: Academy 75",
+  "Upgrade-Plan importiert (Prüfbereit): Academy 75",
+  "Plandaten aktualisiert: Academy 75 (Aktiv)",
+  "Zielplan als Entwurf angelegt: Operations 76",
+  "Upgrade-Plan importiert (Prüfbereit): Operations 76",
+  "Plandaten aktualisiert: Operations 76 (Aktiv)",
+  "Snapshot: spocksclub-data-export_2026-10-18T08-20-00-000Z.json",
+  "Snapshot: spocksclub-data-export_2026-10-19T07-40-00-000Z.json",
+  "Snapshot: spocksclub-data-export_2026-10-20T17-40-00-000Z.json",
+  "Snapshot: spocksclub-data-export_2026-10-21T20-05-00-000Z.json",
+  "Snapshot: spocksclub-data-export_2026-10-22T07-20-00-000Z.json",
+  "Snapshot: spocksclub-data-export_2026-10-24T07-05-00-000Z.json",
+  "Snapshot: spocksclub-data-export_2026-10-25T20-20-00-000Z.json",
+  "Snapshot: spocksclub-data-export_2026-10-26T20-05-00-000Z.json",
+  "Zielplan als Entwurf angelegt: Shipyard 76",
+  "Upgrade-Plan importiert (Prüfbereit): Shipyard 76",
+  "Plandaten aktualisiert: Shipyard 76 (Aktiv)",
+  "Schiffsplan als Entwurf angelegt: Snakehead T3",
+  "Upgrade-Plan importiert (Prüfbereit): Snakehead T3",
+  "Plandaten aktualisiert: Snakehead T3 (Aktiv)",
+  "Snapshot: spocksclub-data-export_2026-10-28T20-05-00-000Z.json",
+  "Snapshot: spocksclub-data-export_2026-10-31T20-20-00-000Z.json",
+  "Snapshot: spocksclub-data-export_2026-11-01T08-05-00-000Z.json",
+  "Fortschreibung: Operations 76 – 1 von 5 Stufen erledigt",
+  "Upgrade-Plan importiert (Aktiv): Operations 76",
+  "Plandaten aktualisiert: Operations 76 (Aktiv)",
+  "Snapshot: spocksclub-data-export_2026-11-04T08-20-00-000Z.json",
+  "Snapshot: spocksclub-data-export_2026-11-06T08-40-00-000Z.json",
+  "Snapshot: spocksclub-data-export_2026-11-07T20-20-00-000Z.json",
+  "Ziel erreicht: Academy 75",
+  "Snapshot: spocksclub-data-export_2026-11-10T08-05-00-000Z.json",
+  "Snapshot: spocksclub-data-export_2026-11-13T20-40-00-000Z.json",
+  "Fortschreibung: Operations 76 – 2 von 5 Stufen erledigt",
+  "Upgrade-Plan importiert (Aktiv): Operations 76",
+  "Plandaten aktualisiert: Operations 76 (Aktiv)",
+  "Snapshot: spocksclub-data-export_2026-11-15T17-05-00-000Z.json",
+  "Snapshot: spocksclub-data-export_2026-11-18T07-40-00-000Z.json",
+  "Snapshot: spocksclub-data-export_2026-11-19T20-05-00-000Z.json",
+  "Snapshot: spocksclub-data-export_2026-11-21T20-20-00-000Z.json",
+  "Snapshot: spocksclub-data-export_2026-11-23T19-40-00-000Z.json",
+  "Snapshot: spocksclub-data-export_2026-11-25T17-20-00-000Z.json",
+  "Snapshot: spocksclub-data-export_2026-11-27T08-40-00-000Z.json"
+ ],
+ "resources": [
+  [
+   "7★ Common Ore",
+   6256617,
+   0
+  ],
+  [
+   "7★ Common Gas",
+   6005879,
+   0
+  ],
+  [
+   "7★ Common Crystal",
+   5471107,
+   0
+  ],
+  [
+   "7★ Uncommon Ore",
+   1528844,
+   0
+  ],
+  [
+   "7★ Uncommon Gas",
+   1297433,
+   0
+  ],
+  [
+   "7★ Uncommon Crystal",
+   1274821,
+   0
+  ],
+  [
+   "7★ Rare Ore",
+   304941,
+   0
+  ],
+  [
+   "7★ Rare Gas",
+   250432,
+   0
+  ],
+  [
+   "7★ Rare Crystal",
+   166692,
+   0
+  ],
+  [
+   "7★ Common Battleship Parts",
+   857465,
+   0
+  ],
+  [
+   "7★ Uncommon Battleship Parts",
+   246323,
+   0
+  ],
+  [
+   "7★ Rare Battleship Parts",
+   16772,
+   0
+  ],
+  [
+   "7★ Common Interceptor Parts",
+   1508370,
+   0
+  ],
+  [
+   "7★ Uncommon Interceptor Parts",
+   460711,
+   0
+  ],
+  [
+   "7★ Rare Interceptor Parts",
+   34656,
+   0
+  ],
+  [
+   "7★ Common Explorer Parts",
+   781982,
+   0
+  ],
+  [
+   "7★ Uncommon Explorer Parts",
+   231611,
+   0
+  ],
+  [
+   "7★ Rare Explorer Parts",
+   15031,
+   0
+  ],
+  [
+   "7★ Common Survey Parts",
+   650470,
+   0
+  ],
+  [
+   "7★ Uncommon Survey Parts",
+   190965,
+   0
+  ],
+  [
+   "7★ Rare Survey Parts",
+   12032,
+   0
+  ],
+  [
+   "Σ-Parsteel",
+   58688136669,
+   0
+  ],
+  [
+   "Σ-Tritanium",
+   25852506727,
+   0
+  ],
+  [
+   "Σ-Dilithium",
+   4244276245,
+   0
+  ]
+ ],
+ "milestones": [],
+ "schema": 137,
+ "shipPacks": {
+  "battleship": {
+   "name": "Ultra-Kampfschiffs-Machtpaket",
+   "priceEUR": 100,
+   "validFrom": "",
+   "contents": {}
+  },
+  "interceptor": {
+   "name": "Ultra-Abfangjäger-Machtpaket",
+   "priceEUR": 100,
+   "validFrom": "2026-10-01",
+   "contents": {
+    "Σ-Tritanium": {
+     "amount": 1000000000
+    },
+    "7★ Uncommon Gas": {
+     "amount": 20000
+    },
+    "7★ Rare Gas": {
+     "amount": 5000
+    },
+    "7★ Common Interceptor Parts": {
+     "amount": 60000
+    },
+    "7★ Uncommon Interceptor Parts": {
+     "amount": 15000
+    },
+    "7★ Rare Interceptor Parts": {
+     "amount": 1200
+    }
+   }
+  },
+  "explorer": {
+   "name": "Ultra-Forschungsschiff-Machtpaket",
+   "priceEUR": 100,
+   "validFrom": "",
+   "contents": {}
+  },
+  "survey": {
+   "name": "Ultra-Vermessungsschiffsmachtpaket",
+   "priceEUR": 100,
+   "validFrom": "",
+   "contents": {}
+  }
+ },
+ "packBuys": [
+  {
+   "id": "pb-demo",
+   "t": "2026-11-21T09:20:00.000Z",
+   "pack": "station",
+   "n": 1
+  }
+ ],
+ "packs": [
+  {
+   "id": "station",
+   "name": "Stationspack",
+   "validFrom": "2026-10-01",
+   "priceEUR": 100,
+   "source": "",
+   "contents": {
+    "Σ-Parsteel": {
+     "amount": 2500000000
+    },
+    "Σ-Tritanium": {
+     "amount": 1200000000
+    },
+    "7★ Uncommon Ore": {
+     "amount": 25000
+    },
+    "7★ Uncommon Gas": {
+     "amount": 25000
+    },
+    "7★ Uncommon Crystal": {
+     "amount": 25000
+    },
+    "7★ Rare Ore": {
+     "amount": 7500
+    },
+    "7★ Rare Gas": {
+     "amount": 7500
+    },
+    "7★ Rare Crystal": {
+     "amount": 7500
+    }
+   }
+  }
+ ],
+ "backup": {
+  "since": "2026-10-16T07:30:00.000Z",
+  "lastAt": "2026-11-27T13:00:00.000Z",
+  "lastFile": "STFC_Planner_Backup_2026-11-27.json",
+  "lastWhere": "folder"
+ },
+ "fcLog": {
+  "plan-1792138380000": [
+   {
+    "d": "2026-10-16",
+    "eta": null,
+    "driver": null,
+    "packs": 70,
+    "cons": null,
+    "opt": null
+   },
+   {
+    "d": "2026-10-18",
+    "eta": null,
+    "driver": null,
+    "packs": 68,
+    "cons": null,
+    "opt": null
+   },
+   {
+    "d": "2026-10-19",
+    "eta": null,
+    "driver": null,
+    "packs": 66,
+    "cons": null,
+    "opt": null
+   },
+   {
+    "d": "2026-10-20",
+    "eta": 1796920250349,
+    "driver": "7★ Rare Ore",
+    "packs": 64,
+    "cons": 1797174269896,
+    "opt": 1796301395732
+   },
+   {
+    "d": "2026-10-21",
+    "eta": 1796990327909,
+    "driver": "7★ Rare Ore",
+    "packs": 63,
+    "cons": 1797452682323,
+    "opt": 1796354888444
+   },
+   {
+    "d": "2026-10-22",
+    "eta": 1796987026897,
+    "driver": "7★ Rare Ore",
+    "packs": 62,
+    "cons": 1797444754732,
+    "opt": 1796357945998
+   },
+   {
+    "d": "2026-10-24",
+    "eta": 1796791766457,
+    "driver": "7★ Rare Ore",
+    "packs": 59,
+    "cons": 1797275075709,
+    "opt": 1796356246348
+   },
+   {
+    "d": "2026-10-25",
+    "eta": 1796796906823,
+    "driver": "7★ Rare Ore",
+    "packs": 57,
+    "cons": 1797169861356,
+    "opt": 1796400509246
+   },
+   {
+    "d": "2026-10-26",
+    "eta": 1796812922661,
+    "driver": "7★ Rare Ore",
+    "packs": 56,
+    "cons": 1796812922661,
+    "opt": 1796643165806
+   },
+   {
+    "d": "2026-10-28",
+    "eta": 1796708011433,
+    "driver": "7★ Rare Ore",
+    "packs": 53,
+    "cons": 1796708011433,
+    "opt": 1796577050015
+   },
+   {
+    "d": "2026-10-31",
+    "eta": 1796709268268,
+    "driver": "7★ Rare Ore",
+    "packs": 49,
+    "cons": 1796709268268,
+    "opt": 1796592342224
+   },
+   {
+    "d": "2026-11-01",
+    "eta": 1796713512684,
+    "driver": "7★ Rare Ore",
+    "packs": 49,
+    "cons": 1796713512684,
+    "opt": 1796597963712
+   },
+   {
+    "d": "2026-11-03",
+    "eta": 1796385225033,
+    "driver": "7★ Rare Ore",
+    "packs": 41,
+    "cons": 1796385225033,
+    "opt": 1796287862599
+   },
+   {
+    "d": "2026-11-04",
+    "eta": 1796633599810,
+    "driver": "7★ Rare Ore",
+    "packs": 44,
+    "cons": 1796638425995,
+    "opt": 1796526927754
+   },
+   {
+    "d": "2026-11-06",
+    "eta": 1796046351299,
+    "driver": "7★ Rare Ore",
+    "packs": 37,
+    "cons": 1796355999525,
+    "opt": 1796046351299
+   },
+   {
+    "d": "2026-11-07",
+    "eta": 1796062939362,
+    "driver": "7★ Rare Ore",
+    "packs": 35,
+    "cons": 1796343230842,
+    "opt": 1795915352362
+   },
+   {
+    "d": "2026-11-10",
+    "eta": 1798494765152,
+    "driver": "7★ Rare Ore",
+    "packs": 74,
+    "cons": 1799088837249,
+    "opt": 1797717353326
+   },
+   {
+    "d": "2026-11-13",
+    "eta": 1798661148397,
+    "driver": "7★ Rare Ore",
+    "packs": 70,
+    "cons": 1799107126845,
+    "opt": 1797773948796
+   },
+   {
+    "d": "2026-11-15",
+    "eta": 1798720376527,
+    "driver": "7★ Rare Ore",
+    "packs": 68,
+    "cons": 1799114443754,
+    "opt": 1797695796632
+   },
+   {
+    "d": "2026-11-18",
+    "eta": 1798808776901,
+    "driver": "7★ Rare Ore",
+    "packs": 65,
+    "cons": 1799203414644,
+    "opt": 1797796021944
+   },
+   {
+    "d": "2026-11-19",
+    "eta": 1798227099167,
+    "driver": "7★ Rare Ore",
+    "packs": 58,
+    "cons": 1798887598167,
+    "opt": 1797718316288
+   },
+   {
+    "d": "2026-11-20",
+    "eta": 1798227099167,
+    "driver": "7★ Rare Ore",
+    "packs": 58,
+    "cons": 1798887598167,
+    "opt": 1797718316288
+   },
+   {
+    "d": "2026-11-21",
+    "eta": 1798291631962,
+    "driver": "7★ Rare Ore",
+    "packs": 55,
+    "cons": 1798915601191,
+    "opt": 1797684177038
+   },
+   {
+    "d": "2026-11-23",
+    "eta": 1798394155439,
+    "driver": "7★ Rare Ore",
+    "packs": 52,
+    "cons": 1798924688326,
+    "opt": 1797778064054
+   },
+   {
+    "d": "2026-11-25",
+    "eta": 1798404852888,
+    "driver": "7★ Rare Ore",
+    "packs": 50,
+    "cons": 1798883773589,
+    "opt": 1797824472501
+   },
+   {
+    "d": "2026-11-27",
+    "eta": 1798423968043,
+    "driver": "7★ Rare Ore",
+    "packs": 47,
+    "cons": 1798923996850,
+    "opt": 1797876689747
+   }
+  ],
+  "plan-1793217000000": [
+   {
+    "d": "2026-10-28",
+    "eta": 1794815530853,
+    "driver": "7★ Rare Ore",
+    "packs": 25,
+    "cons": 1794815530853,
+    "opt": 1794755582050
+   },
+   {
+    "d": "2026-10-31",
+    "eta": 1794816267472,
+    "driver": "7★ Rare Ore",
+    "packs": 21,
+    "cons": 1794816267472,
+    "opt": 1794767841186
+   },
+   {
+    "d": "2026-11-01",
+    "eta": 1794820511888,
+    "driver": "7★ Rare Ore",
+    "packs": 20,
+    "cons": 1794820511888,
+    "opt": 1794773462674
+   },
+   {
+    "d": "2026-11-03",
+    "eta": 1794820511888,
+    "driver": "7★ Rare Ore",
+    "packs": 20,
+    "cons": 1794820511888,
+    "opt": 1794773462674
+   },
+   {
+    "d": "2026-11-04",
+    "eta": 1795266191180,
+    "driver": "7★ Rare Ore",
+    "packs": 23,
+    "cons": 1795268704394,
+    "opt": 1795210642178
+   },
+   {
+    "d": "2026-11-06",
+    "eta": 1795218392310,
+    "driver": "Σ-Parsteel",
+    "packs": 16,
+    "cons": 1795249871385,
+    "opt": 1795164080744
+   },
+   {
+    "d": "2026-11-07",
+    "eta": 1795237616730,
+    "driver": "Σ-Parsteel",
+    "packs": 14,
+    "cons": 1795258631979,
+    "opt": 1795182494128
+   },
+   {
+    "d": "2026-11-10",
+    "eta": 1798093626254,
+    "driver": "7★ Rare Crystal",
+    "packs": 56,
+    "cons": 1798909899825,
+    "opt": 1797290742860
+   },
+   {
+    "d": "2026-11-13",
+    "eta": 1798249844280,
+    "driver": "7★ Rare Crystal",
+    "packs": 52,
+    "cons": 1798912450875,
+    "opt": 1797288807761
+   },
+   {
+    "d": "2026-11-15",
+    "eta": 1798586159395,
+    "driver": "7★ Rare Crystal",
+    "packs": 54,
+    "cons": 1799232489768,
+    "opt": 1797548520589
+   },
+   {
+    "d": "2026-11-18",
+    "eta": 1798559703123,
+    "driver": "7★ Rare Crystal",
+    "packs": 51,
+    "cons": 1799172711711,
+    "opt": 1797625202725
+   },
+   {
+    "d": "2026-11-19",
+    "eta": 1797911355408,
+    "driver": "7★ Rare Crystal",
+    "packs": 44,
+    "cons": 1798772106052,
+    "opt": 1797421203355
+   },
+   {
+    "d": "2026-11-20",
+    "eta": 1797911355408,
+    "driver": "7★ Rare Crystal",
+    "packs": 44,
+    "cons": 1798772106052,
+    "opt": 1797421203355
+   },
+   {
+    "d": "2026-11-21",
+    "eta": 1797895120009,
+    "driver": "7★ Rare Crystal",
+    "packs": 41,
+    "cons": 1798648984952,
+    "opt": 1797429707172
+   },
+   {
+    "d": "2026-11-23",
+    "eta": 1797949639209,
+    "driver": "7★ Rare Crystal",
+    "packs": 39,
+    "cons": 1798620648730,
+    "opt": 1797393513884
+   },
+   {
+    "d": "2026-11-25",
+    "eta": 1798041351779,
+    "driver": "7★ Rare Crystal",
+    "packs": 37,
+    "cons": 1798626286069,
+    "opt": 1797457654798
+   },
+   {
+    "d": "2026-11-27",
+    "eta": 1798048424058,
+    "driver": "7★ Rare Crystal",
+    "packs": 35,
+    "cons": 1798581343889,
+    "opt": 1797499930362
+   }
+  ],
+  "plan-1793217300000": [
+   {
+    "d": "2026-10-28",
+    "eta": 1800143577737,
+    "driver": "7★ Rare Interceptor Parts",
+    "packs": 30,
+    "cons": 1800318046315,
+    "opt": 1800117683833
+   },
+   {
+    "d": "2026-10-31",
+    "eta": 1800404619387,
+    "driver": "7★ Rare Interceptor Parts",
+    "packs": 29,
+    "cons": 1800514017466,
+    "opt": 1800178420266
+   },
+   {
+    "d": "2026-11-01",
+    "eta": 1800396185414,
+    "driver": "7★ Rare Interceptor Parts",
+    "packs": 29,
+    "cons": 1800504782207,
+    "opt": 1800171643086
+   },
+   {
+    "d": "2026-11-03",
+    "eta": 1800396185414,
+    "driver": "7★ Rare Interceptor Parts",
+    "packs": 29,
+    "cons": 1800504782207,
+    "opt": 1800171643086
+   },
+   {
+    "d": "2026-11-04",
+    "eta": 1800447219355,
+    "driver": "7★ Rare Interceptor Parts",
+    "packs": 28,
+    "cons": 1800689671799,
+    "opt": 1800230326081
+   },
+   {
+    "d": "2026-11-06",
+    "eta": 1799069191058,
+    "driver": "7★ Rare Interceptor Parts",
+    "packs": 25,
+    "cons": 1800286771125,
+    "opt": 1799069191058
+   },
+   {
+    "d": "2026-11-07",
+    "eta": 1799094659316,
+    "driver": "7★ Rare Interceptor Parts",
+    "packs": 25,
+    "cons": 1800243338544,
+    "opt": 1798202604513
+   },
+   {
+    "d": "2026-11-10",
+    "eta": 1799220112743,
+    "driver": "7★ Rare Interceptor Parts",
+    "packs": 35,
+    "cons": 1800241102379,
+    "opt": 1798272362916
+   },
+   {
+    "d": "2026-11-13",
+    "eta": 1799211236236,
+    "driver": "7★ Rare Interceptor Parts",
+    "packs": 32,
+    "cons": 1800135382906,
+    "opt": 1798175309989
+   },
+   {
+    "d": "2026-11-15",
+    "eta": 1799243193051,
+    "driver": "7★ Rare Interceptor Parts",
+    "packs": 34,
+    "cons": 1800098906094,
+    "opt": 1798269751534
+   },
+   {
+    "d": "2026-11-18",
+    "eta": 1799359573642,
+    "driver": "7★ Rare Interceptor Parts",
+    "packs": 32,
+    "cons": 1800071096124,
+    "opt": 1798346807463
+   },
+   {
+    "d": "2026-11-19",
+    "eta": 1798725340253,
+    "driver": "7★ Rare Interceptor Parts",
+    "packs": 30,
+    "cons": 1799715936020,
+    "opt": 1798298335965
+   },
+   {
+    "d": "2026-11-20",
+    "eta": 1798725340253,
+    "driver": "7★ Rare Interceptor Parts",
+    "packs": 30,
+    "cons": 1799715936020,
+    "opt": 1798298335965
+   },
+   {
+    "d": "2026-11-21",
+    "eta": 1798798103378,
+    "driver": "7★ Rare Interceptor Parts",
+    "packs": 28,
+    "cons": 1799678351896,
+    "opt": 1798174074304
+   },
+   {
+    "d": "2026-11-23",
+    "eta": 1798844572262,
+    "driver": "7★ Rare Interceptor Parts",
+    "packs": 26,
+    "cons": 1799632490801,
+    "opt": 1798226309611
+   },
+   {
+    "d": "2026-11-25",
+    "eta": 1798856233735,
+    "driver": "7★ Rare Interceptor Parts",
+    "packs": 25,
+    "cons": 1799571703163,
+    "opt": 1798224445924
+   },
+   {
+    "d": "2026-11-27",
+    "eta": 1798885471815,
+    "driver": "7★ Rare Interceptor Parts",
+    "packs": 23,
+    "cons": 1799553463431,
+    "opt": 1798242869966
+   }
+  ]
+ },
+ "events": [
+  {
+   "id": "ev-1",
+   "at": "2026-11-06T09:00:00+01:00",
+   "text": "Allianz-Event: Belohnungen"
+  },
+  {
+   "id": "ev-2",
+   "at": "2026-11-20T09:00:00+01:00",
+   "text": "Event-Woche Rare-Material"
+  }
+ ],
+ "goals": [
+  {
+   "id": "goal-1790000000000",
+   "at": "2026-10-09T17:20:00.000Z",
+   "name": "Parsteel Warehouse 75",
+   "since": "2026-09-14T08:00:00.000Z",
+   "eta": "2026-10-08T12:00:00.000Z",
+   "fc": {
+    "start": 1791028800000,
+    "mid": 1791288000000
+   }
+  },
+  {
+   "id": "goal-1794295800000",
+   "at": "2026-11-10T07:30:00.000Z",
+   "name": "Academy 75",
+   "since": "2026-10-16T08:10:00.000Z",
+   "eta": "2026-11-08T15:47:29.196Z",
+   "fc": {
+    "start": 1793957328352,
+    "mid": 1794034400486
+   }
+  }
+ ],
+ "setupHide": "forever",
+ "share": {
+  "playerName": "Ben"
+ }
+}

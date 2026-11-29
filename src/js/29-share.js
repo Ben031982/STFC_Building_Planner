@@ -433,7 +433,7 @@ function drawShare(c, m) {
       c.fillStyle = "rgba(9,24,37,.6)";
       c.fill();
       shText(c, m.pct, cx, cy + (m.ringNote ? -2 : 5), 34, "#eaf4fb", 700, "center");
-      shText(c, m.ringSub || "geschafft", cx, cy + (m.ringNote ? 17 : 26), 12, "#9fc2d9", 400, "center");
+      shText(c, m.ringSub || _t("sh.ring_geschafft"), cx, cy + (m.ringNote ? 17 : 26), 12, "#9fc2d9", 400, "center");
       if (m.ringNote) shText(c, m.ringNote, cx, cy + 33, 11, "#7f9db2", 400, "center");
     }
     if (m.eta) {

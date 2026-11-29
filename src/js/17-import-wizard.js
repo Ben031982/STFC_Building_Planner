@@ -10,6 +10,7 @@ function openImport() {
   const n = ship ? 2 : 3,
     no = (k) => (ship ? k - 1 : k);
   document.querySelector("#ocrModal .impRail .impSmall").textContent = _t("iw.schritte", { n });
+  $("impPane1").querySelector(".impSmall").textContent = _t("iw.schritt_von", { k: 1, n: 3 });
   [2, 3].forEach((k) => {
     document.querySelector(`.impStepBtn[data-step="${k}"] .impNum`).textContent = no(k);
     $("impPane" + k).querySelector(".impSmall").textContent = _t("iw.schritt_von", { k: no(k), n });

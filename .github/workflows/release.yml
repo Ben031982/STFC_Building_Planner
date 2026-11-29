@@ -1,6 +1,6 @@
 # Release auf Knopfdruck: GitHub → Actions → „Release erstellen“ → „Run workflow“.
 # Version kommt aus src/VERSION, der Text aus dem passenden Abschnitt in CHANGELOG.md.
-# Ablauf: bauen → alle Tests → Tag v<Version> → Release mit Planner-HTML und Userguide.
+# Ablauf: bauen → alle Tests → Tag v<Version> → Release mit Planner-HTML und Userguide (Deutsch und Englisch).
 # Schlägt ein Schritt fehl (Test rot, Tag schon vorhanden, CHANGELOG „in Arbeit“), entsteht kein Release.
 name: Release erstellen
 
@@ -58,6 +58,7 @@ jobs:
           gh release create "v${{ steps.v.outputs.version }}" \
             "dist/${{ steps.v.outputs.file }}" \
             STFC_Planner_Userguide.pdf \
+            STFC_Planner_Userguide_EN.pdf \
             --title "Version ${{ steps.v.outputs.version }}" \
             --notes-file release_notes.md \
             --target "$GITHUB_SHA"

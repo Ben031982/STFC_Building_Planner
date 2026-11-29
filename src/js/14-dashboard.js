@@ -417,7 +417,7 @@ function render() {
       $("packsDetail").textContent =
         (pc.approx ? _t("common.ca") + " " : "") +
         _t("dash.bestimmt", { p: fx(pc.total * pc.pack.priceEUR), m: pc.driver.replace("7★ ", "") }) +
-        (isShip(p) ? " · " + pc.pack.name : "") +
+        (isShip(p) ? " · " + shipPackName(p.ship.cls, pc.pack) : "") +
         (packInclText(p) ? " · " + packInclText(p) : "");
     }
   }

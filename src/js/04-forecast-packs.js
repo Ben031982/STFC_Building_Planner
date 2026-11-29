@@ -507,7 +507,7 @@ function renderPacks(p) {
     return;
   }
   if (!pc && isShip(p) && p.hasPlanData) {
-    card.innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><span><b>${_t("pk.bis_ziel")}</b> <span class="muted">${_t("pk.schiff_leer", { k: SHIP_CLASSES[p.ship.cls].label, name: escAttr(planPack(p).name) })}</span></span><button class="miniBtn" id="packFillBtn">${_t("pk.schiff_pflegen")}</button></div>`;
+    card.innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><span><b>${_t("pk.bis_ziel")}</b> <span class="muted">${_t("pk.schiff_leer", { k: SHIP_CLASSES[p.ship.cls].label, name: escAttr(shipPackName(p.ship.cls, planPack(p))) })}</span></span><button class="miniBtn" id="packFillBtn">${_t("pk.schiff_pflegen")}</button></div>`;
     $("packFillBtn").onclick = () => openPackFor(p);
     return;
   }
