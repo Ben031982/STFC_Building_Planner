@@ -59,9 +59,10 @@ Die JS-Dateien sind **klassische Skripte ohne Module**: Sie teilen sich einen ge
 | `29-share` | Als Bild teilen: Karten für Plan, alle Ziele, Wochenbericht, Ziel erreicht |
 | `30-reputation` | Fraktionsruf (Seite Verlauf) |
 | `31-multiphasics` | Multiphasics: Paketdatei, Credit-Bestand, Verteilung der Pulls (`mpAllocate`), Karte im Prognose-Tab |
-| `32-ov-scenario` | Szenario der Übersicht („Engpass rechnen mit“) |
+| `32-ov-scenario` | Rechnung „Mit 1 Pack / 1 Pull“ für die Fußzeile der Engpass-Karte und Karte „Multiphasics bis zum Ziel“; die Leiste „Engpass rechnen mit“ entfällt ab 5.8 |
 | `33-shop` | Seite Beschaffen (bis 5.6 „Shop“): Import der Shop-Datei (Format 1/2, ersetzt den Stand, Änderungen), Namen-Datei, Bewertung gegen den aktiven Plan, Ketten kumuliert, Credits über `mpAllocate` |
 | `34-ui57` | Aufteilung ab 5.7: Kurzzeile „Bis zum Ziel“ im Hero (`renderHeroGet`), ⋯-Menü am Plan |
+| `35-beschaffen` | Beschaffen ab 5.8: Auswahl (`getSel`, nicht gespeichert), Wirkung (`getCalc`), Katalog gruppiert nach Wirkung, Zeile für die Übersicht (`getHeroLine`) |
 
 **Texte:** Feste Texte im Seitengerüst tragen `data-i18n="schlüssel"` (bzw. `-html`, `-title`, `-ph`, `-aria`), Texte aus dem Programm kommen aus `_t("schlüssel")`. Ein Test prüft, dass jeder benutzte Schlüssel auf Deutsch und Englisch existiert und die Platzhalter übereinstimmen. Gespeicherte Daten bleiben intern deutsch (z. B. Pack-Standardnamen), angezeigt wird über `shipPackName()`, `histKindLabel()` usw.
 

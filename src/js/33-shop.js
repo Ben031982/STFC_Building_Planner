@@ -8,12 +8,10 @@ const SHOP_MP_ID = "1546490552",
   SHOP_OLD_DAYS = 3,
   SHOP_PIECE = "planetary_base_building_piece",
   SHOP_SHARD = "officer_shard";
-// Laufzeitzustand der Seite (nicht gespeichert): Material für die Sortierung, Auswahl der Gesamtsicht, Abgelaufene zeigen
+// Laufzeitzustand (nicht gespeichert). Ab 5.8 steht die Darstellung (Auswahl, Katalog) in 35-beschaffen.js;
+// shopMat bleibt "auto" (Anteil am Engpass in shopEval).
 let shopMat = "auto",
-  shopShowExp = false,
   shopTimer = null;
-const shopSel = {},
-  shopChainSel = {};
 
 // ---------- Zuordnung zu Planner-Materialien ----------
 // summe_aufgeloest hat die Tokens schon umgerechnet: hier nur die Rohwert-IDs zuordnen, sonst zählte doppelt
@@ -370,48 +368,6 @@ const shopMatLabel = (ctx) => (shopMat === "auto" ? _t("shop.engpass_x", { m: sh
 
 // ---------- Auswahl (Gesamtsicht) ----------
 // Gesamtsicht: am Anfang nichts ausgewählt – Ben hakt an, was er in Betracht zieht
-function shopSelDefaults(chains) {
-  for (const c of chains) shopChainSel[c.id] = Math.min(shopChainSel[c.id] || 0, shopChainMax(c));
-}
-function shopSelectAll(on) {
-  for (const p of shopPkgs(s.shop)) if (!p.k) shopSel[p.id] = !!on && shopBuyable(p);
-  for (const c of shopChains()) shopChainSel[c.id] = on ? shopChainMax(c) : 0;
-}
-function shopSelection(chains) {
-  const give = {};
-  let mp = 0,
-    paid = 0,
-    eur = 0,
-    eurOpen = 0,
-    n = 0;
-  const add = (g, m) => {
-    for (const [k, q] of Object.entries(g)) give[k] = (give[k] || 0) + q;
-    mp += m;
-  };
-  for (const p of shopPkgs(s.shop)) {
-    if (p.k || !shopSel[p.id] || !shopBuyable(p)) continue;
-    const g = shopGive(p);
-    n++;
-    add(g.give, g.mp);
-    if (p.pa === "echtgeld") {
-      paid++;
-      const e = shopEurNum(p.eur);
-      if (e != null) eur += e;
-      else eurOpen++;
-    }
-  }
-  for (const c of chains) {
-    const k = shopChainSel[c.id];
-    if (!(k > 0)) continue;
-    const cc = shopChainCum(c, k);
-    n++;
-    add(cc.give, cc.mp);
-    paid += cc.paid;
-    eur += cc.eur;
-    eurOpen += cc.eurOpen;
-  }
-  return { give, mp, paid, eur, eurOpen, n };
-}
 function shopEurSum(eur, open) {
   const a = eur ? _t("shop.eur_gesehen", { e: shopEurTxt(eur) }) : "",
     b = open ? `<span class="shOpen">${!eur && open === 1 ? _t("shop.eur_offen") : _t("shop.eur_offen_n", { n: open })}</span>` : "";
@@ -497,215 +453,6 @@ function shopPriceHtml(p) {
   if (p.pa === "gratis") return `<span class="shTag free">${_t("shop.gratis")}</span>`;
   return `<span class="shTag res">${_t("shop.ressource")}</span>`;
 }
-function shopCardHtml(p, ctx, need, opt) {
-  const ex = shopExp(p.bis),
-    hid = p.show === false,
-    e = ctx ? shopEval(ctx, shopGive(p).give, shopGive(p).mp) : null,
-    title = opt && opt.title != null ? opt.title : p.n ? shopEsc(p.n) : `<span class="shOpen">${_t("shop.name_offen")}</span>`;
-  return (
-    `<div class="shCard${ex || hid ? " off" : ""}"><h4>${title}${ex ? ` <span class="shTag warn">${_t("shop.abgelaufen")}</span>` : ""}${hid ? ` <span class="shTag warn">${_t("shop.nicht_angezeigt")}</span>` : ""}</h4>` +
-    `<div class="shMeta">${shopPriceHtml(p)}${p.ku > 1 ? `<span class="shTag">${_t("shop.n_kaufbar", { n: p.ku })}</span>` : ""}</div>` +
-    `<div class="shMeta">${shopTimeHtml(p.bis)}</div>` +
-    (e && !e.none && !ex && !hid && !(opt && opt.inChain)
-      ? `<div class="shMeta"><span>${_t("shop.karte_wert", { p: shopPct(e.pct), m: shopEsc(shopMatLabel(ctx)), d: shopDays(e.days) })}</span></div>`
-      : "") +
-    shopItemsHtml(p, need) +
-    (ex || hid || (opt && opt.inChain) ? "" : `<label class="shSel"><input type="checkbox" data-shsel="${shopEsc(p.id)}"${shopSel[p.id] ? " checked" : ""}> ${_t("shop.in_auswahl")}</label>`) +
-    "</div>"
-  );
-}
-function shopAllocTxt(e) {
-  if (!e.useMp || !e.pullsAll) return "";
-  return `<span class="shMp">${_t("shop.inkl_pulls", { a: e.pullsUsed, b: e.pullsAll })}${e.alloc.length ? " (" + e.alloc.map((a) => a.c + "× " + shopEsc(a.n)).join(", ") + ")" : ""}</span>`;
-}
-function shopChainHtml(c, ctx, need) {
-  const n = c.st.length,
-    mk = shopChainMax(c),
-    paidN = c.st.filter((x) => x.p && x.p.pa === "echtgeld").length;
-  let h =
-    `<div class="shChain${c.show ? "" : " off"}"><div class="shRow shBetween"><b class="shChainName">${shopEsc(c.name)}` +
-    (c.nameOpen ? ` <span class="shOpen">${_t("shop.name_offen_intern", { n: shopEsc(c.ni || "?") })}</span>` : "") +
-    (c.show ? "" : ` <span class="shTag warn">${_t("shop.nicht_angezeigt_kaufbar")}</span>`) +
-    `</b><span class="muted">${_t("shop.kette_info", { n, p: paidN })}${c.bis ? " · " + shopTimeHtml(c.bis) : ""}</span></div>`;
-  const gap = c.st.find((x, i) => i && x.p && c.st[i - 1].p && new Date(x.p.bis) < new Date(c.st[i - 1].p.bis));
-  if (gap && c.show && !shopExp(gap.p.bis))
-    h += `<div class="shNote shAm">${_t("shop.kette_luecke", { d: new Date(gap.p.bis).toLocaleString(LOC(), { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }), k: gap.st - 1 })}</div>`;
-  h +=
-    '<div class="shSteps">' +
-    c.st
-      .map((x, i) => {
-        const p = x.p,
-          off = !shopBuyable(p),
-          g = p ? shopGive(p) : null,
-          relN = g ? Object.keys(g.give).length : 0;
-        return (
-          (i ? '<span class="shArrow" aria-hidden="true">→</span>' : "") +
-          `<div class="shStep${p && p.pa === "gratis" ? " free" : ""}${off ? " off" : ""}"><b>${_t("shop.stufe_n", { n: x.st })}</b> ` +
-          (p && p.pa === "echtgeld"
-            ? `<span class="shTag paid">${p.eur ? shopEsc(p.eur) + " €" : _t("shop.echtgeld_stufe", { s: shopEsc(p.ps || "?") })}</span>`
-            : `<span class="shTag free">${_t("shop.gratis_nach", { n: x.st - 1 })}</span>`) +
-          `<div>${p ? (p.n ? shopEsc(p.n) : `<span class="shOpen">${_t("shop.name_offen")}</span>`) : _t("shop.fehlt_in_datei")}</div>` +
-          (p ? `<div>${shopTimeHtml(p.bis)}</div>` : "") +
-          `<div>${relN ? _t("shop.n_planner_mat", { n: relN }) : `<span class="muted">${_t("shop.kein_material")}</span>`}${g && g.mp ? ` · <span class="shMp">${_t("shop.n_credits", { n: fmt(g.mp) })}</span>` : ""}</div></div>`
-        );
-      })
-      .join("") +
-    "</div>";
-  if (ctx && ctx.res.length) {
-    h +=
-      `<div class="histWrap"><table class="histTable shTbl"><thead><tr><th>${_t("shop.bis_stufe")}</th><th class="num">${_t("shop.echtgeld_stufen")}</th>` +
-      ctx.res.map((x) => `<th class="num">${shopEsc(shopMatName(x.m))}</th>`).join("") +
-      `<th class="num">${shopEsc(shopMatLabel(ctx))}</th><th class="num">${_t("shop.tage_frueher")}</th></tr></thead><tbody>`;
-    for (let k = 1; k <= n; k++) {
-      const cc = shopChainCum(c, k),
-        e = shopEval(ctx, cc.give, cc.mp);
-      h +=
-        `<tr class="${cc.ok ? "" : "shDim"}"><td>${k === n ? _t("shop.ganze_kette") : _t("shop.bis_stufe_n", { n: k })}${cc.ok ? "" : ` <span class="shTag warn">${_t("shop.nicht_erreichbar")}</span>`}` +
-        (e.useMp && e.pullsUsed ? `<br><span class="shMp" title="${shopEsc(e.alloc.map((a) => a.c + "× " + a.n).join(", "))}">${_t("shop.inkl_n_pulls", { n: e.pullsUsed })}</span>` : "") +
-        `</td><td class="num">${cc.paid}</td>` +
-        e.rows.map((r) => `<td class="num">${r.g ? fmt(r.g) + ` <span class="muted">(${shopPct(r.cov)})</span>` : "–"}</td>`).join("") +
-        `<td class="num shPctC">${shopPct(e.pct)}</td><td class="num">${shopDaysE(e)}</td></tr>`;
-    }
-    h += "</tbody></table></div>";
-  }
-  if (mk)
-    h +=
-      `<div class="shRow" style="margin-top:8px"><label class="shRow">${_t("shop.in_auswahl_bis")} <select data-shchain="${shopEsc(c.id)}"><option value="0">${_t("shop.nicht")}</option>` +
-      Array.from({ length: mk }, (_, i) => `<option value="${i + 1}"${shopChainSel[c.id] === i + 1 ? " selected" : ""}>${i + 1 === n ? _t("shop.ganze_kette") : _t("shop.bis_stufe_n", { n: i + 1 })}</option>`).join("") +
-      `</select></label><span class="muted shSmall">${_t("shop.nie_einzeln")}</span></div>`;
-  h +=
-    `<details><summary>${_t("shop.inhalt_je_stufe")}</summary><div class="shCards">` +
-    c.st
-      .filter((x) => x.p)
-      .map((x) => shopCardHtml(x.p, ctx, need, { inChain: true, title: _t("shop.stufe_n", { n: x.st }) + " · " + (x.p.n ? shopEsc(x.p.n) : _t("shop.name_offen")) }))
-      .join("") +
-    "</div></details></div>";
-  return h;
-}
-function renderShopGoals(p, ctx, chains) {
-  const el = $("shopGoals");
-  if (!ctx) {
-    el.innerHTML = `<p class="muted">${_t("shop.kein_plan", { name: shopEsc(p ? p.name : "") })}</p>`;
-    return;
-  }
-  if (!ctx.res.length) {
-    el.innerHTML = `<p>${_t("shop.nichts_offen", { name: shopEsc(p.name) })}</p>`;
-    return;
-  }
-  const need = (m) => shopEsc(shopMatName(m));
-  let h =
-    `<h4>${_t("shop.restbedarf", { name: shopEsc(p.name) })}</h4><div class="histWrap"><table class="histTable shTbl"><thead><tr><th>${_t("ui.material")}</th><th class="num">${_t("ui.fehlt")}</th><th class="num">${_t("shop.gedeckt_in")}</th></tr></thead><tbody>` +
-    ctx.res
-      .map(
-        (x) =>
-          `<tr class="${x.common ? "shDim" : ""}"><td>${need(x.m)}${x.m === ctx.bott ? ` <span class="shTag warn">${_t("shop.engpass")}</span>` : ""}${x.common ? ` <span class="shTag">${_t("shop.latinum")}</span>` : ""}</td><td class="num">${fmt(x.miss)}</td><td class="num">${x.rate ? shopDays(x.miss / x.rate) : "–"}</td></tr>`,
-      )
-      .join("") +
-    "</tbody></table></div>";
-  // Gesamtsicht
-  const sg = shopSelection(chains),
-    e = shopEval(ctx, sg.give, sg.mp);
-  h +=
-    `<h4>${_t("shop.gesamtsicht", { n: sg.n })}</h4><div class="shRow shSmall"><span class="muted">${_t("shop.gesamtsicht_hinweis")}</span>` +
-    `<button class="miniBtn" type="button" data-shall="1">${_t("shop.alle_auswaehlen")}</button>` +
-    (sg.n ? `<button class="miniBtn" type="button" data-shall="0">${_t("shop.auswahl_leeren")}</button>` : "") +
-    "</div>";
-  if (!sg.n) h += `<p class="shEmptySel">${_t("shop.auswahl_leer")}</p>`;
-  else h +=
-    `<div class="histWrap"><table class="histTable shTbl"><thead><tr><th>${_t("ui.material")}</th><th class="num">${_t("ui.fehlt")}</th><th class="num">${_t("shop.paketinhalt")}</th>` +
-    (e.useMp ? `<th class="num">${_t("shop.ueber_credits")}</th>` : "") +
-    `<th>${_t("shop.deckung")}</th><th class="num">${_t("shop.ueberschuss")}</th></tr></thead><tbody>` +
-    e.rows
-      .map(
-        (r) =>
-          `<tr class="${r.common ? "shDim" : ""}"><td>${need(r.m)}</td><td class="num">${fmt(r.miss)}</td><td class="num">${fmt(r.gd)}</td>` +
-          (e.useMp ? `<td class="num shMp">${r.gm ? "+" + fmt(r.gm) : "–"}</td>` : "") +
-          `<td><div class="shBarRow"><div class="shBar"><i class="${r.cov >= 1 ? "full" : ""}" style="width:${(r.cov * 100).toFixed(1)}%"></i></div><b class="num">${shopPct(r.cov)}</b></div></td>` +
-          `<td class="num shSur">${r.sur ? "+" + fmt(r.sur) : "–"}</td></tr>`,
-      )
-      .join("") +
-    "</tbody></table></div>" +
-    `<p class="shLine">${_t("shop.echtgeld_kaeufe", { n: sg.paid, e: shopEurSum(sg.eur, sg.eurOpen) })}${e.full ? " · <b>" + _t("shop.sofort_fertig") + "</b>" : e.days != null ? " · " + _t("shop.fertig_frueher", { d: shopDays(e.days) }) : ""}</p>` +
-    (sg.mp
-      ? `<p class="shLine shMp">${
-          !ctx.mpOk
-            ? _t("shop.credits_ohne_pakete", { n: fmt(sg.mp) })
-            : s.shopMp === false
-              ? _t("shop.credits_aus", { n: fmt(sg.mp) })
-              : _t("shop.credits_auswahl", { n: fmt(sg.mp), a: e.pullsAll, b: e.pullsUsed }) +
-                (e.alloc.length ? ": " + e.alloc.map((a) => a.c + "× " + shopEsc(a.n)).join(", ") : "") +
-                "." +
-                (e.pullsAll > e.pullsUsed ? " " + _t("shop.credits_rest") : "")
-        }</p>`
-      : "");
-  // Rangliste: Einzelpakete und Ketten kumuliert; Stufen ohne Wirkung für das Ziel mit der Zeile davor zusammengelegt
-  const offers = [];
-  for (const q of shopPkgs(s.shop)) {
-    if (q.k || !shopBuyable(q)) continue;
-    const g = shopGive(q);
-    offers.push({ label: q.n || _t("shop.name_offen"), paid: q.pa === "echtgeld" ? 1 : 0, eur: shopEurNum(q.eur), eurOpen: q.pa === "echtgeld" && !q.eur ? 1 : 0, e: shopEval(ctx, g.give, g.mp) });
-  }
-  for (const c of chains) {
-    const mk = shopChainMax(c);
-    let last = null;
-    for (let k = 1; k <= mk; k++) {
-      const cc = shopChainCum(c, k),
-        ev = shopEval(ctx, cc.give, cc.mp);
-      if (last && last.paid === cc.paid && ev.rows.every((r, i) => r.g === last.e.rows[i].g)) {
-        last.same.push(k);
-        continue;
-      }
-      last = { label: c.name + " · " + _t("shop.bis_stufe_n", { n: k }), same: [], paid: cc.paid, eur: cc.eur, eurOpen: cc.eurOpen, e: ev };
-      offers.push(last);
-    }
-  }
-  offers.sort((a, b) => b.e.pct - a.e.pct || (b.e.days || 0) - (a.e.days || 0) || a.paid - b.paid);
-  const top = offers.filter((o) => o.e.rows.some((r) => r.g > 0));
-  const buy = (o) =>
-    o.paid
-      ? `<span class="shTag paid">${_t("shop.n_echtgeld", { n: o.paid })}</span> <span class="muted">${shopEurSum(o.eur, o.eurOpen)}</span>`
-      : `<span class="shTag free">${_t("shop.gratis")}</span>`;
-  h +=
-    `<h4>${_t("shop.lohnt", { name: shopEsc(p.name) })}</h4><div class="muted shSmall">${_t("shop.lohnt_hinweis", { m: shopEsc(shopMatLabel(ctx)) })}${e.useMp || (ctx.mpOk && s.shopMp !== false) ? " " + _t("shop.lohnt_credits") : ""}</div>` +
-    `<div class="histWrap"><table class="histTable shTbl shRank"><thead><tr><th>${_t("shop.angebot")}</th><th>${_t("shop.kauf")}</th><th class="num">${shopEsc(shopMatLabel(ctx))}</th><th class="num">${_t("shop.tage_frueher")}</th><th>${_t("shop.deckung_je")}</th><th>${_t("shop.ueberschuss")}</th></tr></thead><tbody>` +
-    top
-      .map((o) => {
-        const mats = o.e.rows.filter((r) => r.g > 0).map((r) => `<span class="${r.common ? "muted" : ""}">${need(r.m)} ${shopPct(r.cov)}</span>`).join(" · ");
-        const sur = o.e.rows.filter((r) => r.sur > 0).map((r) => need(r.m) + " +" + fmt(r.sur)).join(" · ") || "–";
-        return (
-          `<tr><td>${shopEsc(o.label)}${o.same && o.same.length ? `<br><span class="muted shSmall">${_t("shop.stufe_bringt_nichts", { l: o.same.join(", ") })}</span>` : ""}` +
-          (o.e.useMp && o.e.pullsAll ? "<br>" + shopAllocTxt(o.e) : "") +
-          `</td><td>${buy(o)}</td><td class="num shPctC">${shopPct(o.e.pct)}</td><td class="num">${shopDaysE(o.e)}</td><td class="shSmall">${mats}</td><td class="shSmall shSur">${sur}</td></tr>`
-        );
-      })
-      .join("") +
-    `</tbody></table></div><p class="shNote">${_t("shop.ausgeblendet", { n: offers.length - top.length })}</p>`;
-  el.innerHTML = h;
-}
-function renderShopGroups(ctx, chains) {
-  const need = new Set(ctx ? ctx.res.map((x) => x.m) : []);
-  let h = "";
-  for (const g of s.shop.groups) {
-    const isChain = g.p.some((p) => p.k),
-      off = g.p.filter((p) => !shopBuyable(p)).length;
-    h +=
-      `<h3 class="shGrp">${shopEsc(g.n)} <span class="muted">${_t("shop.n_kaufbar_grp", { n: g.p.length - off })}${off ? " · " + _t("shop.n_weg", { n: off }) : ""}</span>` +
-      (off && !isChain ? `<button class="miniBtn" type="button" data-shexp>${shopShowExp ? _t("shop.abgelaufene_aus") : _t("shop.abgelaufene_an")}</button>` : "") +
-      "</h3>";
-    if (isChain) {
-      const ids = new Set(g.p.filter((p) => p.k).map((p) => p.k.id));
-      h += chains.filter((c) => ids.has(c.id)).map((c) => shopChainHtml(c, ctx, need)).join("");
-    }
-    const list = g.p
-      .filter((p) => !p.k)
-      .slice()
-      .sort((a, b) => a.so - b.so)
-      .filter((p) => shopShowExp || shopBuyable(p));
-    if (list.length) h += `<div class="shCards">${list.map((p) => shopCardHtml(p, ctx, need)).join("")}</div>`;
-    else if (!isChain) h += `<p class="muted">${_t("shop.keine_kaufbaren")}</p>`;
-  }
-  $("shopGroups").innerHTML = h;
-}
 function renderShopNow() {
   if (!shopReady || !$("pane-shop")) return;
   const p = s.plans.find((x) => x.id === s.active) || s.plans[0] || null;
@@ -716,39 +463,22 @@ function renderShop(p) {
   renderShopHead();
   $("shopMpOn").checked = s.shopMp !== false;
   const has = !!(s.shop && shopPkgs(s.shop).length);
-  $("shopBody").hidden = !has;
   $("shopEmpty").hidden = has;
-  if (!has) return;
   shopDeNames = {};
-  shopPkgs(s.shop).forEach((q) => {
+  if (has)
+    shopPkgs(s.shop).forEach((q) => {
     delete q._g;
     shopGive(q);
   });
-  const chains = shopChains();
-  shopSelDefaults(chains);
   if (p) {
     p.status = calcPlanStatus(p);
     p.hasPlanData = p.status === "active";
   }
+  // ab 5.8: Pulls und Packs lassen sich auch ohne Shop-Datei durchrechnen
   const ctx = p ? shopCtx(p) : null;
-  // Materialwahl
-  const sel = $("shopMat");
-  if (ctx && shopMat !== "auto" && !ctx.res.some((x) => x.m === shopMat)) shopMat = "auto";
-  sel.innerHTML =
-    `<option value="auto">${_t("shop.engpass_auto", { m: ctx && ctx.bott ? shopEsc(shopMatName(ctx.bott)) : "–" })}</option>` +
-    (ctx ? ctx.res.map((x) => `<option value="${shopEsc(x.m)}">${shopEsc(shopMatName(x.m))}${x.common ? " " + _t("shop.latinum_kurz") : ""}</option>`).join("") : "");
-  sel.value = shopMat;
-  sel.disabled = !ctx || !ctx.res.length;
-  $("shopPlanName").textContent = p ? p.name : "–";
   $("shopMpHint").textContent = ctx && !ctx.mpOk ? _t("shop.mp_fehlt") : "";
-  renderShopGoals(p, ctx, chains);
-  renderShopGroups(ctx, chains);
+  renderGet(p, ctx);
 }
-function shopGoalsOnly() {
-  const p = s.plans.find((x) => x.id === s.active) || s.plans[0] || null;
-  renderShopGoals(p, p ? shopCtx(p) : null, shopChains());
-}
-// Restzeiten jede Minute nachführen; läuft ein Paket ab, die Seite neu zeichnen
 function shopTick() {
   if (!$("pane-shop") || !$("pane-shop").classList.contains("on")) return;
   let crossed = false;
@@ -775,38 +505,11 @@ $("shopNamesFile").onchange = async (e) => {
   $("shopNamesFile").value = "";
   if (f) importResNames(await f.text(), f.name);
 };
-$("shopMat").onchange = (e) => {
-  shopMat = e.target.value;
-  renderShopNow();
-};
 $("shopMpOn").onchange = (e) => {
   s.shopMp = e.target.checked;
   persist();
   renderShopNow();
 };
-$("pane-shop").addEventListener("change", (e) => {
-  const t = e.target;
-  // Auswahl ändert nur die Gesamtsicht – Karten und offene Abschnitte bleiben stehen
-  if (t.dataset.shsel) {
-    shopSel[t.dataset.shsel] = t.checked;
-    shopGoalsOnly();
-  } else if (t.dataset.shchain) {
-    shopChainSel[t.dataset.shchain] = +t.value;
-    shopGoalsOnly();
-  }
-});
-$("pane-shop").addEventListener("click", (e) => {
-  const all = e.target.closest("[data-shall]");
-  if (all) {
-    shopSelectAll(all.dataset.shall === "1");
-    renderShopNow();
-    return;
-  }
-  if (e.target.closest("[data-shexp]")) {
-    shopShowExp = !shopShowExp;
-    renderShopNow();
-  }
-});
 shopTimer = setInterval(shopTick, 60000);
 shopReady = true;
 renderShopNow();

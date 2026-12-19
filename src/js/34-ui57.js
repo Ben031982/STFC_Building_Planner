@@ -3,6 +3,14 @@
 function renderHeroGet() {
   const el = $("heroGet");
   if (!el) return;
+  // ab 5.8: solange unter Beschaffen etwas gewählt ist, steht hier dessen Wirkung
+  const sel = typeof getHeroLine === "function" ? getHeroLine(activePlan()) : null;
+  if (sel) {
+    el.hidden = false;
+    el.innerHTML = `<span>${escAttr(sel)}</span><button class="linkBtn" type="button" id="heroGetLink">${_t("dash.hero_get_link")}</button>`;
+    $("heroGetLink").onclick = () => $("navShop").click();
+    return;
+  }
   const v = [$("packsValue"), $("mpHeroValue")]
     .map((e) => (e ? e.textContent.trim() : ""))
     .filter((x) => x && x !== "–");

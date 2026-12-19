@@ -85,6 +85,12 @@ class App:
         # ab 5.7 stecken „Plandaten verwalten“ und „Als Bild teilen“ im ⋯-Menü des Plan-Kopfs
         if sel in ("#managePlanBtn", "#shareBtn"):
             self.p.evaluate("()=>{const m=document.getElementById('heroMore'); if(m) m.open=true}")
+        try:
+            self.p.evaluate("(q)=>{const e=document.querySelector(q); let d=e&&e.closest('details:not([open])');"
+                            " while(d){const sm=e.closest('summary'); if(!(sm&&sm.parentElement===d)) d.open=true;"
+                            " d=d.parentElement&&d.parentElement.closest('details:not([open])');}}", sel)
+        except Exception:
+            pass
         return self.p.click(sel, **kw)
 
     def js(self, expr, arg=None):
@@ -609,7 +615,7 @@ def engpass_karte_breit_nur_mit_prognose_und_packhinweis(b, html, tmp):
     st = load_v10_state()
     a = App(b, html, tmp, state=st)
     check(a.eval_on_selector(".heroCards", "e=>e.classList.contains('bnWide')"), "Mit Prognose ist die Karte nicht breit")
-    check("Beschaffen › Stationspack" in a.text("#packsDetail"), f"Pack-Hinweis falsch: {a.text('#packsDetail')!r}")
+    check("Beschaffen › Stationspack" in a.text_content("#packsDetail"), f"Pack-Hinweis falsch: {a.text_content('#packsDetail')!r}")
     a.done()
     a = App(b, html, tmp, state=dict(st, snapshots=st["snapshots"][-1:]))
     check(not a.eval_on_selector(".heroCards", "e=>e.classList.contains('bnWide')"), "Ohne Prognose ist die Karte breit")
@@ -1446,7 +1452,7 @@ def schiffsplan_anlegen_importieren_und_prognose(b, html, tmp):
     check("7★ Common Explorer Parts" in a.text("#effPanelRows"), "Teile fehlen im Effizienz-Panel")
     a.click("#navShop")
     a.wait_for_timeout(150)
-    check("Schiffs-Pack" in a.text("#packsDetail"), f"Pack-Karte beim aktiven Schiff falsch: {a.text('#packsDetail')!r}")
+    check("Schiffs-Pack" in a.text_content("#packsDetail"), f"Pack-Karte beim aktiven Schiff falsch: {a.text_content('#packsDetail')!r}")
     a.click("#nwk")
     check("7★ Rare Explorer Parts" in a.text("#wkBody"), "Schiffsteile fehlen im Wochenbericht")
     txt = page_texts(a)
@@ -2026,7 +2032,7 @@ def schiffs_pack_rechnet_mit_dem_pack_der_klasse(b, html, tmp):
     ids = ship_with_yard_plan(a)  # Schiffsplan Klasse Forschungsschiff
     a.js(f"()=>{{s.plans[1].after='{ids[0]}';s.active=s.plans[1].id;save();render()}}")  # nach „Schiffswerft 76“
     a.click("#nd")
-    check("Schiffs-Pack" in a.text("#packsDetail") and a.js("()=>packCalc(s.plans[1])") is None, f"Ohne Schiffs-Pack falsche Anzeige: {a.text('#packsDetail')!r}")
+    check("Schiffs-Pack" in a.text_content("#packsDetail") and a.js("()=>packCalc(s.plans[1])") is None, f"Ohne Schiffs-Pack falsche Anzeige: {a.text_content('#packsDetail')!r}")
     # Schiffs-Pack unter Beschaffen pflegen (ab 5.7, vorher Daten & Import)
     a.click("#navShop")
     a.wait_for_timeout(200)
@@ -2044,14 +2050,14 @@ def schiffs_pack_rechnet_mit_dem_pack_der_klasse(b, html, tmp):
     check(pc and pc["total"] > 0 and pc["name"] == "Ultra-Forschungsschiff-Machtpaket", f"Pack-Rechnung für das Schiff falsch: {pc}")
     a.js("()=>{s.active=s.plans[1].id;render()}")
     a.click("#nd")
-    det = a.text("#packsDetail")
+    det = a.text_content("#packsDetail")
     check("Ultra-Forschungsschiff-Machtpaket" in det and "inkl. Schiffswerft 76" in det, f"Pack-Karte nennt Pack oder Schiffswerft nicht: {det!r}")
     check("Mit 1 Ultra-Forschungsschiff-Machtpaket" in a.text("#bottleneckList") or "Pack" in a.text("#bottleneckList"), "Engpass-Karte ohne Pack-Effekt")
     a.click("#navShop")
-    check("Ultra-Forschungsschiff-Machtpakete" in a.text("#packCard") or "Ultra-Forschungsschiff-Machtpaket" in a.text("#packCard"), "Prognose-Seite ohne Schiffs-Pack")
+    check("Ultra-Forschungsschiff-Machtpakete" in a.text_content("#packCard") or "Ultra-Forschungsschiff-Machtpaket" in a.text_content("#packCard"), "Prognose-Seite ohne Schiffs-Pack")
     # „Anderes Schiff“ hat keinen Pack
     a.js("()=>{s.plans[1].ship.key='other';render()}")
-    check(a.js("()=>planPack(s.plans[1])") is None and "Anderes Schiff" in a.text("#packCard"), "„Anderes Schiff“ rechnet mit einem Pack")
+    check(a.js("()=>planPack(s.plans[1])") is None and "Anderes Schiff" in a.text_content("#packCard"), "„Anderes Schiff“ rechnet mit einem Pack")
     a = reopen(a, b, html, tmp)
     check(a.js("()=>s.shipPacks.explorer.contents['7★ Rare Explorer Parts'].amount") == 770, "Schiffs-Pack nach erneutem Öffnen verloren")
     check(a.js("()=>packEmptyOf(s.shipPacks.interceptor)") is True, "Andere Klassen nicht leer")
@@ -2361,49 +2367,48 @@ def multiphasics_neu_laden_mit_paketen(b, html, tmp):
     a = App(b, html, tmp, state=st)
     check(not a.errors, f"Fehler beim Start: {a.errors}")
     check(a.js("()=>!!(s.mp&&s.mp.bundles.length===3)"), "Pakete nach dem Neuladen weg")
-    check("Pulls" in a.text("#mpHeroValue") or a.text("#mpHeroValue") in ("–", "Keine nötig"), f"Karte leer: {a.text('#mpHeroValue')}")
+    check("Pulls" in a.text_content("#mpHeroValue") or a.text_content("#mpHeroValue") in ("–", "Keine nötig"), f"Karte leer: {a.text_content('#mpHeroValue')}")
     a.done()
 
 
 @test
-def uebersicht_szenario_packs_und_multiphasics(b, html, tmp):
+def beschaffen_auswahl_mit_packs_und_pulls(b, html, tmp):
+    """5.8: „Engpass rechnen mit“ entfällt; Packs und Pulls rechnet die Auswahl unter Beschaffen (auch ohne Shop-Datei)."""
     st = load_v10_state()
     st["packs"][0]["contents"] = PACK
+    st["ovScen"] = "both"
     a = App(b, html, tmp, state=st)
     a.import_exports(a.make_exports(mp=100_000))
     a.p.set_input_files("#file", [str(mp_bundle_file(tmp, a.js("()=>IDS")))])
     a.wait_for_timeout(400)
     a.js("()=>{latestSnapshot().mp=100000;s.active=s.plans[0].id;render()}")
-    check(a.js("()=>s.ovScen===undefined||s.ovScen==='none'") and a.js("()=>!document.getElementById('ovPk')"), "Startzustand falsch")
-    check(not a.is_visible("#etaScen"), "Zeile unter dem Datum ohne Szenario sichtbar")
-    # + Packs & Multiphasics: Felder starten bei 1, Eingabe bleibt beim Wechsel ins andere Feld erhalten
-    a.click("#ovScen [data-s=both]")
-    check(a.js("()=>$('ovPk').value==='1'&&$('ovPu').value==='1'"), "Packs/Pulls starten nicht bei 1")
-    a.click("#ovPk"); a.p.fill("#ovPk", "2"); a.click("#ovPu"); a.p.fill("#ovPu", "40"); a.p.press("#ovPu", "Tab")
+    check(a.js("()=>!document.getElementById('ovScen') && ovScen()==='none'"), "Szenario-Leiste noch da oder gemerkte Quelle wirkt")
+    check(not a.is_visible("#etaScen") and not a.locator("#bottleneckList .bnSrc").count(), "Szenario-Zeile trotz entfernter Leiste")
+    default_line = a.text("#heroGet")
+    a.click("#navShop")
     a.wait_for_timeout(200)
-    check(a.js("()=>ovPacks===2&&ovPulls===40&&$('ovPk').value==='2'&&$('ovPu').value==='40'"), "Eingabe ging verloren")
-    # Rechnung: erst Packs, dann die Pulls auf den Rest – gleich wie Was-wäre-wenn mit Packs + Zuwachs aus den Pulls
-    r = a.js("""()=>{const p=s.plans[0],c=ovCalc(p,'both',2,40),fc=planForecast(p),pk=planPack(p);
-      const rel=fc.res.filter(x=>!x.common&&x.miss>0),useDays=rel.every(x=>x.st.n>=FC_MIN&&x.st.real>0);
-      const mats=rel.map(x=>({m:x.m,miss:Math.max(0,x.miss-2*(+((pk.contents[x.m]||{}).amount)||0)),w:useDays?1/x.st.real:1/x.miss}));
-      const al=mpAllocate(mats,s.mp.bundles,40),bonus={};mats.forEach((x,i)=>{if(x.miss-al.rem[i]>0)bonus[x.m]=x.miss-al.rem[i]});
-      const w=wifCalc(p,{now:2,week:0,pct:0,bonus});
-      const only=ovCalc(p,'pack',2,40);
-      return {d:c.d,exp:w.scen.real.d,pulls:c.pulls,al:al.pulls,packOnly:only.d,lab:c.lab}}""")
-    check(abs(r["d"] - r["exp"]) < 1e-9 and r["pulls"] == r["al"], f"Rechnung weicht ab: {r}")
-    check(r["d"] <= r["packOnly"], f"Multiphasics machen es später: {r}")
-    check(r["lab"].startswith("Mit 2 Packs +"), f"Beschriftung falsch: {r['lab']}")
-    check(a.is_visible("#etaScen") and "Mit 2 Packs" in a.text("#etaScen"), "Zeile unter dem Datum fehlt")
-    check(a.text("#bottleneckList .bnSrc").startswith("Mit 2 Packs"), "Szenario-Zeile in der Engpass-Karte fehlt")
-    big = a.text("#etaValue")
-    a.click("#ovScen [data-s=none]")
-    check(a.text("#etaValue") == big, "Großes Datum ändert sich mit der Einstellung")
-    a.click("#ovScen [data-s=mp]")
+    check("Wähle Pulls" in a.text("#getEff"), "Auswahl startet nicht leer")
+    a.p.fill("#get_packs", "2"); a.p.press("#get_packs", "Tab")
+    a.wait_for_timeout(150)
+    a.p.fill("#get_pulls", "40"); a.p.press("#get_pulls", "Tab")
+    a.wait_for_timeout(200)
+    r = a.js("""()=>{const p=activePlan(),ctx=shopCtx(p),e=getCalc(p,ctx,getSel),pk=planPack(p);
+      const mats=ctx.res.filter(x=>!x.common).map(x=>({m:x.m,miss:x.miss-2*(+((pk.contents[x.m]||{}).amount)||0),w:ctx.useDays?1/x.rate:1/x.miss})).filter(x=>x.miss>0);
+      const al=mats.length?mpAllocate(mats,s.mp.bundles,40):{pulls:0};
+      const only=getCalc(p,ctx,{pulls:0,packs:2,offers:[],chains:{}});
+      return {sel:getSel,used:e.used,al:al.pulls,gain:e.gain,only:only.gain,eur:e.eur}}""")
+    check(r["sel"]["packs"] == 2 and r["sel"]["pulls"] == 40, f"Eingabe nicht übernommen: {r['sel']}")
+    check(r["used"] == r["al"], f"Pulls weichen von mpAllocate ab: {r}")
+    check(r["gain"] is not None and r["gain"] >= r["only"] - 1e-9 and r["eur"] == 200, f"Rechnung unplausibel: {r}")
+    check("Fertig mit Auswahl" in a.text("#getEff") and "200 €" in a.text("#getEff"), f"Wirkung fehlt: {a.text('#getEff')}")
+    a.click("#nd")
+    a.wait_for_timeout(150)
+    check("Mit deiner Auswahl" in a.text("#heroGet") or "Auswahl ändert" in a.text("#heroGet"), f"Übersicht zeigt die Auswahl nicht: {a.text('#heroGet')}")
     st2 = a.js("()=>JSON.parse(JSON.stringify(s))")
     a.done()
-    # Quelle wird gemerkt, Packs/Pulls starten wieder bei 1
+    # neu geöffnet: Auswahl wieder leer, Übersicht zeigt die Standardzeile
     a = App(b, html, tmp, state=st2)
-    check(a.js("()=>s.ovScen==='mp'&&ovPulls===1&&ovPacks===1&&$('ovPu').value==='1'&&!$('ovPk')"), "Gemerkte Quelle oder Startwerte falsch")
+    check(a.js("()=>getSelEmpty()") and a.text("#heroGet") == default_line, f"Auswahl nicht leer nach dem Öffnen: {a.text('#heroGet')!r}")
     a.done()
 
 
@@ -2466,8 +2471,9 @@ def shop_file(tmp, ids, name="store_offers_planner.json", **kw):
     return str(f)
 
 
-def shop_rank(a):
-    return a.js("()=>[...document.querySelectorAll('#pane-shop .shRank tbody tr')].map(r=>[r.cells[0].innerText,r.cells[2].innerText])")
+def cat_text(a):
+    """Sichtbare Zeilen des Katalogs ohne die Liste „abgelaufen oder nicht angezeigt“."""
+    return a.js("()=>[...document.querySelectorAll('#getCat .getO')].filter(e=>!e.closest('.getGone')).map(e=>e.textContent).join('\\n')")
 
 
 @test
@@ -2485,31 +2491,29 @@ def shop_import_ersetzt_und_zeigt_aenderungen(b, html, tmp):
     check(sh and sh["fmt"] == 2 and len([p for g in sh["groups"] for p in g["p"]]) == 8, "Shop-Datei nicht übernommen")
     check(sh["diff"]["first"], "Erster Import nicht erkannt")
     check("OPS 75" in a.text("#shopStand"), f"Stand/OPS fehlt: {a.text('#shopStand')}")
-    rank = shop_rank(a)
-    labels = [r[0].split("\n")[0] for r in rank]
-    # Engpass 7★ Uncommon Gas: Kette bis Stufe 3 (50.000) vor Paket Gas (45.000) vor Kette bis Stufe 1 (20.000)
-    check(labels[:3] == ["Testkette · bis Stufe 3", "Paket Gas", "Testkette · bis Stufe 1"], f"Reihenfolge falsch: {labels}")
-    check(rank[0][1] == "56 %" and rank[1][1] == "50 %", f"Prozent falsch: {rank[:2]}")
-    check("Stufe 4 (gratis) bringt hier nichts dazu" in rank[0][0], "Gratis-Stufe nicht zusammengelegt")
-    check(not any("Stufe 2" == l or "bis Stufe 4" in l or "Paket Alt" in l or "Versteckt" in l for l in labels), f"Abgelaufenes/Verstecktes oder Einzelstufe in der Rangliste: {labels}")
-    # Gesamtsicht: am Anfang nichts ausgewählt; „Alle auswählen“ nimmt Paket Gas, Paket Erz und die Kette bis Stufe 3
-    check("Noch nichts ausgewählt" in a.text("#shopGoals"), "Gesamtsicht ist nicht leer gestartet")
-    a.click("[data-shall='1']")
+    cat = cat_text(a)
+    check("Testkette" in cat and "Paket Gas" in cat and "Paket Erz" in cat, f"Katalog unvollständig: {cat[:300]}")
+    check("Paket Alt" not in cat and "Versteckt" not in cat, f"Abgelaufenes/Verstecktes im Katalog: {cat[:300]}")
+    gone = a.text_content("#getCat .getGone")
+    check("2 abgelaufen" in gone and "Paket Alt" in gone and "Paket Versteckt" in gone, f"Liste abgelaufen/versteckt falsch: {gone!r}")
+    # Kette: Gratis-Stufen ohne Wirkung werden übersprungen
+    check("bis Stufe 1 / 3" in a.text("#getCat .getChain"), f"Kettenstufen falsch: {a.text('#getCat .getChain')!r}")
+    # Auswahl startet leer, + nimmt ein Angebot auf, ✕ entfernt es
+    check("Wähle Pulls" in a.text("#getEff"), "Auswahl ist nicht leer gestartet")
+    a.click("#getCat [data-gadd='12']")
     a.wait_for_timeout(150)
-    check("deine Auswahl (3 Angebote)" in a.text("#shopGoals") and "Noch nichts ausgewählt" not in a.text("#shopGoals"), f"Alle auswählen wirkt nicht: {a.text('#shopGoals')[:300]}")
-    a.click("[data-shall='0']")
+    check("Paket Erz" in a.text("#getSel") and "Fertig mit Auswahl" in a.text("#getEff"), f"Plus wirkt nicht: {a.text('#getEff')[:200]}")
+    check(a.js("()=>document.querySelector(\"#getCat [data-gadd='12']\").disabled"), "Gewähltes Angebot nicht markiert")
+    check("zusätzlich" in a.text("#getCat"), "„zusätzlich“ fehlt bei bestehender Auswahl")
+    a.click("#getCat [data-gadd='chain:77']")
     a.wait_for_timeout(150)
-    check("Noch nichts ausgewählt" in a.text("#shopGoals"), "Auswahl leeren wirkt nicht")
-    a.click("#shopGroups [data-shsel='12']")
+    check(a.js("()=>getSel.chains['77']") == 3, f"Kette nicht bis zur letzten wirksamen Stufe gewählt: {a.js('()=>getSel.chains')}")
+    a.click("#getSel [data-grm='12']")
+    a.click("#getSel [data-grm='chain:77']")
     a.wait_for_timeout(150)
-    check("deine Auswahl (1 Angebote)" in a.text("#shopGoals"), "Häkchen am Paket wirkt nicht")
+    check("Wähle Pulls" in a.text("#getEff"), "Entfernen wirkt nicht")
     r = a.js("""()=>{const p=s.plans.find(p=>p.id===s.active),c=shopCtx(p),g={};c.res.forEach(x=>g[x.m]=x.miss*2);const e=shopEval(c,g,0);return [e.full,shopDaysE(e)]}""")
     check(r == [True, "alles gedeckt"], f"Volle Deckung nicht erkannt: {r}")
-    # Material selbst wählen
-    a.p.select_option("#shopMat", "7★ Rare Ore")
-    a.wait_for_timeout(150)
-    rank = shop_rank(a)
-    check(rank[0][0].startswith("Paket Erz") and rank[0][1] == "100 %", f"Materialwahl wirkt nicht: {rank[:2]}")
     # Folgeimport im alten Format: B weg, E neu, A mit anderem Inhalt; alter Stand wird ersetzt, nicht ergänzt
     a.p.set_input_files("#shopFile", shop_file(tmp, ids, name="neu.json", fmt=1, variant="b"))
     a.wait_for_timeout(300)
@@ -2519,11 +2523,12 @@ def shop_import_ersetzt_und_zeigt_aenderungen(b, html, tmp):
     check("1 neu" in a.text("#shopDiff") and "1 weggefallen" in a.text("#shopDiff"), f"Änderungsanzeige fehlt: {a.text('#shopDiff')}")
     check(a.js("()=>s.plans.length") == 1, "Bauziele verändert")
     # Format 1 ohne Kettennamen: „Kette 1“, Name als offen markiert
-    check("Kette 1" in a.text("#shopGroups") and "Name offen" in a.text("#shopGroups"), "Kette ohne Namen nicht als offen markiert")
+    check("Kette 1" in a.text("#getCat") and "Name offen" in a.text("#getCat"), "Kette ohne Namen nicht als offen markiert")
     a = reopen(a, b, html, tmp)
     a.click("#navShop")
     a.wait_for_timeout(200)
     check(a.js("()=>!!s.shop&&shopPkgs(s.shop).length===8") and not a.is_visible("#shopEmpty"), "Shop nach dem Neuöffnen weg")
+    check(a.js("()=>getSelEmpty()"), "Auswahl nach dem Neuöffnen nicht leer")
     a.done()
 
 
@@ -2555,21 +2560,17 @@ def shop_ablauf_ohne_neuen_import(b, html, tmp):
     a.click("#navShop")
     a.p.set_input_files("#shopFile", shop_file(tmp, a.js("()=>IDS")))
     a.wait_for_timeout(300)
-    check(a.js("()=>document.querySelectorAll('#shopGroups .shCard:not(.off)').length") >= 3, "Karten fehlen")
-    check("Paket Alt" not in a.text("#shopGroups"), "Abgelaufenes Paket sichtbar")
-    check("im Spiel nicht angezeigt" in a.text("#shopGroups") or "Versteckt" not in a.text("#shopGroups"), "Verstecktes Paket als kaufbar gezeigt")
+    cat = cat_text(a)
+    check("Paket Gas" in cat and "Paket Erz" in cat and "Paket Alt" not in cat and "Versteckt" not in cat, f"Katalog falsch: {cat[:300]}")
+    a.click("#getCat [data-gadd='12']")
     # 30 Stunden später: Paket Erz und die Gratis-Stufen sind abgelaufen
     a.p.clock.set_fixed_time((NOW + dt.timedelta(hours=30)).isoformat())
     a.js("()=>renderShopNow()")
     a.wait_for_timeout(150)
-    labels = [r[0].split("\n")[0] for r in shop_rank(a)]
-    check("Paket Erz" not in labels and "Testkette · bis Stufe 3" not in labels and "Testkette · bis Stufe 1" in labels, f"Ablauf wirkt nicht: {labels}")
-    check("nicht erreichbar" in a.text("#shopGroups"), "Kettenstufen nach Ablauf nicht als unerreichbar markiert")
-    # Offiziers-Splitter („officer_shard:…“ in summe_aufgeloest) nur einmal, mit Namen
-    check(a.js("()=>$('shopGroups').textContent.split('Offiziers-Splitter: Offizier X').length-1") == 2, "Offiziers-Splitter doppelt oder ohne Namen (je Gratis-Stufe einmal erwartet)")
-    a.click("[data-shexp]")
-    a.wait_for_timeout(150)
-    check("Paket Erz" in a.text("#shopGroups") and "abgelaufen" in a.text("#shopGroups"), "Abgelaufene lassen sich nicht zeigen")
+    cat = cat_text(a)
+    check("Paket Erz" not in cat and "Paket Erz" in a.text_content("#getCat .getGone"), f"Ablauf wirkt nicht: {cat[:300]}")
+    check(a.js("()=>!getSel.offers.includes('12')"), "Abgelaufenes Angebot bleibt in der Auswahl")
+    check("bis Stufe 1" in a.text("#getCat .getChain") and "1 / 3" not in a.text("#getCat .getChain"), f"Kette nach Ablauf falsch: {a.text('#getCat .getChain')!r}")
     # Stand älter als 3 Tage
     a.p.clock.set_fixed_time((NOW + dt.timedelta(days=4)).isoformat())
     a.js("()=>renderShopNow()")
@@ -2594,10 +2595,12 @@ def shop_credits_ueber_multiphasics(b, html, tmp):
     # nach dem direkten Inhalt (45.000 Gas) ist 7★ Rare Ore der Engpass: beide Pulls gehen in Paket B (40 Rare Ore)
     check(r["pa"] == 2 and r["pu"] == 2 and r["al"] == [["Paket B", 2]] and r["ore"] == 80 and r["gas"] == 45000, f"Verteilung falsch: {r}")
     check(r["ps"] == 1_010_000_000, f"Tokens doppelt oder falsch gezählt: {r['ps']}")
-    check("inkl. 2 von 2 Pulls" in a.text("#shopGoals"), "Pulls in der Rangliste fehlen")
+    a.click("#getCat [data-gadd='11']")
+    a.wait_for_timeout(150)
+    check("2 aus den Credits der Pakete" in a.text("#getEff"), f"Pulls aus den Paket-Credits fehlen: {a.text('#getEff')}")
     a.click("#shopMpOn")
     a.wait_for_timeout(150)
-    check(a.js("()=>s.shopMp===false") and "Pulls" not in a.js("()=>document.querySelector('.shRank').innerText"), "Ausschalten wirkt nicht")
+    check(a.js("()=>s.shopMp===false") and "Credits der Pakete" not in a.text("#getEff"), "Ausschalten wirkt nicht")
     a.done()
 
 
@@ -2611,7 +2614,7 @@ def shop_namen_datei_und_allgemeiner_import(b, html, tmp):
     check(a.js("()=>!!s.shop") and a.js("()=>!document.querySelector('#batchModal.on')"), "Shop-Datei im allgemeinen Import nicht erkannt")
     a.click("#navShop")
     a.wait_for_timeout(150)
-    grp = lambda: a.js("()=>$('shopGroups').textContent")
+    grp = lambda: a.js("()=>$('getCat').textContent")
     check("Name offen (ID 777001)" in grp(), "Unbekannte ID nicht als offen markiert")
     names = {"777001": {"name_de": "Testchip", "name_en": "unbekannt"}, "777002": {"name_de": "unbekannt"}}
     f = tmp / "resource_names_all.json"

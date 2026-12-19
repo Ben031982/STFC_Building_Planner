@@ -1,6 +1,18 @@
 # Changelog
 
-## [5.7.0] – in Arbeit
+## [5.8.0] – in Arbeit
+
+### Neu – Beschaffen (Teil 2 der neuen Aufteilung)
+- **Deine Auswahl:** Pulls aus deinem Credit-Bestand, Packs und Shop-Angebote zusammenstellen. Mit „+“ kommt ein Angebot in die Auswahl, mit ✕ wieder heraus; Ketten kommen bis zur letzten Stufe, die für den Plan etwas bringt, die Stufe ist änderbar. Die Auswahl startet bei jedem Öffnen leer.
+- **Wirkung live:** neues Fertigdatum, Tage früher, Kosten (Euro, wo bekannt, sonst „€ offen“), was danach noch fehlt und wie viele Pulls aus dem Bestand bzw. aus den Credits der Pakete kommen; eigene Pulls, die nichts mehr bringen, werden genannt. Je Quelle steht, was sie allein bis zum Ziel braucht.
+- **Katalog „Passende Angebote“:** nach den Tagen sortiert, die ein Angebot allein bringt; Angebote mit gleicher Wirkung sind zusammengefasst (aufklappbar), unter einer wählbaren Schwelle (Standard 1 Tag) eingeklappt. Ist etwas ausgewählt, zeigt jedes Angebot zusätzlich, was es noch dazubringt – Wirkungen addieren sich nicht. Inhalt je Angebot aufklappbar, Abgelaufenes und im Spiel nicht Angezeigtes steht gesammelt darunter.
+- Eigene Planwahl oben auf der Seite; Pulls und Packs lassen sich auch ohne Shop-Datei durchrechnen.
+
+### Geändert
+- **Übersicht:** Die Leiste „Engpass rechnen mit …“ entfällt. Die Zeile unter den Karten zeigt die Wirkung deiner Auswahl („Mit deiner Auswahl ≈ x Tage früher“), ohne Auswahl wie bisher „Bis zum Ziel: …“.
+- Die bisherige Shop-Ansicht (Gesamtsicht mit Häkchen, Rangliste, Karten je Gruppe, Materialwahl) ist durch Auswahl und Katalog ersetzt. „Packs bis zum Ziel“, „Mit Multiphasics“ und die Pflege von Stationspack und Schiffs-Packs stehen eingeklappt unten auf der Seite.
+
+## [5.7.0] – nicht einzeln veröffentlicht, enthalten in 5.8.0
 
 ### Geändert – neue Aufteilung (Teil 1: Umzüge)
 - **Menü neu gegliedert:** Plan (Übersicht, Bau-Reihenfolge, Ressourcen & Effizienzen, Prognose) · Konto (Beschaffen, Verlauf, Protokoll) · Auswertung (Wochenbericht) · Daten (Daten & Import).

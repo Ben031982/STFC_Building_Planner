@@ -70,7 +70,7 @@
                     ><strong id="etaValue"><span data-i18n="ui.offen">Offen</span></strong><span id="etaDetail"></span
                     ><span id="etaScen" class="etaScen" hidden></span
                     ><span id="fcQLine" class="qLine" hidden></span></div></div
-                ><div id="ovScen" class="ovScen"></div
+                
                 ><div class="heroCards"
                   ><div class="stat bnCard"
                     ><span class="statHead"
@@ -198,43 +198,35 @@
             ><div id="tdResult"></div></section></div
               ><div id="pane-shop" class="tabPane"
                 ><div class="getHead"><h2 data-i18n="nav.beschaffen">Beschaffen</h2><p class="muted" data-i18n="get.lead">Wie kommst du an das, was dir fehlt – außer über dein Einkommen?</p></div
-                ><section class="panel getStats"><h3 data-i18n="get.bis_zum_ziel">Bis zum Ziel</h3><div class="getCards"
+                ><section class="panel getTop" id="getTop"><div class="getTopL"><div class="shRow"><label for="getPlan" data-i18n="get.plan">Plan</label><select id="getPlan"></select><span class="muted shSmall" data-i18n="get.plan_hint">Die Quellen gelten fürs ganze Konto, gerechnet wird für diesen Plan.</span></div><div id="getMiss" class="getMiss"></div></div><div id="getEta" class="getEta"></div></section
+                ><section class="panel" id="getSelPanel"><div class="shRow shBetween"><h3 data-i18n="get.auswahl">Deine Auswahl</h3><span class="shRow"><label class="shSel"><input type="checkbox" id="shopMpOn" /> <span data-i18n="shop.mp_einrechnen">Mehrphasige Credits aus Paketen einrechnen</span></label><span id="shopMpHint" class="shSmall shAm"></span></span></div><div id="getSel" class="getSel"></div><div id="getEff" class="getEff"></div></section
+                ><section class="panel" id="getCatPanel"><div class="shRow shBetween"><h3 data-i18n="get.katalog">Passende Angebote</h3><label class="shSmall shRow"><span data-i18n="get.einklappen">Einklappen unter</span> <select id="getThr"><option value="0" data-i18n="get.thr0">0 Tagen</option><option value="1" data-i18n="get.thr1">1 Tag</option><option value="3" data-i18n="get.thr3">3 Tagen</option></select></label></div><p class="muted shSmall" id="getCatHint" data-i18n-html="get.katalog_hinweis">Sortiert nach Tagen, die das Angebot <b>allein</b> bringt. Gleiche Wirkung ist zusammengefasst. Sobald du etwas ausgewählt hast, steht darunter, was es <b>zusätzlich</b> bringt – Wirkungen addieren sich nicht.</p><p id="shopEmpty" class="muted" data-i18n="shop.leer_hinweis">Noch keine Shop-Angebote eingelesen. Lies die Datei store_offers_planner.json aus dem Lesetest der Mod ein (Knopf oben oder auf „Daten &amp; Import“).</p><div id="getCat" class="getCat"></div></section
+                ><section class="panel shHead"
+                  ><div class="shRow shBetween"
+                    ><div><h3 data-i18n="get.shopdatei">Shop-Datei</h3><div id="shopStand" class="shStand"></div></div
+                    ><div class="shRow"
+                      ><button id="shopFileBtn" class="btn" type="button" data-i18n="get.neu_einlesen">neu einlesen</button
+                      ><input id="shopFile" type="file" accept=".json" hidden /><input id="shopNamesFile" type="file" accept=".json" hidden /></div></div
+                  ><div id="shopMsg" class="shMsg" role="status" hidden></div
+                  ><div id="shopDiffPanel" class="shDiff" hidden><div id="shopDiff"></div></div
+                  ><div class="muted shSmall" data-i18n="shop.import_hinweis">Ein Import ersetzt den bisherigen Stand vollständig (Schlüssel: bundle_id). Ist die Datei kaputt oder passt nicht, bleibt der bisherige Stand erhalten. Deine Bauziele ändern sich dabei nicht.</div
+                  ></section
+                ><section class="panel getMore"><details id="getPackDetails"><summary data-i18n="get.details_titel">Packs und Multiphasics im Detail</summary>><div class="getStats"><h3 data-i18n="get.bis_zum_ziel">Bis zum Ziel</h3><div class="getCards"
 ><div class="stat"
                     ><span class="muted"><svg class="cIco" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5l6.5 3.5v8L10 17.5 3.5 14V6z"/><path d="M3.5 6L10 9.5 16.5 6M10 9.5v8"/></svg><span data-i18n="ui.packs_bis_zum_ziel">Packs bis zum Ziel</span></span><strong id="packsValue">–</strong
                     ><span id="packsDetail"></span></div
                   ><div class="stat" id="mpHeroCard"
                     ><span class="muted"><svg class="cIco" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5l7.5 7.5-7.5 7.5L2.5 10z"/><path d="M10 6.5l3.5 3.5-3.5 3.5L6.5 10z"/></svg><span data-i18n="ui.mp_bis_ziel">Multiphasics bis zum Ziel</span></span><strong id="mpHeroValue">–</strong
                     ><span id="mpHeroDetail"></span></div
-                  ></div></section
+                  ></div></div
                 ><div class="getGrid"
 ><section class="panel" id="packPanel"
                   ><h3 data-i18n="ui.packs_bis_zum_ziel">Packs bis zum Ziel</h3><div id="packCard" class="packCard"></div></section
                 ><section class="panel" id="mpPanel"
                   ><h3><span data-i18n="ui.mit_multiphasics">Mit Multiphasics</span> <span class="muted mpOpt" data-i18n="ui.optional">(optional)</span></h3><div id="mpCard" class="mpCard"></div></section
                 ></div
-                ><section class="panel shHead"
-                  ><div class="shRow shBetween"
-                    ><div><h3 data-i18n="shop.angebote_titel">Shop-Angebote</h3><div id="shopStand" class="shStand"></div></div
-                    ><div class="shRow"
-                      ><button id="shopFileBtn" class="btn primary" type="button" data-i18n="shop.datei_btn">Shop-Datei einlesen …</button
-                      ><input id="shopFile" type="file" accept=".json" hidden /><input id="shopNamesFile" type="file" accept=".json" hidden /></div></div
-                  ><div id="shopMsg" class="shMsg" role="status" hidden></div
-                  ><div id="shopDiffPanel" class="shDiff" hidden><div id="shopDiff"></div></div
-                  ><div class="muted shSmall" data-i18n="shop.import_hinweis">Ein Import ersetzt den bisherigen Stand vollständig (Schlüssel: bundle_id). Ist die Datei kaputt oder passt nicht, bleibt der bisherige Stand erhalten. Deine Bauziele ändern sich dabei nicht.</div
-                  ></section
-                ><section id="shopEmpty" class="panel"><p class="muted" data-i18n="shop.leer_hinweis">Noch keine Shop-Angebote eingelesen. Lies die Datei store_offers_planner.json aus dem Lesetest der Mod ein (Knopf oben oder auf „Daten &amp; Import“).</p></section
-                ><div id="shopBody" hidden
-                  ><section class="panel"
-                    ><h3 data-i18n="shop.bauziele_titel">Shop und dein Bauziel</h3
-                    ><div class="muted shSmall" data-i18n="shop.bauziele_hinweis">Verglichen wird nur, was dem Plan noch fehlt (wie unter „Prognose &amp; Packs“). Tokens zählen mit ihrem umgerechneten Wert. Jeder Plan rechnet für sich – Ergebnisse mehrerer Pläne nicht addieren.</div
-                    ><div class="shRow shBar1"
-                      ><span><span data-i18n="shop.bauziel">Bauziel</span>: <b id="shopPlanName"></b> <span class="muted shSmall" data-i18n="shop.bauziel_wahl">(oben unter Zielpläne wählen)</span></span
-                      ><label class="shRow"><span data-i18n="shop.deckung_fuer">Deckung für</span> <select id="shopMat"></select></label
-                      ><label class="shSel"><input type="checkbox" id="shopMpOn" /> <span data-i18n="shop.mp_einrechnen">Mehrphasige Credits aus Paketen einrechnen</span></label
-                      ><span id="shopMpHint" class="shSmall shAm"></span></div
-                    ><div id="shopGoals"></div></section
-                  ><div id="shopGroups"></div></div
-                ><section class="panel" id="getPackCare"><div class="chartHead"
+                ></details
+                ><details id="getCareDetails"><summary data-i18n="get.pflege">Stationspack und Schiffs-Packs pflegen</summary>><div id="getPackCare"><div class="chartHead"
                 ><h3 data-i18n="ui.stationspack">Stationspack</h3><button id="packEditBtn2" class="miniBtn" data-i18n="ui.bearbeiten">Bearbeiten</button></div
               ><div id="packSummary" class="muted" style="font-size: 13px; margin-top: 6px"></div
               ><h3 style="margin-top: 16px" data-i18n="ui.schiffs_packs">Schiffs-Packs</h3
@@ -246,8 +238,8 @@
                   ><thead
                     ><tr><th data-i18n="ui.klasse">Klasse</th><th data-i18n="ui.pack">Pack</th><th data-i18n="ui.inhalt">Inhalt</th><th data-i18n="ui.gueltig_ab">Gültig ab</th><th data-i18n="ui.preis">Preis</th><th></th></tr></thead
                   ><tbody id="shipPackRows"></tbody></table></div
-              ></section
-                ></div
+              ></div></details></section
+              ></div
               ><div id="pane-hist" class="tabPane"
                 ><section class="panel" id="tlPanel" style="margin-bottom: 12px"
                   ><div class="chartHead"><h3 data-i18n="ui.zeitleiste_aller_ziele">Zeitleiste aller Ziele</h3><span class="muted"><span data-i18n="ui.erreicht_gelbes_band_konservativ">✓ erreicht · gelbes Band = konservativ bis optimistisch</span></span></div

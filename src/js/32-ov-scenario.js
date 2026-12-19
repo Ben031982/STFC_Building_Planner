@@ -3,8 +3,10 @@
 // dem Fertigdatum), gilt für alle Pläne. Das große Fertigdatum bleibt immer „nur Einkommen“.
 // Die gewählte Quelle wird gespeichert (s.ovScen), Packs und Pulls starten bei jedem Öffnen bei 1 (nicht gespeichert).
 // ovPacks, ovPulls und OV_SCEN stehen in 00-assets.js (render() läuft beim Start, bevor diese Datei geladen ist).
+// ab 5.8: Die Leiste „Engpass rechnen mit“ entfällt (ersetzt durch die Auswahl unter Beschaffen) – immer „nur Einkommen“.
+// ovCalc bleibt für die Fußzeile der Engpass-Karte („Mit 1 Pack“ / „Mit 1 Pull“).
 function ovScen() {
-  return OV_SCEN.includes(s.ovScen) ? s.ovScen : "none";
+  return "none";
 }
 // Höchstzahl Pulls aus dem Credit-Bestand (0: Multiphasics nicht nutzbar)
 function ovMaxPulls() {

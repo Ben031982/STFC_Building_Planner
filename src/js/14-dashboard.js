@@ -8,7 +8,8 @@ function setTab(t) {
   if (typeof navSync === "function") setTimeout(navSync, 0);
   document.querySelector(".hero").classList.toggle("slim", t !== "ov");
   // ab 5.7: Verlauf gilt fürs ganze Konto – ohne Zielpläne-Leiste und Plan-Kopf; Ressourcenentwicklung bleibt in der Übersicht
-  $("dash").classList.toggle("acct", t === "hist");
+  // ab 5.8 auch Beschaffen: eigene Planwahl auf der Seite
+  $("dash").classList.toggle("acct", t === "hist" || t === "shop");
   if (t === "fc" && typeof renderTarget === "function") renderTarget();
   if ($("heroMore")) $("heroMore").open = false;
   document.querySelectorAll(".nav [data-tab]").forEach((b) => b.classList.remove("on"));
