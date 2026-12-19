@@ -1,6 +1,6 @@
 # Changelog
 
-## [5.6.0] – noch nicht veröffentlicht
+## [5.6.0] – 2026-12-19
 
 ### Neu
 - **Seite „Shop“** (Navigation unter „Prognose & Packs“): aktuelle Shop-Angebote aus der Datei `store_offers_planner.json` (Lesetest der Mod), nach den Gruppen Empfohlen, Verbundene Angebote und Begrenzte Zeit. Je Paket Name, Preisart und Preisstufe (Euro nur, wo er im Spiel gesehen wurde, sonst „€ offen“), Ablaufzeit mit Restzeit, Inhalt mit Seltenheit. Abgelaufene und im Spiel nicht angezeigte Pakete zählen nicht und sind ausgeblendet oder deutlich markiert – auch ohne neuen Import.
@@ -10,7 +10,15 @@
 - **Import:** Knopf auf der Shop-Seite oder einfach unter „Daten & Import“ mitauswählen. Der Import ersetzt den alten Stand vollständig (Schlüssel bundle_id) und zeigt neue, weggefallene und geänderte Pakete. Format 1 und 2 der Datei werden gelesen. Eine kaputte oder falsche Datei lässt den bisherigen Stand stehen. Stand und OPS-Stufe stehen oben, ab 3 Tagen Alter mit Hinweis.
 - **Namen-Datei:** `resource_names.json` oder `resource_names_all.json` getrennt einlesbar; bleibt gespeichert und liefert Namen für IDs ohne Namen.
 
-## [5.5.1] – noch nicht veröffentlicht
+### Ebenfalls enthalten (5.4 und 5.5, nicht einzeln veröffentlicht – Details in den Abschnitten unten)
+- **Fraktionsruf (Seite Verlauf):** Fraktion wählbar, Stufe, Verlauf und Schätzung bis zur nächsten Stufe.
+- **Multiphasics:** Credit-Bestand aus dem Spock's-Export, Paketdatei `multiphasic_bundles.json`, Karte „Mit Multiphasics“ im Prognose-Tab (Pull für Pull auf den größten Engpass).
+- **Übersicht: „Engpass rechnen mit“** (Nur Einkommen / + Packs / + Multiphasics / beides) und Karte „Multiphasics bis zum Ziel“.
+
+### Hinweis
+- Userguide und README beschreiben Fraktionsruf, Multiphasics und Shop noch nicht; das folgt.
+
+## [5.5.1] – nicht einzeln veröffentlicht, enthalten in 5.6.0
 
 ### Neu
 - **Übersicht: „Engpass rechnen mit“** – Nur Einkommen / + Packs / + Multiphasics / + Packs & Multiphasics. Engpass-Karte und eine Zeile unter dem Fertigdatum zeigen das Szenario (Wert mit nur Einkommen durchgestrichen davor, gedeckte Materialien grün); unten steht, was die jeweils andere Quelle zusätzlich bringen würde. Packs und Pulls lassen sich eintippen oder mit −/+ ändern und starten bei jedem Öffnen bei 1; bei der Mischung kommen erst die Packs, dann verteilen sich die Pulls auf den Rest. Die Einstellung wirkt nur auf die Übersicht und gilt für alle Pläne; das große Fertigdatum bleibt bei „nur Einkommen“.
@@ -22,7 +30,7 @@
 ### Geändert
 - Fußzeile der Engpass-Karte: „Mit 1 Pack“ statt des Pack-Namens, damit Schiffs-Packs nicht mit gleichnamigen Multiphasic-Paketen verwechselt werden.
 
-## [5.5.0] – noch nicht veröffentlicht
+## [5.5.0] – nicht einzeln veröffentlicht, enthalten in 5.6.0
 
 ### Neu
 - **Mit Multiphasics (Prognose-Tab, optional):** Der Planner rechnet aus, was deine Multiphasic Credits für den aktiven Plan bringen. Jeder Pull geht in das Paket aus dem Shop „Mehrphasisch“, das den aktuell größten Engpass am stärksten verkürzt; danach wird neu gerechnet, bis der Bestand aufgebraucht ist oder kein Pull das Datum mehr vorzieht. Die Karte zeigt Pulls und Credits je Paket, das neue Fertigdatum (realistisch), den Gewinn in Tagen, die Wirkung je Material und was es kostet, den Bedarf komplett zu decken. Gilt für Gebäude- und Schiffspläne. Jeder Plan rechnet mit dem ganzen Bestand – die Credits sind für alle Pläne gemeinsam, Ergebnisse nicht addieren.
@@ -32,7 +40,7 @@
 ### Hinweis
 - 7★ Common zählt wie bisher nicht (per Latinum kaufbar); das Latinum aus den Pulls ist nicht eingerechnet; die Bauzeit bleibt unverändert.
 
-## [5.4.0] – nicht einzeln veröffentlicht, enthalten in 5.5.0
+## [5.4.0] – nicht einzeln veröffentlicht, enthalten in 5.6.0
 
 ### Neu
 - **Fraktionsruf (Seite Verlauf):** Fraktion wählbar (Romulaner voreingestellt), Stufe, Fortschritt, Verlauf und Schätzung bis zur nächsten Stufe; „Neue Exporte einlesen“ trägt den Ruf in ältere Snapshots nach.

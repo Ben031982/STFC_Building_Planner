@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 42 42' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M21 2 L38 11.5 V30.5 L21 40 L4 30.5 V11.5 Z' fill='none' stroke='%2346C2EE' stroke-width='2'/%3E%3Crect x='12' y='24' width='4.5' height='7' rx='1' fill='%2346C2EE'/%3E%3Crect x='18.75' y='19' width='4.5' height='12' rx='1' fill='%2346C2EE'/%3E%3Crect x='25.5' y='13' width='4.5' height='18' rx='1' fill='%23F4A53A'/%3E%3C/svg%3E">
-<title>Ben's G7 STFC Progress Planner v5.3.0</title>
+<title>Ben's G7 STFC Progress Planner v5.6.0</title>
 <style>
 @font-face {
   font-family: "Oxanium";
@@ -1774,7 +1774,7 @@ tr.sqAfter td {
   padding: 8px;
 }
 .footer:after {
-  content: " · Version 5.3.0";
+  content: " · Version 5.6.0";
   color: #68a6cc;
 }
 @media (max-width: 1200px) {
@@ -3571,6 +3571,396 @@ td:has(.prog) {
 .shareView{display:flex;flex-direction:column;gap:6px;align-items:center}
 .shareView canvas{width:100%;max-width:540px;aspect-ratio:1/1;border-radius:14px;background:#070d14}
 @media (max-width:760px){.shareGrid{grid-template-columns:1fr}}
+/* ab 5.4: Fraktionsruf (Seite Verlauf) */
+.repTop{display:flex;flex-wrap:wrap;gap:18px 34px;align-items:flex-end;margin:6px 0 14px}
+.repNow{flex:3 1 360px;min-width:0;display:flex;flex-direction:column;gap:9px}
+.repRankRow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.repRankRow strong,.repEta strong{font-family:Oxanium,"IBM Plex Sans",sans-serif;font-weight:700;font-size:32px;line-height:1.1;color:#e7eef5}
+.repRankRow span{font-size:15px;color:#b4c3d1;font-variant-numeric:tabular-nums}
+.repBar{height:8px;border-radius:4px;background:#1c2a39;overflow:hidden}
+.repBar i{display:block;height:100%;border-radius:4px;background:#46c2ee}
+.repScale{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;color:#93a7b9;font-size:13px}
+.repScale b{color:#e7eef5;font-weight:500}
+.repEta{flex:2 1 280px;min-width:0;display:flex;flex-direction:column;gap:4px;padding-left:20px;border-left:1px solid #1f2e3d}
+.repEta .heroLbl{text-transform:uppercase}
+.repEta strong.off{color:#93a7b9}
+.repEta #repSub{color:#b4c3d1;font-size:13px}
+.repCharts{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.repCharts>div{flex:1 1 400px;min-width:0;background:#0d141d;border:1px solid #1c2a39;border-radius:10px;padding:12px;display:flex;flex-direction:column}
+.repCharts h4{margin:0 0 6px;font-size:14px;font-weight:600;color:#e7eef5}
+.repNone{flex:1;min-height:180px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;text-align:center;color:#93a7b9;padding:16px}
+.repNone b{color:#e7eef5;font-size:15px;font-weight:500}.repNone span{max-width:360px}
+.repEmpty{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:6px}.repEmpty p{flex:1 1 380px;margin:0}
+.repNote{margin:10px 0 0;font-size:12px}.repUnsure{color:#f4a53a}
+.repDot{stroke:#0d141d;stroke-width:1.5}
+.repLock{stroke:#f4a53a;stroke-width:1.5;stroke-dasharray:6 4}.repLockT{fill:#f4a53a;font-size:12px}
+.repRank{stroke:#5bd2a0;stroke-dasharray:6 4}.repRank.on{stroke-width:1.5;stroke-dasharray:none}.repRankT{fill:#5bd2a0;font-size:12px}
+.repBand{fill:#f4a53a;opacity:.28}.repProj{stroke:#46c2ee;stroke-width:2;stroke-dasharray:6 5}
+.repGoal{fill:#0d141d;stroke:#5bd2a0;stroke-width:2}
+@media (max-width:640px){.repEta{padding-left:0;border-left:0}}
+/* ab 5.5: Multiphasics (Prognose-Tab, Daten & Import) */
+.mpOpt{font-weight:400;font-size:12px}
+.mpCard{margin:6px 0 0}
+.mpTop{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between}
+.mpSw{display:flex;gap:8px;align-items:center;font-weight:600;cursor:pointer;min-height:32px}
+.mpSw input{width:16px;height:16px;accent-color:var(--a)}
+.mpEmpty{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}.mpEmpty p{margin:0;flex:1 1 320px}
+.mpKpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0 4px}
+.mpKpi>div{background:#0a2031;border:1px solid var(--l);border-radius:7px;padding:9px 11px;display:flex;flex-direction:column;gap:2px}
+.mpKpi b{font-family:Oxanium,"IBM Plex Sans",sans-serif;font-size:19px;font-weight:700;color:var(--t)}
+.mpKpi .on{border-color:var(--a)}.mpKpi .on b{color:var(--a)}
+.mpShare,.mpWarn{border-radius:6px;padding:8px 10px;margin:10px 0 4px;font-size:12.5px}
+.mpShare{background:#0d1d2b;border:1px solid #31556f;color:#b4c3d1}
+.mpWarn{background:#2a1d0a;border:1px solid var(--am);color:#ffd993}.mpWarnTxt{color:var(--am)}
+.mpCard h4{margin:14px 0 6px;font-size:13.5px;font-weight:600;color:var(--t)}
+.mpT{width:100%}.mpT td:not(:first-child),.mpT th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.mpT tr.sum td{font-weight:700;border-top:1px solid var(--l)}
+.mpT tr.drv td{color:#ffd993;font-weight:700}
+.mpCard .ok{color:var(--g)}
+.mpCard p{margin:6px 0}.mpNote{font-size:11.5px;margin-top:12px!important}
+/* ab 5.5.1: Einstellung „Engpass rechnen mit“ (Übersicht) */
+.ovScen{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:14px;padding:6px 10px;background:#0b1622;border:1px solid var(--l);border-radius:8px}
+.ovScen:empty{display:none}
+.hero.slim .ovScen,.hero.slim .etaScen{display:none}
+.ovLbl{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--m);font-weight:600;white-space:nowrap}
+.ovSeg{display:flex;border:1px solid #31556f;border-radius:7px;overflow:hidden}
+.ovSeg button{font:inherit;font-size:12.5px;background:transparent;color:#b4c3d1;border:0;border-right:1px solid #31556f;padding:0 10px;min-height:30px;cursor:pointer;white-space:nowrap}
+.ovSeg button:last-child{border-right:0}
+.ovSeg button.on{background:#123247;color:#fff;font-weight:600}
+.ovSeg button:disabled{color:#56687a;cursor:not-allowed}
+.ovStep{display:flex;align-items:center;gap:4px;font-size:12.5px;color:#b4c3d1;white-space:nowrap}
+.ovStep>span{margin-right:2px}
+.ovStep button{font:inherit;width:26px;height:28px;border-radius:5px;border:1px solid #31556f;background:transparent;color:#fff;cursor:pointer;padding:0}
+.ovStep input{width:58px;height:28px;border-radius:5px;border:1px solid #31556f;background:#071b2a;color:#fff;font:600 14px Oxanium,"IBM Plex Sans",sans-serif;text-align:center;padding:0 2px}
+.ovInfo{margin-left:auto}
+.etaScen{display:block;margin-top:4px;font-size:13px;color:var(--a)}.etaScen b{font-family:Oxanium,"IBM Plex Sans",sans-serif}
+.etaScen[hidden]{display:none}
+/* vier Karten: Engpass breit, Packs, Multiphasics, Bauzeit */
+.heroCards{grid-template-columns:repeat(4,minmax(0,1fr))}
+.heroCards.bnWide{grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr))}
+@media (max-width:1100px){.heroCards,.heroCards.bnWide{grid-template-columns:repeat(3,minmax(0,1fr))}.heroCards .bnCard{grid-column:1/-1}}
+@media (max-width:800px){.heroCards,.heroCards.bnWide{grid-template-columns:1fr}}
+.heroCards .stat.sel{border-color:var(--a)!important}
+/* Engpass-Karte im Szenario */
+.bnSrc{font-size:12.5px;color:#ffd993;margin:2px 0 2px}
+.bnBar.sc{position:relative}
+.bnBar.sc i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.bnBar.sc i.old{background:#3d4a57}
+.bnRow.sc .bnNum s{color:#7d8b98;margin-right:4px}
+.bnRow.cov .bnBar i.new{background:var(--g)}
+.bnRow.cov .bnNum{color:var(--g)}
+.ovStep input::-webkit-outer-spin-button,.ovStep input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.ovStep input{-moz-appearance:textfield;appearance:textfield}
+/* ab 5.6: Seite „Shop“ */
+#pane-shop .shRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+}
+#pane-shop .shBetween {
+  justify-content: space-between;
+}
+#pane-shop h3 {
+  margin: 0 0 4px;
+}
+#pane-shop h4 {
+  margin: 14px 0 6px;
+  font-size: 14px;
+}
+.shStand {
+  font-size: 14px;
+}
+.shStand small {
+  margin-left: 6px;
+  font-size: 12px;
+}
+.shWarn,
+.shAm {
+  color: var(--am);
+}
+.shSmall {
+  font-size: 12px;
+}
+.shTiny {
+  font-size: 11px;
+}
+.shMsg {
+  margin: 8px 0;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #0d2a1f;
+  border: 1px solid #2f7d5c;
+}
+.shMsg.err {
+  background: #2c1414;
+  border-color: #8a3b3b;
+  color: var(--r);
+}
+.shDiff {
+  margin: 8px 0 6px;
+  font-size: 13px;
+}
+.shN {
+  color: var(--g);
+}
+.shW {
+  color: var(--r);
+}
+.shC {
+  color: var(--am);
+}
+.shDiffList summary,
+#pane-shop details summary {
+  cursor: pointer;
+  color: var(--a);
+  font-size: 12px;
+  padding: 4px 0;
+}
+.shBar1 {
+  margin: 8px 0 4px;
+}
+#pane-shop select {
+  min-height: 32px;
+}
+.shTag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 11px;
+  border: 1px solid #2a4058;
+  color: #b8cbd8;
+  white-space: nowrap;
+  margin-right: 4px;
+}
+.shTag.paid {
+  border-color: #1685eb;
+  color: #7cc4ff;
+}
+.shTag.free {
+  border-color: #2f7d5c;
+  color: var(--g);
+}
+.shTag.res,
+.shTag.open {
+  border-color: #7a5a20;
+  color: var(--am);
+}
+.shTag.open {
+  border-style: dashed;
+}
+.shTag.warn {
+  border-color: #8a3b3b;
+  color: var(--r);
+}
+.shOpen {
+  color: var(--am);
+}
+.shMp {
+  color: #c9a7ff;
+}
+.shSur {
+  color: var(--am);
+}
+.shDim td {
+  color: #7d91a3;
+}
+.shTbl .num {
+  text-align: right;
+  white-space: nowrap;
+}
+.shPctC {
+  font-weight: 700;
+}
+.shBarRow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.shBar {
+  position: relative;
+  flex: 1;
+  height: 8px;
+  min-width: 70px;
+  background: #1a2a3a;
+  border-radius: 4px;
+}
+.shBar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--a);
+  border-radius: 4px;
+}
+.shBar i.full {
+  background: var(--g);
+}
+.shLine {
+  margin: 8px 0 0;
+}
+.shNote {
+  font-size: 12px;
+  color: var(--m);
+  margin-top: 6px;
+}
+.shNote.shAm {
+  color: var(--am);
+}
+.shGrp {
+  margin: 18px 0 8px;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.shGrp .muted {
+  font-size: 13px;
+  font-weight: 400;
+}
+.shCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+.shCard {
+  background: rgba(8, 20, 32, 0.75);
+  border: 1px solid var(--l);
+  border-radius: 7px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.shCard.off,
+.shChain.off,
+.shStep.off {
+  opacity: 0.5;
+}
+.shCard h4 {
+  margin: 0 !important;
+  font-size: 14px;
+  line-height: 1.25;
+}
+.shMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-items: center;
+  font-size: 12px;
+}
+.shLeft {
+  color: var(--am);
+}
+.shLeft.soon {
+  color: var(--r);
+  font-weight: 600;
+}
+.shItems {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+}
+.shItems li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0;
+  border-bottom: 1px dotted #1b2a39;
+}
+.shItems li > span:first-child {
+  overflow-wrap: anywhere;
+}
+.shItems li.rel {
+  color: #d8f3ff;
+}
+.shRar {
+  font-size: 10px;
+  border-radius: 3px;
+  padding: 0 4px;
+  margin-left: 4px;
+}
+.r-common {
+  background: #2a333c;
+  color: #c7d0d8;
+}
+.r-uncommon {
+  background: #173d28;
+  color: #7fe0a6;
+}
+.r-rare {
+  background: #16345a;
+  color: #8cc2ff;
+}
+.r-epic {
+  background: #3b2160;
+  color: #cfa6ff;
+}
+.r-legendary {
+  background: #5a4210;
+  color: #ffd27a;
+}
+.shSel {
+  font-size: 12px;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  cursor: pointer;
+}
+.shSel input {
+  width: 16px;
+  height: 16px;
+}
+.shChain {
+  background: rgba(8, 20, 32, 0.75);
+  border: 1px solid var(--l);
+  border-radius: 7px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+.shChainName {
+  font-size: 15px;
+}
+.shSteps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: stretch;
+  margin: 8px 0;
+}
+.shStep {
+  border: 1px solid #2a4058;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 12px;
+  min-width: 120px;
+  flex: 1 1 120px;
+}
+.shStep > div {
+  margin-top: 3px;
+}
+.shStep.free {
+  border-color: #2f7d5c;
+}
+.shStep.off {
+  border-style: dashed;
+}
+.shArrow {
+  align-self: center;
+  color: var(--m);
+}
+/* Shop-Angebote lassen sich auch ohne Zielplan ansehen und einlesen */
+.noPlans .grid > div:first-child > #pane-shop.on {
+  display: block;
+}
+.shEmptySel {
+  margin: 6px 0 0;
+  padding: 10px 12px;
+  border: 1px dashed #2a4058;
+  border-radius: 6px;
+  color: var(--m);
+}
 
 </style>
 </head>
@@ -3591,6 +3981,7 @@ td:has(.prog) {
         ><button id="navBld" data-tab="bld"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16h4v-4h4V8h4V4h2"/></svg><span data-i18n="ui.bau_reihenfolge">Bau-Reihenfolge</span></button
         ><button id="navRes" data-tab="res"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5l6.5 3.7v7.6L10 17.5l-6.5-3.7V6.2z"/><path d="M3.5 6.2L10 10l6.5-3.8M10 10v7.5"/></svg><span data-i18n="ui.res_und_eff">Ressourcen &amp; Effizienzen</span></button
         ><button id="navFc" data-tab="fc"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l4.5-4.5 3 3L17 7"/><path d="M13 7h4v4"/></svg><span data-i18n="ui.prog_und_packs">Prognose &amp; Packs</span></button
+        ><button id="navShop" data-tab="shop"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h11l-1 9.5h-9z"/><path d="M7.5 7V5.5a2.5 2.5 0 0 1 5 0V7"/></svg><span data-i18n="shop.titel">Shop</span></button
         ><button id="navHist" data-tab="hist"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.5 2"/></svg><span data-i18n="ui.verlauf">Verlauf</span></button
         ><button id="navLog" data-tab="log"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h10v13H5z"/><path d="M7.5 7h5M7.5 10h5M7.5 13h3"/></svg><span data-i18n="ui.protokoll">Protokoll</span></button><div class="navGrp" data-i18n="ui.auswertung">AUSWERTUNG</div
         ><button id="nwk"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="14" height="12" rx="2"/><path d="M3 8.5h14M7 2.5v4M13 2.5v4"/></svg><span data-i18n="ui.wochenbericht">Wochenbericht</span></button><button id="nw"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h12M4 10h12M4 15h12"/><circle cx="8" cy="5" r="1.8" class="icoFill"/><circle cx="13" cy="10" r="1.8" class="icoFill"/><circle cx="7" cy="15" r="1.8" class="icoFill"/></svg><span data-i18n="ui.was_waere_wenn">Was-wäre-wenn</span></button><div class="navGrp" data-i18n="ui.daten">DATEN</div
@@ -3632,7 +4023,9 @@ td:has(.prog) {
                     ><span class="heroLbl"><span data-i18n="ui.voraussichtlich_fertig">VORAUSSICHTLICH FERTIG</span><span id="fcQBadge" class="qBadge" hidden></span
                       ><span class="termInfo" tabindex="0" data-term="qualitaet">i</span></span
                     ><strong id="etaValue"><span data-i18n="ui.offen">Offen</span></strong><span id="etaDetail"></span
+                    ><span id="etaScen" class="etaScen" hidden></span
                     ><span id="fcQLine" class="qLine" hidden></span></div></div
+                ><div id="ovScen" class="ovScen"></div
                 ><div class="heroCards"
                   ><div class="stat bnCard"
                     ><span class="statHead"
@@ -3644,6 +4037,9 @@ td:has(.prog) {
                   ><div class="stat"
                     ><span class="muted"><svg class="cIco" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5l6.5 3.5v8L10 17.5 3.5 14V6z"/><path d="M3.5 6L10 9.5 16.5 6M10 9.5v8"/></svg><span data-i18n="ui.packs_bis_zum_ziel">Packs bis zum Ziel</span></span><strong id="packsValue">–</strong
                     ><span id="packsDetail"></span></div
+                  ><div class="stat" id="mpHeroCard"
+                    ><span class="muted"><svg class="cIco" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5l7.5 7.5-7.5 7.5L2.5 10z"/><path d="M10 6.5l3.5 3.5-3.5 3.5L6.5 10z"/></svg><span data-i18n="ui.mp_bis_ziel">Multiphasics bis zum Ziel</span></span><strong id="mpHeroValue">–</strong
+                    ><span id="mpHeroDetail"></span></div
                   ><div class="stat"
                     ><span class="muted"><svg class="cIco" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="11" r="6"/><path d="M10 8v3l2 1.5M8 2.5h4"/></svg><span data-i18n="ui.bauzeit">Bauzeit</span></span><strong id="buildTimeValue">–</strong
                     ><span id="buildTimeDetail"></span></div></div
@@ -3747,6 +4143,8 @@ td:has(.prog) {
                   ><div id="fhBody"></div></section
                 ><section class="panel" id="packPanel"
                   ><h3 data-i18n="ui.packs_bis_zum_ziel">Packs bis zum Ziel</h3><div id="packCard" class="packCard"></div></section
+                ><section class="panel" id="mpPanel"
+                  ><h3><span data-i18n="ui.mit_multiphasics">Mit Multiphasics</span> <span class="muted mpOpt" data-i18n="ui.optional">(optional)</span></h3><div id="mpCard" class="mpCard"></div></section
                 ><section class="panel"
                   ><h3><span data-i18n="ui.abschnitte">Abschnitte</span><span class="termInfo" tabindex="0" data-term="abschnitt">i</span></h3
                   ><p class="muted" style="margin: 4px 0 8px"
@@ -3756,10 +4154,38 @@ td:has(.prog) {
                       ><thead
                         ><tr><th data-i18n="ui.zeitraum">Zeitraum</th><th data-i18n="ui.tage">Tage</th><th data-i18n="ui.markierung">Markierung</th><th data-i18n="ui.behandlung">Behandlung</th></tr></thead
                       ><tbody id="fcIntervals"></tbody></table></div></section></div
+              ><div id="pane-shop" class="tabPane"
+                ><section class="panel shHead"
+                  ><div class="shRow shBetween"
+                    ><div><h3 data-i18n="shop.titel">Shop</h3><div id="shopStand" class="shStand"></div></div
+                    ><div class="shRow"
+                      ><button id="shopFileBtn" class="btn primary" type="button" data-i18n="shop.datei_btn">Shop-Datei einlesen …</button
+                      ><button id="shopNamesBtn" class="btn" type="button" data-i18n="shop.namen_btn">Namen einlesen …</button
+                      ><input id="shopFile" type="file" accept=".json" hidden /><input id="shopNamesFile" type="file" accept=".json" hidden /></div></div
+                  ><div id="shopMsg" class="shMsg" role="status" hidden></div
+                  ><div id="shopDiffPanel" class="shDiff" hidden><div id="shopDiff"></div></div
+                  ><div class="muted shSmall" data-i18n="shop.import_hinweis">Ein Import ersetzt den bisherigen Stand vollständig (Schlüssel: bundle_id). Ist die Datei kaputt oder passt nicht, bleibt der bisherige Stand erhalten. Deine Bauziele ändern sich dabei nicht.</div
+                  ><div id="shopNames" class="muted shSmall"></div></section
+                ><section id="shopEmpty" class="panel"><p class="muted" data-i18n="shop.leer_hinweis">Noch keine Shop-Angebote eingelesen. Lies die Datei store_offers_planner.json aus dem Lesetest der Mod ein (Knopf oben oder auf „Daten &amp; Import“).</p></section
+                ><div id="shopBody" hidden
+                  ><section class="panel"
+                    ><h3 data-i18n="shop.bauziele_titel">Shop und dein Bauziel</h3
+                    ><div class="muted shSmall" data-i18n="shop.bauziele_hinweis">Verglichen wird nur, was dem Plan noch fehlt (wie unter „Prognose &amp; Packs“). Tokens zählen mit ihrem umgerechneten Wert. Jeder Plan rechnet für sich – Ergebnisse mehrerer Pläne nicht addieren.</div
+                    ><div class="shRow shBar1"
+                      ><span><span data-i18n="shop.bauziel">Bauziel</span>: <b id="shopPlanName"></b> <span class="muted shSmall" data-i18n="shop.bauziel_wahl">(oben unter Zielpläne wählen)</span></span
+                      ><label class="shRow"><span data-i18n="shop.deckung_fuer">Deckung für</span> <select id="shopMat"></select></label
+                      ><label class="shSel"><input type="checkbox" id="shopMpOn" /> <span data-i18n="shop.mp_einrechnen">Mehrphasige Credits aus Paketen einrechnen</span></label
+                      ><span id="shopMpHint" class="shSmall shAm"></span></div
+                    ><div id="shopGoals"></div></section
+                  ><div id="shopGroups"></div></div
+                ></div
               ><div id="pane-hist" class="tabPane"
                 ><section class="panel" id="tlPanel" style="margin-bottom: 12px"
                   ><div class="chartHead"><h3 data-i18n="ui.zeitleiste_aller_ziele">Zeitleiste aller Ziele</h3><span class="muted"><span data-i18n="ui.erreicht_gelbes_band_konservativ">✓ erreicht · gelbes Band = konservativ bis optimistisch</span></span></div
                   ><div id="tlBody"></div></section
+                ><section class="panel" id="repPanel" style="margin-bottom: 12px"
+                  ><div class="chartHead"><h3 data-i18n="rep.titel">Fraktionsruf</h3><select id="repSel" class="vzSel" aria-label="Fraktion" data-i18n-aria="rep.fraktion"></select></div
+                  ><div id="repBody"></div></section
                 ><section class="panel" id="iwPanel" style="margin-bottom: 12px"
                   ><div class="chartHead"><h3 data-i18n="ui.einkommen_je_woche">Einkommen je Woche</h3><select id="iwSel" class="vzSel"></select></div
                   ><p class="muted" style="margin: 4px 0 8px"
@@ -3883,7 +4309,10 @@ td:has(.prog) {
                   ><thead
                     ><tr><th data-i18n="ui.klasse">Klasse</th><th data-i18n="ui.pack">Pack</th><th data-i18n="ui.inhalt">Inhalt</th><th data-i18n="ui.gueltig_ab">Gültig ab</th><th data-i18n="ui.preis">Preis</th><th></th></tr></thead
                   ><tbody id="shipPackRows"></tbody></table></div
-              ><h3 style="margin-top: 16px" data-i18n="ui.letzte_aenderungen">Letzte Änderungen</h3
+              ><div class="chartHead" style="margin-top: 16px"
+                ><h3 data-i18n="ui.multiphasic_pakete">Multiphasic-Pakete</h3><button id="mpLoadBtn2" class="miniBtn" data-i18n="ui.datei_einlesen">Datei einlesen</button></div
+              ><div id="mpSummary" class="muted" style="font-size: 13px; margin-top: 6px"></div
+              ><input id="mpFile" type="file" accept=".json" hidden /><h3 style="margin-top: 16px" data-i18n="ui.letzte_aenderungen">Letzte Änderungen</h3
               ><div id="log" class="muted" style="font-size: 12px"></div></section></div
           ><input id="file" type="file" accept=".json" multiple hidden /><details class="dangerZone"
             ><summary data-i18n="ui.gefahrenzone_lokale_daten_loeschen">Gefahrenzone: Lokale Daten löschen</summary
@@ -4597,6 +5026,34 @@ function shipLabel(p) {
   const c = SHIP_CLASSES[p.ship.cls];
   return (p.ship.build ? _t("ship.bau_tier", { n: p.target }) : "Tier " + p.start + " → " + p.target) + (c ? " · " + c.label : "");
 }
+// ab 5.4: Fraktionsruf. Der Ruf steht im Export als namenloser Eintrag unter „resources“.
+// Romulaner: am 16.12.2026 exakt gegen die Spielanzeige geprüft. Föderation/Klingonen: Werte geprüft, aber beide waren
+// gleich hoch – welche Nummer zu wem gehört, ist offen (unsure → Hinweis in der Anzeige).
+const REP_FACTIONS = {
+    rom: { id: 4135751670, name: "Romulaner" },
+    fed: { id: 156323681, name: "Föderation", unsure: true },
+    kli: { id: 970475396, name: "Klingonen", unsure: true },
+  },
+  // Beginn jeder Rufstufe (Stufe 1–35, Scopely-Hilfe „Reputation Locks“); Namen unter rep.r1 … rep.r35.
+  // Zwischen Legend und Dignitary sowie Hero und Prestige I gibt es Lücken – dort gilt die untere Stufe weiter.
+  REP_RANKS = [
+    -2e6, -5e5, -25e3, -500, 500, 5e3, 25e3, 1e5, 5e5, 2e6, 1e7, 3e7, 5e7, 8e7, 1.4e8, 4.4e8, 1e9, 1.1e9, 1.5e9, 2.4e9,
+    4.4e9, 8.1e9, 1.5e10, 1.7e10, 4.3e10, 9.3e10, 1.82e11, 3.15e11, 5e11, 9e12, 2.5e13, 5e13, 1e14, 2e14, 4.5e14,
+  ],
+  // Rufsperren: Darunter kann der Ruf nicht mehr fallen, sobald sie erreicht sind
+  REP_LOCKS = [1e7, 1e9, 1.5e10, 5e11, 4.5e14];
+// ab 5.5: Multiphasics (31-multiphasics.js) und Szenario der Übersicht (32-ov-scenario.js). Hier und nicht dort,
+// weil render() schon beim Start läuft (19-wiring.js) – in den späteren Dateien wären die Werte dann noch nicht da.
+const MP_ID = 1546490552,
+  // Abbruchgrenze für „Bedarf komplett decken“ (Pulls); darüber gilt der Bedarf als praktisch nicht deckbar
+  MP_MAX_PULLS = 500000,
+  mpMemo = new Map(),
+  OV_SCEN = ["none", "pack", "mp", "both"];
+// Packs und Pulls der Übersicht: starten bei jedem Öffnen bei 1 (nicht gespeichert)
+let ovPacks = 1,
+  ovPulls = 1;
+// ab 5.6: Shop (33-shop.js) – render() läuft beim Start, bevor die Werte in 33-shop.js angelegt sind; erst danach zeichnen
+let shopReady = false;
 // ab 5.2: Sprachen (Deutsch, Englisch, später Französisch/Spanisch).
 // Achtung: läuft schon beim ersten render() – nur Funktionen (werden hochgezogen), keine Werte auf oberster Ebene.
 // Die Wörterbücher stehen in 00-lang-*.js und werden beim ersten Zugriff zusammengesetzt.
@@ -5791,6 +6248,173 @@ function langDe() {
       "vz.von_wochen": "{a} von {b} Wochen",
       "vz.ausgelassen": ", {n} ausgelassen",
       "vz.erste_letzte": "erste → letzte Woche (ohne unsichere)",
+      "ui.mit_multiphasics": "Mit Multiphasics",
+      "ui.optional": "(optional)",
+      "ui.multiphasic_pakete": "Multiphasic-Pakete",
+      "ui.datei_einlesen": "Datei einlesen",
+      "mp.einrechnen": "Multiphasics einrechnen",
+      "mp.aus": "Nicht eingerechnet. Häkchen setzen, um zu sehen, was deine Multiphasic Credits für diesen Plan bringen.",
+      "mp.keine_pakete": "Noch keine Multiphasic-Pakete eingelesen. Lies die Datei multiphasic_bundles.json aus dem Lesetest der Mod ein (Knopf rechts oder auf „Daten & Import“).",
+      "mp.pakete_einlesen": "Pakete einlesen",
+      "mp.datei_ungueltig": "Das ist keine gültige Paketdatei (multiphasic_bundles.json).",
+      "mp.eingelesen": "{n} Multiphasic-Pakete eingelesen (OPS {ops})",
+      "mp.nachgetragen": "Multiphasic Credits aus {n} älteren Exporten nachgetragen",
+      "mp.nachgetragen1": "Multiphasic Credits aus {n} älterem Export nachgetragen",
+      "mp.bestand": "Bestand {v} Multiphasic Credits (neuester Export) = {n} Pulls à {c}",
+      "mp.bestand_alt": "Credit-Bestand noch unbekannt: Der neueste Export wurde vor 5.5 eingelesen. „Neue Exporte einlesen“ trägt ihn nach, wenn die Datei noch im Exportordner liegt.",
+      "mp.bestand_fehlt": "Kein Credit-Bestand im neuesten Export.",
+      "mp.ops_warn": "Paketdaten gelten für OPS {a}, du bist jetzt auf OPS {b}. Bitte die Pakete neu auslesen und einlesen.",
+      "mp.nichts_im_paket": "Was diesem Plan fehlt, steckt in keinem Paket: {list}.",
+      "mp.k_ohne": "Fertig realistisch, ohne",
+      "mp.k_mit": "Fertig realistisch, mit Multiphasics",
+      "mp.k_res_ohne": "Ressourcen gedeckt, ohne",
+      "mp.k_res_mit": "Ressourcen gedeckt, mit Multiphasics",
+      "mp.k_gewinn": "Gewinn",
+      "mp.k_eingesetzt": "Credits eingesetzt",
+      "mp.tag1": "{n} Tag",
+      "mp.tage": "{n} Tage",
+      "mp.ohne_raten": "Für ein Datum fehlen bei mindestens einem Material noch Raten. Die Verteilung gleicht deshalb nach dem Anteil aus, der noch fehlt.",
+      "mp.gemeinsam": "Die Credits gelten für <b>alle Pläne gemeinsam</b>. Jeder Plan rechnet so, als stünde ihm der ganze Bestand zur Verfügung – die Ergebnisse verschiedener Pläne nicht addieren.",
+      "mp.so_einsetzen": "So setzt du die Credits ein",
+      "mp.th_paket": "Paket",
+      "mp.th_pulls": "Pulls",
+      "mp.th_credits": "Credits",
+      "mp.summe": "Summe",
+      "mp.zu_wenig_credits": "Zu wenig Credits für einen Pull ({c}).",
+      "mp.ohne_bestand": "Ohne Credit-Bestand keine Verteilung – siehe oben.",
+      "mp.bringt_nichts": "Kein Pull würde das Fertigdatum vorziehen.",
+      "mp.wirkung": "Wirkung je Material",
+      "mp.th_aus": "Aus Multiphasics",
+      "mp.th_danach": "Fehlt danach",
+      "mp.th_tage_ohne": "Tage ohne",
+      "mp.th_tage_mit": "Tage mit",
+      "mp.nicht_im_paket": "in keinem Paket",
+      "mp.grenze_nicht": "Danach bestimmt {m} das Datum – das gibt es in keinem Paket.",
+      "mp.grenze_bestand": "Die Credits reichen nicht für alles. Danach bestimmt {m} das Datum.",
+      "mp.grenze_paket": "Danach bestimmt {m} das Datum; weitere Pulls ziehen es nicht vor.",
+      "mp.komplett": "Bedarf komplett decken",
+      "mp.komplett_txt": "Braucht <b>{n} Pulls = {c} Credits</b> ({list}).",
+      "mp.komplett_fehlen": "Es fehlen <b>{v} Credits</b>.",
+      "mp.komplett_reicht": "Dein Bestand reicht, es bleiben {v} Credits übrig.",
+      "mp.komplett_nicht": "Mit den Paketen praktisch nicht zu decken (mehr als {n} Pulls).",
+      "mp.komplett_ohne": "Nicht in den Paketen und deshalb nicht gedeckt: {list}.",
+      "mp.note": "Jeder Pull geht in das Paket, das den aktuell größten Engpass am stärksten verkürzt; danach wird neu gerechnet. Paketdaten vom {d} (OPS {ops}). 7★ Common zählt nicht (per Latinum kaufbar), das Latinum aus den Pulls ist nicht eingerechnet, die Bauzeit bleibt unverändert.",
+      "mp.imp_leer": "Noch keine Pakete eingelesen. Datei: multiphasic_bundles.json aus dem Lesetest der Mod.",
+      "mp.imp_stand": "{n} Pakete, ausgelesen am {d} bei OPS {ops}.",
+      "mp.imp_bestand": "Credit-Bestand im neuesten Export: {v}",
+      "ui.mp_bis_ziel": "Multiphasics bis zum Ziel",
+      "ov.lbl": "Engpass rechnen mit",
+      "ov.none": "Nur Einkommen",
+      "ov.pack": "+ Packs",
+      "ov.mp": "+ Multiphasics",
+      "ov.both": "+ Packs & Multiphasics",
+      "ov.packs": "Packs:",
+      "ov.pulls": "Pulls:",
+      "ov.packs_tip": "= {e} €",
+      "ov.pulls_tip": "= {c} Credits · höchstens {m} (dein Bestand)",
+      "ov.pack_off": "Für diesen Plan ist kein Pack-Inhalt gepflegt.",
+      "ov.mp_off": "Erst die Multiphasic-Pakete einlesen und einen Export mit Credit-Bestand einlesen.",
+      "ov.info": "Wirkt nur auf die Übersicht und gilt für alle Pläne; das große Fertigdatum bleibt bei „nur Einkommen“. Packs und Pulls starten bei jedem Öffnen bei 1. Bei „+ Packs & Multiphasics“ kommen erst die Packs, dann verteilen sich die Pulls auf das, was danach noch fehlt.",
+      "ov.n_pack1": "{n} Pack",
+      "ov.n_pack": "{n} Packs",
+      "ov.n_pull1": "{n} Pull",
+      "ov.n_pull": "{n} Pulls",
+      "ov.l_pack": "Mit {p} sofort",
+      "ov.l_mp": "Mit {u} Multiphasics",
+      "ov.l_both": "Mit {p} + {u} Multiphasics",
+      "ov.g_same": "unverändert",
+      "ov.g1": "1 Tag früher",
+      "ov.g": "{n} Tage früher",
+      "ov.src": "{l}: fertig {g} ({d})",
+      "ov.unused": " · mehr als {u} bringt nichts",
+      "ov.eta": "{l}: <b>{d}</b> · {g}",
+      "ov.alt": "{t}: fertig <b>{g}</b> ({d})",
+      "ov.alt_pack": "Mit {p}",
+      "ov.alt_mp": "Mit {u} Multiphasics",
+      "ov.add_mp": "Zusätzlich {u} Multiphasics",
+      "ov.add_pack": "Zusätzlich {p}",
+      "ov.bleibt": "{m} bleibt der Engpass.",
+      "mpc.keine_pakete": "Noch keine Multiphasic-Pakete eingelesen (Daten & Import).",
+      "mpc.erst_aktiv": "Erst wenn der Plan aktiv ist.",
+      "mpc.nichts": "Was fehlt, steckt in keinem Paket: {list}",
+      "mpc.nicht_deckbar": "Nicht deckbar",
+      "mpc.credits": "{c} Credits · {list}",
+      "mpc.reicht": "dein Bestand reicht für {b} Pulls (fertig {g})",
+      "mpc.reicht_kurz": "dein Bestand reicht für {b} Pulls",
+      "mpc.bestand_alt": "Bestand fehlt – „Neue Exporte einlesen“",
+      "mpc.ohne": "nicht in den Paketen: {list}",
+      "rep.titel": "Fraktionsruf",
+      "rep.fraktion": "Fraktion",
+      "rep.nachgetragen": "Fraktionsruf aus {n} älteren Exporten nachgetragen",
+      "rep.nachgetragen1": "Fraktionsruf aus {n} älterem Export nachgetragen",
+      "rep.leer": "Noch kein Fraktionsruf in deinen Snapshots. „Neue Exporte einlesen“ trägt ihn auch für schon eingelesene Exporte nach – die Dateien müssen dafür noch im Exportordner liegen.",
+      "rep.wenig": "Für den Verlauf braucht es mindestens zwei Exporte mit Ruf. „Neue Exporte einlesen“ trägt ihn auch für ältere Exporte nach, die noch im Ordner liegen.",
+      "rep.punkte": "{v} Punkte",
+      "rep.sperre_bei": "{v} (Sperre)",
+      "rep.noch": "noch {v} bis {r}",
+      "rep.hoechste": "höchste Stufe erreicht",
+      "rep.voraus": "{r} VORAUSSICHTLICH",
+      "rep.kein_datum": "Kein Datum",
+      "rep.spanne": "{d} · Spanne {a} bis {b}",
+      "rep.spanne_offen": "{d} · frühestens {a}",
+      "rep.g_data": "Zu wenig Daten – ab {n} Abschnitten",
+      "rep.g_lock": "Ruf steigt nicht dauerhaft",
+      "rep.g_fall": "Ruf sinkt im Durchschnitt",
+      "rep.g_far": "Beim jetzigen Tempo nicht absehbar",
+      "rep.g_max": "Es gibt keine höhere Stufe",
+      "rep.e_data": "Eine Schätzung gibt es ab {n} Abschnitten mit mindestens {h} Stunden Abstand.",
+      "rep.e_lock": "Der Ruf fällt zwischen den Exporten immer wieder auf die Sperre zurück. Ein Datum gibt es erst, wenn er dauerhaft steigt.",
+      "rep.e_fall": "In den letzten 6 Wochen ist der Ruf im Durchschnitt gesunken oder gleich geblieben.",
+      "rep.e_far": "Beim jetzigen Tempo würde es über 100 Jahre dauern.",
+      "rep.e_max": "Du hast die höchste Rufstufe erreicht.",
+      "rep.keine": "Keine Schätzung möglich",
+      "rep.letzte": "Letzte Änderung ({d})",
+      "rep.hoch": "Höchster Stand seit {d}",
+      "rep.abstand": "Abstand zur Sperre",
+      "rep.verlauf": "Verlauf seit {d}",
+      "rep.weg": "Weg bis {r}",
+      "rep.sperre": "Sperre {v}",
+      "rep.ziel": "{r} · {v}",
+      "rep.basis": "Stand: Export vom {d}. Grundlage: {a}, {b}. Gerechnet wie bei den Zielplänen: Durchschnitt der letzten 6 Wochen, Spanne aus schwachen und starken Wochen.",
+      "rep.basis0": "Stand: Export vom {d}.",
+      "rep.unsicher": "Föderation und Klingonen sind im Export nicht benannt – die beiden Werte könnten noch vertauscht sein.",
+      "rep.aria_a": "Verlauf des Rufs",
+      "rep.aria_b": "Schätzung bis zur nächsten Rufstufe",
+      "rep.r1": "Feindlich",
+      "rep.r2": "Feindlich",
+      "rep.r3": "Unzuverlässig",
+      "rep.r4": "Neutral",
+      "rep.r5": "Geduldet",
+      "rep.r6": "Nachbar",
+      "rep.r7": "Freundlich",
+      "rep.r8": "Bevorzugt",
+      "rep.r9": "Konsortialführer",
+      "rep.r10": "Assoziiert",
+      "rep.r11": "Geehrt",
+      "rep.r12": "Gefeiert",
+      "rep.r13": "Bewundert",
+      "rep.r14": "Geschätzt",
+      "rep.r15": "Gelobt",
+      "rep.r16": "Verherrlicht",
+      "rep.r17": "Meister",
+      "rep.r18": "Distinguished",
+      "rep.r19": "Guardian",
+      "rep.r20": "Anführer",
+      "rep.r21": "Pioneer",
+      "rep.r22": "Icon",
+      "rep.r23": "Legend",
+      "rep.r24": "Dignitary",
+      "rep.r25": "Renowned",
+      "rep.r26": "Venerated",
+      "rep.r27": "Revered",
+      "rep.r28": "Idolized",
+      "rep.r29": "Held",
+      "rep.r30": "Prestige I",
+      "rep.r31": "Prestige II",
+      "rep.r32": "Prestige III",
+      "rep.r33": "Prestige IV",
+      "rep.r34": "Prestige V",
+      "rep.r35": "Prestige VI",
       "sh.spaeter_q": "später als Q{q} {y}",
       "sh.anfang": "Anfang",
       "sh.mitte": "Mitte",
@@ -5871,6 +6495,136 @@ function langDe() {
       "pb.ok": "Eingetragen: {n}× {name}. Der Packinhalt wird vom Einkommen abgezogen.",
       "pb.geloescht": "Packkauf gelöscht: {t}",
       "fc.spike": "Sprung nach oben, zählt mit: {list}",
+      // ab 5.6: Shop
+      "shop.alle_auswaehlen": "Alle auswählen",
+      "shop.auswahl_leeren": "Auswahl leeren",
+      "shop.auswahl_leer": "Noch nichts ausgewählt. Hake unten die Angebote an, die du in Betracht ziehst – bei Ketten wählst du „bis Stufe …“. Hier siehst du dann, was sie zusammen decken.",
+      "shop.alles_gedeckt": "alles gedeckt",
+      "shop.sofort_fertig": "sofort fertig – alles gedeckt",
+      "shop.titel": "Shop",
+      "shop.datei_btn": "Shop-Datei einlesen …",
+      "shop.namen_btn": "Namen einlesen …",
+      "shop.import_hinweis": "Ein Import ersetzt den bisherigen Stand vollständig (Schlüssel: bundle_id). Ist die Datei kaputt oder passt nicht, bleibt der bisherige Stand erhalten. Deine Bauziele ändern sich dabei nicht.",
+      "shop.leer_hinweis": "Noch keine Shop-Angebote eingelesen. Lies die Datei store_offers_planner.json aus dem Lesetest der Mod ein (Knopf oben oder auf „Daten & Import“).",
+      "shop.bauziele_titel": "Shop und dein Bauziel",
+      "shop.bauziele_hinweis": "Verglichen wird nur, was dem Plan noch fehlt (wie unter „Prognose & Packs“). Tokens zählen mit ihrem umgerechneten Wert. Jeder Plan rechnet für sich – Ergebnisse mehrerer Pläne nicht addieren.",
+      "shop.bauziel": "Bauziel",
+      "shop.bauziel_wahl": "(oben unter Zielpläne wählen)",
+      "shop.deckung_fuer": "Deckung für",
+      "shop.mp_einrechnen": "Mehrphasige Credits aus Paketen einrechnen",
+      "shop.mp_fehlt": "Multiphasics-Pakete nicht eingelesen – Credits werden nur angezeigt.",
+      "shop.datei_ungueltig": "Das ist keine passende Shop-Datei (store_offers_planner.json mit stand, gruppen und pakete). Der bisherige Stand bleibt erhalten.",
+      "shop.namen_ungueltig": "In der Datei stehen keine Namen zu Ressourcen-IDs. Die bisherigen Namen bleiben erhalten.",
+      "shop.eingelesen": "Shop-Angebote eingelesen: {n} Pakete (OPS {ops})",
+      "shop.namen_eingelesen": "Namen eingelesen: {n} Ressourcen",
+      "shop.speicher_voll": "Der Browser-Speicher ist voll – die Shop-Angebote sind nur bis zum Schließen da.",
+      "shop.leer": "Noch keine Shop-Datei eingelesen.",
+      "shop.stand": "Stand: {d} · OPS {ops}",
+      "shop.alt": "Älter als {n} Tage – die Angebote ändern sich ständig, bitte neue Datei einlesen.",
+      "shop.ops_warn": "Die Datei gilt für OPS {a}, dein Export zeigt OPS {b}.",
+      "shop.nur_ops": "Format {f} · Inhalte gelten nur für OPS {ops}",
+      "shop.diff_erst": "Erster Import am {d}: {n} Pakete übernommen.",
+      "shop.diff_titel": "Letzter Import am {d} (ersetzt den Stand vom {v}):",
+      "shop.diff_neu": "{n} neu",
+      "shop.diff_weg": "{n} weggefallen",
+      "shop.diff_inhalt": "{n} mit geändertem Inhalt",
+      "shop.diff_namen": "Namen ergänzt bei {n} Paketen",
+      "shop.liste": "Liste anzeigen",
+      "shop.neu": "Neu",
+      "shop.weg": "Weggefallen",
+      "shop.inhalt_geaendert": "Inhalt geändert",
+      "shop.namen_stand": "Namen-Datei: {n} Ressourcen, eingelesen am {d}. Bleibt gespeichert und liefert Namen für alle IDs, zu denen die Shop-Datei keinen Namen hat.",
+      "shop.namen_leer": "Namen-Datei: nicht eingelesen. Nimmt resource_names.json oder resource_names_all.json (alle Ressourcen des Spiels) und liefert Namen für IDs ohne Namen.",
+      "shop.offen": "offen",
+      "shop.n_tage": "{n} Tage",
+      "shop.abgelaufen": "abgelaufen",
+      "shop.noch_tage": "noch {d} T {h} Std.",
+      "shop.noch_std": "noch {h} Std. {m} Min.",
+      "shop.noch_min": "noch {m} Min.",
+      "shop.bis": "bis {d}",
+      "shop.kette_n": "Kette {n}",
+      "shop.engpass_x": "Engpass ({m})",
+      "shop.engpass_auto": "Engpass, automatisch ({m})",
+      "shop.engpass": "Engpass",
+      "shop.latinum": "per Latinum kaufbar, zählt nicht für Engpass und Tage",
+      "shop.latinum_kurz": "(per Latinum kaufbar)",
+      "shop.eur_gesehen": "{e} im Spiel gesehen",
+      "shop.eur_offen": "€ offen",
+      "shop.eur_offen_n": "{n}× € offen",
+      "shop.eur_tip": "Euro-Preis auf einem Screenshot aus dem Spiel gesehen",
+      "shop.eur_offen_tip": "Der Euro-Betrag steht nicht in den Spieldaten; die Preisstufe ist kein Euro-Preis",
+      "shop.echtgeld_stufe": "Echtgeld · Preisstufe {s}",
+      "shop.gratis": "gratis",
+      "shop.ressource": "Ressource",
+      "shop.r_common": "Gewöhnlich",
+      "shop.r_uncommon": "Ungewöhnlich",
+      "shop.r_rare": "Selten",
+      "shop.r_epic": "Episch",
+      "shop.r_legendary": "Legendär",
+      "shop.name_offen": "Name offen",
+      "shop.name_offen_id": "Name offen (ID {id})",
+      "shop.name_offen_intern": "(Name offen, intern „{n}“)",
+      "shop.splitter": "Offiziers-Splitter: {n}",
+      "shop.gebaeudeteil": "Gebäudeteil {n}",
+      "shop.intern": "(interner Name, deutscher fehlt)",
+      "shop.kein_material": "Kein Planner-Material.",
+      "shop.credits_im_paket": "+ {n} Mehrphasige Credits ({p} Pulls)",
+      "shop.weitere": "Weitere Inhalte ({n})",
+      "shop.geschenk": "Geschenk: {l} (nicht Teil des Inhalts)",
+      "shop.abgelaufene_an": "Abgelaufene zeigen",
+      "shop.abgelaufene_aus": "Abgelaufene ausblenden",
+      "shop.nicht_angezeigt": "im Spiel nicht angezeigt",
+      "shop.nicht_angezeigt_kaufbar": "im Spiel nicht angezeigt – nicht kaufbar",
+      "shop.n_kaufbar": "{n}× kaufbar",
+      "shop.karte_wert": "Für dein Bauziel: {p} {m} · {d} früher",
+      "shop.in_auswahl": "in Gesamtsicht-Auswahl",
+      "shop.inkl_pulls": "inkl. {a} von {b} Pulls",
+      "shop.inkl_n_pulls": "inkl. {n} Pulls",
+      "shop.kette_info": "{n} Stufen · {p} Echtgeld · je Stufe 1× · nur der Reihe nach",
+      "shop.kette_luecke": "Die Gratis-Stufen enden am {d}, die Echtgeld-Stufen erst später. Wer danach kauft, kommt nur noch bis Stufe {k} – die Kette baut aufeinander auf.",
+      "shop.stufe_n": "Stufe {n}",
+      "shop.gratis_nach": "gratis nach Stufe {n}",
+      "shop.fehlt_in_datei": "fehlt in der Datei",
+      "shop.n_planner_mat": "{n} Planner-Materialien",
+      "shop.n_credits": "{n} Credits",
+      "shop.bis_stufe": "Bis",
+      "shop.echtgeld_stufen": "Echtgeld-Stufen",
+      "shop.tage_frueher": "Tage früher",
+      "shop.ganze_kette": "ganze Kette",
+      "shop.bis_stufe_n": "bis Stufe {n}",
+      "shop.nicht_erreichbar": "nicht erreichbar",
+      "shop.in_auswahl_bis": "In Gesamtsicht-Auswahl",
+      "shop.nicht": "nicht",
+      "shop.nie_einzeln": "Spätere Stufen werden nie einzeln bewertet.",
+      "shop.inhalt_je_stufe": "Inhalt je Stufe",
+      "shop.kein_plan": "Für „{name}“ gibt es noch keine vollständigen Plandaten – deshalb kein Vergleich. Die Angebote stehen unten.",
+      "shop.nichts_offen": "Für „{name}“ fehlt laut Prognose nichts mehr – kein Paket nötig.",
+      "shop.restbedarf": "Restbedarf {name}",
+      "shop.gedeckt_in": "gedeckt in (nur Einkommen)",
+      "shop.gesamtsicht": "Gesamtsicht: deine Auswahl ({n} Angebote)",
+      "shop.gesamtsicht_hinweis": "Abgelaufenes und im Spiel nicht Angezeigtes zählt nie mit.",
+      "shop.paketinhalt": "Paketinhalt",
+      "shop.ueber_credits": "über Credits",
+      "shop.deckung": "Deckung",
+      "shop.ueberschuss": "Überschuss",
+      "shop.echtgeld_kaeufe": "Echtgeld-Käufe: {n} ({e})",
+      "shop.fertig_frueher": "Fertig etwa {d} früher",
+      "shop.credits_ohne_pakete": "{n} Mehrphasige Credits in der Auswahl – ohne eingelesene Multiphasics-Pakete nicht umrechenbar.",
+      "shop.credits_aus": "{n} Mehrphasige Credits in der Auswahl – nicht eingerechnet (Schalter oben).",
+      "shop.credits_auswahl": "{n} Mehrphasige Credits in der Auswahl = {a} Pulls, davon {b} eingesetzt",
+      "shop.credits_rest": "Der Rest würde das Fertigdatum nicht weiter vorziehen.",
+      "shop.lohnt": "Welche Angebote lohnen sich für {name}?",
+      "shop.lohnt_hinweis": "Sortiert nach der Deckung für {m}, bei Gleichstand nach Tagen früher. Jedes Angebot für sich. Ketten nur kumuliert ab Stufe 1 – eine spätere Stufe kann man nicht allein kaufen.",
+      "shop.lohnt_credits": "Credits aus dem Paket werden nach dem direkten Inhalt auf den verbleibenden Engpass verteilt.",
+      "shop.angebot": "Angebot",
+      "shop.kauf": "Kauf",
+      "shop.deckung_je": "Deckung je Material",
+      "shop.n_echtgeld": "{n}× Echtgeld",
+      "shop.stufe_bringt_nichts": "Stufe {l} (gratis) bringt hier nichts dazu",
+      "shop.ausgeblendet": "Ohne passendes Material für dieses Ziel ausgeblendet: {n} Angebote. Abgelaufenes erscheint hier nie.",
+      "shop.n_kaufbar_grp": "{n} kaufbar",
+      "shop.n_weg": "{n} abgelaufen oder nicht angezeigt",
+      "shop.keine_kaufbaren": "Keine kaufbaren Pakete.",
     },
   };
 }
@@ -6779,7 +7533,7 @@ function langEn() {
       "tut.2.body": "<ul><li>An account on <b>next.spocks.club</b> (sign-in by email and one-time password).</li><li>Syncing your game account with Spock's Club: on PC via the <b>STFC Community Mod</b> (create a sync token on the “Syncing” page) or via the <b>Spock's Club app</b>.</li><li><b>Chrome or Edge</b> – only there do folder access for new exports and automatic backups work.</li></ul><div class=\"tip\">The step-by-step setup is in the user guide (<b>STFC_Planner_Userguide.pdf</b>).</div>",
       "tut.3.step": "Step 1 of 3",
       "tut.3.title": "Read in an account snapshot",
-      "tut.3.body": "<ol><li>Start the game so Spock's Club syncs.</li><li>In Spock's Club: <b>Syncing › Export Data</b>, select at least <b>Buildings</b> and <b>Resources</b>, format <b>JSON</b>, <b>Download Export</b>.</li><li>Here in the planner: <b>“Read new exports”</b> (choose the download folder the first time) or drag the file into the import field.</li></ol><div class=\"tip\">Export several times a week. From three intervals, each at least 20 hours apart, the planner creates a forecast.</div>",
+      "tut.3.body": "<ol><li>Start the game so Spock's Club syncs.</li><li>In Spock's Club: <b>Syncing › Export Data</b>, select at least <b>Buildings</b> and <b>Resources</b>, format <b>JSON</b>, <b>Download Export</b>.</li><li>Here in the planner: <b>“Import new exports”</b> (choose the download folder the first time) or drag the file into the import field.</li></ol><div class=\"tip\">Export several times a week. From three intervals, each at least 20 hours apart, the planner creates a forecast.</div>",
       "tut.4.step": "Step 2 of 3",
       "tut.4.title": "Create a target plan",
       "tut.4.body": "<ol><li><b>“+ New plan”</b>: name, start and target level, for example Operations 74 → 76.</li><li>In Spock's Club, put the goal into the <b>Upgrade Plan</b> – <b>always just one item</b>.</li><li>Copy the three texts: <b>Included upgrades</b>, <b>Total resources</b> (Copy button) and <b>Item costs &amp; efficiencies</b>.</li><li>In the plan: <b>“Manage plan data” › “Import upgrade plan”</b>, paste, review and confirm.</li></ol><div class=\"tip\">Only after your confirmation is a plan “Active” and calculated. After every build, you import the texts again.</div>",
@@ -6996,6 +7750,173 @@ function langEn() {
       "vz.von_wochen": "{a} of {b} weeks",
       "vz.ausgelassen": ", {n} skipped",
       "vz.erste_letzte": "first → last week (excluding uncertain)",
+      "ui.mit_multiphasics": "With Multiphasics",
+      "ui.optional": "(optional)",
+      "ui.multiphasic_pakete": "Multiphasic bundles",
+      "ui.datei_einlesen": "Load file",
+      "mp.einrechnen": "Include Multiphasics",
+      "mp.aus": "Not included. Check the box to see what your Multiphasic Credits do for this plan.",
+      "mp.keine_pakete": "No Multiphasic bundles loaded yet. Load the file multiphasic_bundles.json from the mod's read test (button on the right or on “Data & Import”).",
+      "mp.pakete_einlesen": "Load bundles",
+      "mp.datei_ungueltig": "This is not a valid bundle file (multiphasic_bundles.json).",
+      "mp.eingelesen": "{n} Multiphasic bundles loaded (OPS {ops})",
+      "mp.nachgetragen": "Multiphasic Credits added from {n} older exports",
+      "mp.nachgetragen1": "Multiphasic Credits added from {n} older export",
+      "mp.bestand": "Balance {v} Multiphasic Credits (latest export) = {n} pulls at {c}",
+      "mp.bestand_alt": "Credit balance unknown yet: the latest export was loaded before 5.5. “Import new exports” adds it if the file is still in the export folder.",
+      "mp.bestand_fehlt": "No credit balance in the latest export.",
+      "mp.ops_warn": "Bundle data is for OPS {a}, you are now at OPS {b}. Please read and load the bundles again.",
+      "mp.nichts_im_paket": "What this plan is missing is not in any bundle: {list}.",
+      "mp.k_ohne": "Done (realistic), without",
+      "mp.k_mit": "Done (realistic), with Multiphasics",
+      "mp.k_res_ohne": "Resources covered, without",
+      "mp.k_res_mit": "Resources covered, with Multiphasics",
+      "mp.k_gewinn": "Gain",
+      "mp.k_eingesetzt": "Credits used",
+      "mp.tag1": "{n} day",
+      "mp.tage": "{n} days",
+      "mp.ohne_raten": "At least one material has no rates yet, so there is no date. The split therefore balances the share that is still missing.",
+      "mp.gemeinsam": "The credits are shared by <b>all plans</b>. Each plan calculates as if it had the whole balance – do not add up the results of different plans.",
+      "mp.so_einsetzen": "How to spend the credits",
+      "mp.th_paket": "Bundle",
+      "mp.th_pulls": "Pulls",
+      "mp.th_credits": "Credits",
+      "mp.summe": "Total",
+      "mp.zu_wenig_credits": "Not enough credits for one pull ({c}).",
+      "mp.ohne_bestand": "No split without a credit balance – see above.",
+      "mp.bringt_nichts": "No pull would bring the completion date forward.",
+      "mp.wirkung": "Effect per material",
+      "mp.th_aus": "From Multiphasics",
+      "mp.th_danach": "Still missing",
+      "mp.th_tage_ohne": "Days without",
+      "mp.th_tage_mit": "Days with",
+      "mp.nicht_im_paket": "in no bundle",
+      "mp.grenze_nicht": "After that, {m} sets the date – it is not in any bundle.",
+      "mp.grenze_bestand": "The credits do not cover everything. After that, {m} sets the date.",
+      "mp.grenze_paket": "After that, {m} sets the date; more pulls do not bring it forward.",
+      "mp.komplett": "Cover the whole requirement",
+      "mp.komplett_txt": "Needs <b>{n} pulls = {c} credits</b> ({list}).",
+      "mp.komplett_fehlen": "You are <b>{v} credits</b> short.",
+      "mp.komplett_reicht": "Your balance is enough, {v} credits are left.",
+      "mp.komplett_nicht": "Practically impossible to cover with the bundles (more than {n} pulls).",
+      "mp.komplett_ohne": "Not in the bundles and therefore not covered: {list}.",
+      "mp.note": "Each pull goes to the bundle that shortens the current biggest bottleneck the most; then it recalculates. Bundle data from {d} (OPS {ops}). 7★ Common does not count (can be bought with Latinum), the Latinum from the pulls is not included, construction time stays the same.",
+      "mp.imp_leer": "No bundles loaded yet. File: multiphasic_bundles.json from the mod's read test.",
+      "mp.imp_stand": "{n} bundles, read on {d} at OPS {ops}.",
+      "mp.imp_bestand": "Credit balance in the latest export: {v}",
+      "ui.mp_bis_ziel": "Multiphasics to goal",
+      "ov.lbl": "Bottleneck with",
+      "ov.none": "Income only",
+      "ov.pack": "+ Packs",
+      "ov.mp": "+ Multiphasics",
+      "ov.both": "+ Packs & Multiphasics",
+      "ov.packs": "Packs:",
+      "ov.pulls": "Pulls:",
+      "ov.packs_tip": "= €{e}",
+      "ov.pulls_tip": "= {c} credits · at most {m} (your balance)",
+      "ov.pack_off": "No pack contents maintained for this plan.",
+      "ov.mp_off": "Load the Multiphasic bundles and an export with a credit balance first.",
+      "ov.info": "Only affects the overview and applies to all plans; the big completion date stays at “income only”. Packs and pulls start at 1 every time you open the planner. With “+ Packs & Multiphasics” the packs come first, then the pulls are spread over what is still missing.",
+      "ov.n_pack1": "{n} pack",
+      "ov.n_pack": "{n} packs",
+      "ov.n_pull1": "{n} pull",
+      "ov.n_pull": "{n} pulls",
+      "ov.l_pack": "With {p} now",
+      "ov.l_mp": "With {u} Multiphasics",
+      "ov.l_both": "With {p} + {u} Multiphasics",
+      "ov.g_same": "unchanged",
+      "ov.g1": "1 day earlier",
+      "ov.g": "{n} days earlier",
+      "ov.src": "{l}: done {g} ({d})",
+      "ov.unused": " · more than {u} does not help",
+      "ov.eta": "{l}: <b>{d}</b> · {g}",
+      "ov.alt": "{t}: done <b>{g}</b> ({d})",
+      "ov.alt_pack": "With {p}",
+      "ov.alt_mp": "With {u} Multiphasics",
+      "ov.add_mp": "Plus {u} Multiphasics",
+      "ov.add_pack": "Plus {p}",
+      "ov.bleibt": "{m} remains the bottleneck.",
+      "mpc.keine_pakete": "No Multiphasic bundles loaded yet (Data & Import).",
+      "mpc.erst_aktiv": "Only once the plan is active.",
+      "mpc.nichts": "What is missing is not in any bundle: {list}",
+      "mpc.nicht_deckbar": "Cannot be covered",
+      "mpc.credits": "{c} credits · {list}",
+      "mpc.reicht": "your balance covers {b} pulls (done {g})",
+      "mpc.reicht_kurz": "your balance covers {b} pulls",
+      "mpc.bestand_alt": "Balance missing – “Import new exports”",
+      "mpc.ohne": "not in the bundles: {list}",
+      "rep.titel": "Faction reputation",
+      "rep.fraktion": "Faction",
+      "rep.nachgetragen": "Faction reputation added from {n} older exports",
+      "rep.nachgetragen1": "Faction reputation added from {n} older export",
+      "rep.leer": "No faction reputation in your snapshots yet. “Import new exports” also adds it to exports you have already imported – the files must still be in the export folder.",
+      "rep.wenig": "The history needs at least two exports with reputation. “Import new exports” also adds it from older exports that are still in the folder.",
+      "rep.punkte": "{v} points",
+      "rep.sperre_bei": "{v} (lock)",
+      "rep.noch": "{v} to go until {r}",
+      "rep.hoechste": "highest rank reached",
+      "rep.voraus": "{r} EXPECTED",
+      "rep.kein_datum": "No date",
+      "rep.spanne": "{d} · range {a} to {b}",
+      "rep.spanne_offen": "{d} · {a} at the earliest",
+      "rep.g_data": "Not enough data – needs {n} intervals",
+      "rep.g_lock": "Reputation is not rising steadily",
+      "rep.g_fall": "Reputation is falling on average",
+      "rep.g_far": "Out of sight at the current pace",
+      "rep.g_max": "There is no higher rank",
+      "rep.e_data": "An estimate needs at least {n} intervals that are {h} hours or more apart.",
+      "rep.e_lock": "Between exports the reputation keeps dropping back to the lock. There is a date only once it rises steadily.",
+      "rep.e_fall": "Over the last 6 weeks the reputation has fallen or stayed the same on average.",
+      "rep.e_far": "At the current pace it would take more than 100 years.",
+      "rep.e_max": "You have reached the highest reputation rank.",
+      "rep.keine": "No estimate possible",
+      "rep.letzte": "Last change ({d})",
+      "rep.hoch": "Highest value since {d}",
+      "rep.abstand": "Distance to lock",
+      "rep.verlauf": "History since {d}",
+      "rep.weg": "Path to {r}",
+      "rep.sperre": "Lock {v}",
+      "rep.ziel": "{r} · {v}",
+      "rep.basis": "As of: export from {d}. Based on {a}, {b}. Calculated like the target plans: average of the last 6 weeks, range from weak and strong weeks.",
+      "rep.basis0": "As of: export from {d}.",
+      "rep.unsicher": "The export does not name Federation and Klingons – the two values might still be swapped.",
+      "rep.aria_a": "Reputation history",
+      "rep.aria_b": "Estimate until the next reputation rank",
+      "rep.r1": "Enemy",
+      "rep.r2": "Hostile",
+      "rep.r3": "Untrustworthy",
+      "rep.r4": "Neutral",
+      "rep.r5": "Tolerated",
+      "rep.r6": "Neighbor",
+      "rep.r7": "Friendly",
+      "rep.r8": "Favored",
+      "rep.r9": "Consort",
+      "rep.r10": "Associate",
+      "rep.r11": "Respected",
+      "rep.r12": "Celebrated",
+      "rep.r13": "Admired",
+      "rep.r14": "Esteemed",
+      "rep.r15": "Commended",
+      "rep.r16": "Glorified",
+      "rep.r17": "Champion",
+      "rep.r18": "Distinguished",
+      "rep.r19": "Guardian",
+      "rep.r20": "Leader",
+      "rep.r21": "Pioneer",
+      "rep.r22": "Icon",
+      "rep.r23": "Legend",
+      "rep.r24": "Dignitary",
+      "rep.r25": "Renowned",
+      "rep.r26": "Venerated",
+      "rep.r27": "Revered",
+      "rep.r28": "Idolized",
+      "rep.r29": "Hero",
+      "rep.r30": "Prestige I",
+      "rep.r31": "Prestige II",
+      "rep.r32": "Prestige III",
+      "rep.r33": "Prestige IV",
+      "rep.r34": "Prestige V",
+      "rep.r35": "Prestige VI",
       "sh.spaeter_q": "later than Q{q} {y}",
       "sh.anfang": "Early",
       "sh.mitte": "Mid",
@@ -7076,6 +7997,136 @@ function langEn() {
       "pb.ok": "Added: {n}× {name}. The pack contents are deducted from the income.",
       "pb.geloescht": "Pack purchase deleted: {t}",
       "fc.spike": "Jump up, counts: {list}",
+      // ab 5.6: Shop
+      "shop.alle_auswaehlen": "Select all",
+      "shop.auswahl_leeren": "Clear selection",
+      "shop.auswahl_leer": "Nothing selected yet. Tick the offers below that you're considering – for chains choose “up to stage …”. Here you then see what they cover together.",
+      "shop.alles_gedeckt": "all covered",
+      "shop.sofort_fertig": "done right away – all covered",
+      "shop.titel": "Shop",
+      "shop.datei_btn": "Load shop file …",
+      "shop.namen_btn": "Load names …",
+      "shop.import_hinweis": "An import fully replaces the previous offers (key: bundle_id). If the file is broken or doesn't fit, the previous offers stay. Your build goals don't change.",
+      "shop.leer_hinweis": "No shop offers loaded yet. Load the file store_offers_planner.json from the mod's read test (button above or on “Data & Import”).",
+      "shop.bauziele_titel": "Shop and your build goal",
+      "shop.bauziele_hinweis": "Only what the plan still needs is compared (as on “Forecast & Packs”). Tokens count at their converted value. Each plan is calculated on its own – don't add up the results of several plans.",
+      "shop.bauziel": "Build goal",
+      "shop.bauziel_wahl": "(choose above under target plans)",
+      "shop.deckung_fuer": "Coverage for",
+      "shop.mp_einrechnen": "Include Multiphasic Credits from packs",
+      "shop.mp_fehlt": "Multiphasic packs not loaded – credits are only shown.",
+      "shop.datei_ungueltig": "This is not a matching shop file (store_offers_planner.json with stand, gruppen and pakete). The previous offers stay.",
+      "shop.namen_ungueltig": "The file has no names for resource IDs. The previous names stay.",
+      "shop.eingelesen": "Shop offers loaded: {n} packs (OPS {ops})",
+      "shop.namen_eingelesen": "Names loaded: {n} resources",
+      "shop.speicher_voll": "Browser storage is full – the shop offers only last until you close the planner.",
+      "shop.leer": "No shop file loaded yet.",
+      "shop.stand": "As of: {d} · OPS {ops}",
+      "shop.alt": "Older than {n} days – offers change all the time, please load a new file.",
+      "shop.ops_warn": "The file is for OPS {a}, your export shows OPS {b}.",
+      "shop.nur_ops": "Format {f} · contents only apply to OPS {ops}",
+      "shop.diff_erst": "First import on {d}: {n} packs loaded.",
+      "shop.diff_titel": "Last import on {d} (replaces the offers from {v}):",
+      "shop.diff_neu": "{n} new",
+      "shop.diff_weg": "{n} gone",
+      "shop.diff_inhalt": "{n} with changed contents",
+      "shop.diff_namen": "names added for {n} packs",
+      "shop.liste": "Show list",
+      "shop.neu": "New",
+      "shop.weg": "Gone",
+      "shop.inhalt_geaendert": "Contents changed",
+      "shop.namen_stand": "Names file: {n} resources, loaded on {d}. Stays saved and gives names for all IDs the shop file has no name for.",
+      "shop.namen_leer": "Names file: not loaded. Takes resource_names.json or resource_names_all.json (all game resources) and gives names for IDs without a name.",
+      "shop.offen": "open",
+      "shop.n_tage": "{n} days",
+      "shop.abgelaufen": "expired",
+      "shop.noch_tage": "{d} d {h} h left",
+      "shop.noch_std": "{h} h {m} min left",
+      "shop.noch_min": "{m} min left",
+      "shop.bis": "until {d}",
+      "shop.kette_n": "Chain {n}",
+      "shop.engpass_x": "Bottleneck ({m})",
+      "shop.engpass_auto": "Bottleneck, automatic ({m})",
+      "shop.engpass": "Bottleneck",
+      "shop.latinum": "buyable with Latinum, doesn't count for bottleneck and days",
+      "shop.latinum_kurz": "(buyable with Latinum)",
+      "shop.eur_gesehen": "{e} seen in game",
+      "shop.eur_offen": "€ open",
+      "shop.eur_offen_n": "{n}× € open",
+      "shop.eur_tip": "Euro price seen on a screenshot from the game",
+      "shop.eur_offen_tip": "The euro amount isn't in the game data; the price tier is not a euro price",
+      "shop.echtgeld_stufe": "Real money · price tier {s}",
+      "shop.gratis": "free",
+      "shop.ressource": "Resource",
+      "shop.r_common": "Common",
+      "shop.r_uncommon": "Uncommon",
+      "shop.r_rare": "Rare",
+      "shop.r_epic": "Epic",
+      "shop.r_legendary": "Legendary",
+      "shop.name_offen": "Name open",
+      "shop.name_offen_id": "Name open (ID {id})",
+      "shop.name_offen_intern": "(name open, internal “{n}”)",
+      "shop.splitter": "Officer shards: {n}",
+      "shop.gebaeudeteil": "Building piece {n}",
+      "shop.intern": "(internal name)",
+      "shop.kein_material": "No planner material.",
+      "shop.credits_im_paket": "+ {n} Multiphasic Credits ({p} pulls)",
+      "shop.weitere": "More contents ({n})",
+      "shop.geschenk": "Gift: {l} (not part of the contents)",
+      "shop.abgelaufene_an": "Show expired",
+      "shop.abgelaufene_aus": "Hide expired",
+      "shop.nicht_angezeigt": "not shown in game",
+      "shop.nicht_angezeigt_kaufbar": "not shown in game – not buyable",
+      "shop.n_kaufbar": "{n}× buyable",
+      "shop.karte_wert": "For your build goal: {p} {m} · {d} earlier",
+      "shop.in_auswahl": "in overall selection",
+      "shop.inkl_pulls": "incl. {a} of {b} pulls",
+      "shop.inkl_n_pulls": "incl. {n} pulls",
+      "shop.kette_info": "{n} stages · {p} real money · each stage 1× · only in order",
+      "shop.kette_luecke": "The free stages end on {d}, the real-money stages later. If you buy after that, you only get up to stage {k} – the chain builds on itself.",
+      "shop.stufe_n": "Stage {n}",
+      "shop.gratis_nach": "free after stage {n}",
+      "shop.fehlt_in_datei": "missing in the file",
+      "shop.n_planner_mat": "{n} planner materials",
+      "shop.n_credits": "{n} credits",
+      "shop.bis_stufe": "Up to",
+      "shop.echtgeld_stufen": "Real-money stages",
+      "shop.tage_frueher": "Days earlier",
+      "shop.ganze_kette": "whole chain",
+      "shop.bis_stufe_n": "up to stage {n}",
+      "shop.nicht_erreichbar": "not reachable",
+      "shop.in_auswahl_bis": "In overall selection",
+      "shop.nicht": "no",
+      "shop.nie_einzeln": "Later stages are never rated on their own.",
+      "shop.inhalt_je_stufe": "Contents per stage",
+      "shop.kein_plan": "“{name}” has no complete plan data yet – so no comparison. The offers are listed below.",
+      "shop.nichts_offen": "According to the forecast nothing is missing for “{name}” – no pack needed.",
+      "shop.restbedarf": "Still needed for {name}",
+      "shop.gedeckt_in": "covered in (income only)",
+      "shop.gesamtsicht": "Overall: your selection ({n} offers)",
+      "shop.gesamtsicht_hinweis": "Expired offers and offers not shown in game never count.",
+      "shop.paketinhalt": "Pack contents",
+      "shop.ueber_credits": "via credits",
+      "shop.deckung": "Coverage",
+      "shop.ueberschuss": "Surplus",
+      "shop.echtgeld_kaeufe": "Real-money purchases: {n} ({e})",
+      "shop.fertig_frueher": "done about {d} earlier",
+      "shop.credits_ohne_pakete": "{n} Multiphasic Credits in the selection – can't be converted without loaded Multiphasic packs.",
+      "shop.credits_aus": "{n} Multiphasic Credits in the selection – not included (switch above).",
+      "shop.credits_auswahl": "{n} Multiphasic Credits in the selection = {a} pulls, {b} of them used",
+      "shop.credits_rest": "The rest wouldn't bring the finish date forward any further.",
+      "shop.lohnt": "Which offers are worth it for {name}?",
+      "shop.lohnt_hinweis": "Sorted by coverage for {m}, ties by days earlier. Each offer on its own. Chains only cumulatively from stage 1 – a later stage can't be bought alone.",
+      "shop.lohnt_credits": "Credits from the pack are spread over the remaining bottleneck after the direct contents.",
+      "shop.angebot": "Offer",
+      "shop.kauf": "Purchase",
+      "shop.deckung_je": "Coverage per material",
+      "shop.n_echtgeld": "{n}× real money",
+      "shop.stufe_bringt_nichts": "Stage {l} (free) adds nothing here",
+      "shop.ausgeblendet": "Hidden because nothing fits this goal: {n} offers. Expired offers never show here.",
+      "shop.n_kaufbar_grp": "{n} buyable",
+      "shop.n_weg": "{n} expired or not shown",
+      "shop.keine_kaufbaren": "No buyable packs.",
     },
   };
 }
@@ -7825,6 +8876,30 @@ function packsBetween(m, ta, tb) {
   }
   return sum;
 }
+// Bandbreite aus gleitenden 7-Tage-Blöcken der zählenden Abschnitte: Event-Spitzen verteilen sich über die Woche.
+// konservativ = schwache Wochen (unteres Viertel), optimistisch = starke Wochen (oberstes Zehntel). Das obere Viertel
+// reicht nicht: bei Einkommen aus wenigen großen Event-Sprüngen liegt der Durchschnitt oft darüber.
+// Unter 7 Tagen Daten: einzelne Abschnitte.
+function rateBand(inc, real) {
+  const blocks = [];
+  for (let i = 0; i < inc.length; i++) {
+    let d = 0,
+      g = 0;
+    for (let j = i; j < inc.length && d < 7; j++) {
+      d += inc[j].days;
+      g += inc[j].rate * inc[j].days;
+    }
+    if (d >= 7) blocks.push({ v: g / d, w: 1 });
+  }
+  const src = blocks.length >= 3 ? blocks : inc.map((r) => ({ v: r.rate, w: r.days }));
+  let cons = quantW(src, 0.25),
+    opt = quantW(src, 0.9);
+  if (real != null) {
+    cons = cons == null ? real : Math.min(cons, real);
+    opt = opt == null ? real : Math.max(opt, real);
+  }
+  return { cons, opt, blocks: blocks.length };
+}
 // Raten je Material (ab 5.3, für alle Pläne gleich):
 // realistisch = Durchschnitt über die zählenden Abschnitte der letzten 6 Wochen (Event-Belohnungen zählen mit),
 // konservativ/optimistisch = schwache bzw. starke 7-Tage-Blöcke. Eingetragene Packkäufe werden abgezogen.
@@ -7860,28 +8935,8 @@ function rateStats(p, m) {
   const inc = rows.filter((r) => r.included),
     span = inc.reduce((a, r) => a + r.days, 0),
     real = span > 0 ? inc.reduce((a, r) => a + r.rate * r.days, 0) / span : null;
-  // Bandbreite aus gleitenden 7-Tage-Blöcken der zählenden Abschnitte: Event-Spitzen verteilen sich über die Woche.
-  // konservativ = schwache Wochen (unteres Viertel), optimistisch = starke Wochen (oberstes Zehntel). Das obere Viertel
-  // reicht nicht: bei Einkommen aus wenigen großen Event-Sprüngen liegt der Durchschnitt oft darüber.
-  // Unter 7 Tagen Daten: einzelne Abschnitte.
-  const blocks = [];
-  for (let i = 0; i < inc.length; i++) {
-    let d = 0,
-      g = 0;
-    for (let j = i; j < inc.length && d < 7; j++) {
-      d += inc[j].days;
-      g += inc[j].rate * inc[j].days;
-    }
-    if (d >= 7) blocks.push({ v: g / d, w: 1 });
-  }
-  const src = blocks.length >= 3 ? blocks : inc.map((r) => ({ v: r.rate, w: r.days }));
-  let cons = quantW(src, 0.25),
-    opt = quantW(src, 0.9);
-  if (real != null) {
-    cons = cons == null ? real : Math.min(cons, real);
-    opt = opt == null ? real : Math.max(opt, real);
-  }
-  return { rows, n: inc.length, span, blocks: blocks.length, cons, real, opt };
+  const { cons, opt, blocks } = rateBand(inc, real);
+  return { rows, n: inc.length, span, blocks, cons, real, opt };
 }
 function planBottleneck(p, rows) {
   const b = getBottleneck(rows);
@@ -8279,42 +9334,61 @@ function renderBottleneckCard(p) {
     list.innerHTML = "";
     return;
   }
+  // ab 5.5.1: Szenario aus der Einstellung „Engpass rechnen mit“ (Packs/Multiphasics); null = nur Einkommen
+  const sc = typeof ovScen === "function" ? ovScen() : "none",
+    c = sc !== "none" ? ovCalc(p, sc, ovPacks, ovPulls) : null;
   const max = bn.rows[0].eta.real,
     day = (t) =>
       t > FC_YEAR
         ? fcDate(bn.fc.base, t)
         : new Date(bn.fc.base + t * 864e5).toLocaleDateString(LOC(), { day: "numeric", month: "numeric" }),
-    inT = (t) => (t > FC_YEAR ? "~" + fcYears(t) : _t("bn.t", { n: Math.ceil(t) }));
-  let h = bn.rows
-    .map(
-      (x, i) =>
-        `<div class="bnRow${i === 0 ? " first" : ""}"><b>${escAttr(x.m)}</b><div class="bnBar"><i style="width:${Math.max(4, Math.round((100 * x.eta.real) / max))}%"></i></div><span class="bnNum">${_t("bn.gedeckt_in", { a: inT(x.eta.real), b: day(x.eta.real) })}</span></div>`,
-    )
+    inT = (t) => (t > FC_YEAR ? "~" + fcYears(t) : _t("bn.t", { n: Math.ceil(t) })),
+    pct = (t) => Math.max(t > 0 ? 4 : 0, Math.round((100 * t) / max));
+  let rows = bn.rows;
+  if (c) {
+    const d1 = (x) => (c.days(x.m) != null ? c.days(x.m) : x.eta.real);
+    rows = rows.slice().sort((a, b) => d1(b) - d1(a) || b.eta.real - a.eta.real);
+  }
+  let h = c
+    ? `<div class="bnSrc">${_t("ov.src", { l: escAttr(c.lab), g: ovGain(c.gain), d: c.when })}${c.unused ? _t("ov.unused", { u: ovNPull(c.pulls) }) : ""}</div>`
+    : "";
+  h += rows
+    .map((x, i) => {
+      const d0 = x.eta.real;
+      if (!c)
+        return `<div class="bnRow${i === 0 ? " first" : ""}"><b>${escAttr(x.m)}</b><div class="bnBar"><i style="width:${pct(d0)}%"></i></div><span class="bnNum">${_t("bn.gedeckt_in", { a: inT(d0), b: day(d0) })}</span></div>`;
+      const d1 = c.days(x.m) != null ? c.days(x.m) : d0,
+        cov = d1 <= 0;
+      return `<div class="bnRow sc${i === 0 && !cov ? " first" : ""}${cov ? " cov" : ""}"><b>${escAttr(x.m)}</b><div class="bnBar sc"><i class="old" style="width:${pct(d0)}%"></i><i class="new" style="width:${pct(d1)}%"></i></div><span class="bnNum"><s>${inT(d0)}</s> ${cov ? _t("common.gedeckt") : _t("bn.gedeckt_in", { a: inT(d1), b: day(d1) })}</span></div>`;
+    })
     .join("");
   const pe = packEffect(p),
-    driver = bn.rows[0].m;
-  let foot;
+    driver = c ? c.driver || rows[0].m : bn.rows[0].m,
+    mpOk = typeof ovMaxPulls === "function" && ovMaxPulls() > 0,
+    pkOk = !!pe;
+  // Fußzeile: was die jeweils andere Quelle mit denselben Zahlen zusätzlich bringen würde
+  const alt = sc === "none" ? [pkOk && ["pack", "ov.alt_pack"], mpOk && ["mp", "ov.alt_mp"]] : sc === "pack" ? [mpOk && ["both", "ov.add_mp"]] : sc === "mp" ? [pkOk && ["both", "ov.add_pack"]] : [];
+  const cur = c ? c.d : bn.fc.overall.real,
+    lines = alt.filter(Boolean).map(([s2, key]) => {
+      const r = ovCalc(p, s2, ovPacks, ovPulls);
+      if (!r) return "";
+      const dd = (d) => new Date(bn.fc.base + d * 864e5).setHours(0, 0, 0, 0),
+        g = cur != null ? Math.round((dd(cur) - dd(r.d)) / 864e5) : r.gain;
+      return (
+        _t("ov.alt", { t: _t(key, { p: ovNPack(ovPacks), u: ovNPull(r.pulls || ovPulls) }), g: ovGain(g), d: r.when }) +
+        (r.driver && r.driver !== driver ? _t("bn.danach_bremst", { m: escAttr(r.driver) }) : _t("bn.bleibt", { m: escAttr(driver) }))
+      );
+    }).filter(Boolean);
+  const foot = [];
   if (shipPackMissingText(p))
-    foot =
+    foot.push(
       escAttr(shipPackMissingText(p)) +
-      (p.ship && p.ship.key !== "other" ? ` <button class="miniBtn" id="bnPackBtn">${_t("pk.schiff_pflegen")}</button>` : "");
-  else if (!pe)
-    foot =
-      `${_t("bn.eintragen")} <button class="miniBtn" id="bnPackBtn">${_t("care.station_pflegen")}</button>`;
-  else {
-    const n = pe.save,
-      when = pe.when;
-    if (n < 1) {
-      const close = bn.rows.filter((x) => max - x.eta.real < 1).map((x) => x.m.replace("7★ ", ""));
-      foot =
-        _t("bn.kein_tag", { k: escAttr(packLabel(p)) }) +
-        (close.length > 1 ? _t("bn.gleichzeitig", { list: close.join(", ") }) : ".");
-    } else
-      foot =
-        _t(n === 1 ? "bn.frueher1" : "bn.frueher", { k: escAttr(packLabel(p)), n, d: when }) +
-        (pe.next && pe.next !== driver ? _t("bn.danach_bremst", { m: escAttr(pe.next) }) : _t("bn.bleibt", { m: escAttr(driver) }));
-  }
-  h += `<div class="bnFoot">${foot}</div>`;
+        (p.ship && p.ship.key !== "other" ? ` <button class="miniBtn" id="bnPackBtn">${_t("pk.schiff_pflegen")}</button>` : ""),
+    );
+  else if (!pe) foot.push(`${_t("bn.eintragen")} <button class="miniBtn" id="bnPackBtn">${_t("care.station_pflegen")}</button>`);
+  foot.push(...lines);
+  if (sc === "both" && c) foot.push(_t("ov.bleibt", { m: escAttr(driver) }));
+  if (foot.length) h += `<div class="bnFoot">${foot.join("<br>")}</div>`;
   list.innerHTML = h;
   const b = $("bnPackBtn");
   if (b) b.onclick = () => openPackFor(p);
@@ -8442,6 +9516,7 @@ function renderImportPage() {
   if (!el) return;
   renderPackSummary();
   renderShipPacks();
+  renderMpImport();
   renderScan();
   renderUpdateBars();
   renderSetupToggle();
@@ -9543,11 +10618,18 @@ async function parseExport(raw, name) {
     used.set(String(c.raw), n);
     for (const [ids] of c.tokens) for (const id of ids) used.set(String(id), n);
   }
+  // ab 5.4: Fraktionsruf – optional und getrennt von den Materialien; darf negativ sein
+  const repIds = new Map(Object.entries(REP_FACTIONS).map(([k, r]) => [String(r.id), k])),
+    rep = {};
+  // ab 5.5: Multiphasic Credits – optional (null: Export ohne Credits)
+  let mp = null;
   let map = new Map(),
     values = {};
   for (const x of j.resources) {
     if (!x || x.id == null) continue;
     const id = String(x.id);
+    if (repIds.has(id) && isNum(x.amount)) rep[repIds.get(id)] = x.amount;
+    if (id === String(MP_ID) && isNum(x.amount) && x.amount >= 0) mp = x.amount;
     if (!used.has(id)) continue;
     const v = x.amount;
     const n = typeof v === "number" ? v : typeof v === "string" && v.trim() !== "" ? +v : NaN;
@@ -9571,6 +10653,8 @@ async function parseExport(raw, name) {
     fileName: name,
     hash: h,
     values,
+    rep,
+    mp,
     bld,
     resourceCount: j.resources.length,
     buildingCount: j.buildings.length,
@@ -9609,15 +10693,46 @@ function backfillParts(sn, values) {
     }
   return n > 0;
 }
-function partsBackfillDone(n) {
-  if (!n) return;
-  s.logs.push(_t(n === 1 ? "exp.teile1" : "exp.teile", { n }));
+// ab 5.4: Snapshots von vor 5.4 kennen den Fraktionsruf noch nicht (rep fehlt ganz; {} = Export enthielt keinen).
+function snapNeedsRep(sn) {
+  return !!(sn && sn.values && sn.rep === undefined);
+}
+// ab 5.5: Snapshots von vor 5.5 kennen die Multiphasic Credits noch nicht (mp fehlt ganz; null = Export ohne Credits)
+function snapNeedsMp(sn) {
+  return !!(sn && sn.values && sn.mp === undefined);
+}
+function snapNeedsFill(sn) {
+  return snapNeedsParts(sn) || snapNeedsRep(sn) || snapNeedsMp(sn);
+}
+// Fehlendes aus derselben Exportdatei nachtragen; filled zählt Snapshots mit neuen Schiffsteilen bzw. neuem Ruf
+function backfillSnap(old, snap, filled) {
+  if (snapNeedsParts(old) && backfillParts(old, snap.values)) filled.parts++;
+  if (snapNeedsRep(old)) {
+    old.rep = Object.assign({}, snap.rep);
+    if (Object.keys(old.rep).length) filled.rep++;
+  }
+  if (snapNeedsMp(old)) {
+    old.mp = snap.mp === undefined ? null : snap.mp;
+    if (old.mp != null) filled.mp = (filled.mp || 0) + 1;
+  }
+}
+function backfillDone(filled) {
+  const msg = [];
+  if (filled.rep) msg.push(_t(filled.rep === 1 ? "rep.nachgetragen1" : "rep.nachgetragen", { n: filled.rep }));
+  if (filled.parts) msg.push(_t(filled.parts === 1 ? "exp.teile1" : "exp.teile", { n: filled.parts }));
+  if (filled.mp) msg.push(_t(filled.mp === 1 ? "mp.nachgetragen1" : "mp.nachgetragen", { n: filled.mp }));
+  if (!msg.length) return;
+  s.logs.push(...msg);
   persist();
   render();
-  toast(_t(n === 1 ? "exp.teile1" : "exp.teile", { n }) + ".");
+  toast(msg.join(". ") + ".");
+}
+// Gleicher Ruf? Nur vergleichbar, wenn beide Snapshots ihn kennen.
+function sameRep(a, b) {
+  return !a.rep || !b.rep || Object.keys(a.rep).every((k) => b.rep[k] === undefined || b.rep[k] === a.rep[k]);
 }
 function sameValues(a, b) {
-  if (!a || !b || !a.values || !b.values) return false;
+  if (!a || !b || !a.values || !b.values || !sameRep(a, b)) return false;
   const ks = Object.keys(a.values);
   return (
     ks.some((k) => b.values[k] !== undefined) &&
@@ -9627,6 +10742,15 @@ function sameValues(a, b) {
 async function ingestFiles(files) {
   $("file").value = "";
   files = (files || []).filter(Boolean);
+  // ab 5.5: Paketdatei der Multiphasics (multiphasic_bundles.json) gesondert übernehmen
+  const rest = [];
+  for (const f of files) {
+    if (await isMpBundleFile(f)) await importMpBundles(await f.text(), f.name);
+    // ab 5.6: Shop-Datei (store_offers_planner.json)
+    else if (typeof isShopFile === "function" && (await isShopFile(f))) await importShop(await f.text(), f.name);
+    else rest.push(f);
+  }
+  files = rest;
   if (!files.length) return;
   if (files.length === 1) return ingest(files[0]);
   return openBatch(
@@ -9636,15 +10760,12 @@ async function ingestFiles(files) {
 }
 async function openBatch(entries, source, skipped, quiet) {
   const known = new Set(s.snapshots.map((x) => x.hash)),
-    items = [];
-  let filled = 0;
+    items = [],
+    filled = { parts: 0, rep: 0, mp: 0 };
   for (const e of entries) {
     try {
       const snap = await parseExport(await e.read(), e.name);
-      if (known.has(snap.hash)) {
-        const old = s.snapshots.find((x) => x.hash === snap.hash);
-        if (snapNeedsParts(old) && backfillParts(old, snap.values)) filled++;
-      }
+      if (known.has(snap.hash)) backfillSnap(s.snapshots.find((x) => x.hash === snap.hash), snap, filled);
       items.push({ snap, status: known.has(snap.hash) ? "dup" : "new" });
     } catch (err) {
       items.push({ snap: { fileName: e.name }, status: "err", msg: err.message });
@@ -9688,7 +10809,7 @@ async function openBatch(entries, source, skipped, quiet) {
         (it.msg ? it.msg + " " : "") + _t("exp.sigma_unklar", { list: it.snap.sigmaWarn.join(", ") });
     it.sel = it.status === "new";
   }
-  partsBackfillDone(filled);
+  backfillDone(filled);
   const cand = items.filter((i) => ["new", "old", "same"].includes(i.status));
   if (source === "ordner" && !cand.length) {
     scanMsg =
@@ -9831,9 +10952,9 @@ async function scanExports(change, quiet) {
       if (h.kind !== "file" || !EXP_RE.test(n)) continue;
       if (names.has(n)) {
         skipped++;
-        // ab 3.0: Schiffsteile in älteren Snapshots nachtragen
+        // ab 3.0: Schiffsteile, ab 5.4: Fraktionsruf in älteren Snapshots nachtragen
         const old = s.snapshots.find((x) => x.fileName === n);
-        if (snapNeedsParts(old)) backfill.push({ old, h, n });
+        if (snapNeedsFill(old)) backfill.push({ old, h, n });
         continue;
       }
       entries.push({ name: n, read: async () => (await h.getFile()).text() });
@@ -9844,14 +10965,14 @@ async function scanExports(change, quiet) {
     if (!quiet) toast(scanMsg);
     return;
   }
-  let filled = 0;
+  const filled = { parts: 0, rep: 0, mp: 0 };
   for (const b of backfill) {
     try {
       const snap = await parseExport(await (await b.h.getFile()).text(), b.n);
-      if (snap.hash === b.old.hash && backfillParts(b.old, snap.values)) filled++;
+      if (snap.hash === b.old.hash) backfillSnap(b.old, snap, filled);
     } catch (_) {}
   }
-  partsBackfillDone(filled);
+  backfillDone(filled);
   s.exportScan.lastScan = new Date().toISOString();
   persist();
   await openBatch(entries, "ordner", skipped, quiet);
@@ -9961,7 +11082,7 @@ function bkPayload(d) {
     {
       app: "Bens STFC Progress Planner",
       type: "backup",
-      version: "5.3.0",
+      version: "5.6.0",
       createdAt: d.toISOString(),
       state: JSON.parse(serializeState()),
     },
@@ -10437,7 +11558,7 @@ function setTab(t) {
   document
     .querySelectorAll("#dashTabs [data-tab]")
     .forEach((b) => b.classList.toggle("on", b.dataset.tab === t));
-  ["ov", "bld", "res", "fc", "hist", "log"].forEach((k) => $("pane-" + k).classList.toggle("on", k === t));
+  ["ov", "bld", "res", "fc", "shop", "hist", "log"].forEach((k) => $("pane-" + k).classList.toggle("on", k === t));
   if (typeof navSync === "function") setTimeout(navSync, 0);
   document.querySelector(".hero").classList.toggle("slim", t !== "ov");
   const cp = $("chartPanel");
@@ -10564,6 +11685,7 @@ function render() {
   $("dash").classList.toggle("noPlans", !s.plans.length);
   if (!s.plans.length) {
     renderEmpty();
+    if (shopReady) renderShop(null);
     return;
   }
   let p = s.plans.find((x) => x.id === s.active) || s.plans[0];
@@ -10679,7 +11801,9 @@ function render() {
       : _t("dash.fehlen", { n: fmt(bottleneck.missing) }) +
         (bottleneck.fc ? _t("dash.bremst") : _t("dash.vorlaeufig", { p: Math.round(100 * bottleneck.share) }))
     : _t("dash.keine_kosten");
+  renderOvScen(p);
   renderBottleneckCard(p);
+  renderOvEta(p);
   const ct = p.hasPlanData ? (p.planData || {}).construction : null;
   $("buildTimeValue").textContent = isShip(p) ? "–" : ct ? fmtDuration(ct.cost) : _t("dash.nicht_berechenbar");
   $("buildTimeDetail").textContent = isShip(p)
@@ -10827,6 +11951,8 @@ function render() {
     if (gb) $("goalBoxBtn").onclick = () => completePlan(p);
   }
   renderPacks(p);
+  renderMp(p);
+  if (shopReady) renderShop(p);
   if (typeof renderEffPanel === "function") renderEffPanel(p);
   if (typeof renderChainPanel === "function") renderChainPanel(p);
   {
@@ -10857,6 +11983,7 @@ function render() {
   $("packSum").innerHTML = $("packsValue").textContent === "–"
     ? ""
     : _t("dash.packsum", { v: escAttr($("packsValue").textContent), d: escAttr($("packsDetail").textContent) });
+  renderMpHero(p);
   renderSnaps();
   renderChart();
   renderBackup();
@@ -12237,9 +13364,10 @@ async function ingest(f) {
       values = pending.values;
     let dup = s.snapshots.some((x) => x.hash === h);
     if (dup) {
-      // ab 3.0: Schiffsteile in den schon vorhandenen Snapshot nachtragen
-      const old = s.snapshots.find((x) => x.hash === h);
-      if (snapNeedsParts(old) && backfillParts(old, values)) partsBackfillDone(1);
+      // ab 3.0: Schiffsteile, ab 5.4: Fraktionsruf in den schon vorhandenen Snapshot nachtragen
+      const filled = { parts: 0, rep: 0, mp: 0 };
+      backfillSnap(s.snapshots.find((x) => x.hash === h), pending, filled);
+      backfillDone(filled);
     }
     $("dup").innerHTML =
       (pending.sigmaWarn && pending.sigmaWarn.length
@@ -12272,6 +13400,7 @@ async function ingest(f) {
           !dup &&
           ls &&
           ls.values &&
+          sameRep(ls, pending) &&
           keys.every((k) => ls.values[k] === undefined || ls.values[k] === pending.values[k]) &&
           keys.some((k) => ls.values[k] !== undefined);
       const w = $("sameWarn");
@@ -12696,6 +13825,12 @@ render();
 $("iwSel").onchange = () => {
   incomeSel = $("iwSel").value;
   renderIncomeWeeks();
+};
+
+$("repSel").onchange = () => {
+  s.repFaction = $("repSel").value;
+  persist();
+  renderReputation();
 };
 
 $("shareBtn").onclick = openShare;
@@ -14273,6 +15408,7 @@ function renderIncomeWeeks() {
 }
 function renderVerlauf() {
   renderTimeline();
+  renderReputation();
   renderFcHistory();
   renderIncomeWeeks();
 }
@@ -14844,5 +15980,1607 @@ function shareCopy() {
     );
   }, "image/png");
 }
+// ab 5.4: Fraktionsruf auf der Seite „Verlauf“ – Stufe, Fortschritt, Verlauf und Schätzung bis zur nächsten Stufe.
+// Achtung: läuft schon beim ersten render() – keine let/const/var-Werte auf oberster Ebene, nur Funktionen.
+
+function repFaction() {
+  return REP_FACTIONS[s.repFaction] ? s.repFaction : "rom";
+}
+// Punkte gerundet: „119,24 Bio.“
+function repFmt(v) {
+  const big = Math.abs(v) >= 1e6;
+  return new Intl.NumberFormat(LOC(), { maximumFractionDigits: big ? 2 : 0, notation: big ? "compact" : "standard" }).format(v);
+}
+function repSigned(v) {
+  return (v > 0 ? "+" : "") + repFmt(v);
+}
+function repRankIndex(v) {
+  let i = 0;
+  for (let k = 0; k < REP_RANKS.length; k++) if (v >= REP_RANKS[k]) i = k;
+  return i;
+}
+function repRankName(i) {
+  return _t(`rep.r${i + 1}`);
+}
+// Alle Messpunkte einer Fraktion, zeitlich sortiert
+function repPoints(f) {
+  return s.snapshots
+    .filter((x) => x && x.rep && isNum(x.rep[f]))
+    .map((x) => ({ t: new Date(snapTime(x)).getTime(), v: x.rep[f] }))
+    .sort((a, b) => a.t - b.t);
+}
+// Abschnitte mit Mindestabstand, wie bei den Materialien (snapIntervals)
+function repSections(pts) {
+  const out = [];
+  let i = 0;
+  for (let j = 1; j < pts.length; j++) {
+    const days = (pts[j].t - pts[i].t) / 864e5;
+    if (days < FC_GAP_DAYS) continue;
+    const delta = pts[j].v - pts[i].v;
+    out.push({ from: pts[i].t, to: pts[j].t, days, delta, rate: delta / days });
+    i = j;
+  }
+  return out;
+}
+// Stufe, Tempo und Schätzung. reason: null = Schätzung möglich, sonst data | lock | fall | far | max.
+function repModel(f) {
+  const pts = repPoints(f);
+  if (!pts.length) return null;
+  const last = pts[pts.length - 1],
+    i = repRankIndex(last.v),
+    next = i + 1 < REP_RANKS.length ? REP_RANKS[i + 1] : null,
+    min = REP_RANKS[i],
+    lock = REP_LOCKS.includes(min) ? min : null,
+    inWin = (t) => (last.t - t) / 864e5 <= FC_WINDOW_DAYS,
+    all = repSections(pts).filter((r) => inWin(r.to));
+  // An einer Sperre pendelt der Ruf oft nur hin und her. Gezählt wird dann erst ab der letzten Berührung der Sperre,
+  // und nur, wenn er seither mindestens eine Woche gestiegen ist – sonst entstünde ein Datum aus einem Ausschlag.
+  let cut = -1,
+    bounced = false;
+  if (lock != null)
+    pts.forEach((p, k) => {
+      if (!inWin(p.t) || p.v > lock) return;
+      if (pts.slice(0, k).some((q) => inWin(q.t) && q.v > lock)) bounced = true;
+      cut = k;
+    });
+  const sec = bounced ? repSections(pts.slice(cut)) : all,
+    span = sec.reduce((a, r) => a + r.days, 0),
+    real = span > 0 ? sec.reduce((a, r) => a + r.delta, 0) / span : null,
+    band = rateBand(sec, real),
+    left = next == null ? null : next - last.v,
+    days = (r) => (left != null && r > 0 ? left / r : null),
+    eta = { real: days(real), cons: days(band.cons), opt: days(band.opt) };
+  let reason = null;
+  if (next == null) reason = "max";
+  else if (bounced && (sec.length < FC_MIN || span < 7)) reason = "lock";
+  else if (sec.length < FC_MIN) reason = "data";
+  else if (!(real > 0)) reason = bounced ? "lock" : "fall";
+  else if (fcTooFar(eta.real)) reason = "far";
+  if (fcTooFar(eta.cons)) eta.cons = null;
+  return { f, pts, last, i, min, next, lock, left, real, n: sec.length, span, sections: all, eta, reason };
+}
+// Glatte Achsenwerte zwischen lo und hi
+function repTicks(lo, hi, n) {
+  const raw = (hi - lo) / n || 1,
+    p = Math.pow(10, Math.floor(Math.log10(raw))),
+    st = [1, 2, 2.5, 5, 10].map((k) => k * p).find((k) => k >= raw * 0.999) || raw,
+    out = [];
+  for (let v = Math.floor(lo / st) * st; v < hi + st * 0.999; v += st) out.push(+v.toPrecision(12));
+  return out;
+}
+// Datumsbeschriftung: bis 75 Tage einzelne Tage, darüber Monatsanfänge
+function repDates(t0, t1) {
+  const D = 864e5,
+    out = [];
+  if (t1 - t0 <= 75 * D) {
+    const n = Math.max(1, Math.min(5, Math.floor((t1 - t0) / D)));
+    for (let k = 0; k <= n; k++) {
+      const t = t0 + ((t1 - t0) * k) / n;
+      out.push({ t, l: vzFmtD(t) });
+    }
+    return out;
+  }
+  const step = Math.max(1, Math.ceil((t1 - t0) / (30.4 * D) / 6)),
+    m = new Date(t0);
+  m.setDate(1);
+  m.setHours(0, 0, 0, 0);
+  m.setMonth(m.getMonth() + 1);
+  for (; m.getTime() <= t1; m.setMonth(m.getMonth() + step))
+    out.push({ t: m.getTime(), l: m.toLocaleDateString(LOC(), { month: "short", year: "2-digit" }) });
+  return out;
+}
+function repFrame(t0, t1, yt) {
+  const W = 540,
+    H = 270,
+    L = 74,
+    R = 14,
+    T = 26,
+    B = 34,
+    lo = yt[0],
+    hi = yt[yt.length - 1],
+    X = (t) => +(L + 8 + ((t - t0) / (t1 - t0 || 1)) * (W - L - R - 16)).toFixed(1),
+    Y = (v) => +(T + ((hi - v) / (hi - lo || 1)) * (H - T - B)).toFixed(1);
+  let g = yt
+    .map((v) => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" class="vzGrid"/><text x="${L - 8}" y="${Y(v) + 4}" class="vzAx" text-anchor="end">${repFmt(v)}</text>`)
+    .join("");
+  g += repDates(t0, t1)
+    .map((d) => `<text x="${Math.min(Math.max(X(d.t), L + 14), W - R - 16)}" y="${H - 10}" class="vzAx" text-anchor="middle">${d.l}</text>`)
+    .join("");
+  return { W, H, L, R, T, B, X, Y, lo, hi, g };
+}
+function repSvg(F, g, aria) {
+  return `<svg viewBox="0 0 ${F.W} ${F.H}" width="100%" style="display:block" role="img" aria-label="${escAttr(aria)}">${F.g}${g}</svg>`;
+}
+// Verlauf: alle Messpunkte, dazu Rufstufen und Sperren, die im Bild liegen
+function repHistorySvg(m) {
+  const P = m.pts,
+    vs = P.map((p) => p.v),
+    lo = Math.min(...vs),
+    hi = Math.max(...vs),
+    yt = repTicks(lo, hi > lo ? hi : lo + Math.max(Math.abs(lo) * 0.01, 1), 4);
+  // Sperre direkt auf der untersten Linie: eine Linie Platz darunter, damit die Beschriftung nicht in der Kurve steht
+  if (REP_LOCKS.includes(yt[0])) yt.unshift(2 * yt[0] - yt[1]);
+  const F = repFrame(P[0].t, P[P.length - 1].t, yt);
+  let g = "",
+    lastY = -99;
+  for (let k = REP_RANKS.length - 1; k >= 0; k--) {
+    const v = REP_RANKS[k];
+    if (v < F.lo || v > F.hi) continue;
+    const y = F.Y(v);
+    if (Math.abs(y - lastY) < 18) continue;
+    lastY = y;
+    const isLock = REP_LOCKS.includes(v);
+    g += `<line x1="${F.L}" x2="${F.W - F.R}" y1="${y}" y2="${y}" class="${isLock ? "repLock" : "repRank"}"/><text x="${F.W - F.R}" y="${y > F.H - F.B - 18 ? y - 6 : y + 15}" class="${isLock ? "repLockT" : "repRankT"}" text-anchor="end">${escAttr(isLock ? _t("rep.sperre", { v: repFmt(v) }) : repRankName(k))}</text>`;
+  }
+  g += `<polyline points="${P.map((p) => F.X(p.t) + "," + F.Y(p.v)).join(" ")}" class="vzLine"/>`;
+  const r = P.length > 40 ? 2 : 3.5;
+  g += P.map((p) => `<circle cx="${F.X(p.t)}" cy="${F.Y(p.v)}" r="${r}" class="vzDot repDot"><title>${escAttr(fdt(p.t))} · ${p.v.toLocaleString(LOC())}</title></circle>`).join("");
+  return repSvg(F, g, _t("rep.aria_a"));
+}
+// Weg bis zur nächsten Stufe: Messpunkte der letzten 6 Wochen, Schätzung mit Band schwache bis starke Wochen
+function repPathSvg(m) {
+  const D = 864e5,
+    P = m.pts.filter((p) => (m.last.t - p.t) / D <= FC_WINDOW_DAYS),
+    tr = m.last.t + m.eta.real * D,
+    // schwache Wochen können sehr spät enden – das Bild endet spätestens bei der 1,6-fachen Dauer
+    cap = m.last.t + m.eta.real * 1.6 * D,
+    tc = m.eta.cons == null ? cap : Math.min(m.last.t + m.eta.cons * D, cap),
+    consRate = m.eta.cons == null ? 0 : m.left / m.eta.cons,
+    vc = Math.min(m.last.v + (consRate * (tc - m.last.t)) / D, m.next),
+    t1 = tc + (tc - P[0].t) * 0.04,
+    yt = repTicks(Math.min(...P.map((p) => p.v)), m.next, 4),
+    F = repFrame(P[0].t, t1, yt),
+    yn = F.Y(m.next),
+    xr = F.X(tr),
+    x0 = F.X(m.last.t),
+    y0 = F.Y(m.last.v),
+    today = new Date(m.last.t).toDateString() === new Date().toDateString(),
+    left = xr < 300;
+  let g = `<polygon points="${x0},${y0} ${F.X(m.last.t + m.eta.opt * D)},${yn} ${F.X(tc)},${yn} ${F.X(tc)},${F.Y(vc)}" class="repBand"/>`;
+  g += `<line x1="${F.L}" x2="${F.W - F.R}" y1="${yn}" y2="${yn}" class="repRank on"/><text x="${left ? F.W - F.R : F.L + 6}" y="${yn - 8}" class="repRankT" text-anchor="${left ? "end" : "start"}">${escAttr(_t("rep.ziel", { r: repRankName(m.i + 1), v: repFmt(m.next) }))}</text>`;
+  g += `<line x1="${x0}" y1="${y0}" x2="${xr}" y2="${yn}" class="repProj"/><polyline points="${P.map((p) => F.X(p.t) + "," + F.Y(p.v)).join(" ")}" class="vzLine"/>`;
+  g += `<circle cx="${x0}" cy="${y0}" r="4" class="vzDot"/><text x="${Math.max(x0, F.L + 20)}" y="${y0 - 11 < yn + 12 ? y0 + 18 : y0 - 11}" class="vzLbl" text-anchor="middle">${today ? _t("common.heute") : vzFmtD(m.last.t)}</text>`;
+  g += `<circle cx="${xr}" cy="${yn}" r="5" class="repGoal"/><text x="${Math.min(xr, F.W - F.R - 34)}" y="${yn - 10}" class="vzLbl" text-anchor="middle">${new Date(tr).toLocaleDateString(LOC(), m.eta.real > FC_YEAR ? { month: "short", year: "numeric" } : undefined)}</text>`;
+  return repSvg(F, g, _t("rep.aria_b"));
+}
+function renderReputation() {
+  const el = $("repBody"),
+    sel = $("repSel");
+  if (!el || !sel) return;
+  const f = repFaction();
+  sel.innerHTML = Object.entries(REP_FACTIONS)
+    .map(([k, r]) => `<option value="${k}">${escAttr(factionLabel(r.name))}</option>`)
+    .join("");
+  sel.value = f;
+  const m = repModel(f),
+    scanBtn = `<button class="btn repScan">${_t("ui.neue_exporte_einlesen")}</button>`,
+    wire = () => el.querySelectorAll(".repScan").forEach((b) => (b.onclick = () => $("careJsonBtn").click()));
+  if (!m) {
+    el.innerHTML = `<div class="repEmpty"><p class="muted">${_t("rep.leer")}</p>${scanBtn}</div>`;
+    return wire();
+  }
+  const D = (n) => _t(Math.round(n) === 1 ? "fc.dur_tag" : "fc.dur_tage", { n: Math.round(n) }),
+    rank = repRankName(m.i),
+    nextName = m.next == null ? "" : repRankName(m.i + 1),
+    pct = m.next == null ? 100 : Math.max(0, Math.min(100, ((m.last.v - m.min) / (m.next - m.min)) * 100)),
+    lastSec = m.sections[m.sections.length - 1],
+    ok = !m.reason,
+    stats = [];
+  // Werte, die vom Plan unabhängig sind: letzte Änderung, dann Tempo – an der Sperre stattdessen Höchststand und Abstand
+  stats.push([_t("rep.letzte", { d: lastSec ? D(lastSec.days) : "–" }), lastSec ? repSigned(lastSec.delta) : "–"]);
+  if (m.reason === "lock")
+    stats.push(
+      [_t("rep.hoch", { d: vzFmtDY(m.pts[0].t) }), repFmt(Math.max(...m.pts.map((p) => p.v)))],
+      [_t("rep.abstand"), repFmt(m.last.v - m.lock)],
+    );
+  else stats.push([_t("ui.pro_tag"), m.real == null ? "–" : repSigned(m.real)], [_t("ui.pro_woche"), m.real == null ? "–" : repSigned(m.real * 7)]);
+  let sub;
+  if (!ok) sub = _t(`rep.g_${m.reason}`, { n: FC_MIN });
+  else if (m.eta.cons == null) sub = _t("rep.spanne_offen", { d: fcDur(m.eta.real), a: fcDate(m.last.t, m.eta.opt) });
+  else sub = _t("rep.spanne", { d: fcDur(m.eta.real), a: fcDate(m.last.t, m.eta.opt), b: fcDate(m.last.t, m.eta.cons) });
+  const why = (t) => `<div class="repNone"><b>${_t("rep.keine")}</b><span>${t}</span></div>`;
+  el.innerHTML =
+    `<div class="repTop"><div class="repNow"><div class="repRankRow"><strong id="repRank">${escAttr(rank)}</strong><span id="repPts">${_t("rep.punkte", { v: m.last.v.toLocaleString(LOC()) })}</span></div>` +
+    `<div class="repBar"><i style="width:${pct.toFixed(1)}%"></i></div>` +
+    `<div class="repScale"><span>${m.lock != null ? _t("rep.sperre_bei", { v: repFmt(m.min) }) : repFmt(m.min)}</span><b id="repLeft">${m.next == null ? _t("rep.hoechste") : escAttr(_t("rep.noch", { v: repFmt(m.left), r: nextName }))}</b><span>${m.next == null ? "" : repFmt(m.next)}</span></div></div>` +
+    (m.next == null
+      ? ""
+      : `<div class="repEta"><span class="heroLbl">${escAttr(_t("rep.voraus", { r: nextName }))}</span><strong id="repEta"${ok ? "" : ' class="off"'}>${ok ? fcDate(m.last.t, m.eta.real) : _t("rep.kein_datum")}</strong><span id="repSub">${sub}</span></div>`) +
+    `</div><div class="chartStats">${stats.map((x) => `<div><span class="muted">${x[0]}</span><b>${x[1]}</b></div>`).join("")}</div>` +
+    (m.pts.length < 2
+      ? `<div class="repEmpty"><p class="muted">${_t("rep.wenig")}</p>${scanBtn}</div>`
+      : `<div class="repCharts"><div><h4>${_t("rep.verlauf", { d: vzFmtDY(m.pts[0].t) })}</h4>${repHistorySvg(m)}</div>` +
+        (m.next == null ? "" : `<div><h4>${escAttr(_t("rep.weg", { r: nextName }))}</h4>${ok ? repPathSvg(m) : why(_t(`rep.e_${m.reason}`, { n: FC_MIN, h: FC_GAP_H }))}</div>`) +
+        `</div>`) +
+    `<p class="muted repNote">${
+      ok
+        ? _t("rep.basis", { d: fdt(m.last.t), a: _t(m.n === 1 ? "q.abschnitt1" : "q.abschnitte", { n: m.n }), b: D(m.span) })
+        : _t("rep.basis0", { d: fdt(m.last.t) })
+    }${REP_FACTIONS[f].unsure ? `<br><span class="repUnsure">⚠ ${_t("rep.unsicher")}</span>` : ""}</p>`;
+  wire();
+}
+// ab 5.5: Multiphasics – Multiphasic Credits als optionale Quelle in der Prognose.
+// Credit-Bestand: Ressource MP_ID im Spock's-Export (am 19.12.2026 mit einem Pull auf −500 bestätigt).
+// Pakete: Datei multiphasic_bundles.json aus dem Lesetest der Mod (Shop-Reiter „Mehrphasisch“). Jeder Pull bringt
+// den vollen Inhalt, kein Zufall; Inhalte gelten nur für die OPS-Stufe beim Auslesen.
+// MP_ID, MP_MAX_PULLS und mpMemo stehen in 00-assets.js: render() läuft beim Start, bevor diese Datei geladen ist.
+
+// Inhalts-ID → [Planner-Material, Faktor]. Σ-Werte über die Σ-Formel (Rohwert + Tokens).
+// 1970361654 ist laut Spieldaten ein Artefakt-Auswahl-Token, kein Σ-Dilithium-Token (offener Punkt) – hier ausgelassen.
+function mpIdMap() {
+  const m = new Map();
+  for (const [n, id] of Object.entries(IDS)) m.set(String(id), [n, 1]);
+  for (const [n, id] of Object.entries(SHIP_PART_IDS)) m.set(String(id), [n, 1]);
+  for (const [n, c] of Object.entries(SIGMA)) {
+    m.set(String(c.raw), [n, 1]);
+    for (const [ids, val] of c.tokens) for (const id of ids) if (id !== 1970361654) m.set(String(id), [n, val]);
+  }
+  return m;
+}
+function mpOpsNow() {
+  const ls = latestSnapshot();
+  return ls && ls.bld && isNum(ls.bld[0]) ? ls.bld[0] : null;
+}
+// Paketdatei prüfen und übernehmen; wirft einen Fehler mit lesbarer Meldung
+function parseMpBundles(raw, name) {
+  let j;
+  try {
+    j = JSON.parse(raw);
+  } catch (_) {
+    throw Error(_t("exp.kein_json"));
+  }
+  if (!j || j.category !== "multiphasic" || !Array.isArray(j.bundles) || !j.bundles.length) throw Error(_t("mp.datei_ungueltig"));
+  const map = mpIdMap(),
+    bundles = [];
+  for (const b of j.bundles) {
+    const c1 = (b.cost_per_pull || []).find((c) => +c.pulls === 1),
+      cr = c1 && (c1.resources || []).find((r) => String(r.id) === String(MP_ID));
+    if (!b || !Array.isArray(b.contents) || !cr || !(+cr.amount > 0)) throw Error(_t("mp.datei_ungueltig"));
+    const give = {};
+    let other = 0;
+    for (const x of b.contents) {
+      const hit = x && map.get(String(x.id)),
+        q = x && +x.quantity;
+      if (!Number.isFinite(q) || q < 0) throw Error(_t("mp.datei_ungueltig"));
+      if (hit) give[hit[0]] = (give[hit[0]] || 0) + q * hit[1];
+      else other++;
+    }
+    bundles.push({ pos: +b.position || bundles.length + 1, id: b.bundle_id, name: String(b.name || "?"), cost: +cr.amount, give, other });
+  }
+  bundles.sort((a, b) => a.pos - b.pos);
+  const opsFile = j.ops != null && j.ops !== "" && Number.isFinite(+j.ops) ? +j.ops : null;
+  return {
+    file: name || "",
+    read: typeof j.read === "string" ? j.read : null,
+    importedAt: new Date().toISOString(),
+    // OPS-Stufe: aus der Datei, sonst aus dem neuesten Export beim Einlesen
+    ops: opsFile != null ? opsFile : mpOpsNow(),
+    opsFromFile: opsFile != null,
+    bundles,
+  };
+}
+async function importMpBundles(raw, name) {
+  try {
+    s.mp = parseMpBundles(raw, name);
+  } catch (e) {
+    toast(e.message);
+    return false;
+  }
+  const msg = _t("mp.eingelesen", { n: s.mp.bundles.length, ops: s.mp.ops != null ? s.mp.ops : "?" });
+  s.logs.push(msg);
+  persist();
+  render();
+  if (typeof renderImportPage === "function" && $("impView") && $("impView").classList.contains("on")) renderImportPage();
+  toast(msg);
+  return true;
+}
+// Ist eine gewählte Datei die Paketdatei? (wird in ingestFiles vor den Spock's-Exporten aussortiert)
+async function isMpBundleFile(f) {
+  if (!f || f.size > 5e6 || !/\.json$/i.test(f.name || "")) return false;
+  try {
+    const j = JSON.parse(await f.text());
+    return !!(j && j.category === "multiphasic" && Array.isArray(j.bundles));
+  } catch (_) {
+    return false;
+  }
+}
+// Credit-Bestand aus dem neuesten Snapshot (null: Export ohne Credits oder vor 5.5 eingelesen)
+function mpBalance() {
+  const ls = latestSnapshot();
+  if (!ls) return { v: null, missing: true };
+  if (ls.mp === undefined) return { v: null, old: true };
+  return { v: isNum(ls.mp) ? ls.mp : null, at: snapTime(ls) };
+}
+
+// Verteilung Pull für Pull: Jeder Pull geht in das Paket, das den aktuell größten Engpass am stärksten verkürzt
+// (liegen mehrere Materialien gleichauf vorn: das Paket, das einen davon verkürzt; dann kleinere Summe, dann das Paket
+// weiter links). Danach neu rechnen.
+// mats: [{ m, miss, w }] – w = Gewicht je Einheit (1/Rate in Tagen oder 1/Bedarf als Anteil)
+// Abbruch, wenn der Bestand aufgebraucht ist oder kein Paket den größten Engpass mehr verkürzt.
+function mpAllocate(mats, bundles, maxPulls) {
+  const key = JSON.stringify([mats, bundles.map((b) => b.give), maxPulls]);
+  if (mpMemo.has(key)) return mpMemo.get(key);
+  if (mpMemo.size > 50) mpMemo.clear();
+  const r = mpAllocateRun(mats, bundles, maxPulls);
+  mpMemo.set(key, r);
+  return r;
+}
+function mpAllocateRun(mats, bundles, maxPulls) {
+  const rem = mats.map((x) => x.miss),
+    val = (i, r) => Math.max(0, r) * mats[i].w,
+    give = bundles.map((b) => mats.map((x) => b.give[x.m] || 0)),
+    has = mats.map((_, i) => give.some((g) => g[i] > 0)),
+    use = bundles.map(() => 0),
+    EPS = 1e-9;
+  // Bewertung: größter Engpass, dann wie viele Materialien gleichauf dort liegen, dann Summe (Gleichstand auflösen)
+  const score = (v) => {
+    let w = 0,
+      sum = 0;
+    for (const x of v) {
+      if (x > w) w = x;
+      sum += x;
+    }
+    let c = 0;
+    for (const x of v) if (x >= w - EPS * Math.max(1, w)) c++;
+    return [w, w > 0 ? c : 0, sum];
+  };
+  const less = (a, b) => {
+    for (let k = 0; k < 3; k++) {
+      const e = EPS * Math.max(1, Math.abs(b[k]));
+      if (a[k] < b[k] - e) return true;
+      if (a[k] > b[k] + e) return false;
+    }
+    return false;
+  };
+  let pulls = 0;
+  while (pulls < maxPulls) {
+    const cur = rem.map((r, i) => val(i, r)),
+      s0 = score(cur);
+    if (s0[0] <= 0) break;
+    // liegt ein Material ohne Paket ganz vorn, verkürzt kein Pull das Datum mehr
+    if (cur.some((v, i) => v >= s0[0] - EPS * Math.max(1, s0[0]) && !has[i])) break;
+    let best = -1,
+      bs = s0;
+    for (let j = 0; j < bundles.length; j++) {
+      const sc = score(rem.map((r, i) => val(i, r - give[j][i])));
+      if (less(sc, bs)) {
+        best = j;
+        bs = sc;
+      }
+    }
+    if (best < 0) break;
+    for (let i = 0; i < mats.length; i++) rem[i] -= give[best][i];
+    use[best]++;
+    pulls++;
+  }
+  return { use, pulls, rem };
+}
+
+// Szenario „mit Multiphasics“ für einen Plan. Jeder Plan rechnet so, als stünde ihm der ganze Bestand zur
+// Verfügung (Entscheidung Ben, 19.12.2026) – Ergebnisse mehrerer Pläne nicht addieren.
+function mpCalc(p) {
+  if (!p || !p.hasPlanData || !s.mp || !s.mp.bundles || !s.mp.bundles.length) return null;
+  const fc = planForecast(p);
+  if (!fc) return null;
+  const bal = mpBalance(),
+    cost = Math.max(...s.mp.bundles.map((b) => b.cost)),
+    budget = bal.v != null ? Math.floor(bal.v / cost) : 0,
+    rel = fc.res.filter((x) => !x.common && x.miss > 0),
+    rateOk = (x) => x.st.n >= FC_MIN && x.st.real > 0,
+    useDays = rel.length > 0 && rel.every(rateOk),
+    mats = rel.map((x) => ({ m: x.m, miss: x.miss, w: useDays ? 1 / x.st.real : 1 / x.miss, rate: useDays ? x.st.real : null })),
+    inPack = (m) => s.mp.bundles.some((b) => b.give[m] > 0),
+    cover = mats.filter((x) => inPack(x.m)),
+    days = (x, r) => Math.max(0, r) / x.rate;
+  // mit Bestand: alle fehlenden Materialien zählen, damit nur Pulls gezählt werden, die das Datum vorziehen
+  const a = mpAllocate(mats, s.mp.bundles, budget),
+    // komplett decken: nur Materialien, die es in den Paketen gibt
+    full = cover.length ? mpAllocate(cover, s.mp.bundles, MP_MAX_PULLS) : { use: [], pulls: 0, rem: [] },
+    fullOk = !cover.length || full.rem.every((r) => r <= 0);
+  const rows = mats.map((x, i) => ({
+    m: x.m,
+    miss: x.miss,
+    got: Math.min(x.miss, x.miss - a.rem[i]),
+    left: Math.max(0, a.rem[i]),
+    d0: useDays ? days(x, x.miss) : null,
+    d1: useDays ? days(x, a.rem[i]) : null,
+    inPack: inPack(x.m),
+  }));
+  let d0 = null,
+    d1 = null,
+    driver = null;
+  if (useDays) {
+    d0 = Math.max(...rows.map((r) => r.d0));
+    d1 = Math.max(...rows.map((r) => r.d1));
+    const dr = rows.reduce((p1, r) => (r.d1 > (p1 ? p1.d1 : -1) ? r : p1), null);
+    driver = d1 > 0 ? dr.m : null;
+  } else if (rel.length) {
+    const dr = rows.reduce((p1, r) => (r.left / r.miss > (p1 ? p1.left / p1.miss : -1) ? r : p1), null);
+    driver = dr && dr.left > 0 ? dr.m : null;
+  }
+  const opsNow = mpOpsNow();
+  return {
+    fc,
+    bal,
+    cost,
+    budget,
+    useDays,
+    none: !rel.length,
+    noPack: rel.length > 0 && !cover.length,
+    alloc: s.mp.bundles.map((b, j) => ({ b, n: a.use[j] || 0 })).filter((x) => x.n > 0),
+    pulls: a.pulls,
+    rows,
+    d0,
+    d1,
+    driver,
+    driverInPack: driver ? inPack(driver) : true,
+    spentAll: a.pulls >= budget,
+    full: {
+      ok: fullOk,
+      pulls: full.pulls,
+      credits: full.pulls * cost,
+      alloc: s.mp.bundles.map((b, j) => ({ b, n: full.use[j] || 0 })).filter((x) => x.n > 0),
+    },
+    notInPack: mats.filter((x) => !inPack(x.m)).map((x) => x.m),
+    opsWarn: s.mp.ops != null && opsNow != null && opsNow !== s.mp.ops ? { file: s.mp.ops, now: opsNow } : null,
+  };
+}
+function mpDays(base, d) {
+  return new Date(base + d * 864e5).setHours(0, 0, 0, 0);
+}
+function renderMp(p) {
+  const el = $("mpCard");
+  if (!el) return;
+  if (!s.mp || !s.mp.bundles || !s.mp.bundles.length) {
+    el.innerHTML = `<div class="mpEmpty"><p class="muted">${_t("mp.keine_pakete")}</p><button class="miniBtn" id="mpLoadBtn">${_t("mp.pakete_einlesen")}</button></div>`;
+    $("mpLoadBtn").onclick = () => $("mpFile").click();
+    return;
+  }
+  const on = s.mpOn !== false,
+    head = `<label class="mpSw"><input type="checkbox" id="mpOn"${on ? " checked" : ""}> ${_t("mp.einrechnen")}</label>`;
+  const c = on ? mpCalc(p) : null;
+  if (!on || !c) {
+    el.innerHTML = `<div class="mpTop">${head}<span class="muted">${on ? _t("mpc.erst_aktiv") : _t("mp.aus")}</span></div>`;
+    $("mpOn").onchange = (e) => ((s.mpOn = e.target.checked), persist(), renderMp(p));
+    return;
+  }
+  const f = (v) => fx(Math.round(v)),
+    cr = (n) => fx(n * c.cost),
+    base = c.fc.base,
+    yb = typeof shipYardBlock === "function" ? shipYardBlock(p) : null;
+  let h = `<div class="mpTop">${head}<span class="muted">${
+    c.bal.v != null
+      ? _t("mp.bestand", { v: fx(c.bal.v), n: fx(c.budget), c: fx(c.cost) })
+      : c.bal.old
+        ? _t("mp.bestand_alt")
+        : _t("mp.bestand_fehlt")
+  }</span></div>`;
+  if (c.opsWarn) h += `<div class="mpWarn">${_t("mp.ops_warn", { a: c.opsWarn.file, b: c.opsWarn.now })}</div>`;
+  if (c.none) {
+    el.innerHTML = h + `<p class="muted">${_t("dash.alle_relevanten")}</p>`;
+    $("mpOn").onchange = (e) => ((s.mpOn = e.target.checked), persist(), renderMp(p));
+    return;
+  }
+  if (c.noPack) h += `<p class="muted">${_t("mp.nichts_im_paket", { list: c.notInPack.map(escAttr).join(", ") })}</p>`;
+  else {
+    // Kennzahlen
+    const gain = c.useDays && c.d1 != null ? Math.round((mpDays(base, c.d0) - mpDays(base, c.d1)) / 864e5) : null,
+      dt = (d) => (d <= 0 ? _t("common.gedeckt") : fcTooFar(d) ? _t("fc.far") : fcDate(base, d));
+    h += `<div class="mpKpi"><div><span class="muted">${_t(yb ? "mp.k_res_ohne" : "mp.k_ohne")}</span><b>${c.useDays ? dt(c.d0) : "–"}</b></div><div class="on"><span class="muted">${_t(yb ? "mp.k_res_mit" : "mp.k_mit")}</span><b>${c.useDays && c.pulls ? dt(c.d1) : "–"}</b></div><div><span class="muted">${_t("mp.k_gewinn")}</span><b>${gain != null && c.pulls ? _t(gain === 1 ? "mp.tag1" : "mp.tage", { n: fx(gain) }) : "–"}</b></div><div><span class="muted">${_t("mp.k_eingesetzt")}</span><b>${c.pulls ? cr(c.pulls) : "–"}</b></div></div>`;
+    if (!c.useDays) h += `<p class="muted">${_t("mp.ohne_raten")}</p>`;
+    h += `<div class="mpShare">${_t("mp.gemeinsam")}</div>`;
+    // Pulls je Paket
+    h += `<h4>${_t("mp.so_einsetzen")}</h4>`;
+    h += c.pulls
+      ? `<table class="histTable mpT"><thead><tr><th>${_t("mp.th_paket")}</th><th>${_t("mp.th_pulls")}</th><th>${_t("mp.th_credits")}</th></tr></thead><tbody>${c.alloc
+          .slice()
+          .sort((x, y) => y.n - x.n)
+          .map((x) => `<tr><td>${escAttr(x.b.name)}</td><td>${fx(x.n)}</td><td>${cr(x.n)}</td></tr>`)
+          .join("")}<tr class="sum"><td>${_t("mp.summe")}</td><td>${fx(c.pulls)}</td><td>${cr(c.pulls)}</td></tr></tbody></table>`
+      : `<p class="muted">${c.bal.v != null && c.budget === 0 ? _t("mp.zu_wenig_credits", { c: fx(c.cost) }) : c.bal.v == null ? _t("mp.ohne_bestand") : _t("mp.bringt_nichts")}</p>`;
+    // Wirkung je Material
+    h += `<h4>${_t("mp.wirkung")}</h4><div class="histWrap"><table class="histTable mpT"><thead><tr><th>${_t("common.material")}</th><th>${_t("pk.th_fehlt")}</th><th>${_t("mp.th_aus")}</th><th>${_t("mp.th_danach")}</th>${c.useDays ? `<th>${_t("mp.th_tage_ohne")}</th><th>${_t("mp.th_tage_mit")}</th>` : ""}</tr></thead><tbody>${c.rows
+      .map(
+        (r) =>
+          `<tr${r.m === c.driver ? ' class="drv"' : ""}><td>${escAttr(r.m)}${r.inPack ? "" : ` <span class="muted">(${_t("mp.nicht_im_paket")})</span>`}</td><td>${fmt(r.miss)}</td><td>${r.got > 0 ? fmt(r.got) : "–"}</td><td>${r.left > 0 ? fmt(r.left) : `<span class="ok">${_t("common.gedeckt")}</span>`}</td>${c.useDays ? `<td>${f(r.d0)}</td><td>${f(r.d1)}</td>` : ""}</tr>`,
+      )
+      .join("")}</tbody></table></div>`;
+    if (c.driver && c.pulls)
+      h += `<p class="muted">${
+        !c.driverInPack
+          ? _t("mp.grenze_nicht", { m: escAttr(c.driver) })
+          : c.spentAll
+            ? _t("mp.grenze_bestand", { m: escAttr(c.driver) })
+            : _t("mp.grenze_paket", { m: escAttr(c.driver) })
+      }</p>`;
+    // komplett decken
+    h += `<h4>${_t("mp.komplett")}</h4><p>${
+      !c.full.ok
+        ? _t("mp.komplett_nicht", { n: fx(MP_MAX_PULLS) })
+        : _t("mp.komplett_txt", {
+            n: fx(c.full.pulls),
+            c: fx(c.full.credits),
+            list: c.full.alloc.map((x) => escAttr(x.b.name) + " " + fx(x.n)).join(" · "),
+          }) +
+          " " +
+          (c.bal.v == null
+            ? ""
+            : c.full.credits > c.bal.v
+              ? _t("mp.komplett_fehlen", { v: fx(c.full.credits - c.bal.v) })
+              : _t("mp.komplett_reicht", { v: fx(c.bal.v - c.full.credits) }))
+    }${c.notInPack.length ? " " + _t("mp.komplett_ohne", { list: c.notInPack.map(escAttr).join(", ") }) : ""}</p>`;
+  }
+  h += `<p class="muted mpNote">${_t("mp.note", { d: s.mp.read ? new Date(s.mp.read).toLocaleDateString(LOC()) : "–", ops: s.mp.ops != null ? s.mp.ops : "?" })}</p>`;
+  el.innerHTML = h;
+  $("mpOn").onchange = (e) => ((s.mpOn = e.target.checked), persist(), renderMp(p));
+}
+// Seite „Daten & Import“: Stand der Paketdaten und des Credit-Bestands
+function renderMpImport() {
+  const el = $("mpSummary");
+  if (!el) return;
+  const bal = mpBalance(),
+    b = bal.v != null ? _t("mp.imp_bestand", { v: fx(bal.v) }) : bal.old ? _t("mp.bestand_alt") : _t("mp.bestand_fehlt");
+  if (!s.mp || !s.mp.bundles) {
+    el.innerHTML = _t("mp.imp_leer") + "<br>" + b;
+    return;
+  }
+  const now = mpOpsNow();
+  el.innerHTML =
+    _t("mp.imp_stand", {
+      n: s.mp.bundles.length,
+      d: s.mp.read ? new Date(s.mp.read).toLocaleDateString(LOC()) : fdt(s.mp.importedAt),
+      ops: s.mp.ops != null ? s.mp.ops : "?",
+    }) +
+    (s.mp.ops != null && now != null && now !== s.mp.ops ? ` <span class="mpWarnTxt">${_t("mp.ops_warn", { a: s.mp.ops, b: now })}</span>` : "") +
+    "<br>" +
+    b;
+}
+$("mpFile").onchange = async (e) => {
+  const f = e.target.files && e.target.files[0];
+  $("mpFile").value = "";
+  if (f) await importMpBundles(await f.text(), f.name);
+};
+$("mpLoadBtn2").onclick = () => $("mpFile").click();
+// ab 5.5.1: Szenario-Einstellung in der Übersicht – „Engpass rechnen mit“ Nur Einkommen / + Packs / + Multiphasics /
+// + Packs & Multiphasics (Entscheidungen Ben, 19.12.2026). Wirkt nur auf die Übersicht (Engpass-Karte und Zeile unter
+// dem Fertigdatum), gilt für alle Pläne. Das große Fertigdatum bleibt immer „nur Einkommen“.
+// Die gewählte Quelle wird gespeichert (s.ovScen), Packs und Pulls starten bei jedem Öffnen bei 1 (nicht gespeichert).
+// ovPacks, ovPulls und OV_SCEN stehen in 00-assets.js (render() läuft beim Start, bevor diese Datei geladen ist).
+function ovScen() {
+  return OV_SCEN.includes(s.ovScen) ? s.ovScen : "none";
+}
+// Höchstzahl Pulls aus dem Credit-Bestand (0: Multiphasics nicht nutzbar)
+function ovMaxPulls() {
+  if (!s.mp || !s.mp.bundles || !s.mp.bundles.length) return 0;
+  const bal = mpBalance();
+  if (bal.v == null) return 0;
+  return Math.floor(bal.v / Math.max(...s.mp.bundles.map((b) => b.cost)));
+}
+function ovClampPacks(v) {
+  return Math.min(99, Math.max(1, Math.floor(+v || 1)));
+}
+function ovClampPulls(v) {
+  return Math.min(Math.max(1, ovMaxPulls()), Math.max(1, Math.floor(+v || 1)));
+}
+function ovNPack(n) {
+  return _t(n === 1 ? "ov.n_pack1" : "ov.n_pack", { n: fx(n) });
+}
+function ovNPull(n) {
+  return _t(n === 1 ? "ov.n_pull1" : "ov.n_pull", { n: fx(n) });
+}
+function ovGain(g) {
+  return g <= 0 ? _t("ov.g_same") : _t(g === 1 ? "ov.g1" : "ov.g", { n: fx(g) });
+}
+// Szenario rechnen: erst Packs (sofort), dann verteilen sich die Pulls Pull für Pull auf das, was danach noch fehlt.
+// Die Multiphasics gehen als einmaliger Zuwachs in die bestehende Was-wäre-wenn-Rechnung (gleiche Logik wie „Mit 1 Pack“).
+function ovCalc(p, scen, nPacks, nPulls) {
+  if (!p || !p.hasPlanData || scen === "none") return null;
+  const usePk = (scen === "pack" || scen === "both") && !packEmptyFor(p),
+    maxP = ovMaxPulls(),
+    useMp = (scen === "mp" || scen === "both") && maxP > 0;
+  if (!usePk && !useMp) return null;
+  const fc = planForecast(p);
+  if (!fc) return null;
+  const pack = planPack(p),
+    amt = (m) => (usePk ? nPacks * (+((pack && pack.contents && pack.contents[m]) || {}).amount || 0) : 0),
+    bonus = {};
+  let pulls = 0,
+    want = 0;
+  if (useMp) {
+    want = Math.min(nPulls, maxP);
+    const rel = fc.res.filter((x) => !x.common && x.miss > 0),
+      useDays = rel.length > 0 && rel.every((x) => x.st.n >= FC_MIN && x.st.real > 0),
+      mats = rel.map((x) => ({ m: x.m, miss: Math.max(0, x.miss - amt(x.m)), w: useDays ? 1 / x.st.real : 1 / x.miss }));
+    const a = mpAllocate(mats, s.mp.bundles, want);
+    pulls = a.pulls;
+    mats.forEach((x, i) => {
+      const got = x.miss - a.rem[i];
+      if (got > 0) bonus[x.m] = got;
+    });
+  }
+  const w = wifCalc(p, { now: usePk ? nPacks : 0, week: 0, pct: 0, bonus });
+  if (!w || w.base.real.d == null || w.scen.real.d == null) return null;
+  const day = (d) => new Date(w.start + d * 864e5).setHours(0, 0, 0, 0);
+  const pk = ovNPack(nPacks),
+    pu = ovNPull(pulls),
+    lab = usePk && useMp ? _t("ov.l_both", { p: pk, u: pu }) : usePk ? _t("ov.l_pack", { p: pk }) : _t("ov.l_mp", { u: pu });
+  return {
+    w,
+    usePk,
+    useMp,
+    pulls,
+    unused: useMp && pulls < want,
+    gain: Math.round((day(w.base.real.d) - day(w.scen.real.d)) / 864e5),
+    d: w.scen.real.d,
+    when: w.scen.real.d === 0 ? _t("common.gedeckt") : fcDate(w.start, w.scen.real.d),
+    driver: w.scen.real.driver,
+    lab,
+    days: (m) => {
+      const r = w.rows.find((x) => x.m === m);
+      return r ? r.scen.real : null;
+    },
+  };
+}
+// Leiste über den Karten
+function renderOvScen(p) {
+  const el = $("ovScen");
+  if (!el) return;
+  const sc = ovScen(),
+    maxP = ovMaxPulls(),
+    noPk = !p || packEmptyFor(p),
+    noMp = maxP === 0,
+    pack = p ? planPack(p) : null,
+    price = (pack && +pack.priceEUR) || 100;
+  ovPulls = ovClampPulls(ovPulls);
+  const btn = (k) => {
+    const off = (k === "pack" && noPk) || (k === "mp" && noMp) || (k === "both" && (noPk || noMp)),
+      tip = off ? (k === "pack" ? _t("ov.pack_off") : k === "mp" ? _t("ov.mp_off") : noPk ? _t("ov.pack_off") : _t("ov.mp_off")) : "";
+    return `<button data-s="${k}" class="${sc === k ? "on" : ""}"${off ? ` disabled title="${escAttr(tip)}"` : ""}>${{ none: _t("ov.none"), pack: _t("ov.pack"), mp: _t("ov.mp"), both: _t("ov.both") }[k]}</button>`;
+  };
+  const step = (id, lbl, v, tip, show) =>
+    show
+      ? `<span class="ovStep" title="${escAttr(tip)}"><span>${lbl}</span><button data-st="${id}" data-d="-1" aria-label="−">−</button><input id="${id}" type="number" min="1" step="1" value="${v}" inputmode="numeric" aria-label="${escAttr(lbl)}"><button data-st="${id}" data-d="1" aria-label="+">+</button></span>`
+      : "";
+  el.innerHTML =
+    `<span class="ovLbl">${_t("ov.lbl")}</span><span class="ovSeg">${OV_SCEN.map(btn).join("")}</span>` +
+    step("ovPk", _t("ov.packs"), ovPacks, _t("ov.packs_tip", { e: fx(ovPacks * price) }), (sc === "pack" || sc === "both") && !noPk) +
+    step("ovPu", _t("ov.pulls"), ovPulls, _t("ov.pulls_tip", { c: fx(ovPulls * 500), m: fx(maxP) }), (sc === "mp" || sc === "both") && !noMp) +
+    `<span class="termInfo ovInfo" tabindex="0" title="${escAttr(_t("ov.info"))}">i</span>`;
+  el.querySelectorAll(".ovSeg button").forEach(
+    (b) =>
+      (b.onclick = () => {
+        s.ovScen = b.dataset.s;
+        persist();
+        ovRefresh(true);
+      }),
+  );
+  el.querySelectorAll("[data-st]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        if (b.dataset.st === "ovPk") ovPacks = ovClampPacks(ovPacks + +b.dataset.d);
+        else ovPulls = ovClampPulls(ovPulls + +b.dataset.d);
+        ovRefresh();
+      }),
+  );
+  for (const id of ["ovPk", "ovPu"]) {
+    const inp = $(id);
+    if (!inp) continue;
+    const set = (v) => (id === "ovPk" ? (ovPacks = ovClampPacks(v)) : (ovPulls = ovClampPulls(v)));
+    inp.oninput = () => {
+      if (inp.value === "") return;
+      set(inp.value);
+      ovRefresh();
+    };
+    inp.onchange = () => {
+      set(inp.value);
+      ovRefresh();
+    };
+  }
+}
+// nur die betroffenen Teile neu zeichnen. Die Leiste selbst wird nur beim Wechsel der Quelle neu gebaut, sonst gingen
+// Fokus und Eingabe verloren (z. B. wenn man vom Pack-Feld ins Pull-Feld klickt).
+function ovRefresh(full) {
+  const p = activePlan();
+  if (full) renderOvScen(p);
+  else {
+    const pack = p ? planPack(p) : null;
+    for (const [id, v] of [
+      ["ovPk", ovPacks],
+      ["ovPu", ovPulls],
+    ]) {
+      const inp = $(id);
+      if (inp && document.activeElement !== inp) inp.value = v;
+    }
+    const tp = $("ovPk") && $("ovPk").closest(".ovStep"),
+      tu = $("ovPu") && $("ovPu").closest(".ovStep");
+    if (tp) tp.title = _t("ov.packs_tip", { e: fx(ovPacks * ((pack && +pack.priceEUR) || 100)) });
+    if (tu) tu.title = _t("ov.pulls_tip", { c: fx(ovPulls * 500), m: fx(ovMaxPulls()) });
+  }
+  renderBottleneckCard(p);
+  renderOvEta(p);
+  renderMpHero(p);
+}
+// Zeile unter dem großen Fertigdatum
+function renderOvEta(p) {
+  const el = $("etaScen");
+  if (!el) return;
+  const c = ovCalc(p, ovScen(), ovPacks, ovPulls);
+  el.hidden = !c;
+  el.innerHTML = c ? _t("ov.eta", { l: escAttr(c.lab), d: c.when, g: ovGain(c.gain) }) : "";
+}
+// Karte „Multiphasics bis zum Ziel“
+function renderMpHero(p) {
+  const v = $("mpHeroValue"),
+    d = $("mpHeroDetail");
+  if (!v) return;
+  $("mpHeroCard").classList.toggle("sel", ovScen() === "mp" || ovScen() === "both");
+  const pkCard = $("packsValue") && $("packsValue").closest(".stat");
+  if (pkCard) pkCard.classList.toggle("sel", ovScen() === "pack" || ovScen() === "both");
+  if (!s.mp || !s.mp.bundles || !s.mp.bundles.length) {
+    v.textContent = "–";
+    d.textContent = _t("mpc.keine_pakete");
+    return;
+  }
+  const c = p && p.hasPlanData ? mpCalc(p) : null;
+  if (!c) {
+    v.textContent = "–";
+    d.textContent = _t("mpc.erst_aktiv");
+    return;
+  }
+  if (c.none) {
+    v.textContent = _t("dash.keine_noetig");
+    d.textContent = _t("dash.alle_relevanten");
+    return;
+  }
+  if (c.noPack) {
+    v.textContent = "–";
+    d.textContent = _t("mpc.nichts", { list: c.notInPack.join(", ") });
+    return;
+  }
+  v.textContent = c.full.ok ? ovNPull(c.full.pulls) : _t("mpc.nicht_deckbar");
+  const names = c.full.alloc
+      .slice()
+      .sort((a, b) => b.n - a.n)
+      .map((x) => x.b.name)
+      .join(", "),
+    gain = c.useDays && c.d1 != null ? Math.round((mpDays(c.fc.base, c.d0) - mpDays(c.fc.base, c.d1)) / 864e5) : null;
+  d.textContent =
+    (c.full.ok ? _t("mpc.credits", { c: fx(c.full.credits), list: names }) : "") +
+    (c.bal.v == null
+      ? (c.full.ok ? " · " : "") + (c.bal.old ? _t("mpc.bestand_alt") : _t("mp.bestand_fehlt"))
+      : (c.full.ok ? " · " : "") +
+        _t(gain != null ? "mpc.reicht" : "mpc.reicht_kurz", { b: fx(c.budget), g: gain != null ? ovGain(gain) : "" })) +
+    (c.notInPack.length ? " · " + _t("mpc.ohne", { list: c.notInPack.join(", ") }) : "");
+}
+// ab 5.6: Seite „Shop“ – aktuelle Shop-Angebote (Datei store_offers_planner.json aus dem Lesetest der Mod) gegen den
+// Restbedarf des aktiven Plans. Der Import ersetzt den alten Stand vollständig (Schlüssel bundle_id), Format 1 und 2.
+// Ketten: Stufen nur der Reihe nach, je Stufe einmal kaufbar; bewertet wird nur kumuliert ab Stufe 1.
+// Mehrphasige Credits aus Paketen: nach dem direkten Inhalt über die Multiphasics-Pakete verteilt (mpAllocate).
+// Namen: resource_names.json getrennt einlesbar (s.resNames), nur als Ersatz, wenn der Shop keinen Namen liefert.
+
+const SHOP_MP_ID = "1546490552",
+  SHOP_OLD_DAYS = 3,
+  SHOP_PIECE = "planetary_base_building_piece",
+  SHOP_SHARD = "officer_shard";
+// Laufzeitzustand der Seite (nicht gespeichert): Material für die Sortierung, Auswahl der Gesamtsicht, Abgelaufene zeigen
+let shopMat = "auto",
+  shopShowExp = false,
+  shopTimer = null;
+const shopSel = {},
+  shopChainSel = {};
+
+// ---------- Zuordnung zu Planner-Materialien ----------
+// summe_aufgeloest hat die Tokens schon umgerechnet: hier nur die Rohwert-IDs zuordnen, sonst zählte doppelt
+function shopIdMap() {
+  const m = new Map();
+  for (const [n, id] of Object.entries(IDS)) m.set(String(id), n);
+  for (const [n, id] of Object.entries(SHIP_PART_IDS)) m.set(String(id), n);
+  for (const [n, c] of Object.entries(SIGMA)) m.set(String(c.raw), n);
+  return m;
+}
+
+// ---------- Datei prüfen und übernehmen ----------
+const shopTime = (v) => (typeof v === "string" && Number.isFinite(new Date(v).getTime()) ? v : null);
+function parseShop(raw, name) {
+  let j;
+  try {
+    j = JSON.parse(raw);
+  } catch (_) {
+    throw Error(_t("exp.kein_json"));
+  }
+  const bad = () => Error(_t("shop.datei_ungueltig"));
+  if (!j || typeof j !== "object" || !j.stand || typeof j.stand !== "object" || !shopTime(j.stand.gelesen)) throw bad();
+  if (!Array.isArray(j.gruppen) || !j.gruppen.length) throw bad();
+  const fmtV = Number.isFinite(+j.stand.format_version) && +j.stand.format_version > 0 ? +j.stand.format_version : 1;
+  const map = shopIdMap(),
+    groups = [],
+    seen = new Set();
+  for (const g of j.gruppen) {
+    if (!g || !Array.isArray(g.pakete)) throw bad();
+    const G = { k: String(g.schluessel || g.name_de || "gruppe"), n: String(g.name_de || g.schluessel || "?"), p: [] };
+    for (const p of g.pakete) {
+      if (!p || p.bundle_id == null || !p.preis || typeof p.preis.art !== "string" || !shopTime(p.gueltig_bis)) throw bad();
+      if (!Array.isArray(p.inhalt) || !Array.isArray(p.summe_aufgeloest)) throw bad();
+      const id = String(p.bundle_id);
+      if (seen.has(id)) continue; // doppelt in zwei Gruppen: nur einmal führen
+      seen.add(id);
+      const rar = {},
+        items = [];
+      for (const x of p.inhalt) if (x && x.id != null) rar[String(x.id)] = x.seltenheit || null;
+      const inSum = new Set();
+      for (const x of p.summe_aufgeloest) {
+        const q = x ? +x.menge : NaN;
+        if (!x || x.id == null || !Number.isFinite(q) || q < 0) throw bad();
+        // Format 2 führt Offiziers-Splitter und Gebäudeteile als „typ:id“ – die kommen mit allen Angaben aus inhalt
+        if (String(x.id).includes(":")) continue;
+        inSum.add(String(x.id));
+        items.push({ id: String(x.id), n: x.name_de || null, q, r: rar[String(x.id)] || null, m: map.get(String(x.id)) || null });
+      }
+      // Einträge, die summe_aufgeloest nicht führt (Offiziers-Splitter, Gebäudeteile …); Tokens stecken schon in der Summe
+      for (const x of p.inhalt) {
+        if (!x || x.id == null || x.token || inSum.has(String(x.id))) continue;
+        const q = +x.menge;
+        if (!Number.isFinite(q) || q < 0) throw bad();
+        items.push({ id: String(x.id), n: x.typ === SHOP_PIECE ? null : x.name_de || null, ni: x.name_intern || null, q, r: x.seltenheit || null, t: x.typ || null, m: null });
+      }
+      const k = p.kette && p.kette.ketten_token_id != null && Number.isFinite(+p.kette.stufe) ? { id: String(p.kette.ketten_token_id), st: +p.kette.stufe } : null;
+      G.p.push({
+        id,
+        n: p.name_de || null,
+        pa: p.preis.art,
+        ps: p.preis.preisstufe != null ? String(p.preis.preisstufe) : null,
+        eur: p.preis_eur_angezeigt != null && p.preis_eur_angezeigt !== "" ? String(p.preis_eur_angezeigt) : null,
+        bis: p.gueltig_bis,
+        ku: Number.isFinite(+p.kaeufe_uebrig) ? +p.kaeufe_uebrig : null,
+        k,
+        so: Number.isFinite(+p.sortierung) ? +p.sortierung : 0,
+        show: p.im_spiel_angezeigt !== false,
+        i: items,
+        gs: (Array.isArray(p.geschenk) ? p.geschenk : []).filter((x) => x && +x.menge > 0).map((x) => [x.name_de || null, +x.menge]),
+      });
+    }
+    groups.push(G);
+  }
+  if (!seen.size) throw bad();
+  // Ketten: aus den Paketen zusammensetzen, Angaben aus ketten[] (Format 2) ergänzen
+  const meta = new Map((Array.isArray(j.ketten) ? j.ketten : []).filter((c) => c && c.ketten_token_id != null).map((c) => [String(c.ketten_token_id), c]));
+  const chains = new Map();
+  for (const g of groups)
+    for (const p of g.p) {
+      if (!p.k) continue;
+      if (!chains.has(p.k.id)) chains.set(p.k.id, { id: p.k.id, st: [] });
+      chains.get(p.k.id).st.push({ st: p.k.st, id: p.id });
+    }
+  const chainList = [...chains.values()].map((c) => {
+    const m = meta.get(c.id) || {};
+    c.st.sort((a, b) => a.st - b.st);
+    return { id: c.id, n: m.name_de || null, ni: m.name_intern || null, show: m.im_spiel_angezeigt !== false, bis: shopTime(m.gueltig_bis), st: c.st };
+  });
+  return {
+    fmt: fmtV,
+    read: j.stand.gelesen,
+    ops: Number.isFinite(+j.stand.ops_stufe) && j.stand.ops_stufe !== null ? +j.stand.ops_stufe : null,
+    file: name || "",
+    importedAt: new Date().toISOString(),
+    groups,
+    chains: chainList,
+  };
+}
+// Inhalt eines Pakets als Vergleichswert (für „geänderter Inhalt“)
+function shopSig(p) {
+  return p.i.map((x) => x.id + ":" + x.q).sort().join("|") + "#" + p.pa + ":" + (p.ps || "");
+}
+function shopPkgs(sh) {
+  return sh ? sh.groups.flatMap((g) => g.p) : [];
+}
+function shopDiff(oldS, neu) {
+  const o = new Map(shopPkgs(oldS).map((p) => [p.id, p])),
+    nm = (p) => p.n || "#" + p.id,
+    d = { neu: [], weg: [], inhalt: [], namen: 0, prevRead: oldS ? oldS.read : null, first: !oldS };
+  for (const p of shopPkgs(neu)) {
+    const q = o.get(p.id);
+    if (!q) d.neu.push(nm(p));
+    else {
+      if (shopSig(q) !== shopSig(p)) d.inhalt.push(nm(p));
+      if (!q.n && p.n) d.namen++;
+      o.delete(p.id);
+    }
+  }
+  for (const q of o.values()) d.weg.push(nm(q));
+  return d;
+}
+async function importShop(raw, name) {
+  let neu;
+  try {
+    neu = parseShop(raw, name);
+  } catch (e) {
+    // kaputte oder falsche Datei: bisherigen Stand behalten
+    toast(e.message);
+    shopMsg(e.message, true);
+    return false;
+  }
+  neu.diff = shopDiff(s.shop, neu);
+  s.shop = neu;
+  const n = shopPkgs(neu).length,
+    msg = _t("shop.eingelesen", { n, ops: neu.ops != null ? neu.ops : "?" });
+  s.logs.push(msg);
+  if (!persist()) {
+    toast(_t("shop.speicher_voll"));
+  }
+  renderShopNow();
+  toast(msg);
+  return true;
+}
+// Ist eine gewählte Datei die Shop-Datei? (wird in ingestFiles vor den Spock's-Exporten aussortiert)
+async function isShopFile(f) {
+  if (!f || f.size > 20e6 || !/\.json$/i.test(f.name || "")) return false;
+  try {
+    const j = JSON.parse(await f.text());
+    return !!(j && j.stand && Array.isArray(j.gruppen) && j.gruppen.some((g) => g && Array.isArray(g.pakete)));
+  } catch (_) {
+    return false;
+  }
+}
+
+// ---------- Namen (resource_names.json), getrennt vom Shop ----------
+function parseResNames(raw, name) {
+  let j;
+  try {
+    j = JSON.parse(raw);
+  } catch (_) {
+    throw Error(_t("exp.kein_json"));
+  }
+  const map = {},
+    ok = (v) => typeof v === "string" && v.trim() && v !== "unbekannt";
+  const take = (id, v) => {
+    if (id == null) return;
+    const n = typeof v === "string" ? v : v && (v.name_de || v.name);
+    if (ok(n)) map[String(id)] = n.trim();
+  };
+  let list = Array.isArray(j) ? j : null;
+  if (!list && j && typeof j === "object")
+    for (const k of ["ressourcen", "resources", "eintraege", "namen", "names", "items"]) if (Array.isArray(j[k])) list = j[k];
+  if (list) for (const x of list) take(x && (x.id ?? x.resource_id_num ?? x.loca_id), x);
+  else if (j && typeof j === "object") {
+    const src = j.namen && typeof j.namen === "object" ? j.namen : j;
+    for (const [k, v] of Object.entries(src)) if (/^\d+$/.test(k)) take(k, v);
+  }
+  const n = Object.keys(map).length;
+  if (!n) throw Error(_t("shop.namen_ungueltig"));
+  return { file: name || "", importedAt: new Date().toISOString(), n, map };
+}
+function importResNames(raw, name) {
+  try {
+    s.resNames = parseResNames(raw, name);
+  } catch (e) {
+    toast(e.message);
+    shopMsg(e.message, true);
+    return false;
+  }
+  const msg = _t("shop.namen_eingelesen", { n: s.resNames.n });
+  s.logs.push(msg);
+  persist();
+  renderShopNow();
+  toast(msg);
+  return true;
+}
+const shopResName = (id) => (s.resNames && s.resNames.map && s.resNames.map[id]) || null;
+
+// ---------- Hilfen ----------
+const shopNow = () => Date.now();
+const shopExp = (bis) => new Date(bis).getTime() <= shopNow();
+const shopBuyable = (p) => !!p && p.show !== false && !shopExp(p.bis);
+const shopEsc = (v) => escAttr(v).replace(/'/g, "&#39;");
+const shopPct = (x) => (x >= 0.995 && x < 1 ? 99 : Math.round(x * 100)) + " %";
+const shopDays = (d) => (d == null ? _t("shop.offen") : _t("shop.n_tage", { n: (Math.round(d * 10) / 10).toLocaleString(LOC()) }));
+const shopEurNum = (v) => (v ? parseFloat(String(v).replace(/\./g, "").replace(",", ".")) : null);
+const shopEurTxt = (n) => n.toLocaleString(LOC(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+function shopLeft(bis) {
+  const ms = new Date(bis).getTime() - shopNow();
+  if (ms <= 0) return _t("shop.abgelaufen");
+  const m = Math.floor(ms / 6e4),
+    d = Math.floor(m / 1440),
+    h = Math.floor((m % 1440) / 60),
+    mi = m % 60;
+  return d ? _t("shop.noch_tage", { d, h }) : h ? _t("shop.noch_std", { h, m: mi }) : _t("shop.noch_min", { m: mi });
+}
+function shopTimeHtml(bis) {
+  const dt = new Date(bis),
+    soon = dt.getTime() - shopNow() < 6 * 36e5;
+  return `<span class="muted">${_t("shop.bis", { d: dt.toLocaleString(LOC(), { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) })}</span> <span class="shLeft${soon ? " soon" : ""}" data-bis="${shopEsc(bis)}">${shopLeft(bis)}</span>`;
+}
+// Material-Anzeigename: auf Deutsch der Name aus der Shop-Datei, sonst der Planner-Name
+let shopDeNames = {};
+function shopMatName(m) {
+  return curLang() === "de" && shopDeNames[m] ? shopDeNames[m] : m;
+}
+// Paketinhalt aufgeteilt: Planner-Material, Credits, Rest
+function shopGive(p) {
+  if (p._g) return p._g;
+  const give = {},
+    rar = {},
+    other = [];
+  let mp = 0;
+  for (const x of p.i) {
+    if (x.m) {
+      give[x.m] = (give[x.m] || 0) + x.q;
+      rar[x.m] = x.r;
+      if (x.n && !shopDeNames[x.m]) shopDeNames[x.m] = x.n;
+    } else if (x.id === SHOP_MP_ID) mp += x.q;
+    // das versteckte Fortschritts-Token einer Kette (ID = ketten_token_id) nicht als Inhalt zeigen
+    else if (!(s.shop && s.shop.chains.some((c) => c.id === x.id))) other.push(x);
+  }
+  Object.defineProperty(p, "_g", { value: { give, rar, other, mp }, enumerable: false, configurable: true });
+  return p._g;
+}
+function shopChains() {
+  if (!s.shop) return [];
+  const by = new Map(shopPkgs(s.shop).map((p) => [p.id, p]));
+  return s.shop.chains.map((c, ci) => {
+    const st = c.st.map((x) => ({ st: x.st, p: by.get(x.id) || null }));
+    const bis = c.bis || st.map((x) => x.p && x.p.bis).filter(Boolean).sort((a, b) => new Date(a) - new Date(b))[0] || null;
+    return { ci, id: c.id, name: c.n || _t("shop.kette_n", { n: ci + 1 }), nameOpen: !c.n, ni: c.ni, show: c.show !== false, bis, st };
+  });
+}
+// kumuliert bis Stufe k; erreichbar nur, wenn keine Stufe 1..k abgelaufen oder ausgeblendet ist
+function shopChainCum(c, k) {
+  const give = {};
+  let mp = 0,
+    paid = 0,
+    eur = 0,
+    eurOpen = 0,
+    ok = c.show;
+  for (let i = 0; i < k; i++) {
+    const x = c.st[i],
+      p = x && x.p;
+    if (!shopBuyable(p)) ok = false;
+    if (!p) continue;
+    const g = shopGive(p);
+    for (const [m, q] of Object.entries(g.give)) give[m] = (give[m] || 0) + q;
+    mp += g.mp;
+    if (p.pa === "echtgeld") {
+      paid++;
+      const e = shopEurNum(p.eur);
+      if (e != null) eur += e;
+      else eurOpen++;
+    }
+  }
+  return { give, mp, paid, eur, eurOpen, ok };
+}
+function shopChainMax(c) {
+  if (!c.show) return 0;
+  let k = 0;
+  while (k < c.st.length && shopBuyable(c.st[k].p)) k++;
+  return k;
+}
+
+// ---------- Bewertung gegen den Plan ----------
+// ctx: Restbedarf des Plans aus der Prognose (gleiche Werte wie „Prognose & Packs“)
+function shopCtx(p) {
+  if (!p || !p.hasPlanData) return null;
+  const fc = planForecast(p);
+  if (!fc) return null;
+  const res = fc.res.filter((x) => x.miss > 0).map((x) => ({ m: x.m, miss: x.miss, common: !!x.common, rate: x.st.n >= FC_MIN && x.st.real > 0 ? x.st.real : null }));
+  const core = res.filter((x) => !x.common),
+    useDays = core.length > 0 && core.every((x) => x.rate);
+  let bott = null;
+  if (core.length) {
+    if (useDays) bott = core.reduce((a, x) => (x.miss / x.rate > a.miss / a.rate ? x : a)).m;
+    else {
+      const rows = getPlanResources(p),
+        share = (m) => {
+          const r = rows.find((x) => x[0] === m);
+          return r && (r[5] || r[2]) > 0 ? r[3] / (r[5] || r[2]) : 0;
+        };
+      bott = core.reduce((a, x) => (share(x.m) > share(a.m) ? x : a)).m;
+    }
+  }
+  return { res, useDays, bott, mpOk: !!(s.mp && Array.isArray(s.mp.bundles) && s.mp.bundles.length) };
+}
+function shopEval(ctx, give, mp) {
+  const extra = {};
+  let alloc = [],
+    pullsAll = 0,
+    pullsUsed = 0;
+  const useMp = s.shopMp !== false && ctx.mpOk && mp > 0;
+  if (useMp) {
+    const cost = Math.max(...s.mp.bundles.map((b) => b.cost));
+    pullsAll = Math.floor(mp / cost);
+    const mats = ctx.res
+      .filter((x) => !x.common)
+      .map((x) => ({ m: x.m, miss: x.miss - (give[x.m] || 0), rate: x.rate }))
+      .filter((x) => x.miss > 0)
+      .map((x) => ({ m: x.m, miss: x.miss, w: ctx.useDays ? 1 / x.rate : 1 / x.miss }));
+    if (mats.length && pullsAll > 0) {
+      const a = mpAllocate(mats, s.mp.bundles, pullsAll);
+      pullsUsed = a.pulls;
+      alloc = s.mp.bundles.map((b, j) => ({ n: b.name, c: a.use[j] || 0 })).filter((x) => x.c > 0);
+      a.use.forEach((c, j) => {
+        if (c) for (const [m, q] of Object.entries(s.mp.bundles[j].give)) extra[m] = (extra[m] || 0) + q * c;
+      });
+    }
+  }
+  const rows = ctx.res.map((x) => {
+    const gd = give[x.m] || 0,
+      gm = extra[x.m] || 0,
+      g = gd + gm;
+    return { m: x.m, miss: x.miss, gd, gm, g, cov: Math.min(g, x.miss) / x.miss, sur: Math.max(0, g - x.miss), common: x.common, rate: x.rate };
+  });
+  const core = rows.filter((r) => !r.common),
+    out = { rows, alloc, pullsAll, pullsUsed, mp, useMp };
+  const target = rows.find((r) => r.m === (shopMat === "auto" ? ctx.bott : shopMat));
+  out.pct = target ? target.cov : 0;
+  if (ctx.useDays && core.length) {
+    const d0 = Math.max(...core.map((r) => r.miss / r.rate)),
+      d1 = Math.max(...core.map((r) => Math.max(0, r.miss - r.g) / r.rate));
+    out.days = d0 - d1;
+  } else out.days = null;
+  out.none = !core.length;
+  out.full = core.length > 0 && core.every((r) => r.g >= r.miss);
+  return out;
+}
+const shopDaysE = (e) => (e.full ? _t("shop.alles_gedeckt") : shopDays(e.days));
+const shopMatLabel = (ctx) => (shopMat === "auto" ? _t("shop.engpass_x", { m: shopMatName(ctx.bott || "") }) : shopMatName(shopMat));
+
+// ---------- Auswahl (Gesamtsicht) ----------
+// Gesamtsicht: am Anfang nichts ausgewählt – Ben hakt an, was er in Betracht zieht
+function shopSelDefaults(chains) {
+  for (const c of chains) shopChainSel[c.id] = Math.min(shopChainSel[c.id] || 0, shopChainMax(c));
+}
+function shopSelectAll(on) {
+  for (const p of shopPkgs(s.shop)) if (!p.k) shopSel[p.id] = !!on && shopBuyable(p);
+  for (const c of shopChains()) shopChainSel[c.id] = on ? shopChainMax(c) : 0;
+}
+function shopSelection(chains) {
+  const give = {};
+  let mp = 0,
+    paid = 0,
+    eur = 0,
+    eurOpen = 0,
+    n = 0;
+  const add = (g, m) => {
+    for (const [k, q] of Object.entries(g)) give[k] = (give[k] || 0) + q;
+    mp += m;
+  };
+  for (const p of shopPkgs(s.shop)) {
+    if (p.k || !shopSel[p.id] || !shopBuyable(p)) continue;
+    const g = shopGive(p);
+    n++;
+    add(g.give, g.mp);
+    if (p.pa === "echtgeld") {
+      paid++;
+      const e = shopEurNum(p.eur);
+      if (e != null) eur += e;
+      else eurOpen++;
+    }
+  }
+  for (const c of chains) {
+    const k = shopChainSel[c.id];
+    if (!(k > 0)) continue;
+    const cc = shopChainCum(c, k);
+    n++;
+    add(cc.give, cc.mp);
+    paid += cc.paid;
+    eur += cc.eur;
+    eurOpen += cc.eurOpen;
+  }
+  return { give, mp, paid, eur, eurOpen, n };
+}
+function shopEurSum(eur, open) {
+  const a = eur ? _t("shop.eur_gesehen", { e: shopEurTxt(eur) }) : "",
+    b = open ? `<span class="shOpen">${!eur && open === 1 ? _t("shop.eur_offen") : _t("shop.eur_offen_n", { n: open })}</span>` : "";
+  return a && b ? a + " + " + b : a || b || "–";
+}
+
+// ---------- Darstellung ----------
+function shopMsg(text, err) {
+  const el = $("shopMsg");
+  if (!el) return;
+  el.textContent = text || "";
+  el.className = "shMsg" + (err ? " err" : "");
+  el.hidden = !text;
+}
+function renderShopHead() {
+  const sh = s.shop,
+    el = $("shopStand");
+  if (!el) return;
+  if (!sh) {
+    el.innerHTML = `<span class="muted">${_t("shop.leer")}</span>`;
+    $("shopDiff").innerHTML = "";
+    $("shopDiffPanel").hidden = true;
+  } else {
+    const read = new Date(sh.read),
+      old = shopNow() - read.getTime() > SHOP_OLD_DAYS * 864e5,
+      opsNow = mpOpsNow();
+    el.innerHTML =
+      `<b>${_t("shop.stand", { d: read.toLocaleString(LOC(), { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }), ops: sh.ops != null ? sh.ops : "?" })}</b>` +
+      (old ? ` <span class="shWarn">${_t("shop.alt", { n: SHOP_OLD_DAYS })}</span>` : "") +
+      (sh.ops != null && opsNow != null && opsNow !== sh.ops ? ` <span class="shWarn">${_t("shop.ops_warn", { a: sh.ops, b: opsNow })}</span>` : "") +
+      `<small class="muted">${_t("shop.nur_ops", { ops: sh.ops != null ? sh.ops : "?", f: sh.fmt })}</small>`;
+    const d = sh.diff || { first: true, neu: [], weg: [], inhalt: [], namen: 0 },
+      list = (a) => a.map(shopEsc).join(", ");
+    $("shopDiffPanel").hidden = false;
+    $("shopDiff").innerHTML = d.first
+      ? _t("shop.diff_erst", { n: shopPkgs(sh).length, d: fdt(sh.importedAt) })
+      : `<b>${_t("shop.diff_titel", { d: fdt(sh.importedAt), v: d.prevRead ? new Date(d.prevRead).toLocaleString(LOC(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "?" })}</b> ` +
+        `<span class="shN">${_t("shop.diff_neu", { n: d.neu.length })}</span> · <span class="shW">${_t("shop.diff_weg", { n: d.weg.length })}</span> · <span class="shC">${_t("shop.diff_inhalt", { n: d.inhalt.length })}</span>` +
+        (d.namen ? ` <span class="muted">${_t("shop.diff_namen", { n: d.namen })}</span>` : "") +
+        (d.neu.length + d.weg.length + d.inhalt.length
+          ? `<details class="shDiffList"><summary>${_t("shop.liste")}</summary>` +
+            (d.neu.length ? `<div><b class="shN">${_t("shop.neu")}:</b> ${list(d.neu)}</div>` : "") +
+            (d.weg.length ? `<div><b class="shW">${_t("shop.weg")}:</b> ${list(d.weg)}</div>` : "") +
+            (d.inhalt.length ? `<div><b class="shC">${_t("shop.inhalt_geaendert")}:</b> ${list(d.inhalt)}</div>` : "") +
+            "</details>"
+          : "");
+  }
+  const rn = s.resNames;
+  $("shopNames").textContent = rn ? _t("shop.namen_stand", { n: rn.n, d: fdt(rn.importedAt) }) : _t("shop.namen_leer");
+}
+function shopItemsHtml(p, need) {
+  const g = shopGive(p);
+  const RL = { common: _t("shop.r_common"), uncommon: _t("shop.r_uncommon"), rare: _t("shop.r_rare"), epic: _t("shop.r_epic"), legendary: _t("shop.r_legendary") };
+  const rar = (r) => {
+    const k = String(r || "").toLowerCase();
+    return r ? ` <span class="shRar r-${shopEsc(k)}">${shopEsc(RL[k] || r)}</span>` : "";
+  };
+  const rel = Object.entries(g.give)
+    .map(([m, q]) => `<li class="${need.has(m) ? "rel" : ""}"><span>${need.has(m) ? "✓ " : ""}${shopEsc(shopMatName(m))}${rar(g.rar[m])}</span><span class="num">${fmt(q)}</span></li>`)
+    .join("");
+  const open = (id) => `<span class="shOpen">${_t("shop.name_offen_id", { id: shopEsc(id) })}</span>`;
+  const oth = g.other
+    .map((x) => {
+      let nm;
+      if (x.t === SHOP_SHARD) nm = _t("shop.splitter", { n: x.n ? shopEsc(x.n) : open(x.id) });
+      else if (x.t === SHOP_PIECE) nm = _t("shop.gebaeudeteil", { n: x.ni ? shopEsc(x.ni) + ` <span class="muted">${_t("shop.intern")}</span>` : open(x.id) });
+      else nm = x.n || shopResName(x.id) ? shopEsc(x.n || shopResName(x.id)) : open(x.id);
+      return `<li><span>${nm}${rar(x.r)}</span><span class="num">${fmt(x.q)}</span></li>`;
+    })
+    .join("");
+  return (
+    (rel ? `<ul class="shItems">${rel}</ul>` : `<div class="muted shSmall">${_t("shop.kein_material")}</div>`) +
+    (g.mp ? `<div class="shMp shSmall">${_t("shop.credits_im_paket", { n: fmt(g.mp), p: s.mp && s.mp.bundles && s.mp.bundles.length ? Math.floor(g.mp / Math.max(...s.mp.bundles.map((b) => b.cost))) : "?" })}</div>` : "") +
+    (g.other.length ? `<details><summary>${_t("shop.weitere", { n: g.other.length })}</summary><ul class="shItems">${oth}</ul></details>` : "") +
+    (p.gs.length ? `<div class="muted shTiny">${_t("shop.geschenk", { l: p.gs.map((x) => x[1] + "× " + shopEsc(x[0] || "?")).join(", ") })}</div>` : "")
+  );
+}
+function shopPriceHtml(p) {
+  if (p.pa === "echtgeld")
+    return `<span class="shTag paid">${_t("shop.echtgeld_stufe", { s: shopEsc(p.ps || "?") })}</span>` +
+      (p.eur ? `<span class="shTag" title="${shopEsc(_t("shop.eur_tip"))}">${_t("shop.eur_gesehen", { e: shopEsc(p.eur) + " €" })}</span>` : `<span class="shTag open" title="${shopEsc(_t("shop.eur_offen_tip"))}">${_t("shop.eur_offen")}</span>`);
+  if (p.pa === "gratis") return `<span class="shTag free">${_t("shop.gratis")}</span>`;
+  return `<span class="shTag res">${_t("shop.ressource")}</span>`;
+}
+function shopCardHtml(p, ctx, need, opt) {
+  const ex = shopExp(p.bis),
+    hid = p.show === false,
+    e = ctx ? shopEval(ctx, shopGive(p).give, shopGive(p).mp) : null,
+    title = opt && opt.title != null ? opt.title : p.n ? shopEsc(p.n) : `<span class="shOpen">${_t("shop.name_offen")}</span>`;
+  return (
+    `<div class="shCard${ex || hid ? " off" : ""}"><h4>${title}${ex ? ` <span class="shTag warn">${_t("shop.abgelaufen")}</span>` : ""}${hid ? ` <span class="shTag warn">${_t("shop.nicht_angezeigt")}</span>` : ""}</h4>` +
+    `<div class="shMeta">${shopPriceHtml(p)}${p.ku > 1 ? `<span class="shTag">${_t("shop.n_kaufbar", { n: p.ku })}</span>` : ""}</div>` +
+    `<div class="shMeta">${shopTimeHtml(p.bis)}</div>` +
+    (e && !e.none && !ex && !hid && !(opt && opt.inChain)
+      ? `<div class="shMeta"><span>${_t("shop.karte_wert", { p: shopPct(e.pct), m: shopEsc(shopMatLabel(ctx)), d: shopDays(e.days) })}</span></div>`
+      : "") +
+    shopItemsHtml(p, need) +
+    (ex || hid || (opt && opt.inChain) ? "" : `<label class="shSel"><input type="checkbox" data-shsel="${shopEsc(p.id)}"${shopSel[p.id] ? " checked" : ""}> ${_t("shop.in_auswahl")}</label>`) +
+    "</div>"
+  );
+}
+function shopAllocTxt(e) {
+  if (!e.useMp || !e.pullsAll) return "";
+  return `<span class="shMp">${_t("shop.inkl_pulls", { a: e.pullsUsed, b: e.pullsAll })}${e.alloc.length ? " (" + e.alloc.map((a) => a.c + "× " + shopEsc(a.n)).join(", ") + ")" : ""}</span>`;
+}
+function shopChainHtml(c, ctx, need) {
+  const n = c.st.length,
+    mk = shopChainMax(c),
+    paidN = c.st.filter((x) => x.p && x.p.pa === "echtgeld").length;
+  let h =
+    `<div class="shChain${c.show ? "" : " off"}"><div class="shRow shBetween"><b class="shChainName">${shopEsc(c.name)}` +
+    (c.nameOpen ? ` <span class="shOpen">${_t("shop.name_offen_intern", { n: shopEsc(c.ni || "?") })}</span>` : "") +
+    (c.show ? "" : ` <span class="shTag warn">${_t("shop.nicht_angezeigt_kaufbar")}</span>`) +
+    `</b><span class="muted">${_t("shop.kette_info", { n, p: paidN })}${c.bis ? " · " + shopTimeHtml(c.bis) : ""}</span></div>`;
+  const gap = c.st.find((x, i) => i && x.p && c.st[i - 1].p && new Date(x.p.bis) < new Date(c.st[i - 1].p.bis));
+  if (gap && c.show && !shopExp(gap.p.bis))
+    h += `<div class="shNote shAm">${_t("shop.kette_luecke", { d: new Date(gap.p.bis).toLocaleString(LOC(), { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }), k: gap.st - 1 })}</div>`;
+  h +=
+    '<div class="shSteps">' +
+    c.st
+      .map((x, i) => {
+        const p = x.p,
+          off = !shopBuyable(p),
+          g = p ? shopGive(p) : null,
+          relN = g ? Object.keys(g.give).length : 0;
+        return (
+          (i ? '<span class="shArrow" aria-hidden="true">→</span>' : "") +
+          `<div class="shStep${p && p.pa === "gratis" ? " free" : ""}${off ? " off" : ""}"><b>${_t("shop.stufe_n", { n: x.st })}</b> ` +
+          (p && p.pa === "echtgeld"
+            ? `<span class="shTag paid">${p.eur ? shopEsc(p.eur) + " €" : _t("shop.echtgeld_stufe", { s: shopEsc(p.ps || "?") })}</span>`
+            : `<span class="shTag free">${_t("shop.gratis_nach", { n: x.st - 1 })}</span>`) +
+          `<div>${p ? (p.n ? shopEsc(p.n) : `<span class="shOpen">${_t("shop.name_offen")}</span>`) : _t("shop.fehlt_in_datei")}</div>` +
+          (p ? `<div>${shopTimeHtml(p.bis)}</div>` : "") +
+          `<div>${relN ? _t("shop.n_planner_mat", { n: relN }) : `<span class="muted">${_t("shop.kein_material")}</span>`}${g && g.mp ? ` · <span class="shMp">${_t("shop.n_credits", { n: fmt(g.mp) })}</span>` : ""}</div></div>`
+        );
+      })
+      .join("") +
+    "</div>";
+  if (ctx && ctx.res.length) {
+    h +=
+      `<div class="histWrap"><table class="histTable shTbl"><thead><tr><th>${_t("shop.bis_stufe")}</th><th class="num">${_t("shop.echtgeld_stufen")}</th>` +
+      ctx.res.map((x) => `<th class="num">${shopEsc(shopMatName(x.m))}</th>`).join("") +
+      `<th class="num">${shopEsc(shopMatLabel(ctx))}</th><th class="num">${_t("shop.tage_frueher")}</th></tr></thead><tbody>`;
+    for (let k = 1; k <= n; k++) {
+      const cc = shopChainCum(c, k),
+        e = shopEval(ctx, cc.give, cc.mp);
+      h +=
+        `<tr class="${cc.ok ? "" : "shDim"}"><td>${k === n ? _t("shop.ganze_kette") : _t("shop.bis_stufe_n", { n: k })}${cc.ok ? "" : ` <span class="shTag warn">${_t("shop.nicht_erreichbar")}</span>`}` +
+        (e.useMp && e.pullsUsed ? `<br><span class="shMp" title="${shopEsc(e.alloc.map((a) => a.c + "× " + a.n).join(", "))}">${_t("shop.inkl_n_pulls", { n: e.pullsUsed })}</span>` : "") +
+        `</td><td class="num">${cc.paid}</td>` +
+        e.rows.map((r) => `<td class="num">${r.g ? fmt(r.g) + ` <span class="muted">(${shopPct(r.cov)})</span>` : "–"}</td>`).join("") +
+        `<td class="num shPctC">${shopPct(e.pct)}</td><td class="num">${shopDaysE(e)}</td></tr>`;
+    }
+    h += "</tbody></table></div>";
+  }
+  if (mk)
+    h +=
+      `<div class="shRow" style="margin-top:8px"><label class="shRow">${_t("shop.in_auswahl_bis")} <select data-shchain="${shopEsc(c.id)}"><option value="0">${_t("shop.nicht")}</option>` +
+      Array.from({ length: mk }, (_, i) => `<option value="${i + 1}"${shopChainSel[c.id] === i + 1 ? " selected" : ""}>${i + 1 === n ? _t("shop.ganze_kette") : _t("shop.bis_stufe_n", { n: i + 1 })}</option>`).join("") +
+      `</select></label><span class="muted shSmall">${_t("shop.nie_einzeln")}</span></div>`;
+  h +=
+    `<details><summary>${_t("shop.inhalt_je_stufe")}</summary><div class="shCards">` +
+    c.st
+      .filter((x) => x.p)
+      .map((x) => shopCardHtml(x.p, ctx, need, { inChain: true, title: _t("shop.stufe_n", { n: x.st }) + " · " + (x.p.n ? shopEsc(x.p.n) : _t("shop.name_offen")) }))
+      .join("") +
+    "</div></details></div>";
+  return h;
+}
+function renderShopGoals(p, ctx, chains) {
+  const el = $("shopGoals");
+  if (!ctx) {
+    el.innerHTML = `<p class="muted">${_t("shop.kein_plan", { name: shopEsc(p ? p.name : "") })}</p>`;
+    return;
+  }
+  if (!ctx.res.length) {
+    el.innerHTML = `<p>${_t("shop.nichts_offen", { name: shopEsc(p.name) })}</p>`;
+    return;
+  }
+  const need = (m) => shopEsc(shopMatName(m));
+  let h =
+    `<h4>${_t("shop.restbedarf", { name: shopEsc(p.name) })}</h4><div class="histWrap"><table class="histTable shTbl"><thead><tr><th>${_t("ui.material")}</th><th class="num">${_t("ui.fehlt")}</th><th class="num">${_t("shop.gedeckt_in")}</th></tr></thead><tbody>` +
+    ctx.res
+      .map(
+        (x) =>
+          `<tr class="${x.common ? "shDim" : ""}"><td>${need(x.m)}${x.m === ctx.bott ? ` <span class="shTag warn">${_t("shop.engpass")}</span>` : ""}${x.common ? ` <span class="shTag">${_t("shop.latinum")}</span>` : ""}</td><td class="num">${fmt(x.miss)}</td><td class="num">${x.rate ? shopDays(x.miss / x.rate) : "–"}</td></tr>`,
+      )
+      .join("") +
+    "</tbody></table></div>";
+  // Gesamtsicht
+  const sg = shopSelection(chains),
+    e = shopEval(ctx, sg.give, sg.mp);
+  h +=
+    `<h4>${_t("shop.gesamtsicht", { n: sg.n })}</h4><div class="shRow shSmall"><span class="muted">${_t("shop.gesamtsicht_hinweis")}</span>` +
+    `<button class="miniBtn" type="button" data-shall="1">${_t("shop.alle_auswaehlen")}</button>` +
+    (sg.n ? `<button class="miniBtn" type="button" data-shall="0">${_t("shop.auswahl_leeren")}</button>` : "") +
+    "</div>";
+  if (!sg.n) h += `<p class="shEmptySel">${_t("shop.auswahl_leer")}</p>`;
+  else h +=
+    `<div class="histWrap"><table class="histTable shTbl"><thead><tr><th>${_t("ui.material")}</th><th class="num">${_t("ui.fehlt")}</th><th class="num">${_t("shop.paketinhalt")}</th>` +
+    (e.useMp ? `<th class="num">${_t("shop.ueber_credits")}</th>` : "") +
+    `<th>${_t("shop.deckung")}</th><th class="num">${_t("shop.ueberschuss")}</th></tr></thead><tbody>` +
+    e.rows
+      .map(
+        (r) =>
+          `<tr class="${r.common ? "shDim" : ""}"><td>${need(r.m)}</td><td class="num">${fmt(r.miss)}</td><td class="num">${fmt(r.gd)}</td>` +
+          (e.useMp ? `<td class="num shMp">${r.gm ? "+" + fmt(r.gm) : "–"}</td>` : "") +
+          `<td><div class="shBarRow"><div class="shBar"><i class="${r.cov >= 1 ? "full" : ""}" style="width:${(r.cov * 100).toFixed(1)}%"></i></div><b class="num">${shopPct(r.cov)}</b></div></td>` +
+          `<td class="num shSur">${r.sur ? "+" + fmt(r.sur) : "–"}</td></tr>`,
+      )
+      .join("") +
+    "</tbody></table></div>" +
+    `<p class="shLine">${_t("shop.echtgeld_kaeufe", { n: sg.paid, e: shopEurSum(sg.eur, sg.eurOpen) })}${e.full ? " · <b>" + _t("shop.sofort_fertig") + "</b>" : e.days != null ? " · " + _t("shop.fertig_frueher", { d: shopDays(e.days) }) : ""}</p>` +
+    (sg.mp
+      ? `<p class="shLine shMp">${
+          !ctx.mpOk
+            ? _t("shop.credits_ohne_pakete", { n: fmt(sg.mp) })
+            : s.shopMp === false
+              ? _t("shop.credits_aus", { n: fmt(sg.mp) })
+              : _t("shop.credits_auswahl", { n: fmt(sg.mp), a: e.pullsAll, b: e.pullsUsed }) +
+                (e.alloc.length ? ": " + e.alloc.map((a) => a.c + "× " + shopEsc(a.n)).join(", ") : "") +
+                "." +
+                (e.pullsAll > e.pullsUsed ? " " + _t("shop.credits_rest") : "")
+        }</p>`
+      : "");
+  // Rangliste: Einzelpakete und Ketten kumuliert; Stufen ohne Wirkung für das Ziel mit der Zeile davor zusammengelegt
+  const offers = [];
+  for (const q of shopPkgs(s.shop)) {
+    if (q.k || !shopBuyable(q)) continue;
+    const g = shopGive(q);
+    offers.push({ label: q.n || _t("shop.name_offen"), paid: q.pa === "echtgeld" ? 1 : 0, eur: shopEurNum(q.eur), eurOpen: q.pa === "echtgeld" && !q.eur ? 1 : 0, e: shopEval(ctx, g.give, g.mp) });
+  }
+  for (const c of chains) {
+    const mk = shopChainMax(c);
+    let last = null;
+    for (let k = 1; k <= mk; k++) {
+      const cc = shopChainCum(c, k),
+        ev = shopEval(ctx, cc.give, cc.mp);
+      if (last && last.paid === cc.paid && ev.rows.every((r, i) => r.g === last.e.rows[i].g)) {
+        last.same.push(k);
+        continue;
+      }
+      last = { label: c.name + " · " + _t("shop.bis_stufe_n", { n: k }), same: [], paid: cc.paid, eur: cc.eur, eurOpen: cc.eurOpen, e: ev };
+      offers.push(last);
+    }
+  }
+  offers.sort((a, b) => b.e.pct - a.e.pct || (b.e.days || 0) - (a.e.days || 0) || a.paid - b.paid);
+  const top = offers.filter((o) => o.e.rows.some((r) => r.g > 0));
+  const buy = (o) =>
+    o.paid
+      ? `<span class="shTag paid">${_t("shop.n_echtgeld", { n: o.paid })}</span> <span class="muted">${shopEurSum(o.eur, o.eurOpen)}</span>`
+      : `<span class="shTag free">${_t("shop.gratis")}</span>`;
+  h +=
+    `<h4>${_t("shop.lohnt", { name: shopEsc(p.name) })}</h4><div class="muted shSmall">${_t("shop.lohnt_hinweis", { m: shopEsc(shopMatLabel(ctx)) })}${e.useMp || (ctx.mpOk && s.shopMp !== false) ? " " + _t("shop.lohnt_credits") : ""}</div>` +
+    `<div class="histWrap"><table class="histTable shTbl shRank"><thead><tr><th>${_t("shop.angebot")}</th><th>${_t("shop.kauf")}</th><th class="num">${shopEsc(shopMatLabel(ctx))}</th><th class="num">${_t("shop.tage_frueher")}</th><th>${_t("shop.deckung_je")}</th><th>${_t("shop.ueberschuss")}</th></tr></thead><tbody>` +
+    top
+      .map((o) => {
+        const mats = o.e.rows.filter((r) => r.g > 0).map((r) => `<span class="${r.common ? "muted" : ""}">${need(r.m)} ${shopPct(r.cov)}</span>`).join(" · ");
+        const sur = o.e.rows.filter((r) => r.sur > 0).map((r) => need(r.m) + " +" + fmt(r.sur)).join(" · ") || "–";
+        return (
+          `<tr><td>${shopEsc(o.label)}${o.same && o.same.length ? `<br><span class="muted shSmall">${_t("shop.stufe_bringt_nichts", { l: o.same.join(", ") })}</span>` : ""}` +
+          (o.e.useMp && o.e.pullsAll ? "<br>" + shopAllocTxt(o.e) : "") +
+          `</td><td>${buy(o)}</td><td class="num shPctC">${shopPct(o.e.pct)}</td><td class="num">${shopDaysE(o.e)}</td><td class="shSmall">${mats}</td><td class="shSmall shSur">${sur}</td></tr>`
+        );
+      })
+      .join("") +
+    `</tbody></table></div><p class="shNote">${_t("shop.ausgeblendet", { n: offers.length - top.length })}</p>`;
+  el.innerHTML = h;
+}
+function renderShopGroups(ctx, chains) {
+  const need = new Set(ctx ? ctx.res.map((x) => x.m) : []);
+  let h = "";
+  for (const g of s.shop.groups) {
+    const isChain = g.p.some((p) => p.k),
+      off = g.p.filter((p) => !shopBuyable(p)).length;
+    h +=
+      `<h3 class="shGrp">${shopEsc(g.n)} <span class="muted">${_t("shop.n_kaufbar_grp", { n: g.p.length - off })}${off ? " · " + _t("shop.n_weg", { n: off }) : ""}</span>` +
+      (off && !isChain ? `<button class="miniBtn" type="button" data-shexp>${shopShowExp ? _t("shop.abgelaufene_aus") : _t("shop.abgelaufene_an")}</button>` : "") +
+      "</h3>";
+    if (isChain) {
+      const ids = new Set(g.p.filter((p) => p.k).map((p) => p.k.id));
+      h += chains.filter((c) => ids.has(c.id)).map((c) => shopChainHtml(c, ctx, need)).join("");
+    }
+    const list = g.p
+      .filter((p) => !p.k)
+      .slice()
+      .sort((a, b) => a.so - b.so)
+      .filter((p) => shopShowExp || shopBuyable(p));
+    if (list.length) h += `<div class="shCards">${list.map((p) => shopCardHtml(p, ctx, need)).join("")}</div>`;
+    else if (!isChain) h += `<p class="muted">${_t("shop.keine_kaufbaren")}</p>`;
+  }
+  $("shopGroups").innerHTML = h;
+}
+function renderShopNow() {
+  if (!shopReady || !$("pane-shop")) return;
+  const p = s.plans.find((x) => x.id === s.active) || s.plans[0] || null;
+  renderShop(p);
+}
+function renderShop(p) {
+  if (!$("pane-shop")) return;
+  renderShopHead();
+  $("shopMpOn").checked = s.shopMp !== false;
+  const has = !!(s.shop && shopPkgs(s.shop).length);
+  $("shopBody").hidden = !has;
+  $("shopEmpty").hidden = has;
+  if (!has) return;
+  shopDeNames = {};
+  shopPkgs(s.shop).forEach((q) => {
+    delete q._g;
+    shopGive(q);
+  });
+  const chains = shopChains();
+  shopSelDefaults(chains);
+  if (p) {
+    p.status = calcPlanStatus(p);
+    p.hasPlanData = p.status === "active";
+  }
+  const ctx = p ? shopCtx(p) : null;
+  // Materialwahl
+  const sel = $("shopMat");
+  if (ctx && shopMat !== "auto" && !ctx.res.some((x) => x.m === shopMat)) shopMat = "auto";
+  sel.innerHTML =
+    `<option value="auto">${_t("shop.engpass_auto", { m: ctx && ctx.bott ? shopEsc(shopMatName(ctx.bott)) : "–" })}</option>` +
+    (ctx ? ctx.res.map((x) => `<option value="${shopEsc(x.m)}">${shopEsc(shopMatName(x.m))}${x.common ? " " + _t("shop.latinum_kurz") : ""}</option>`).join("") : "");
+  sel.value = shopMat;
+  sel.disabled = !ctx || !ctx.res.length;
+  $("shopPlanName").textContent = p ? p.name : "–";
+  $("shopMpHint").textContent = ctx && !ctx.mpOk ? _t("shop.mp_fehlt") : "";
+  renderShopGoals(p, ctx, chains);
+  renderShopGroups(ctx, chains);
+}
+function shopGoalsOnly() {
+  const p = s.plans.find((x) => x.id === s.active) || s.plans[0] || null;
+  renderShopGoals(p, p ? shopCtx(p) : null, shopChains());
+}
+// Restzeiten jede Minute nachführen; läuft ein Paket ab, die Seite neu zeichnen
+function shopTick() {
+  if (!$("pane-shop") || !$("pane-shop").classList.contains("on")) return;
+  let crossed = false;
+  document.querySelectorAll("#pane-shop .shLeft[data-bis]").forEach((e) => {
+    const t = shopLeft(e.dataset.bis);
+    if (t !== e.textContent && t === _t("shop.abgelaufen")) crossed = true;
+    e.textContent = t;
+  });
+  renderShopHead();
+  if (crossed) renderShopNow();
+}
+
+// ---------- Verdrahtung ----------
+$("shopFileBtn").onclick = () => $("shopFile").click();
+$("shopNamesBtn").onclick = () => $("shopNamesFile").click();
+$("shopFile").onchange = async (e) => {
+  const f = e.target.files && e.target.files[0];
+  $("shopFile").value = "";
+  if (f) await importShop(await f.text(), f.name);
+};
+$("shopNamesFile").onchange = async (e) => {
+  const f = e.target.files && e.target.files[0];
+  $("shopNamesFile").value = "";
+  if (f) importResNames(await f.text(), f.name);
+};
+$("shopMat").onchange = (e) => {
+  shopMat = e.target.value;
+  renderShopNow();
+};
+$("shopMpOn").onchange = (e) => {
+  s.shopMp = e.target.checked;
+  persist();
+  renderShopNow();
+};
+$("pane-shop").addEventListener("change", (e) => {
+  const t = e.target;
+  // Auswahl ändert nur die Gesamtsicht – Karten und offene Abschnitte bleiben stehen
+  if (t.dataset.shsel) {
+    shopSel[t.dataset.shsel] = t.checked;
+    shopGoalsOnly();
+  } else if (t.dataset.shchain) {
+    shopChainSel[t.dataset.shchain] = +t.value;
+    shopGoalsOnly();
+  }
+});
+$("pane-shop").addEventListener("click", (e) => {
+  const all = e.target.closest("[data-shall]");
+  if (all) {
+    shopSelectAll(all.dataset.shall === "1");
+    renderShopNow();
+    return;
+  }
+  if (e.target.closest("[data-shexp]")) {
+    shopShowExp = !shopShowExp;
+    renderShopNow();
+  }
+});
+shopTimer = setInterval(shopTick, 60000);
+shopReady = true;
+renderShopNow();
 
 </script></body></html>
