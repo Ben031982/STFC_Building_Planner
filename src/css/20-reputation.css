@@ -1,0 +1,27 @@
+/* ab 5.4: Fraktionsruf (Seite Verlauf) */
+.repTop{display:flex;flex-wrap:wrap;gap:18px 34px;align-items:flex-end;margin:6px 0 14px}
+.repNow{flex:3 1 360px;min-width:0;display:flex;flex-direction:column;gap:9px}
+.repRankRow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.repRankRow strong,.repEta strong{font-family:Oxanium,"IBM Plex Sans",sans-serif;font-weight:700;font-size:32px;line-height:1.1;color:#e7eef5}
+.repRankRow span{font-size:15px;color:#b4c3d1;font-variant-numeric:tabular-nums}
+.repBar{height:8px;border-radius:4px;background:#1c2a39;overflow:hidden}
+.repBar i{display:block;height:100%;border-radius:4px;background:#46c2ee}
+.repScale{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;color:#93a7b9;font-size:13px}
+.repScale b{color:#e7eef5;font-weight:500}
+.repEta{flex:2 1 280px;min-width:0;display:flex;flex-direction:column;gap:4px;padding-left:20px;border-left:1px solid #1f2e3d}
+.repEta .heroLbl{text-transform:uppercase}
+.repEta strong.off{color:#93a7b9}
+.repEta #repSub{color:#b4c3d1;font-size:13px}
+.repCharts{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.repCharts>div{flex:1 1 400px;min-width:0;background:#0d141d;border:1px solid #1c2a39;border-radius:10px;padding:12px;display:flex;flex-direction:column}
+.repCharts h4{margin:0 0 6px;font-size:14px;font-weight:600;color:#e7eef5}
+.repNone{flex:1;min-height:180px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;text-align:center;color:#93a7b9;padding:16px}
+.repNone b{color:#e7eef5;font-size:15px;font-weight:500}.repNone span{max-width:360px}
+.repEmpty{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:6px}.repEmpty p{flex:1 1 380px;margin:0}
+.repNote{margin:10px 0 0;font-size:12px}.repUnsure{color:#f4a53a}
+.repDot{stroke:#0d141d;stroke-width:1.5}
+.repLock{stroke:#f4a53a;stroke-width:1.5;stroke-dasharray:6 4}.repLockT{fill:#f4a53a;font-size:12px}
+.repRank{stroke:#5bd2a0;stroke-dasharray:6 4}.repRank.on{stroke-width:1.5;stroke-dasharray:none}.repRankT{fill:#5bd2a0;font-size:12px}
+.repBand{fill:#f4a53a;opacity:.28}.repProj{stroke:#46c2ee;stroke-width:2;stroke-dasharray:6 5}
+.repGoal{fill:#0d141d;stroke:#5bd2a0;stroke-width:2}
+@media (max-width:640px){.repEta{padding-left:0;border-left:0}}

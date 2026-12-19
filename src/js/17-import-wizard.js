@@ -162,9 +162,10 @@ async function ingest(f) {
       values = pending.values;
     let dup = s.snapshots.some((x) => x.hash === h);
     if (dup) {
-      // ab 3.0: Schiffsteile in den schon vorhandenen Snapshot nachtragen
-      const old = s.snapshots.find((x) => x.hash === h);
-      if (snapNeedsParts(old) && backfillParts(old, values)) partsBackfillDone(1);
+      // ab 3.0: Schiffsteile, ab 5.4: Fraktionsruf in den schon vorhandenen Snapshot nachtragen
+      const filled = { parts: 0, rep: 0 };
+      backfillSnap(s.snapshots.find((x) => x.hash === h), pending, filled);
+      backfillDone(filled);
     }
     $("dup").innerHTML =
       (pending.sigmaWarn && pending.sigmaWarn.length
@@ -197,6 +198,7 @@ async function ingest(f) {
           !dup &&
           ls &&
           ls.values &&
+          sameRep(ls, pending) &&
           keys.every((k) => ls.values[k] === undefined || ls.values[k] === pending.values[k]) &&
           keys.some((k) => ls.values[k] !== undefined);
       const w = $("sameWarn");

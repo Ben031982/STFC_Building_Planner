@@ -294,3 +294,19 @@ function shipLabel(p) {
   const c = SHIP_CLASSES[p.ship.cls];
   return (p.ship.build ? _t("ship.bau_tier", { n: p.target }) : "Tier " + p.start + " → " + p.target) + (c ? " · " + c.label : "");
 }
+// ab 5.4: Fraktionsruf. Der Ruf steht im Export als namenloser Eintrag unter „resources“.
+// Romulaner: am 16.12.2026 exakt gegen die Spielanzeige geprüft. Föderation/Klingonen: Werte geprüft, aber beide waren
+// gleich hoch – welche Nummer zu wem gehört, ist offen (unsure → Hinweis in der Anzeige).
+const REP_FACTIONS = {
+    rom: { id: 4135751670, name: "Romulaner" },
+    fed: { id: 156323681, name: "Föderation", unsure: true },
+    kli: { id: 970475396, name: "Klingonen", unsure: true },
+  },
+  // Beginn jeder Rufstufe (Stufe 1–35, Scopely-Hilfe „Reputation Locks“); Namen unter rep.r1 … rep.r35.
+  // Zwischen Legend und Dignitary sowie Hero und Prestige I gibt es Lücken – dort gilt die untere Stufe weiter.
+  REP_RANKS = [
+    -2e6, -5e5, -25e3, -500, 500, 5e3, 25e3, 1e5, 5e5, 2e6, 1e7, 3e7, 5e7, 8e7, 1.4e8, 4.4e8, 1e9, 1.1e9, 1.5e9, 2.4e9,
+    4.4e9, 8.1e9, 1.5e10, 1.7e10, 4.3e10, 9.3e10, 1.82e11, 3.15e11, 5e11, 9e12, 2.5e13, 5e13, 1e14, 2e14, 4.5e14,
+  ],
+  // Rufsperren: Darunter kann der Ruf nicht mehr fallen, sobald sie erreicht sind
+  REP_LOCKS = [1e7, 1e9, 1.5e10, 5e11, 4.5e14];

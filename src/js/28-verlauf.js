@@ -331,6 +331,7 @@ function renderIncomeWeeks() {
 }
 function renderVerlauf() {
   renderTimeline();
+  renderReputation();
   renderFcHistory();
   renderIncomeWeeks();
 }

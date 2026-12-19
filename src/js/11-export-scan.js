@@ -16,11 +16,15 @@ async function parseExport(raw, name) {
     used.set(String(c.raw), n);
     for (const [ids] of c.tokens) for (const id of ids) used.set(String(id), n);
   }
+  // ab 5.4: Fraktionsruf – optional und getrennt von den Materialien; darf negativ sein
+  const repIds = new Map(Object.entries(REP_FACTIONS).map(([k, r]) => [String(r.id), k])),
+    rep = {};
   let map = new Map(),
     values = {};
   for (const x of j.resources) {
     if (!x || x.id == null) continue;
     const id = String(x.id);
+    if (repIds.has(id) && isNum(x.amount)) rep[repIds.get(id)] = x.amount;
     if (!used.has(id)) continue;
     const v = x.amount;
     const n = typeof v === "number" ? v : typeof v === "string" && v.trim() !== "" ? +v : NaN;
@@ -44,6 +48,7 @@ async function parseExport(raw, name) {
     fileName: name,
     hash: h,
     values,
+    rep,
     bld,
     resourceCount: j.resources.length,
     buildingCount: j.buildings.length,
@@ -82,15 +87,37 @@ function backfillParts(sn, values) {
     }
   return n > 0;
 }
-function partsBackfillDone(n) {
-  if (!n) return;
-  s.logs.push(_t(n === 1 ? "exp.teile1" : "exp.teile", { n }));
+// ab 5.4: Snapshots von vor 5.4 kennen den Fraktionsruf noch nicht (rep fehlt ganz; {} = Export enthielt keinen).
+function snapNeedsRep(sn) {
+  return !!(sn && sn.values && sn.rep === undefined);
+}
+function snapNeedsFill(sn) {
+  return snapNeedsParts(sn) || snapNeedsRep(sn);
+}
+// Fehlendes aus derselben Exportdatei nachtragen; filled zählt Snapshots mit neuen Schiffsteilen bzw. neuem Ruf
+function backfillSnap(old, snap, filled) {
+  if (snapNeedsParts(old) && backfillParts(old, snap.values)) filled.parts++;
+  if (snapNeedsRep(old)) {
+    old.rep = Object.assign({}, snap.rep);
+    if (Object.keys(old.rep).length) filled.rep++;
+  }
+}
+function backfillDone(filled) {
+  const msg = [];
+  if (filled.rep) msg.push(_t(filled.rep === 1 ? "rep.nachgetragen1" : "rep.nachgetragen", { n: filled.rep }));
+  if (filled.parts) msg.push(_t(filled.parts === 1 ? "exp.teile1" : "exp.teile", { n: filled.parts }));
+  if (!msg.length) return;
+  s.logs.push(...msg);
   persist();
   render();
-  toast(_t(n === 1 ? "exp.teile1" : "exp.teile", { n }) + ".");
+  toast(msg.join(". ") + ".");
+}
+// Gleicher Ruf? Nur vergleichbar, wenn beide Snapshots ihn kennen.
+function sameRep(a, b) {
+  return !a.rep || !b.rep || Object.keys(a.rep).every((k) => b.rep[k] === undefined || b.rep[k] === a.rep[k]);
 }
 function sameValues(a, b) {
-  if (!a || !b || !a.values || !b.values) return false;
+  if (!a || !b || !a.values || !b.values || !sameRep(a, b)) return false;
   const ks = Object.keys(a.values);
   return (
     ks.some((k) => b.values[k] !== undefined) &&
@@ -109,15 +136,12 @@ async function ingestFiles(files) {
 }
 async function openBatch(entries, source, skipped, quiet) {
   const known = new Set(s.snapshots.map((x) => x.hash)),
-    items = [];
-  let filled = 0;
+    items = [],
+    filled = { parts: 0, rep: 0 };
   for (const e of entries) {
     try {
       const snap = await parseExport(await e.read(), e.name);
-      if (known.has(snap.hash)) {
-        const old = s.snapshots.find((x) => x.hash === snap.hash);
-        if (snapNeedsParts(old) && backfillParts(old, snap.values)) filled++;
-      }
+      if (known.has(snap.hash)) backfillSnap(s.snapshots.find((x) => x.hash === snap.hash), snap, filled);
       items.push({ snap, status: known.has(snap.hash) ? "dup" : "new" });
     } catch (err) {
       items.push({ snap: { fileName: e.name }, status: "err", msg: err.message });
@@ -161,7 +185,7 @@ async function openBatch(entries, source, skipped, quiet) {
         (it.msg ? it.msg + " " : "") + _t("exp.sigma_unklar", { list: it.snap.sigmaWarn.join(", ") });
     it.sel = it.status === "new";
   }
-  partsBackfillDone(filled);
+  backfillDone(filled);
   const cand = items.filter((i) => ["new", "old", "same"].includes(i.status));
   if (source === "ordner" && !cand.length) {
     scanMsg =
@@ -304,9 +328,9 @@ async function scanExports(change, quiet) {
       if (h.kind !== "file" || !EXP_RE.test(n)) continue;
       if (names.has(n)) {
         skipped++;
-        // ab 3.0: Schiffsteile in älteren Snapshots nachtragen
+        // ab 3.0: Schiffsteile, ab 5.4: Fraktionsruf in älteren Snapshots nachtragen
         const old = s.snapshots.find((x) => x.fileName === n);
-        if (snapNeedsParts(old)) backfill.push({ old, h, n });
+        if (snapNeedsFill(old)) backfill.push({ old, h, n });
         continue;
       }
       entries.push({ name: n, read: async () => (await h.getFile()).text() });
@@ -317,14 +341,14 @@ async function scanExports(change, quiet) {
     if (!quiet) toast(scanMsg);
     return;
   }
-  let filled = 0;
+  const filled = { parts: 0, rep: 0 };
   for (const b of backfill) {
     try {
       const snap = await parseExport(await (await b.h.getFile()).text(), b.n);
-      if (snap.hash === b.old.hash && backfillParts(b.old, snap.values)) filled++;
+      if (snap.hash === b.old.hash) backfillSnap(b.old, snap, filled);
     } catch (_) {}
   }
-  partsBackfillDone(filled);
+  backfillDone(filled);
   s.exportScan.lastScan = new Date().toISOString();
   persist();
   await openBatch(entries, "ordner", skipped, quiet);

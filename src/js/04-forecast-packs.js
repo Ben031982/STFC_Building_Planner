@@ -131,6 +131,30 @@ function packsBetween(m, ta, tb) {
   }
   return sum;
 }
+// Bandbreite aus gleitenden 7-Tage-Blöcken der zählenden Abschnitte: Event-Spitzen verteilen sich über die Woche.
+// konservativ = schwache Wochen (unteres Viertel), optimistisch = starke Wochen (oberstes Zehntel). Das obere Viertel
+// reicht nicht: bei Einkommen aus wenigen großen Event-Sprüngen liegt der Durchschnitt oft darüber.
+// Unter 7 Tagen Daten: einzelne Abschnitte.
+function rateBand(inc, real) {
+  const blocks = [];
+  for (let i = 0; i < inc.length; i++) {
+    let d = 0,
+      g = 0;
+    for (let j = i; j < inc.length && d < 7; j++) {
+      d += inc[j].days;
+      g += inc[j].rate * inc[j].days;
+    }
+    if (d >= 7) blocks.push({ v: g / d, w: 1 });
+  }
+  const src = blocks.length >= 3 ? blocks : inc.map((r) => ({ v: r.rate, w: r.days }));
+  let cons = quantW(src, 0.25),
+    opt = quantW(src, 0.9);
+  if (real != null) {
+    cons = cons == null ? real : Math.min(cons, real);
+    opt = opt == null ? real : Math.max(opt, real);
+  }
+  return { cons, opt, blocks: blocks.length };
+}
 // Raten je Material (ab 5.3, für alle Pläne gleich):
 // realistisch = Durchschnitt über die zählenden Abschnitte der letzten 6 Wochen (Event-Belohnungen zählen mit),
 // konservativ/optimistisch = schwache bzw. starke 7-Tage-Blöcke. Eingetragene Packkäufe werden abgezogen.
@@ -166,28 +190,8 @@ function rateStats(p, m) {
   const inc = rows.filter((r) => r.included),
     span = inc.reduce((a, r) => a + r.days, 0),
     real = span > 0 ? inc.reduce((a, r) => a + r.rate * r.days, 0) / span : null;
-  // Bandbreite aus gleitenden 7-Tage-Blöcken der zählenden Abschnitte: Event-Spitzen verteilen sich über die Woche.
-  // konservativ = schwache Wochen (unteres Viertel), optimistisch = starke Wochen (oberstes Zehntel). Das obere Viertel
-  // reicht nicht: bei Einkommen aus wenigen großen Event-Sprüngen liegt der Durchschnitt oft darüber.
-  // Unter 7 Tagen Daten: einzelne Abschnitte.
-  const blocks = [];
-  for (let i = 0; i < inc.length; i++) {
-    let d = 0,
-      g = 0;
-    for (let j = i; j < inc.length && d < 7; j++) {
-      d += inc[j].days;
-      g += inc[j].rate * inc[j].days;
-    }
-    if (d >= 7) blocks.push({ v: g / d, w: 1 });
-  }
-  const src = blocks.length >= 3 ? blocks : inc.map((r) => ({ v: r.rate, w: r.days }));
-  let cons = quantW(src, 0.25),
-    opt = quantW(src, 0.9);
-  if (real != null) {
-    cons = cons == null ? real : Math.min(cons, real);
-    opt = opt == null ? real : Math.max(opt, real);
-  }
-  return { rows, n: inc.length, span, blocks: blocks.length, cons, real, opt };
+  const { cons, opt, blocks } = rateBand(inc, real);
+  return { rows, n: inc.length, span, blocks, cons, real, opt };
 }
 function planBottleneck(p, rows) {
   const b = getBottleneck(rows);

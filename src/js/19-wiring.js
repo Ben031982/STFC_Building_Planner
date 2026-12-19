@@ -240,6 +240,12 @@ $("iwSel").onchange = () => {
   renderIncomeWeeks();
 };
 
+$("repSel").onchange = () => {
+  s.repFaction = $("repSel").value;
+  persist();
+  renderReputation();
+};
+
 $("shareBtn").onclick = openShare;
 $("shClose").onclick = () => $("shareModal").classList.remove("on");
 $("shareModal").onclick = (e) => {
