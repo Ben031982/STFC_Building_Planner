@@ -4,7 +4,7 @@ function setTab(t) {
   document
     .querySelectorAll("#dashTabs [data-tab]")
     .forEach((b) => b.classList.toggle("on", b.dataset.tab === t));
-  ["ov", "bld", "res", "fc", "hist", "log"].forEach((k) => $("pane-" + k).classList.toggle("on", k === t));
+  ["ov", "bld", "res", "fc", "shop", "hist", "log"].forEach((k) => $("pane-" + k).classList.toggle("on", k === t));
   if (typeof navSync === "function") setTimeout(navSync, 0);
   document.querySelector(".hero").classList.toggle("slim", t !== "ov");
   const cp = $("chartPanel");
@@ -131,6 +131,7 @@ function render() {
   $("dash").classList.toggle("noPlans", !s.plans.length);
   if (!s.plans.length) {
     renderEmpty();
+    if (shopReady) renderShop(null);
     return;
   }
   let p = s.plans.find((x) => x.id === s.active) || s.plans[0];
@@ -397,6 +398,7 @@ function render() {
   }
   renderPacks(p);
   renderMp(p);
+  if (shopReady) renderShop(p);
   if (typeof renderEffPanel === "function") renderEffPanel(p);
   if (typeof renderChainPanel === "function") renderChainPanel(p);
   {

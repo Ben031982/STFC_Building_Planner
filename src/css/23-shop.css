@@ -1,0 +1,303 @@
+/* ab 5.6: Seite „Shop“ */
+#pane-shop .shRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+}
+#pane-shop .shBetween {
+  justify-content: space-between;
+}
+#pane-shop h3 {
+  margin: 0 0 4px;
+}
+#pane-shop h4 {
+  margin: 14px 0 6px;
+  font-size: 14px;
+}
+.shStand {
+  font-size: 14px;
+}
+.shStand small {
+  margin-left: 6px;
+  font-size: 12px;
+}
+.shWarn,
+.shAm {
+  color: var(--am);
+}
+.shSmall {
+  font-size: 12px;
+}
+.shTiny {
+  font-size: 11px;
+}
+.shMsg {
+  margin: 8px 0;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #0d2a1f;
+  border: 1px solid #2f7d5c;
+}
+.shMsg.err {
+  background: #2c1414;
+  border-color: #8a3b3b;
+  color: var(--r);
+}
+.shDiff {
+  margin: 8px 0 6px;
+  font-size: 13px;
+}
+.shN {
+  color: var(--g);
+}
+.shW {
+  color: var(--r);
+}
+.shC {
+  color: var(--am);
+}
+.shDiffList summary,
+#pane-shop details summary {
+  cursor: pointer;
+  color: var(--a);
+  font-size: 12px;
+  padding: 4px 0;
+}
+.shBar1 {
+  margin: 8px 0 4px;
+}
+#pane-shop select {
+  min-height: 32px;
+}
+.shTag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 11px;
+  border: 1px solid #2a4058;
+  color: #b8cbd8;
+  white-space: nowrap;
+  margin-right: 4px;
+}
+.shTag.paid {
+  border-color: #1685eb;
+  color: #7cc4ff;
+}
+.shTag.free {
+  border-color: #2f7d5c;
+  color: var(--g);
+}
+.shTag.res,
+.shTag.open {
+  border-color: #7a5a20;
+  color: var(--am);
+}
+.shTag.open {
+  border-style: dashed;
+}
+.shTag.warn {
+  border-color: #8a3b3b;
+  color: var(--r);
+}
+.shOpen {
+  color: var(--am);
+}
+.shMp {
+  color: #c9a7ff;
+}
+.shSur {
+  color: var(--am);
+}
+.shDim td {
+  color: #7d91a3;
+}
+.shTbl .num {
+  text-align: right;
+  white-space: nowrap;
+}
+.shPctC {
+  font-weight: 700;
+}
+.shBarRow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.shBar {
+  position: relative;
+  flex: 1;
+  height: 8px;
+  min-width: 70px;
+  background: #1a2a3a;
+  border-radius: 4px;
+}
+.shBar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--a);
+  border-radius: 4px;
+}
+.shBar i.full {
+  background: var(--g);
+}
+.shLine {
+  margin: 8px 0 0;
+}
+.shNote {
+  font-size: 12px;
+  color: var(--m);
+  margin-top: 6px;
+}
+.shNote.shAm {
+  color: var(--am);
+}
+.shGrp {
+  margin: 18px 0 8px;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.shGrp .muted {
+  font-size: 13px;
+  font-weight: 400;
+}
+.shCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+.shCard {
+  background: rgba(8, 20, 32, 0.75);
+  border: 1px solid var(--l);
+  border-radius: 7px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.shCard.off,
+.shChain.off,
+.shStep.off {
+  opacity: 0.5;
+}
+.shCard h4 {
+  margin: 0 !important;
+  font-size: 14px;
+  line-height: 1.25;
+}
+.shMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-items: center;
+  font-size: 12px;
+}
+.shLeft {
+  color: var(--am);
+}
+.shLeft.soon {
+  color: var(--r);
+  font-weight: 600;
+}
+.shItems {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+}
+.shItems li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0;
+  border-bottom: 1px dotted #1b2a39;
+}
+.shItems li > span:first-child {
+  overflow-wrap: anywhere;
+}
+.shItems li.rel {
+  color: #d8f3ff;
+}
+.shRar {
+  font-size: 10px;
+  border-radius: 3px;
+  padding: 0 4px;
+  margin-left: 4px;
+}
+.r-common {
+  background: #2a333c;
+  color: #c7d0d8;
+}
+.r-uncommon {
+  background: #173d28;
+  color: #7fe0a6;
+}
+.r-rare {
+  background: #16345a;
+  color: #8cc2ff;
+}
+.r-epic {
+  background: #3b2160;
+  color: #cfa6ff;
+}
+.r-legendary {
+  background: #5a4210;
+  color: #ffd27a;
+}
+.shSel {
+  font-size: 12px;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  cursor: pointer;
+}
+.shSel input {
+  width: 16px;
+  height: 16px;
+}
+.shChain {
+  background: rgba(8, 20, 32, 0.75);
+  border: 1px solid var(--l);
+  border-radius: 7px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+.shChainName {
+  font-size: 15px;
+}
+.shSteps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: stretch;
+  margin: 8px 0;
+}
+.shStep {
+  border: 1px solid #2a4058;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 12px;
+  min-width: 120px;
+  flex: 1 1 120px;
+}
+.shStep > div {
+  margin-top: 3px;
+}
+.shStep.free {
+  border-color: #2f7d5c;
+}
+.shStep.off {
+  border-style: dashed;
+}
+.shArrow {
+  align-self: center;
+  color: var(--m);
+}
+/* Shop-Angebote lassen sich auch ohne Zielplan ansehen und einlesen */
+.noPlans .grid > div:first-child > #pane-shop.on {
+  display: block;
+}

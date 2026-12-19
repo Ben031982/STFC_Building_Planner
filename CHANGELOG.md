@@ -1,5 +1,15 @@
 # Changelog
 
+## [5.6.0] – noch nicht veröffentlicht
+
+### Neu
+- **Seite „Shop“** (Navigation unter „Prognose & Packs“): aktuelle Shop-Angebote aus der Datei `store_offers_planner.json` (Lesetest der Mod), nach den Gruppen Empfohlen, Verbundene Angebote und Begrenzte Zeit. Je Paket Name, Preisart und Preisstufe (Euro nur, wo er im Spiel gesehen wurde, sonst „€ offen“), Ablaufzeit mit Restzeit, Inhalt mit Seltenheit. Abgelaufene und im Spiel nicht angezeigte Pakete zählen nicht und sind ausgeblendet oder deutlich markiert – auch ohne neuen Import.
+- **Bezug zum Bauziel** (aktiver Plan): Restbedarf wie unter „Prognose & Packs“, Gesamtsicht über eine wählbare Auswahl (Paketinhalt, über Credits, Deckung, Überschuss, Echtgeld-Käufe, Tage früher) und eine Rangliste aller Angebote. Sortiert wird nach der Deckung für ein wählbares Material (Standard: Engpass), daneben „Tage früher“. 7★ Common wird gezeigt, zählt aber nicht.
+- **Verkettete Angebote:** Stufen nur der Reihe nach, je Stufe einmal; bewertet wird kumuliert („bis Stufe 1“ … „ganze Kette“) mit Summe, Echtgeld-Stufen und Deckung. Läuft eine Stufe ab, ist die Kette nur bis zur Stufe davor erreichbar. In der Rangliste werden Stufen, die für das Ziel nichts ändern (z. B. Gratis-Stufen nur mit Offiziers-Splittern), mit der Zeile davor zusammengelegt.
+- **Mehrphasige Credits aus Paketen** werden auf Wunsch eingerechnet: nach dem direkten Inhalt Pull für Pull über die Multiphasics-Pakete auf den verbleibenden Engpass verteilt (gleiche Logik wie „Mit Multiphasics“).
+- **Import:** Knopf auf der Shop-Seite oder einfach unter „Daten & Import“ mitauswählen. Der Import ersetzt den alten Stand vollständig (Schlüssel bundle_id) und zeigt neue, weggefallene und geänderte Pakete. Format 1 und 2 der Datei werden gelesen. Eine kaputte oder falsche Datei lässt den bisherigen Stand stehen. Stand und OPS-Stufe stehen oben, ab 3 Tagen Alter mit Hinweis.
+- **Namen-Datei:** `resource_names.json` oder `resource_names_all.json` getrennt einlesbar; bleibt gespeichert und liefert Namen für IDs ohne Namen.
+
 ## [5.5.1] – noch nicht veröffentlicht
 
 ### Neu

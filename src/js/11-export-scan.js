@@ -144,6 +144,8 @@ async function ingestFiles(files) {
   const rest = [];
   for (const f of files) {
     if (await isMpBundleFile(f)) await importMpBundles(await f.text(), f.name);
+    // ab 5.6: Shop-Datei (store_offers_planner.json)
+    else if (typeof isShopFile === "function" && (await isShopFile(f))) await importShop(await f.text(), f.name);
     else rest.push(f);
   }
   files = rest;

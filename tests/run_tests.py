@@ -12,6 +12,7 @@ Alle Testdaten sind erfunden (tests/fixtures/). Die Spock's-Exporte werden pro L
 aus den Material-IDs der getesteten Datei erzeugt.
 """
 import argparse
+import os
 import datetime as dt
 import json
 import pathlib
@@ -2361,6 +2362,216 @@ def uebersicht_szenario_packs_und_multiphasics(b, html, tmp):
     a.done()
 
 
+# ---------------------------------------------------------------- ab 5.6: Shop
+
+def shop_data(ids, fmt=2, variant="a"):
+    """Erfundene Shop-Datei im Format der Mod (store_offers_planner.json). Testplan: es fehlen u. a. 90.000 7★ Uncommon Gas
+    (Engpass), 90.000 7★ Rare Ore, 1,5 Mrd. Σ-Parsteel."""
+    t = lambda h: (NOW + dt.timedelta(hours=h)).astimezone(dt.timezone(dt.timedelta(hours=1))).isoformat()
+    gas, ore, cry = str(ids["7★ Uncommon Gas"]), str(ids["7★ Rare Ore"]), str(ids["7★ Rare Crystal"])
+
+    def item(i, q, name, rar="Rare", typ="resource", token=None):
+        x = {"id": int(i), "typ": typ, "menge": q, "name_de": name, "seltenheit": rar}
+        if token:
+            x["token"] = token
+        return x
+
+    def pkg(bid, name, art, stufe_preis, bis, inhalt, summe, kette=None, eur=None, show=True, so=1):
+        p = {"bundle_id": bid, "name_de": name, "preis": {"art": art, "preisstufe": stufe_preis}, "gueltig_bis": t(bis),
+             "kaeufe_uebrig": 1, "kette": kette, "sortierung": so, "inhalt": inhalt, "geschenk": [],
+             "summe_aufgeloest": [{"id": str(i), "name_de": n, "menge": q} for i, n, q in summe]}
+        if fmt >= 2:
+            p["preis_eur_angezeigt"] = eur
+            p["im_spiel_angezeigt"] = show
+        return p
+
+    qa = 45000 if variant == "a" else 50000
+    A = pkg(11, "Paket Gas", "echtgeld", "99000", 48,
+            [item(gas, qa, "Gas U"), item(4275314946, 1_000_000_000, "Σ-Parstahl", "Common"),
+             item(3569229621, 1000, "10.000 Σ-Parstahl-Token", "Epic", token={"ergibt_id": 4275314946, "pro_stueck": 10000, "gesamt": 10_000_000}),
+             item(1546490552, 1000, "Mehrphasige Credits", "Common")],
+            [(gas, "Gas U", qa), (4275314946, "Σ-Parstahl", 1_010_000_000), (1546490552, "Mehrphasige Credits", 1000)], eur="99,99", so=1)
+    B = pkg(12, "Paket Erz", "echtgeld", "20000", 24, [item(ore, 90000, "Erz R")], [(ore, "Erz R", 90000)], so=2)
+    C = pkg(13, "Paket Alt", "echtgeld", "99000", -1, [item(gas, 90000, "Gas U")], [(gas, "Gas U", 90000)], so=3)
+    D = pkg(14, "Paket Versteckt", "echtgeld", "99000", 72, [item(gas, 90000, "Gas U")], [(gas, "Gas U", 90000)], show=False, so=4)
+    E = pkg(15, "Paket Neu", "gratis", None, 72, [item(cry, 100, "Kristall R"), item(777001, 5, None, "Common")],
+            [(cry, "Kristall R", 100), (777001, None, 5)], so=5)
+    shard = lambda q: item(5550001, q, "Offizier X", "Epic", typ="officer_shard")
+    K = [pkg(21, "Kette I", "echtgeld", "99000", 72, [item(gas, 20000, "Gas U")], [(gas, "Gas U", 20000)], {"ketten_token_id": 77, "stufe": 1}, eur="99,99"),
+         pkg(22, "Kette Gratis II", "gratis", None, 24, [shard(5)], [("officer_shard:5550001", "Offizier X", 5)], {"ketten_token_id": 77, "stufe": 2}),
+         pkg(23, "Kette III", "echtgeld", "99000", 72, [item(gas, 30000, "Gas U")], [(gas, "Gas U", 30000)], {"ketten_token_id": 77, "stufe": 3}),
+         pkg(24, "Kette Gratis IV", "gratis", None, 24, [shard(9)], [], {"ketten_token_id": 77, "stufe": 4})]
+    emp = [A, C, D] + ([B] if variant == "a" else [E])
+    stand = {"gelesen": t(-1), "ops_stufe": 75}
+    if fmt >= 2:
+        stand["format_version"] = 2
+    data = {"stand": stand, "hinweise": [], "gruppen": [
+        {"schluessel": "empfohlen", "name_de": "Empfohlen", "pakete": emp},
+        {"schluessel": "verbundene_angebote", "name_de": "Verbundene Angebote", "pakete": K},
+        {"schluessel": "begrenzte_zeit", "name_de": "Begrenzte Zeit", "pakete": []}],
+        "ketten": [{"ketten_token_id": 77, "gueltig_bis": t(24), "stufen": []}]}
+    if fmt >= 2:
+        data["ketten"][0].update({"name_de": "Testkette", "im_spiel_angezeigt": True})
+    return data
+
+
+def shop_file(tmp, ids, name="store_offers_planner.json", **kw):
+    f = tmp / name
+    f.write_text(json.dumps(shop_data(ids, **kw)), encoding="utf-8")
+    return str(f)
+
+
+def shop_rank(a):
+    return a.js("()=>[...document.querySelectorAll('#pane-shop .shRank tbody tr')].map(r=>[r.cells[0].innerText,r.cells[2].innerText])")
+
+
+@test
+def shop_import_ersetzt_und_zeigt_aenderungen(b, html, tmp):
+    a = App(b, html, tmp)
+    a.import_exports(a.make_exports())
+    a.create_active_plan()
+    ids = a.js("()=>IDS")
+    a.click("#navShop")
+    a.wait_for_timeout(200)
+    check(a.is_visible("#shopEmpty"), "Leerer Zustand fehlt")
+    a.p.set_input_files("#shopFile", shop_file(tmp, ids))
+    a.wait_for_timeout(300)
+    sh = a.js("()=>s.shop")
+    check(sh and sh["fmt"] == 2 and len([p for g in sh["groups"] for p in g["p"]]) == 8, "Shop-Datei nicht übernommen")
+    check(sh["diff"]["first"], "Erster Import nicht erkannt")
+    check("OPS 75" in a.text("#shopStand"), f"Stand/OPS fehlt: {a.text('#shopStand')}")
+    rank = shop_rank(a)
+    labels = [r[0].split("\n")[0] for r in rank]
+    # Engpass 7★ Uncommon Gas: Kette bis Stufe 3 (50.000) vor Paket Gas (45.000) vor Kette bis Stufe 1 (20.000)
+    check(labels[:3] == ["Testkette · bis Stufe 3", "Paket Gas", "Testkette · bis Stufe 1"], f"Reihenfolge falsch: {labels}")
+    check(rank[0][1] == "56 %" and rank[1][1] == "50 %", f"Prozent falsch: {rank[:2]}")
+    check("Stufe 4 (gratis) bringt hier nichts dazu" in rank[0][0], "Gratis-Stufe nicht zusammengelegt")
+    check(not any("Stufe 2" == l or "bis Stufe 4" in l or "Paket Alt" in l or "Versteckt" in l for l in labels), f"Abgelaufenes/Verstecktes oder Einzelstufe in der Rangliste: {labels}")
+    # Material selbst wählen
+    a.p.select_option("#shopMat", "7★ Rare Ore")
+    a.wait_for_timeout(150)
+    rank = shop_rank(a)
+    check(rank[0][0].startswith("Paket Erz") and rank[0][1] == "100 %", f"Materialwahl wirkt nicht: {rank[:2]}")
+    # Folgeimport im alten Format: B weg, E neu, A mit anderem Inhalt; alter Stand wird ersetzt, nicht ergänzt
+    a.p.set_input_files("#shopFile", shop_file(tmp, ids, name="neu.json", fmt=1, variant="b"))
+    a.wait_for_timeout(300)
+    d = a.js("()=>s.shop.diff")
+    check(d["neu"] == ["Paket Neu"] and d["weg"] == ["Paket Erz"] and d["inhalt"] == ["Paket Gas"], f"Änderungen falsch: {d}")
+    check(a.js("()=>s.shop.fmt") == 1 and not a.js("()=>shopPkgs(s.shop).some(p=>p.id==='12')"), "Alter Stand nicht ersetzt")
+    check("1 neu" in a.text("#shopDiff") and "1 weggefallen" in a.text("#shopDiff"), f"Änderungsanzeige fehlt: {a.text('#shopDiff')}")
+    check(a.js("()=>s.plans.length") == 1, "Bauziele verändert")
+    # Format 1 ohne Kettennamen: „Kette 1“, Name als offen markiert
+    check("Kette 1" in a.text("#shopGroups") and "Name offen" in a.text("#shopGroups"), "Kette ohne Namen nicht als offen markiert")
+    a = reopen(a, b, html, tmp)
+    a.click("#navShop")
+    a.wait_for_timeout(200)
+    check(a.js("()=>!!s.shop&&shopPkgs(s.shop).length===8") and not a.is_visible("#shopEmpty"), "Shop nach dem Neuöffnen weg")
+    a.done()
+
+
+@test
+def shop_kaputte_datei_behaelt_stand(b, html, tmp):
+    a = App(b, html, tmp)
+    ids = a.js("()=>IDS")
+    a.click("#navShop")
+    a.p.set_input_files("#shopFile", shop_file(tmp, ids))
+    a.wait_for_timeout(300)
+    before = a.js("()=>JSON.stringify(s.shop)")
+    for name, text in (("kaputt.json", "{nicht json"), ("falsch.json", json.dumps({"foo": 1})),
+                       ("leer.json", json.dumps({"stand": {"gelesen": "2026-10-25T09:00:00+01:00"}, "gruppen": []})),
+                       ("mp.json", json.dumps({"category": "multiphasic", "bundles": []}))):
+        f = tmp / name
+        f.write_text(text, encoding="utf-8")
+        a.p.set_input_files("#shopFile", str(f))
+        a.wait_for_timeout(200)
+        check(a.js("()=>JSON.stringify(s.shop)") == before, f"{name} hat den Stand verändert")
+        check(a.is_visible("#shopMsg") and "err" in a.js("()=>$('shopMsg').className"), f"Keine Meldung bei {name}")
+    a.done()
+
+
+@test
+def shop_ablauf_ohne_neuen_import(b, html, tmp):
+    a = App(b, html, tmp)
+    a.import_exports(a.make_exports())
+    a.create_active_plan()
+    a.click("#navShop")
+    a.p.set_input_files("#shopFile", shop_file(tmp, a.js("()=>IDS")))
+    a.wait_for_timeout(300)
+    check(a.js("()=>document.querySelectorAll('#shopGroups .shCard:not(.off)').length") >= 3, "Karten fehlen")
+    check("Paket Alt" not in a.text("#shopGroups"), "Abgelaufenes Paket sichtbar")
+    check("im Spiel nicht angezeigt" in a.text("#shopGroups") or "Versteckt" not in a.text("#shopGroups"), "Verstecktes Paket als kaufbar gezeigt")
+    # 30 Stunden später: Paket Erz und die Gratis-Stufen sind abgelaufen
+    a.p.clock.set_fixed_time((NOW + dt.timedelta(hours=30)).isoformat())
+    a.js("()=>renderShopNow()")
+    a.wait_for_timeout(150)
+    labels = [r[0].split("\n")[0] for r in shop_rank(a)]
+    check("Paket Erz" not in labels and "Testkette · bis Stufe 3" not in labels and "Testkette · bis Stufe 1" in labels, f"Ablauf wirkt nicht: {labels}")
+    check("nicht erreichbar" in a.text("#shopGroups"), "Kettenstufen nach Ablauf nicht als unerreichbar markiert")
+    # Offiziers-Splitter („officer_shard:…“ in summe_aufgeloest) nur einmal, mit Namen
+    check(a.js("()=>$('shopGroups').textContent.split('Offiziers-Splitter: Offizier X').length-1") == 2, "Offiziers-Splitter doppelt oder ohne Namen (je Gratis-Stufe einmal erwartet)")
+    a.click("[data-shexp]")
+    a.wait_for_timeout(150)
+    check("Paket Erz" in a.text("#shopGroups") and "abgelaufen" in a.text("#shopGroups"), "Abgelaufene lassen sich nicht zeigen")
+    # Stand älter als 3 Tage
+    a.p.clock.set_fixed_time((NOW + dt.timedelta(days=4)).isoformat())
+    a.js("()=>renderShopNow()")
+    check("Älter als 3 Tage" in a.text("#shopStand"), f"Hinweis auf alten Stand fehlt: {a.text('#shopStand')}")
+    a.done()
+
+
+@test
+def shop_credits_ueber_multiphasics(b, html, tmp):
+    a = App(b, html, tmp)
+    a.import_exports(a.make_exports(mp=0))
+    a.create_active_plan()
+    ids = a.js("()=>IDS")
+    a.click("#navShop")
+    a.p.set_input_files("#shopFile", shop_file(tmp, ids))
+    a.wait_for_timeout(300)
+    check("nicht eingelesen" in a.text("#shopMpHint"), "Hinweis auf fehlende Multiphasics-Pakete fehlt")
+    a.p.set_input_files("#file", [str(mp_bundle_file(tmp, ids))])
+    a.wait_for_timeout(400)
+    r = a.js("""()=>{const p=s.plans.find(p=>p.id===s.active),c=shopCtx(p),q=shopPkgs(s.shop).find(x=>x.id==='11'),g=shopGive(q),e=shopEval(c,g.give,g.mp);
+      return {pa:e.pullsAll,pu:e.pullsUsed,al:e.alloc.map(x=>[x.n,x.c]),ore:e.rows.find(r=>r.m==='7★ Rare Ore').gm,gas:e.rows.find(r=>r.m==='7★ Uncommon Gas').gd,ps:g.give['Σ-Parsteel']}}""")
+    # nach dem direkten Inhalt (45.000 Gas) ist 7★ Rare Ore der Engpass: beide Pulls gehen in Paket B (40 Rare Ore)
+    check(r["pa"] == 2 and r["pu"] == 2 and r["al"] == [["Paket B", 2]] and r["ore"] == 80 and r["gas"] == 45000, f"Verteilung falsch: {r}")
+    check(r["ps"] == 1_010_000_000, f"Tokens doppelt oder falsch gezählt: {r['ps']}")
+    check("inkl. 2 von 2 Pulls" in a.text("#shopGoals"), "Pulls in der Rangliste fehlen")
+    a.click("#shopMpOn")
+    a.wait_for_timeout(150)
+    check(a.js("()=>s.shopMp===false") and "Pulls" not in a.js("()=>document.querySelector('.shRank').innerText"), "Ausschalten wirkt nicht")
+    a.done()
+
+
+@test
+def shop_namen_datei_und_allgemeiner_import(b, html, tmp):
+    a = App(b, html, tmp)
+    ids = a.js("()=>IDS")
+    # Shop-Datei über „Daten & Import“: wird erkannt und landet nicht im Sammelimport
+    a.p.set_input_files("#file", [shop_file(tmp, ids, variant="b")])
+    a.wait_for_timeout(400)
+    check(a.js("()=>!!s.shop") and a.js("()=>!document.querySelector('#batchModal.on')"), "Shop-Datei im allgemeinen Import nicht erkannt")
+    a.click("#navShop")
+    a.wait_for_timeout(150)
+    grp = lambda: a.js("()=>$('shopGroups').textContent")
+    check("Name offen (ID 777001)" in grp(), "Unbekannte ID nicht als offen markiert")
+    names = {"777001": {"name_de": "Testchip", "name_en": "unbekannt"}, "777002": {"name_de": "unbekannt"}}
+    f = tmp / "resource_names_all.json"
+    f.write_text(json.dumps(names), encoding="utf-8")
+    a.p.set_input_files("#shopNamesFile", str(f))
+    a.wait_for_timeout(200)
+    check(a.js("()=>s.resNames.n") == 1, f"Namen falsch gezählt: {a.js('()=>s.resNames')}")
+    check("Testchip" in grp() and "1 Ressourcen" in a.text("#shopNames"), "Name aus der Namen-Datei nicht verwendet")
+    g = tmp / "kaputt.json"
+    g.write_text(json.dumps({"x": 1}), encoding="utf-8")
+    a.p.set_input_files("#shopNamesFile", str(g))
+    a.wait_for_timeout(200)
+    check(a.js("()=>s.resNames.n") == 1, "Kaputte Namen-Datei hat die Namen gelöscht")
+    a = reopen(a, b, html, tmp)
+    check(a.js("()=>s.resNames&&s.resNames.map['777001']") == "Testchip", "Namen nach dem Neuöffnen weg")
+    a.done()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("html", nargs="?")
@@ -2377,7 +2588,7 @@ def main():
     chosen = [t for t in TESTS if a.k in t.__name__]
     failed = 0
     with sync_playwright() as pw:
-        b = pw.chromium.launch()
+        b = pw.chromium.launch(executable_path=os.environ.get("PW_CHROME") or None)
         for t in chosen:
             with tempfile.TemporaryDirectory() as d:
                 try:

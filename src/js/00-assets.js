@@ -320,3 +320,5 @@ const MP_ID = 1546490552,
 // Packs und Pulls der Übersicht: starten bei jedem Öffnen bei 1 (nicht gespeichert)
 let ovPacks = 1,
   ovPulls = 1;
+// ab 5.6: Shop (33-shop.js) – render() läuft beim Start, bevor die Werte in 33-shop.js angelegt sind; erst danach zeichnen
+let shopReady = false;
