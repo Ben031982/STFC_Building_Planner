@@ -615,7 +615,7 @@ def engpass_karte_breit_nur_mit_prognose_und_packhinweis(b, html, tmp):
     st = load_v10_state()
     a = App(b, html, tmp, state=st)
     check(a.eval_on_selector(".heroCards", "e=>e.classList.contains('bnWide')"), "Mit Prognose ist die Karte nicht breit")
-    check("Beschaffen › Stationspack" in a.text_content("#packsDetail"), f"Pack-Hinweis falsch: {a.text_content('#packsDetail')!r}")
+    check("Shop › Stationspack" in a.text_content("#packsDetail"), f"Pack-Hinweis falsch: {a.text_content('#packsDetail')!r}")
     a.done()
     a = App(b, html, tmp, state=dict(st, snapshots=st["snapshots"][-1:]))
     check(not a.eval_on_selector(".heroCards", "e=>e.classList.contains('bnWide')"), "Ohne Prognose ist die Karte breit")
@@ -2226,7 +2226,7 @@ def neue_aufteilung_5_7(b, html, tmp):
     check(a.js("()=>!document.getElementById('nw') && !document.getElementById('wifView')"), "Was-wäre-wenn ist noch da")
     grp = a.js("()=>[...document.querySelectorAll('.nav .navGrp')].map(e=>e.textContent.trim())")
     check(grp == ["PLAN", "KONTO", "AUSWERTUNG", "DATEN"], f"Menügruppen falsch: {grp}")
-    check(a.text("#navShop").strip() == "Beschaffen" and a.text("#navFc").strip() == "Prognose", "Menünamen falsch")
+    check(a.text("#navShop").strip() == "Shop" and a.text("#navFc").strip() == "Prognose", "Menünamen falsch")
     # Übersicht: zwei Karten, Kurzzeile „Bis zum Ziel“ mit Link
     check(a.locator(".hero .heroCards > .stat").count() == 2, "Hero hat nicht genau zwei Karten")
     # ohne gepflegten Pack und ohne Multiphasics bleibt die Zeile weg
@@ -2539,6 +2539,8 @@ def shop_import_ersetzt_und_zeigt_aenderungen(b, html, tmp):
     check("2 abgelaufen" in gone and "Paket Alt" in gone and "Paket Versteckt" in gone, f"Liste abgelaufen/versteckt falsch: {gone!r}")
     # Kette: Gratis-Stufen ohne Wirkung werden übersprungen
     check("bis Stufe 1 / 3" in a.text("#getCat .getChain"), f"Kettenstufen falsch: {a.text('#getCat .getChain')!r}")
+    inh = a.text_content("#getCat .getChain .getInh")
+    check("Kette Gratis II" in inh and "Offiziers-Splitter" in inh and "bringt für diesen Plan nichts dazu" in inh, f"Inhalt je Stufe fehlt: {inh[:300]!r}")
     # Auswahl startet leer, + nimmt ein Angebot auf, ✕ entfernt es
     check("Wähle Pulls" in a.text("#getEff"), "Auswahl ist nicht leer gestartet")
     a.click("#getCat [data-gadd='12']")

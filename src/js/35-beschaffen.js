@@ -82,20 +82,24 @@ function getCalc(p, ctx, sel) {
       .map((x) => ({ m: x.m, miss: x.miss - (give[x.m] || 0), rate: x.rate }))
       .filter((x) => x.miss > 0)
       .map((x) => ({ m: x.m, miss: x.miss, w: ctx.useDays ? 1 / x.rate : 1 / x.miss }));
-  const extra = {};
+  const extra = {},
+    alloc = [];
   let used = 0;
   if (ctx.mpOk && mats.length && own + offerPulls > 0) {
     const a = mpAllocate(mats, s.mp.bundles, own + offerPulls);
     used = a.pulls;
     a.use.forEach((c, j) => {
-      if (c) for (const [m, q] of Object.entries(s.mp.bundles[j].give)) extra[m] = (extra[m] || 0) + q * c;
+      if (!c) return;
+      alloc.push({ name: s.mp.bundles[j].name, n: c });
+      for (const [m, q] of Object.entries(s.mp.bundles[j].give)) extra[m] = (extra[m] || 0) + q * c;
     });
+    alloc.sort((x, y) => y.n - x.n);
   }
   const rows = core.map((x) => {
     const g = (give[x.m] || 0) + (extra[x.m] || 0);
     return { m: x.m, miss: x.miss, g, rest: Math.max(0, x.miss - g), cov: Math.min(g, x.miss) / x.miss, rate: x.rate };
   });
-  const out = { rows, eur, eurOpen, paid, used, offerPulls, ownUsed: Math.max(0, used - offerPulls), own, credits };
+  const out = { rows, alloc, eur, eurOpen, paid, used, offerPulls, ownUsed: Math.max(0, used - offerPulls), own, credits };
   const bt = rows.find((r) => r.m === ctx.bott);
   out.pct = bt ? bt.cov : 0;
   if (ctx.useDays && rows.length) {
@@ -191,7 +195,10 @@ function getSelHtml(p, ctx) {
       ? `<span class="getCtl">${step("pulls", getSel.pulls, budget, _t("get.mp"))}<button class="btn" type="button" data-gst="pulls:max">${_t("get.alle", { n: fx(budget) })}</button></span>`
       : `<span class="getCtl muted shSmall">${_t("get.mp_aus")}</span>`) +
     `<span class="getInfo muted shSmall">${budget > 0 ? _t("get.bestand", { c: fx(mpBalance().v || 0), n: fx(budget) }) : ""}` +
-    (mc && mc.full && mc.full.ok ? `<br>${_t("get.allein_pulls", { n: fx(mc.full.pulls) })}${mc.full.pulls > budget ? ` <span class="shAm">${_t("get.reicht_nicht")}</span>` : ""}` : "") +
+    (mc && mc.full && mc.full.ok
+      ? `<br>${_t("get.allein_pulls", { n: fx(mc.full.pulls) })}${mc.full.pulls > budget ? ` <span class="shAm">${_t("get.reicht_nicht")}</span>` : ""}` +
+        `<br>${escAttr(mc.full.alloc.slice().sort((x, y) => y.n - x.n).map((x) => fx(x.n) + "× " + x.b.name).join(", "))}`
+      : "") +
     `</span></div>`;
   // Pack
   h +=
@@ -243,7 +250,9 @@ function getEffHtml(p, ctx) {
     e.rows.map((r) => (r.rest > 0 ? `<span>${shopEsc(shopMatName(r.m))} ${fmt(r.rest)}</span>` : `<span class="green">${_t("get.gedeckt", { m: shopEsc(shopMatName(r.m)) })}</span>`)).join("") +
     `</div>` +
     (e.used || e.own
-      ? `<div class="muted shSmall">${_t("get.pulls_info", { u: fx(e.used), o: fx(e.ownUsed), x: e.offerPulls ? _t("get.pulls_pakete", { n: fx(Math.min(e.offerPulls, e.used)) }) : "" })}${e.own > e.ownUsed ? _t("get.pulls_rest", { n: fx(e.own - e.ownUsed) }) : ""}.</div>`
+      ? `<div class="muted shSmall">${_t("get.pulls_info", { u: fx(e.used), o: fx(e.ownUsed), x: e.offerPulls ? _t("get.pulls_pakete", { n: fx(Math.min(e.offerPulls, e.used)) }) : "" })}${e.own > e.ownUsed ? _t("get.pulls_rest", { n: fx(e.own - e.ownUsed) }) : ""}.` +
+        (e.alloc.length ? `<br>${_t("get.pulls_pakete_liste", { l: e.alloc.map((x) => fx(x.n) + "× " + escAttr(x.name)).join(", ") })}` : "") +
+        `</div>`
       : "")
   );
 }
@@ -278,8 +287,25 @@ function getCatHtml(p, ctx) {
       cg = shopChainCum(c, st[st.length - 1]),
       vals = can ? st.map((k) => getVal(getCalc(p, ctx, { ...getEmptySel(), chains: { [c.id]: k } }), ctx)) : null,
       isIn = getSel.chains[c.id] > 0;
+    // Inhalt je Stufe (ab 5.9): auch Stufen ohne Wirkung für den Plan, ausgegraut mit Grund
+    const need = new Set(ctx ? ctx.res.map((x) => x.m) : []),
+      stagesHtml = c.st
+        .map((x, i) => {
+          const q = x.p,
+            reach = i < mx,
+            useful = st.includes(x.st);
+          const why = !q ? _t("shop.fehlt_in_datei") : !reach ? (shopExp(q.bis) ? _t("shop.abgelaufen") : _t("shop.nicht_erreichbar")) : !useful && can ? _t("get.stufe_ohne") : "";
+          return (
+            `<div class="getStage${why ? " off" : ""}"><div><b>${_t("shop.stufe_n", { n: x.st })}</b> · ` +
+            (q ? (q.pa === "echtgeld" ? (q.eur ? shopEsc(q.eur) + " €" : _t("shop.eur_offen")) : _t("shop.gratis")) + (q.n ? " · " + shopEsc(q.n) : "") : "") +
+            (why ? ` <span class="muted">– ${why}</span>` : "") +
+            `</div>${q ? shopItemsHtml(q, need) : ""}</div>`
+          );
+        })
+        .join("");
     h +=
-      `<div class="getO getChain"><div class="getOn"><b>${shopEsc(c.name)} <span class="muted">(${_t("get.kette")})</span></b><small>${_t("get.kette_info", { p: cg.paid })}${c.nameOpen ? ` · <span class="shOpen">${_t("shop.name_offen")}</span>` : ""}</small></div>` +
+      `<div class="getO getChain"><div class="getOn"><b>${shopEsc(c.name)} <span class="muted">(${_t("get.kette")})</span></b><small>${_t("get.kette_info", { p: cg.paid })}${c.nameOpen ? ` · <span class="shOpen">${_t("shop.name_offen")}</span>` : ""}</small>` +
+      `<details class="getInh"><summary>${_t("get.inhalt_stufen")}</summary>${stagesHtml}</details></div>` +
       `<div class="getOd">${vals ? `<b>${vals.map((v) => (ctx.useDays ? getF1(v) : shopPct(v))).join(" / ")}${ctx.useDays ? " T" : ""}</b>` : ""}<small>${_t("get.kette_stufen", { l: st.join(" / ") })}</small></div>` +
       `<span class="shLeft" ${c.bis ? `data-bis="${shopEsc(c.bis)}"` : ""}>${c.bis ? shopLeft(c.bis) : ""}</span>` +
       `<button class="getAdd" type="button" data-gadd="chain:${shopEsc(c.id)}"${isIn ? " disabled" : ""} aria-label="${shopEsc(_t("get.zur_auswahl", { n: c.name }))}">${isIn ? "✓" : "+"}</button></div>`;

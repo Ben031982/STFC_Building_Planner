@@ -33,3 +33,5 @@
 .getMore details[open]{margin-bottom:10px}
 #getCatHint{margin:2px 0 6px}
 @media (max-width:760px){.getTop{grid-template-columns:1fr}.getEta{text-align:left}.getRow{grid-template-columns:1fr auto}.getRow .getLab{grid-column:1/-1}.getInfo{text-align:left;grid-column:1/-1}.getKpi{grid-template-columns:1fr}.getO{grid-template-columns:minmax(0,1fr) auto}.getO .getOd,.getO .shLeft{grid-column:1}}
+.getStage{border-left:2px solid var(--l,#24425c);padding-left:10px;margin:8px 0;font-size:13px}
+.getStage.off{opacity:.6}

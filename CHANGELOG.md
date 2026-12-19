@@ -2,10 +2,10 @@
 
 ## [5.9.0] – 2026-12-19
 
-Neue Aufteilung der Oberfläche in drei Schritten (5.7 Umzüge, 5.8 Beschaffen, 5.9 Protokoll und Verlauf) – alle drei sind in diesem Release enthalten, Details in den Abschnitten unten.
+Neue Aufteilung der Oberfläche in drei Schritten (5.7 Umzüge, 5.8 Shop neu, 5.9 Protokoll und Verlauf) – alle drei sind in diesem Release enthalten, Details in den Abschnitten unten.
 
 ### Hinweis
-- Userguide und README beschreiben die neue Aufteilung, Fraktionsruf, Multiphasics und Beschaffen noch nicht; das folgt nach der Überarbeitung der Optik.
+- Userguide und README beschreiben die neue Aufteilung, Fraktionsruf, Multiphasics und den neuen Shop noch nicht; das folgt nach der Überarbeitung der Optik.
 
 
 ### Neu – Protokoll als Journal (Teil 3 der neuen Aufteilung)
@@ -16,15 +16,16 @@ Neue Aufteilung der Oberfläche in drei Schritten (5.7 Umzüge, 5.8 Beschaffen, 
 - „+ Packkauf“ und „+ Ereignis“ öffnen das Formular über der Liste. Ab 60 Einträgen lassen sich ältere nachladen.
 
 ### Geändert
+- **Shop:** Die Seite heißt wieder „Shop“ (in den Testständen 5.7/5.8 „Beschaffen“). Bei Multiphasics steht jetzt dabei, in welche Pakete die Pulls gehen – in der Auswahl und bei „allein bis zum Ziel“.
 - **Verlauf:** Erreichte Ziele haben in der Zeitleiste keine eigene Zeile mehr, sondern stehen als ✓ in einer Zeile „Erreicht“; am selben Tag erreichte sind zusammengefasst. Einkommen je Woche und Fraktionsruf stehen nebeneinander, „Erreichte Ziele und Treffsicherheit“ ist eingeklappt.
 - Die eigene Ansicht „Snapshot-Historie“ entfällt; der Knopf unter Daten & Import öffnet das Protokoll mit dem Filter „Snapshots“.
-- Protokoll zeigt wie Verlauf und Beschaffen keine Zielpläne-Reiter mehr (eigener Planfilter). Verlauf und Protokoll sind auch ohne Zielplan erreichbar.
+- Protokoll zeigt wie Verlauf und Shop keine Zielpläne-Reiter mehr (eigener Planfilter). Verlauf und Protokoll sind auch ohne Zielplan erreichbar.
 
 ### Ebenfalls enthalten (5.7 und 5.8, nicht einzeln veröffentlicht – Details in den Abschnitten unten)
-- **Menü neu gegliedert:** Plan (Übersicht, Bau-Reihenfolge, Ressourcen & Effizienzen, Prognose) · Konto (Beschaffen, Verlauf, Protokoll) · Auswertung · Daten. Was-wäre-wenn entfällt, „Zieltermin prüfen“ steht im Tab Prognose.
-- **Beschaffen** (vorher „Shop“): Auswahl aus eigenen Pulls, Packs und Shop-Angeboten mit live gerechneter Wirkung (Fertigdatum, Tage früher, Kosten); Katalog nach Tagen sortiert, gleiche Wirkung zusammengefasst, Kleinkram eingeklappt, „zusätzlich“ bei bestehender Auswahl.
+- **Menü neu gegliedert:** Plan (Übersicht, Bau-Reihenfolge, Ressourcen & Effizienzen, Prognose) · Konto (Shop, Verlauf, Protokoll) · Auswertung · Daten. Was-wäre-wenn entfällt, „Zieltermin prüfen“ steht im Tab Prognose.
+- **Shop neu aufgebaut** (in 5.7/5.8 zwischenzeitlich „Shop“ genannt): Auswahl aus eigenen Pulls, Packs und Shop-Angeboten mit live gerechneter Wirkung (Fertigdatum, Tage früher, Kosten); Katalog nach Tagen sortiert, gleiche Wirkung zusammengefasst, Kleinkram eingeklappt, „zusätzlich“ bei bestehender Auswahl; bei Ketten „Inhalt je Stufe“ zum Aufklappen.
 - **Übersicht schlanker:** zwei Karten (Engpass, Bauzeit), Zeile mit der Wirkung deiner Auswahl, „Plandaten verwalten“ und „Als Bild teilen“ im Menü ⋯, Zielpläne als kompakte Reiter; „Engpass rechnen mit“ entfällt.
-- **Daten & Import:** Kasten „Dateien aus der Mod“ (Shop-Datei, Namen-Datei, Multiphasic-Pakete); Stationspack und Schiffs-Packs pflegst du unter Beschaffen.
+- **Daten & Import:** Kasten „Dateien aus der Mod“ (Shop-Datei, Namen-Datei, Multiphasic-Pakete); Stationspack und Schiffs-Packs pflegst du unter Shop.
 
 ## [5.8.0] – nicht einzeln veröffentlicht, enthalten in 5.9.0
 
