@@ -301,3 +301,10 @@
 .noPlans .grid > div:first-child > #pane-shop.on {
   display: block;
 }
+.shEmptySel {
+  margin: 6px 0 0;
+  padding: 10px 12px;
+  border: 1px dashed #2a4058;
+  border-radius: 6px;
+  color: var(--m);
+}

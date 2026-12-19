@@ -362,14 +362,20 @@ function shopEval(ctx, give, mp) {
     out.days = d0 - d1;
   } else out.days = null;
   out.none = !core.length;
+  out.full = core.length > 0 && core.every((r) => r.g >= r.miss);
   return out;
 }
+const shopDaysE = (e) => (e.full ? _t("shop.alles_gedeckt") : shopDays(e.days));
 const shopMatLabel = (ctx) => (shopMat === "auto" ? _t("shop.engpass_x", { m: shopMatName(ctx.bott || "") }) : shopMatName(shopMat));
 
 // ---------- Auswahl (Gesamtsicht) ----------
+// Gesamtsicht: am Anfang nichts ausgewählt – Ben hakt an, was er in Betracht zieht
 function shopSelDefaults(chains) {
-  for (const p of shopPkgs(s.shop)) if (!p.k && shopSel[p.id] === undefined) shopSel[p.id] = true;
-  for (const c of chains) shopChainSel[c.id] = Math.min(shopChainSel[c.id] ?? c.st.length, shopChainMax(c));
+  for (const c of chains) shopChainSel[c.id] = Math.min(shopChainSel[c.id] || 0, shopChainMax(c));
+}
+function shopSelectAll(on) {
+  for (const p of shopPkgs(s.shop)) if (!p.k) shopSel[p.id] = !!on && shopBuyable(p);
+  for (const c of shopChains()) shopChainSel[c.id] = on ? shopChainMax(c) : 0;
 }
 function shopSelection(chains) {
   const give = {};
@@ -557,7 +563,7 @@ function shopChainHtml(c, ctx, need) {
         (e.useMp && e.pullsUsed ? `<br><span class="shMp" title="${shopEsc(e.alloc.map((a) => a.c + "× " + a.n).join(", "))}">${_t("shop.inkl_n_pulls", { n: e.pullsUsed })}</span>` : "") +
         `</td><td class="num">${cc.paid}</td>` +
         e.rows.map((r) => `<td class="num">${r.g ? fmt(r.g) + ` <span class="muted">(${shopPct(r.cov)})</span>` : "–"}</td>`).join("") +
-        `<td class="num shPctC">${shopPct(e.pct)}</td><td class="num">${shopDays(e.days)}</td></tr>`;
+        `<td class="num shPctC">${shopPct(e.pct)}</td><td class="num">${shopDaysE(e)}</td></tr>`;
     }
     h += "</tbody></table></div>";
   }
@@ -599,7 +605,12 @@ function renderShopGoals(p, ctx, chains) {
   const sg = shopSelection(chains),
     e = shopEval(ctx, sg.give, sg.mp);
   h +=
-    `<h4>${_t("shop.gesamtsicht", { n: sg.n })}</h4><div class="muted shSmall">${_t("shop.gesamtsicht_hinweis")}</div>` +
+    `<h4>${_t("shop.gesamtsicht", { n: sg.n })}</h4><div class="shRow shSmall"><span class="muted">${_t("shop.gesamtsicht_hinweis")}</span>` +
+    `<button class="miniBtn" type="button" data-shall="1">${_t("shop.alle_auswaehlen")}</button>` +
+    (sg.n ? `<button class="miniBtn" type="button" data-shall="0">${_t("shop.auswahl_leeren")}</button>` : "") +
+    "</div>";
+  if (!sg.n) h += `<p class="shEmptySel">${_t("shop.auswahl_leer")}</p>`;
+  else h +=
     `<div class="histWrap"><table class="histTable shTbl"><thead><tr><th>${_t("ui.material")}</th><th class="num">${_t("ui.fehlt")}</th><th class="num">${_t("shop.paketinhalt")}</th>` +
     (e.useMp ? `<th class="num">${_t("shop.ueber_credits")}</th>` : "") +
     `<th>${_t("shop.deckung")}</th><th class="num">${_t("shop.ueberschuss")}</th></tr></thead><tbody>` +
@@ -613,7 +624,7 @@ function renderShopGoals(p, ctx, chains) {
       )
       .join("") +
     "</tbody></table></div>" +
-    `<p class="shLine">${_t("shop.echtgeld_kaeufe", { n: sg.paid, e: shopEurSum(sg.eur, sg.eurOpen) })}${e.days != null ? " · " + _t("shop.fertig_frueher", { d: shopDays(e.days) }) : ""}</p>` +
+    `<p class="shLine">${_t("shop.echtgeld_kaeufe", { n: sg.paid, e: shopEurSum(sg.eur, sg.eurOpen) })}${e.full ? " · <b>" + _t("shop.sofort_fertig") + "</b>" : e.days != null ? " · " + _t("shop.fertig_frueher", { d: shopDays(e.days) }) : ""}</p>` +
     (sg.mp
       ? `<p class="shLine shMp">${
           !ctx.mpOk
@@ -622,6 +633,7 @@ function renderShopGoals(p, ctx, chains) {
               ? _t("shop.credits_aus", { n: fmt(sg.mp) })
               : _t("shop.credits_auswahl", { n: fmt(sg.mp), a: e.pullsAll, b: e.pullsUsed }) +
                 (e.alloc.length ? ": " + e.alloc.map((a) => a.c + "× " + shopEsc(a.n)).join(", ") : "") +
+                "." +
                 (e.pullsAll > e.pullsUsed ? " " + _t("shop.credits_rest") : "")
         }</p>`
       : "");
@@ -662,7 +674,7 @@ function renderShopGoals(p, ctx, chains) {
         return (
           `<tr><td>${shopEsc(o.label)}${o.same && o.same.length ? `<br><span class="muted shSmall">${_t("shop.stufe_bringt_nichts", { l: o.same.join(", ") })}</span>` : ""}` +
           (o.e.useMp && o.e.pullsAll ? "<br>" + shopAllocTxt(o.e) : "") +
-          `</td><td>${buy(o)}</td><td class="num shPctC">${shopPct(o.e.pct)}</td><td class="num">${shopDays(o.e.days)}</td><td class="shSmall">${mats}</td><td class="shSmall shSur">${sur}</td></tr>`
+          `</td><td>${buy(o)}</td><td class="num shPctC">${shopPct(o.e.pct)}</td><td class="num">${shopDaysE(o.e)}</td><td class="shSmall">${mats}</td><td class="shSmall shSur">${sur}</td></tr>`
         );
       })
       .join("") +
@@ -782,6 +794,12 @@ $("pane-shop").addEventListener("change", (e) => {
   }
 });
 $("pane-shop").addEventListener("click", (e) => {
+  const all = e.target.closest("[data-shall]");
+  if (all) {
+    shopSelectAll(all.dataset.shall === "1");
+    renderShopNow();
+    return;
+  }
   if (e.target.closest("[data-shexp]")) {
     shopShowExp = !shopShowExp;
     renderShopNow();
