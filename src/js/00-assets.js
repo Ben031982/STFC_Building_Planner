@@ -310,3 +310,13 @@ const REP_FACTIONS = {
   ],
   // Rufsperren: Darunter kann der Ruf nicht mehr fallen, sobald sie erreicht sind
   REP_LOCKS = [1e7, 1e9, 1.5e10, 5e11, 4.5e14];
+// ab 5.5: Multiphasics (31-multiphasics.js) und Szenario der Übersicht (32-ov-scenario.js). Hier und nicht dort,
+// weil render() schon beim Start läuft (19-wiring.js) – in den späteren Dateien wären die Werte dann noch nicht da.
+const MP_ID = 1546490552,
+  // Abbruchgrenze für „Bedarf komplett decken“ (Pulls); darüber gilt der Bedarf als praktisch nicht deckbar
+  MP_MAX_PULLS = 500000,
+  mpMemo = new Map(),
+  OV_SCEN = ["none", "pack", "mp", "both"];
+// Packs und Pulls der Übersicht: starten bei jedem Öffnen bei 1 (nicht gespeichert)
+let ovPacks = 1,
+  ovPulls = 1;

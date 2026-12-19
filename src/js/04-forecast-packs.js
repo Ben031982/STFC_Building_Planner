@@ -589,42 +589,61 @@ function renderBottleneckCard(p) {
     list.innerHTML = "";
     return;
   }
+  // ab 5.5.1: Szenario aus der Einstellung „Engpass rechnen mit“ (Packs/Multiphasics); null = nur Einkommen
+  const sc = typeof ovScen === "function" ? ovScen() : "none",
+    c = sc !== "none" ? ovCalc(p, sc, ovPacks, ovPulls) : null;
   const max = bn.rows[0].eta.real,
     day = (t) =>
       t > FC_YEAR
         ? fcDate(bn.fc.base, t)
         : new Date(bn.fc.base + t * 864e5).toLocaleDateString(LOC(), { day: "numeric", month: "numeric" }),
-    inT = (t) => (t > FC_YEAR ? "~" + fcYears(t) : _t("bn.t", { n: Math.ceil(t) }));
-  let h = bn.rows
-    .map(
-      (x, i) =>
-        `<div class="bnRow${i === 0 ? " first" : ""}"><b>${escAttr(x.m)}</b><div class="bnBar"><i style="width:${Math.max(4, Math.round((100 * x.eta.real) / max))}%"></i></div><span class="bnNum">${_t("bn.gedeckt_in", { a: inT(x.eta.real), b: day(x.eta.real) })}</span></div>`,
-    )
+    inT = (t) => (t > FC_YEAR ? "~" + fcYears(t) : _t("bn.t", { n: Math.ceil(t) })),
+    pct = (t) => Math.max(t > 0 ? 4 : 0, Math.round((100 * t) / max));
+  let rows = bn.rows;
+  if (c) {
+    const d1 = (x) => (c.days(x.m) != null ? c.days(x.m) : x.eta.real);
+    rows = rows.slice().sort((a, b) => d1(b) - d1(a) || b.eta.real - a.eta.real);
+  }
+  let h = c
+    ? `<div class="bnSrc">${_t("ov.src", { l: escAttr(c.lab), g: ovGain(c.gain), d: c.when })}${c.unused ? _t("ov.unused", { u: ovNPull(c.pulls) }) : ""}</div>`
+    : "";
+  h += rows
+    .map((x, i) => {
+      const d0 = x.eta.real;
+      if (!c)
+        return `<div class="bnRow${i === 0 ? " first" : ""}"><b>${escAttr(x.m)}</b><div class="bnBar"><i style="width:${pct(d0)}%"></i></div><span class="bnNum">${_t("bn.gedeckt_in", { a: inT(d0), b: day(d0) })}</span></div>`;
+      const d1 = c.days(x.m) != null ? c.days(x.m) : d0,
+        cov = d1 <= 0;
+      return `<div class="bnRow sc${i === 0 && !cov ? " first" : ""}${cov ? " cov" : ""}"><b>${escAttr(x.m)}</b><div class="bnBar sc"><i class="old" style="width:${pct(d0)}%"></i><i class="new" style="width:${pct(d1)}%"></i></div><span class="bnNum"><s>${inT(d0)}</s> ${cov ? _t("common.gedeckt") : _t("bn.gedeckt_in", { a: inT(d1), b: day(d1) })}</span></div>`;
+    })
     .join("");
   const pe = packEffect(p),
-    driver = bn.rows[0].m;
-  let foot;
+    driver = c ? c.driver || rows[0].m : bn.rows[0].m,
+    mpOk = typeof ovMaxPulls === "function" && ovMaxPulls() > 0,
+    pkOk = !!pe;
+  // Fußzeile: was die jeweils andere Quelle mit denselben Zahlen zusätzlich bringen würde
+  const alt = sc === "none" ? [pkOk && ["pack", "ov.alt_pack"], mpOk && ["mp", "ov.alt_mp"]] : sc === "pack" ? [mpOk && ["both", "ov.add_mp"]] : sc === "mp" ? [pkOk && ["both", "ov.add_pack"]] : [];
+  const cur = c ? c.d : bn.fc.overall.real,
+    lines = alt.filter(Boolean).map(([s2, key]) => {
+      const r = ovCalc(p, s2, ovPacks, ovPulls);
+      if (!r) return "";
+      const dd = (d) => new Date(bn.fc.base + d * 864e5).setHours(0, 0, 0, 0),
+        g = cur != null ? Math.round((dd(cur) - dd(r.d)) / 864e5) : r.gain;
+      return (
+        _t("ov.alt", { t: _t(key, { p: ovNPack(ovPacks), u: ovNPull(r.pulls || ovPulls) }), g: ovGain(g), d: r.when }) +
+        (r.driver && r.driver !== driver ? _t("bn.danach_bremst", { m: escAttr(r.driver) }) : _t("bn.bleibt", { m: escAttr(driver) }))
+      );
+    }).filter(Boolean);
+  const foot = [];
   if (shipPackMissingText(p))
-    foot =
+    foot.push(
       escAttr(shipPackMissingText(p)) +
-      (p.ship && p.ship.key !== "other" ? ` <button class="miniBtn" id="bnPackBtn">${_t("pk.schiff_pflegen")}</button>` : "");
-  else if (!pe)
-    foot =
-      `${_t("bn.eintragen")} <button class="miniBtn" id="bnPackBtn">${_t("care.station_pflegen")}</button>`;
-  else {
-    const n = pe.save,
-      when = pe.when;
-    if (n < 1) {
-      const close = bn.rows.filter((x) => max - x.eta.real < 1).map((x) => x.m.replace("7★ ", ""));
-      foot =
-        _t("bn.kein_tag", { k: escAttr(packLabel(p)) }) +
-        (close.length > 1 ? _t("bn.gleichzeitig", { list: close.join(", ") }) : ".");
-    } else
-      foot =
-        _t(n === 1 ? "bn.frueher1" : "bn.frueher", { k: escAttr(packLabel(p)), n, d: when }) +
-        (pe.next && pe.next !== driver ? _t("bn.danach_bremst", { m: escAttr(pe.next) }) : _t("bn.bleibt", { m: escAttr(driver) }));
-  }
-  h += `<div class="bnFoot">${foot}</div>`;
+        (p.ship && p.ship.key !== "other" ? ` <button class="miniBtn" id="bnPackBtn">${_t("pk.schiff_pflegen")}</button>` : ""),
+    );
+  else if (!pe) foot.push(`${_t("bn.eintragen")} <button class="miniBtn" id="bnPackBtn">${_t("care.station_pflegen")}</button>`);
+  foot.push(...lines);
+  if (sc === "both" && c) foot.push(_t("ov.bleibt", { m: escAttr(driver) }));
+  if (foot.length) h += `<div class="bnFoot">${foot.join("<br>")}</div>`;
   list.innerHTML = h;
   const b = $("bnPackBtn");
   if (b) b.onclick = () => openPackFor(p);

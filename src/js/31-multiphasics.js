@@ -2,9 +2,7 @@
 // Credit-Bestand: Ressource MP_ID im Spock's-Export (am 19.12.2026 mit einem Pull auf −500 bestätigt).
 // Pakete: Datei multiphasic_bundles.json aus dem Lesetest der Mod (Shop-Reiter „Mehrphasisch“). Jeder Pull bringt
 // den vollen Inhalt, kein Zufall; Inhalte gelten nur für die OPS-Stufe beim Auslesen.
-const MP_ID = 1546490552,
-  // Abbruchgrenze für „Bedarf komplett decken“ (Pulls); darüber gilt der Bedarf als praktisch nicht deckbar
-  MP_MAX_PULLS = 500000;
+// MP_ID, MP_MAX_PULLS und mpMemo stehen in 00-assets.js: render() läuft beim Start, bevor diese Datei geladen ist.
 
 // Inhalts-ID → [Planner-Material, Faktor]. Σ-Werte über die Σ-Formel (Rohwert + Tokens).
 // 1970361654 ist laut Spieldaten ein Artefakt-Auswahl-Token, kein Σ-Dilithium-Token (offener Punkt) – hier ausgelassen.
@@ -98,7 +96,6 @@ function mpBalance() {
 // weiter links). Danach neu rechnen.
 // mats: [{ m, miss, w }] – w = Gewicht je Einheit (1/Rate in Tagen oder 1/Bedarf als Anteil)
 // Abbruch, wenn der Bestand aufgebraucht ist oder kein Paket den größten Engpass mehr verkürzt.
-const mpMemo = new Map();
 function mpAllocate(mats, bundles, maxPulls) {
   const key = JSON.stringify([mats, bundles.map((b) => b.give), maxPulls]);
   if (mpMemo.has(key)) return mpMemo.get(key);
@@ -242,7 +239,7 @@ function renderMp(p) {
     head = `<label class="mpSw"><input type="checkbox" id="mpOn"${on ? " checked" : ""}> ${_t("mp.einrechnen")}</label>`;
   const c = on ? mpCalc(p) : null;
   if (!on || !c) {
-    el.innerHTML = `<div class="mpTop">${head}<span class="muted">${on ? _t("pk.erst_aktiv") : _t("mp.aus")}</span></div>`;
+    el.innerHTML = `<div class="mpTop">${head}<span class="muted">${on ? _t("mpc.erst_aktiv") : _t("mp.aus")}</span></div>`;
     $("mpOn").onchange = (e) => ((s.mpOn = e.target.checked), persist(), renderMp(p));
     return;
   }

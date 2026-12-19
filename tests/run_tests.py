@@ -534,7 +534,7 @@ def engpass_karte_zeigt_was_ein_pack_bringt(b, html, tmp):
     st["packs"][0]["contents"] = PACK
     a = App(b, html, tmp, state=st)
     foot = a.text("#bottleneckList .bnFoot")
-    check(foot.startswith("Mit 1 Stationspack"), f"Pack-Effekt fehlt: {foot!r}")
+    check(foot.startswith("Mit 1 Pack:"), f"Pack-Effekt fehlt: {foot!r}")
     pe = a.js("()=>{const e=packEffect(s.plans[0]);return {n:e.save,d:e.date.toLocaleDateString('de-DE')}}")
     if pe["n"] >= 1:
         check(f"{pe['n']} Tag" in foot and pe["d"] in foot, f"Tage und Datum passen nicht: {foot!r} / {pe}")
@@ -542,7 +542,7 @@ def engpass_karte_zeigt_was_ein_pack_bringt(b, html, tmp):
         scen = a.js("()=>new Date(packEffect(s.plans[0]).date).setHours(0,0,0,0)")
         check(round((base - scen) / 864e5) == pe["n"], "Gesparte Tage passen nicht zu den Daten")
     else:
-        check("kein ganzer Tag" in foot, f"Text bei unter einem Tag falsch: {foot!r}")
+        check("unverändert" in foot, f"Text bei unter einem Tag falsch: {foot!r}")
     a.done()
 
 
@@ -741,7 +741,7 @@ def symbole_in_navigation_und_karten(b, html, tmp):
     a = App(b, html, tmp, state=load_v10_state())
     missing = a.js("()=>['nd','navBld','navRes','navFc','navHist','nwk','nw','ni'].filter(id=>!document.querySelector('#'+id+' svg.ico'))")
     check(not missing, f"Symbole fehlen in: {missing}")
-    check(a.locator(".heroCards .cIco").count() == 3, "Symbole in den Kennzahl-Karten fehlen")
+    check(a.locator(".heroCards .cIco").count() == 4, "Symbole in den Kennzahl-Karten fehlen")
     a.done()
 
 
@@ -2298,6 +2298,66 @@ def multiphasics_bestand_pakete_und_prognose_karte(b, html, tmp):
     a.js("()=>{for(const x of s.snapshots) delete x.mp; render();}")
     a.wait_for_timeout(200)
     check("vor 5.5" in a.js("()=>document.getElementById('mpCard').textContent"), "Hinweis auf alten Export fehlt")
+    a.done()
+
+
+
+@test
+def multiphasics_neu_laden_mit_paketen(b, html, tmp):
+    """5.5.0 stürzte beim Start ab, wenn Pakete gespeichert waren (Konstanten erst nach dem ersten render())."""
+    a = App(b, html, tmp)
+    a.import_exports(a.make_exports(mp=100_000))
+    a.create_active_plan()
+    a.p.set_input_files("#file", [str(mp_bundle_file(tmp, a.js("()=>IDS")))])
+    a.wait_for_timeout(400)
+    st = a.js("()=>JSON.parse(JSON.stringify(s))")
+    a.done()
+    a = App(b, html, tmp, state=st)
+    check(not a.errors, f"Fehler beim Start: {a.errors}")
+    check(a.js("()=>!!(s.mp&&s.mp.bundles.length===3)"), "Pakete nach dem Neuladen weg")
+    check("Pulls" in a.text("#mpHeroValue") or a.text("#mpHeroValue") in ("–", "Keine nötig"), f"Karte leer: {a.text('#mpHeroValue')}")
+    a.done()
+
+
+@test
+def uebersicht_szenario_packs_und_multiphasics(b, html, tmp):
+    st = load_v10_state()
+    st["packs"][0]["contents"] = PACK
+    a = App(b, html, tmp, state=st)
+    a.import_exports(a.make_exports(mp=100_000))
+    a.p.set_input_files("#file", [str(mp_bundle_file(tmp, a.js("()=>IDS")))])
+    a.wait_for_timeout(400)
+    a.js("()=>{latestSnapshot().mp=100000;s.active=s.plans[0].id;render()}")
+    check(a.js("()=>s.ovScen===undefined||s.ovScen==='none'") and a.js("()=>!document.getElementById('ovPk')"), "Startzustand falsch")
+    check(not a.is_visible("#etaScen"), "Zeile unter dem Datum ohne Szenario sichtbar")
+    # + Packs & Multiphasics: Felder starten bei 1, Eingabe bleibt beim Wechsel ins andere Feld erhalten
+    a.click("#ovScen [data-s=both]")
+    check(a.js("()=>$('ovPk').value==='1'&&$('ovPu').value==='1'"), "Packs/Pulls starten nicht bei 1")
+    a.click("#ovPk"); a.p.fill("#ovPk", "2"); a.click("#ovPu"); a.p.fill("#ovPu", "40"); a.p.press("#ovPu", "Tab")
+    a.wait_for_timeout(200)
+    check(a.js("()=>ovPacks===2&&ovPulls===40&&$('ovPk').value==='2'&&$('ovPu').value==='40'"), "Eingabe ging verloren")
+    # Rechnung: erst Packs, dann die Pulls auf den Rest – gleich wie Was-wäre-wenn mit Packs + Zuwachs aus den Pulls
+    r = a.js("""()=>{const p=s.plans[0],c=ovCalc(p,'both',2,40),fc=planForecast(p),pk=planPack(p);
+      const rel=fc.res.filter(x=>!x.common&&x.miss>0),useDays=rel.every(x=>x.st.n>=FC_MIN&&x.st.real>0);
+      const mats=rel.map(x=>({m:x.m,miss:Math.max(0,x.miss-2*(+((pk.contents[x.m]||{}).amount)||0)),w:useDays?1/x.st.real:1/x.miss}));
+      const al=mpAllocate(mats,s.mp.bundles,40),bonus={};mats.forEach((x,i)=>{if(x.miss-al.rem[i]>0)bonus[x.m]=x.miss-al.rem[i]});
+      const w=wifCalc(p,{now:2,week:0,pct:0,bonus});
+      const only=ovCalc(p,'pack',2,40);
+      return {d:c.d,exp:w.scen.real.d,pulls:c.pulls,al:al.pulls,packOnly:only.d,lab:c.lab}}""")
+    check(abs(r["d"] - r["exp"]) < 1e-9 and r["pulls"] == r["al"], f"Rechnung weicht ab: {r}")
+    check(r["d"] <= r["packOnly"], f"Multiphasics machen es später: {r}")
+    check(r["lab"].startswith("Mit 2 Packs +"), f"Beschriftung falsch: {r['lab']}")
+    check(a.is_visible("#etaScen") and "Mit 2 Packs" in a.text("#etaScen"), "Zeile unter dem Datum fehlt")
+    check(a.text("#bottleneckList .bnSrc").startswith("Mit 2 Packs"), "Szenario-Zeile in der Engpass-Karte fehlt")
+    big = a.text("#etaValue")
+    a.click("#ovScen [data-s=none]")
+    check(a.text("#etaValue") == big, "Großes Datum ändert sich mit der Einstellung")
+    a.click("#ovScen [data-s=mp]")
+    st2 = a.js("()=>JSON.parse(JSON.stringify(s))")
+    a.done()
+    # Quelle wird gemerkt, Packs/Pulls starten wieder bei 1
+    a = App(b, html, tmp, state=st2)
+    check(a.js("()=>s.ovScen==='mp'&&ovPulls===1&&ovPacks===1&&$('ovPu').value==='1'&&!$('ovPk')"), "Gemerkte Quelle oder Startwerte falsch")
     a.done()
 
 

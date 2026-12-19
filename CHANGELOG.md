@@ -1,5 +1,17 @@
 # Changelog
 
+## [5.5.1] – noch nicht veröffentlicht
+
+### Neu
+- **Übersicht: „Engpass rechnen mit“** – Nur Einkommen / + Packs / + Multiphasics / + Packs & Multiphasics. Engpass-Karte und eine Zeile unter dem Fertigdatum zeigen das Szenario (Wert mit nur Einkommen durchgestrichen davor, gedeckte Materialien grün); unten steht, was die jeweils andere Quelle zusätzlich bringen würde. Packs und Pulls lassen sich eintippen oder mit −/+ ändern und starten bei jedem Öffnen bei 1; bei der Mischung kommen erst die Packs, dann verteilen sich die Pulls auf den Rest. Die Einstellung wirkt nur auf die Übersicht und gilt für alle Pläne; das große Fertigdatum bleibt bei „nur Einkommen“.
+- **Karte „Multiphasics bis zum Ziel“** neben „Packs bis zum Ziel“: Pulls und Credits für den ganzen Bedarf und wie weit der eigene Bestand reicht. Die Karte der gewählten Quelle ist blau umrandet.
+
+### Behoben
+- 5.5.0 stürzte beim Öffnen ab, wenn Multiphasic-Pakete gespeichert waren (Werte wurden beim Start benutzt, bevor sie definiert waren).
+
+### Geändert
+- Fußzeile der Engpass-Karte: „Mit 1 Pack“ statt des Pack-Namens, damit Schiffs-Packs nicht mit gleichnamigen Multiphasic-Paketen verwechselt werden.
+
 ## [5.5.0] – noch nicht veröffentlicht
 
 ### Neu

@@ -246,7 +246,9 @@ function render() {
       : _t("dash.fehlen", { n: fmt(bottleneck.missing) }) +
         (bottleneck.fc ? _t("dash.bremst") : _t("dash.vorlaeufig", { p: Math.round(100 * bottleneck.share) }))
     : _t("dash.keine_kosten");
+  renderOvScen(p);
   renderBottleneckCard(p);
+  renderOvEta(p);
   const ct = p.hasPlanData ? (p.planData || {}).construction : null;
   $("buildTimeValue").textContent = isShip(p) ? "–" : ct ? fmtDuration(ct.cost) : _t("dash.nicht_berechenbar");
   $("buildTimeDetail").textContent = isShip(p)
@@ -425,6 +427,7 @@ function render() {
   $("packSum").innerHTML = $("packsValue").textContent === "–"
     ? ""
     : _t("dash.packsum", { v: escAttr($("packsValue").textContent), d: escAttr($("packsDetail").textContent) });
+  renderMpHero(p);
   renderSnaps();
   renderChart();
   renderBackup();
