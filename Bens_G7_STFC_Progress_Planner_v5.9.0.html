@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 42 42' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M21 2 L38 11.5 V30.5 L21 40 L4 30.5 V11.5 Z' fill='none' stroke='%2346C2EE' stroke-width='2'/%3E%3Crect x='12' y='24' width='4.5' height='7' rx='1' fill='%2346C2EE'/%3E%3Crect x='18.75' y='19' width='4.5' height='12' rx='1' fill='%2346C2EE'/%3E%3Crect x='25.5' y='13' width='4.5' height='18' rx='1' fill='%23F4A53A'/%3E%3C/svg%3E">
-<title>Ben's G7 STFC Progress Planner v5.6.0</title>
+<title>Ben's G7 STFC Progress Planner v5.9.0</title>
 <style>
 @font-face {
   font-family: "Oxanium";
@@ -1774,7 +1774,7 @@ tr.sqAfter td {
   padding: 8px;
 }
 .footer:after {
-  content: " · Version 5.6.0";
+  content: " · Version 5.9.0";
   color: #68a6cc;
 }
 @media (max-width: 1200px) {
@@ -3961,6 +3961,116 @@ td:has(.prog) {
   border-radius: 6px;
   color: var(--m);
 }
+/* ab 5.7: neue Aufteilung (Menü, schlanker Kopf, Beschaffen, Dateien aus der Mod) */
+.hero .heroCards,.hero .heroCards.bnWide{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+@media (max-width:800px){.hero .heroCards,.hero .heroCards.bnWide{grid-template-columns:1fr}.hero .heroCards .bnCard{grid-column:auto}}
+.heroGet{margin-top:10px;font-size:13px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.heroGet .muted{font-size:12px}
+.hero.slim .heroGet{display:none}
+/* ⋯-Menü statt zweier Knöpfe */
+.heroMore{position:relative;display:inline-block}
+.heroMore>summary{list-style:none;cursor:pointer;min-width:38px;text-align:center;font-weight:700;letter-spacing:.1em}
+.heroMore>summary::-webkit-details-marker{display:none}
+.heroMenu{position:absolute;right:0;top:calc(100% + 4px);z-index:30;display:flex;flex-direction:column;gap:6px;padding:8px;min-width:190px;background:var(--p,#0d2033);border:1px solid var(--l,#24425c);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.heroMenu .btn{width:100%;text-align:left}
+/* Zielpläne als kompakte Reiter */
+.chipHead>.muted{display:none}
+.plans .plan{flex:0 0 auto;max-width:300px;grid-template-columns:auto auto auto auto;grid-template-areas:"title pct badge move";padding:6px 10px 6px 12px;column-gap:8px;border-radius:18px}
+.plans .plan .pt img,.plans .plan .pt .muted,.plans .plan .chain,.plans .plan .pt br,.plans .plan .bar{display:none}
+.plans .plan h3{max-width:190px}
+.plans .plan > .statusBadge{margin:0;font-size:10px;padding:1px 6px}
+.plans .plan > .statusBadge.status-active{display:none}
+.plans .plan .cardMove button{padding:0 4px}
+/* Verlauf gilt fürs Konto: ohne Plan-Kopf */
+.dash.acct .chipHead,.dash.acct #plans,.dash.acct .hero,.dash.acct #nextCard,.dash.acct #updBar{display:none}
+/* Beschaffen */
+.getHead{margin:2px 0 10px}
+.getHead h2{margin:0;font-size:22px}
+.getHead p{margin:4px 0 0}
+.getStats{margin-bottom:12px}
+.getCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.getGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.getGrid>.panel{margin:0}
+@media (max-width:1000px){.getGrid,.getCards{grid-template-columns:1fr}}
+#getPackCare{margin-top:12px}
+/* Unterseiten: schlanker Kopf mit Planname und Fortschritt neben dem ⋯ */
+.hero.slim .heroIdTxt{flex-direction:row;align-items:center;flex-wrap:wrap;gap:6px 14px}
+.hero.slim h2{display:block;margin:0;font-size:18px}
+.hero.slim .heroProgRow>span:first-child{display:inline}
+.hero.slim .heroProgRow{margin:0}
+#impShopStand small{margin-left:6px}
+/* ab 5.8: Beschaffen – Auswahl, Wirkung, Katalog */
+.getTop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 18px;align-items:center}
+.getTop select,#getThr,.getRow select{background:var(--p2,#132536);border:1px solid var(--l,#24425c);border-radius:7px;padding:5px 9px;min-height:34px;color:inherit}
+.getMiss{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:13px}
+.getMiss .getBn{color:#f4a53a;font-weight:600}
+.getEta{text-align:right;display:flex;flex-direction:column}
+.getEta b{font-size:22px;line-height:1.15}
+.getSel{display:flex;flex-direction:column;margin-top:4px}
+.getRow{display:grid;grid-template-columns:170px minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--l,#24425c)}
+.getRow:last-child{border-bottom:0}
+.getInfo{text-align:right}
+.getStep{display:inline-flex;align-items:center;gap:4px;margin-right:6px}
+.getStep input{width:84px;text-align:right;min-height:34px}
+.getStep .btn{min-width:34px;padding:4px 8px}
+.getX{background:none;border:1px solid var(--l,#24425c);border-radius:6px;min-width:34px;min-height:34px;cursor:pointer;color:#93a8ba}
+.getX:hover{color:#f2777a;border-color:#f2777a}
+.getNone{padding:10px 0;font-size:13px}
+.getEff{margin-top:12px;background:rgba(255,255,255,.03);border:1px solid var(--l,#24425c);border-radius:8px;padding:12px 14px}
+.getKpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.getKpi span{display:block;font-size:12px;color:#93a8ba}.getKpi b{font-size:18px}
+.getMats{display:flex;flex-wrap:wrap;gap:4px 16px;margin:10px 0 4px;font-size:13px}
+.getO{display:grid;grid-template-columns:minmax(0,1fr) 200px 130px 44px;gap:6px 14px;align-items:center;padding:9px 0;border-top:1px solid var(--l,#24425c)}
+.getOn small,.getOd small{display:block;font-size:12px;color:#93a8ba}
+.getOd b{font-size:15px}
+.getAdd{background:transparent;border:1px solid #46c2ee;color:#46c2ee;border-radius:7px;min-width:40px;min-height:36px;font-size:18px;cursor:pointer}
+.getAdd:disabled{border-color:var(--l,#24425c);color:#93a8ba;cursor:default;font-size:13px}
+.getInh>summary{font-size:12px;color:#46c2ee;cursor:pointer;margin-top:2px}
+.getSub{padding-left:14px;border-left:2px solid var(--l,#24425c);margin-left:4px}
+.getSub>summary,.getLow>summary,.getGone>summary{cursor:pointer;color:#46c2ee;font-size:13px;padding:6px 0}
+.getLow,.getGone{border-left:0;padding-left:0;margin-left:0}
+.getGoneL{margin:4px 0 0;padding-left:18px;font-size:12px;color:#93a8ba}
+.getMore details>summary{cursor:pointer;color:#46c2ee;padding:4px 0}
+.getMore details[open]{margin-bottom:10px}
+#getCatHint{margin:2px 0 6px}
+@media (max-width:760px){.getTop{grid-template-columns:1fr}.getEta{text-align:left}.getRow{grid-template-columns:1fr auto}.getRow .getLab{grid-column:1/-1}.getInfo{text-align:left;grid-column:1/-1}.getKpi{grid-template-columns:1fr}.getO{grid-template-columns:minmax(0,1fr) auto}.getO .getOd,.getO .shLeft{grid-column:1}}
+/* ab 5.9: Verlauf (zwei Spalten, Erreichte Ziele eingeklappt) und Protokoll-Journal */
+.histTwo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.histTwo>.panel{margin:0}
+@media (max-width:1100px){.histTwo{grid-template-columns:1fr}}
+.goalSum{cursor:pointer;font-size:15px;padding:2px 0}
+#goalDetails[open] .goalSum{margin-bottom:8px}
+.vzDoneDot{fill:#173a2a;stroke:#5bd2a0;stroke-width:1.2}
+.vzDoneMark .vzOk{font-size:12px;font-weight:600}
+.logHead{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:8px}
+.logHead h3{margin:0}
+.logChips{display:flex;flex-wrap:wrap;gap:6px}
+.logChips .chip{border:1px solid var(--l,#24425c);background:transparent;border-radius:16px;padding:5px 12px;cursor:pointer;font-size:13px;min-height:34px;color:inherit}
+.logChips .chip.on{background:#1f3b52;border-color:#46c2ee;color:#fff}
+.logChips .chip b{font-weight:400;color:#93a8ba;margin-left:5px}
+.logTools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0 4px}
+.logTools select{background:transparent;border:1px solid var(--l,#24425c);border-radius:7px;padding:5px 9px;min-height:34px;color:inherit}
+.logTools .btn.on{border-color:#46c2ee}
+.logForm{border:1px solid var(--l,#24425c);border-radius:8px;padding:8px 12px;margin:8px 0}
+.logSum{margin:8px 0 0;font-size:13px}
+.logDay{font-size:12px;color:#93a8ba;margin:14px 0 2px;letter-spacing:.03em}
+.logE{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:start;border-top:1px solid var(--l,#24425c)}
+.logCb{width:18px;height:18px;margin-top:11px;accent-color:#46c2ee}
+.logE summary{display:grid;grid-template-columns:52px 150px minmax(0,1fr) 16px;gap:4px 10px;align-items:center;padding:8px 0;cursor:pointer;list-style:none}
+.logE summary::-webkit-details-marker{display:none}
+.logE summary::after{content:"▸";color:#93a8ba}.logE details[open] summary::after{content:"▾"}
+.logTm{font-size:12px;color:#93a8ba}
+.logBadge{font-size:12px;border-left:3px solid #46c2ee;padding:1px 8px;justify-self:start;white-space:nowrap}
+.logTx small{display:block;font-size:12px;color:#93a8ba}
+.logDet{padding:2px 0 10px 62px;font-size:13px;color:#93a8ba}
+.logT{border-collapse:collapse;margin:4px 0 6px}.logT td{padding:2px 16px 2px 0}.logT td:last-child{text-align:right;color:inherit}
+.logFile{word-break:break-all;font-size:11px}
+.logDel{margin-top:4px}
+.logMore{display:block;margin:14px auto 0}
+.logCmp{border:1px solid #46c2ee;border-radius:10px;padding:10px 14px;margin-top:12px}
+@media (max-width:700px){.logE summary{grid-template-columns:44px minmax(0,1fr) 16px}.logBadge{grid-column:2}.logTx{grid-column:1/-1}.logDet{padding-left:0}}
+/* ohne Zielpläne: Protokoll und Verlauf bleiben erreichbar (Snapshots, Ereignisse, erreichte Ziele) */
+.noPlans .grid > div:first-child > #pane-log.on,.noPlans .grid > div:first-child > #pane-hist.on{display:block}
 
 </style>
 </head>
@@ -3980,11 +4090,11 @@ td:has(.prog) {
         ><div class="navGrp" data-i18n="ui.plan">PLAN</div><button id="nd" class="on"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5"/><rect x="11" y="11" width="6" height="6" rx="1.5"/></svg><span data-i18n="ui.uebersicht">Übersicht</span></button
         ><button id="navBld" data-tab="bld"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16h4v-4h4V8h4V4h2"/></svg><span data-i18n="ui.bau_reihenfolge">Bau-Reihenfolge</span></button
         ><button id="navRes" data-tab="res"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5l6.5 3.7v7.6L10 17.5l-6.5-3.7V6.2z"/><path d="M3.5 6.2L10 10l6.5-3.8M10 10v7.5"/></svg><span data-i18n="ui.res_und_eff">Ressourcen &amp; Effizienzen</span></button
-        ><button id="navFc" data-tab="fc"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l4.5-4.5 3 3L17 7"/><path d="M13 7h4v4"/></svg><span data-i18n="ui.prog_und_packs">Prognose &amp; Packs</span></button
-        ><button id="navShop" data-tab="shop"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h11l-1 9.5h-9z"/><path d="M7.5 7V5.5a2.5 2.5 0 0 1 5 0V7"/></svg><span data-i18n="shop.titel">Shop</span></button
+        ><button id="navFc" data-tab="fc"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l4.5-4.5 3 3L17 7"/><path d="M13 7h4v4"/></svg><span data-i18n="ui.prognose_nav">Prognose</span></button
+        ><div class="navGrp" data-i18n="ui.konto">KONTO</div><button id="navShop" data-tab="shop"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h11l-1 9.5h-9z"/><path d="M7.5 7V5.5a2.5 2.5 0 0 1 5 0V7"/></svg><span data-i18n="nav.beschaffen">Beschaffen</span></button
         ><button id="navHist" data-tab="hist"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.5 2"/></svg><span data-i18n="ui.verlauf">Verlauf</span></button
         ><button id="navLog" data-tab="log"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h10v13H5z"/><path d="M7.5 7h5M7.5 10h5M7.5 13h3"/></svg><span data-i18n="ui.protokoll">Protokoll</span></button><div class="navGrp" data-i18n="ui.auswertung">AUSWERTUNG</div
-        ><button id="nwk"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="14" height="12" rx="2"/><path d="M3 8.5h14M7 2.5v4M13 2.5v4"/></svg><span data-i18n="ui.wochenbericht">Wochenbericht</span></button><button id="nw"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h12M4 10h12M4 15h12"/><circle cx="8" cy="5" r="1.8" class="icoFill"/><circle cx="13" cy="10" r="1.8" class="icoFill"/><circle cx="7" cy="15" r="1.8" class="icoFill"/></svg><span data-i18n="ui.was_waere_wenn">Was-wäre-wenn</span></button><div class="navGrp" data-i18n="ui.daten">DATEN</div
+        ><button id="nwk"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="14" height="12" rx="2"/><path d="M3 8.5h14M7 2.5v4M13 2.5v4"/></svg><span data-i18n="ui.wochenbericht">Wochenbericht</span></button><div class="navGrp" data-i18n="ui.daten">DATEN</div
         ><button id="ni"
           ><svg class="ico" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="10" cy="5" rx="6" ry="2.5"/><path d="M4 5v10c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V5M4 10c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5"/></svg><span><span data-i18n="ui.daten_und_import">Daten &amp; Import</span></span><i id="navDataDot" class="navDot" title="Backup fällig" data-i18n-title="ui.backup_faellig"></i></button
         ><button id="ntut" style="margin-top: 14px; border-top: 1px solid var(--l); border-radius: 0; padding-top: 14px"
@@ -4017,7 +4127,7 @@ td:has(.prog) {
                       ><div class="heroBar"><i id="pBar"></i></div
                       ><div class="heroProgRow"
                         ><span><b id="pProg"></b> <span data-i18n="ui.erledigt">erledigt</span></span
-                        ><span class="heroBtns"><button id="shareBtn" class="btn" data-i18n="ui.als_bild_teilen">Als Bild teilen</button><button id="managePlanBtn" class="btn" data-i18n="ui.plandaten_verwalten">Plandaten verwalten</button></span></div
+                        ><details class="heroMore" id="heroMore"><summary class="btn" title="Weitere Aktionen" aria-label="Weitere Aktionen" data-i18n-title="ui.weitere_aktionen" data-i18n-aria="ui.weitere_aktionen">⋯</summary><div class="heroMenu"><button id="managePlanBtn" class="btn" data-i18n="ui.plandaten_verwalten">Plandaten verwalten</button><button id="shareBtn" class="btn" data-i18n="ui.als_bild_teilen">Als Bild teilen</button></div></details></div
                       ><span hidden id="pName"></span><span hidden id="pStatusDot"></span></div></div
                   ><div class="heroEta"
                     ><span class="heroLbl"><span data-i18n="ui.voraussichtlich_fertig">VORAUSSICHTLICH FERTIG</span><span id="fcQBadge" class="qBadge" hidden></span
@@ -4025,7 +4135,7 @@ td:has(.prog) {
                     ><strong id="etaValue"><span data-i18n="ui.offen">Offen</span></strong><span id="etaDetail"></span
                     ><span id="etaScen" class="etaScen" hidden></span
                     ><span id="fcQLine" class="qLine" hidden></span></div></div
-                ><div id="ovScen" class="ovScen"></div
+                
                 ><div class="heroCards"
                   ><div class="stat bnCard"
                     ><span class="statHead"
@@ -4035,14 +4145,9 @@ td:has(.prog) {
                     ><strong id="bottleneckValue">–</strong
                     ><span id="bottleneckDetail"></span><div id="bottleneckList" class="bnList" hidden></div></div
                   ><div class="stat"
-                    ><span class="muted"><svg class="cIco" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5l6.5 3.5v8L10 17.5 3.5 14V6z"/><path d="M3.5 6L10 9.5 16.5 6M10 9.5v8"/></svg><span data-i18n="ui.packs_bis_zum_ziel">Packs bis zum Ziel</span></span><strong id="packsValue">–</strong
-                    ><span id="packsDetail"></span></div
-                  ><div class="stat" id="mpHeroCard"
-                    ><span class="muted"><svg class="cIco" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5l7.5 7.5-7.5 7.5L2.5 10z"/><path d="M10 6.5l3.5 3.5-3.5 3.5L6.5 10z"/></svg><span data-i18n="ui.mp_bis_ziel">Multiphasics bis zum Ziel</span></span><strong id="mpHeroValue">–</strong
-                    ><span id="mpHeroDetail"></span></div
-                  ><div class="stat"
                     ><span class="muted"><svg class="cIco" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="11" r="6"/><path d="M10 8v3l2 1.5M8 2.5h4"/></svg><span data-i18n="ui.bauzeit">Bauzeit</span></span><strong id="buildTimeValue">–</strong
                     ><span id="buildTimeDetail"></span></div></div
+                ><div id="heroGet" class="heroGet" hidden></div
                 ><div class="heroNote heroData" id="carePanel"
                   ><div class="careStrip"
                     ><span class="careLbl"><span data-i18n="ui.datenstand">DATENSTAND</span></span><span id="careState" class="careState"></span><span id="careMeta" class="careMeta"></span
@@ -4123,7 +4228,7 @@ td:has(.prog) {
                 ><section id="effPanel" class="panel"><h3 data-i18n="ui.effizienzen_wirkung">Effizienzen: Wirkung</h3><div id="effBody"></div></section></div
               ><div id="pane-fc" class="tabPane"
                 ><section class="panel"
-                  ><h3 data-i18n="ui.fertigstellungsprognose">Fertigstellungsprognose</h3><div id="fcSummary"></div><div id="packSum" class="packSum muted"></div
+                  ><h3 data-i18n="ui.fertigstellungsprognose">Fertigstellungsprognose</h3><div id="fcSummary"></div><div id="packSum" class="packSum muted" hidden></div
                   ><div class="histWrap"
                     ><table class="histTable"
                       ><thead
@@ -4141,10 +4246,6 @@ td:has(.prog) {
                   ><p class="muted" style="margin: 4px 0 8px"
                      data-i18n="ui.wann_der_aktive_plan">Wann der aktive Plan an jedem Tag voraussichtlich fertig gewesen wäre (realistisch), mit Band von konservativ bis optimistisch – das Band wird erst ab 4.0 mitgespeichert. Senkrechte Linien: Plan-Importe und geänderte Packs.</p
                   ><div id="fhBody"></div></section
-                ><section class="panel" id="packPanel"
-                  ><h3 data-i18n="ui.packs_bis_zum_ziel">Packs bis zum Ziel</h3><div id="packCard" class="packCard"></div></section
-                ><section class="panel" id="mpPanel"
-                  ><h3><span data-i18n="ui.mit_multiphasics">Mit Multiphasics</span> <span class="muted mpOpt" data-i18n="ui.optional">(optional)</span></h3><div id="mpCard" class="mpCard"></div></section
                 ><section class="panel"
                   ><h3><span data-i18n="ui.abschnitte">Abschnitte</span><span class="termInfo" tabindex="0" data-term="abschnitt">i</span></h3
                   ><p class="muted" style="margin: 4px 0 8px"
@@ -4153,88 +4254,88 @@ td:has(.prog) {
                     ><table class="histTable fcIv"
                       ><thead
                         ><tr><th data-i18n="ui.zeitraum">Zeitraum</th><th data-i18n="ui.tage">Tage</th><th data-i18n="ui.markierung">Markierung</th><th data-i18n="ui.behandlung">Behandlung</th></tr></thead
-                      ><tbody id="fcIntervals"></tbody></table></div></section></div
+                      ><tbody id="fcIntervals"></tbody></table></div></section
+                ><section id="tdPanel" class="panel"
+            ><h3 data-i18n="ui.zieltermin_pruefen">Zieltermin prüfen</h3
+            ><p class="muted tdLead" data-i18n="ui.reicht_dein_einkommen_um">Reicht dein Einkommen, um bis zu einem Wunschdatum fertig zu sein?</p
+            ><div id="tdCards" class="tdCards"></div
+            ><div id="tdSel" class="tdSel"></div
+            ><div id="tdResult"></div></section></div
               ><div id="pane-shop" class="tabPane"
+                ><div class="getHead"><h2 data-i18n="nav.beschaffen">Beschaffen</h2><p class="muted" data-i18n="get.lead">Wie kommst du an das, was dir fehlt – außer über dein Einkommen?</p></div
+                ><section class="panel getTop" id="getTop"><div class="getTopL"><div class="shRow"><label for="getPlan" data-i18n="get.plan">Plan</label><select id="getPlan"></select><span class="muted shSmall" data-i18n="get.plan_hint">Die Quellen gelten fürs ganze Konto, gerechnet wird für diesen Plan.</span></div><div id="getMiss" class="getMiss"></div></div><div id="getEta" class="getEta"></div></section
+                ><section class="panel" id="getSelPanel"><div class="shRow shBetween"><h3 data-i18n="get.auswahl">Deine Auswahl</h3><span class="shRow"><label class="shSel"><input type="checkbox" id="shopMpOn" /> <span data-i18n="shop.mp_einrechnen">Mehrphasige Credits aus Paketen einrechnen</span></label><span id="shopMpHint" class="shSmall shAm"></span></span></div><div id="getSel" class="getSel"></div><div id="getEff" class="getEff"></div></section
+                ><section class="panel" id="getCatPanel"><div class="shRow shBetween"><h3 data-i18n="get.katalog">Passende Angebote</h3><label class="shSmall shRow"><span data-i18n="get.einklappen">Einklappen unter</span> <select id="getThr"><option value="0" data-i18n="get.thr0">0 Tagen</option><option value="1" data-i18n="get.thr1">1 Tag</option><option value="3" data-i18n="get.thr3">3 Tagen</option></select></label></div><p class="muted shSmall" id="getCatHint" data-i18n-html="get.katalog_hinweis">Sortiert nach Tagen, die das Angebot <b>allein</b> bringt. Gleiche Wirkung ist zusammengefasst. Sobald du etwas ausgewählt hast, steht darunter, was es <b>zusätzlich</b> bringt – Wirkungen addieren sich nicht.</p><p id="shopEmpty" class="muted" data-i18n="shop.leer_hinweis">Noch keine Shop-Angebote eingelesen. Lies die Datei store_offers_planner.json aus dem Lesetest der Mod ein (Knopf oben oder auf „Daten &amp; Import“).</p><div id="getCat" class="getCat"></div></section
                 ><section class="panel shHead"
                   ><div class="shRow shBetween"
-                    ><div><h3 data-i18n="shop.titel">Shop</h3><div id="shopStand" class="shStand"></div></div
+                    ><div><h3 data-i18n="get.shopdatei">Shop-Datei</h3><div id="shopStand" class="shStand"></div></div
                     ><div class="shRow"
-                      ><button id="shopFileBtn" class="btn primary" type="button" data-i18n="shop.datei_btn">Shop-Datei einlesen …</button
-                      ><button id="shopNamesBtn" class="btn" type="button" data-i18n="shop.namen_btn">Namen einlesen …</button
+                      ><button id="shopFileBtn" class="btn" type="button" data-i18n="get.neu_einlesen">neu einlesen</button
                       ><input id="shopFile" type="file" accept=".json" hidden /><input id="shopNamesFile" type="file" accept=".json" hidden /></div></div
                   ><div id="shopMsg" class="shMsg" role="status" hidden></div
                   ><div id="shopDiffPanel" class="shDiff" hidden><div id="shopDiff"></div></div
                   ><div class="muted shSmall" data-i18n="shop.import_hinweis">Ein Import ersetzt den bisherigen Stand vollständig (Schlüssel: bundle_id). Ist die Datei kaputt oder passt nicht, bleibt der bisherige Stand erhalten. Deine Bauziele ändern sich dabei nicht.</div
-                  ><div id="shopNames" class="muted shSmall"></div></section
-                ><section id="shopEmpty" class="panel"><p class="muted" data-i18n="shop.leer_hinweis">Noch keine Shop-Angebote eingelesen. Lies die Datei store_offers_planner.json aus dem Lesetest der Mod ein (Knopf oben oder auf „Daten &amp; Import“).</p></section
-                ><div id="shopBody" hidden
-                  ><section class="panel"
-                    ><h3 data-i18n="shop.bauziele_titel">Shop und dein Bauziel</h3
-                    ><div class="muted shSmall" data-i18n="shop.bauziele_hinweis">Verglichen wird nur, was dem Plan noch fehlt (wie unter „Prognose &amp; Packs“). Tokens zählen mit ihrem umgerechneten Wert. Jeder Plan rechnet für sich – Ergebnisse mehrerer Pläne nicht addieren.</div
-                    ><div class="shRow shBar1"
-                      ><span><span data-i18n="shop.bauziel">Bauziel</span>: <b id="shopPlanName"></b> <span class="muted shSmall" data-i18n="shop.bauziel_wahl">(oben unter Zielpläne wählen)</span></span
-                      ><label class="shRow"><span data-i18n="shop.deckung_fuer">Deckung für</span> <select id="shopMat"></select></label
-                      ><label class="shSel"><input type="checkbox" id="shopMpOn" /> <span data-i18n="shop.mp_einrechnen">Mehrphasige Credits aus Paketen einrechnen</span></label
-                      ><span id="shopMpHint" class="shSmall shAm"></span></div
-                    ><div id="shopGoals"></div></section
-                  ><div id="shopGroups"></div></div
+                  ></section
+                ><section class="panel getMore"><details id="getPackDetails"><summary data-i18n="get.details_titel">Packs und Multiphasics im Detail</summary>><div class="getStats"><h3 data-i18n="get.bis_zum_ziel">Bis zum Ziel</h3><div class="getCards"
+><div class="stat"
+                    ><span class="muted"><svg class="cIco" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5l6.5 3.5v8L10 17.5 3.5 14V6z"/><path d="M3.5 6L10 9.5 16.5 6M10 9.5v8"/></svg><span data-i18n="ui.packs_bis_zum_ziel">Packs bis zum Ziel</span></span><strong id="packsValue">–</strong
+                    ><span id="packsDetail"></span></div
+                  ><div class="stat" id="mpHeroCard"
+                    ><span class="muted"><svg class="cIco" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5l7.5 7.5-7.5 7.5L2.5 10z"/><path d="M10 6.5l3.5 3.5-3.5 3.5L6.5 10z"/></svg><span data-i18n="ui.mp_bis_ziel">Multiphasics bis zum Ziel</span></span><strong id="mpHeroValue">–</strong
+                    ><span id="mpHeroDetail"></span></div
+                  ></div></div
+                ><div class="getGrid"
+><section class="panel" id="packPanel"
+                  ><h3 data-i18n="ui.packs_bis_zum_ziel">Packs bis zum Ziel</h3><div id="packCard" class="packCard"></div></section
+                ><section class="panel" id="mpPanel"
+                  ><h3><span data-i18n="ui.mit_multiphasics">Mit Multiphasics</span> <span class="muted mpOpt" data-i18n="ui.optional">(optional)</span></h3><div id="mpCard" class="mpCard"></div></section
                 ></div
+                ></details
+                ><details id="getCareDetails"><summary data-i18n="get.pflege">Stationspack und Schiffs-Packs pflegen</summary>><div id="getPackCare"><div class="chartHead"
+                ><h3 data-i18n="ui.stationspack">Stationspack</h3><button id="packEditBtn2" class="miniBtn" data-i18n="ui.bearbeiten">Bearbeiten</button></div
+              ><div id="packSummary" class="muted" style="font-size: 13px; margin-top: 6px"></div
+              ><h3 style="margin-top: 16px" data-i18n="ui.schiffs_packs">Schiffs-Packs</h3
+              ><p class="muted" style="font-size: 12.5px; margin: 4px 0 8px"
+                 data-i18n="ui.ein_pack_je_klasse">Ein Pack je Klasse, gilt für alle Schiffspläne dieser Klasse. Der Inhalt hängt von deiner OPS-Stufe ab –
+                nach einem OPS-Aufstieg hier aktualisieren. „Anderes Schiff“ hat keinen Pack.</p
+              ><div class="histWrap"
+                ><table class="histTable" style="width: 100%"
+                  ><thead
+                    ><tr><th data-i18n="ui.klasse">Klasse</th><th data-i18n="ui.pack">Pack</th><th data-i18n="ui.inhalt">Inhalt</th><th data-i18n="ui.gueltig_ab">Gültig ab</th><th data-i18n="ui.preis">Preis</th><th></th></tr></thead
+                  ><tbody id="shipPackRows"></tbody></table></div
+              ></div></details></section
+              ></div
               ><div id="pane-hist" class="tabPane"
                 ><section class="panel" id="tlPanel" style="margin-bottom: 12px"
                   ><div class="chartHead"><h3 data-i18n="ui.zeitleiste_aller_ziele">Zeitleiste aller Ziele</h3><span class="muted"><span data-i18n="ui.erreicht_gelbes_band_konservativ">✓ erreicht · gelbes Band = konservativ bis optimistisch</span></span></div
                   ><div id="tlBody"></div></section
-                ><section class="panel" id="repPanel" style="margin-bottom: 12px"
-                  ><div class="chartHead"><h3 data-i18n="rep.titel">Fraktionsruf</h3><select id="repSel" class="vzSel" aria-label="Fraktion" data-i18n-aria="rep.fraktion"></select></div
-                  ><div id="repBody"></div></section
-                ><section class="panel" id="iwPanel" style="margin-bottom: 12px"
+                ><div class="histTwo"
+                ><section class="panel" id="iwPanel"
                   ><div class="chartHead"><h3 data-i18n="ui.einkommen_je_woche">Einkommen je Woche</h3><select id="iwSel" class="vzSel"></select></div
                   ><p class="muted" style="margin: 4px 0 8px"
                      data-i18n="ui.durchschnittliches_tageseinkommen_je_kalenderwoche">Durchschnittliches Tageseinkommen je Kalenderwoche aus den Abschnitten der Prognose (ohne als Pack oder Bau markierte). Nur Ausbauten, die dieses Material betreffen, sind als Linie eingezeichnet. Wochen mit Nebengebäuden (blass) zählen nicht in Ø und Trend – ein Klick auf den Balken zählt sie trotzdem mit.</p
                   ><div id="iwBody"></div></section
-                ><section class="panel" id="goalPanel" style="margin-bottom: 12px"
-                  ><div class="chartHead"><h3 data-i18n="ui.erreichte_ziele">Erreichte Ziele</h3><span id="goalCount" class="muted"></span></div
+                ><section class="panel" id="repPanel"
+                  ><div class="chartHead"><h3 data-i18n="rep.titel">Fraktionsruf</h3><select id="repSel" class="vzSel" aria-label="Fraktion" data-i18n-aria="rep.fraktion"></select></div
+                  ><div id="repBody"></div></section
+                ></div
+                ><section class="panel" id="goalPanel" style="margin-bottom: 12px"><details id="goalDetails"><summary class="goalSum"><b data-i18n="ui.erreichte_ziele_treff">Erreichte Ziele und Treffsicherheit</b> <span id="goalCount" class="muted"></span></summary
                   ><p class="muted" style="margin: 4px 0 6px"
                      data-i18n="ui.plaene_die_du_mit">Pläne, die du mit „Ziel erreicht“ abgeschlossen hast. Löschen entfernt nur den Eintrag, nicht den
                     Plan – der ist schon weg.</p
-                  ><div id="goalList"></div></section
+                  ><div id="goalList"></div></details></section
                 ></div
                 ><div id="pane-log" class="tabPane"
-                ><section class="panel" id="packBuyPanel" style="margin-bottom: 12px"
-                  ><div class="chartHead"><h3 data-i18n="pb.titel">Packkäufe</h3><span id="pbCount" class="muted"></span></div
-                  ><p class="muted" style="margin: 4px 0 6px" data-i18n="pb.hinweis">Trag jeden gekauften Pack ein. Der Planner zieht den gepflegten Packinhalt im passenden Abschnitt vom Einkommen ab – so zählt als Einkommen nur, was du im Spiel und bei Events bekommst. Packs rechnet er separat unter „Packs bis zum Ziel“.</p
-                  ><div class="evForm"
+                ><section class="panel" id="logPanel"><div class="logHead"><h3 data-i18n="log.titel">Protokoll</h3><span class="muted shSmall" data-i18n="log.lead">Was ist wann passiert?</span></div><div id="logChips" class="logChips"></div><div class="logTools"><label class="shSmall"><span data-i18n="get.plan">Plan</span> <select id="logPlan"></select></label><button id="logPbBtn" class="btn" type="button" data-i18n="log.packkauf">+ Packkauf</button><button id="logEvBtn" class="btn" type="button" data-i18n="log.ereignis">+ Ereignis</button><span id="logCount" class="muted shSmall"></span><span id="pbCount" hidden></span><span id="evCount" hidden></span></div><div id="logPbForm" class="logForm" hidden><p class="muted" style="margin: 4px 0 6px" data-i18n="pb.hinweis">Trag jeden gekauften Pack ein. Der Planner zieht den gepflegten Packinhalt im passenden Abschnitt vom Einkommen ab – so zählt als Einkommen nur, was du im Spiel und bei Events bekommst. Packs rechnet er separat unter „Packs bis zum Ziel“.</p><div class="evForm"
                     ><input id="pbTime" type="datetime-local" /><select id="pbPack"></select><input id="pbN" type="number" min="1" step="1" value="1" style="width: 64px" /><button id="pbAdd" class="btn" data-i18n="pb.eintragen">Kauf eintragen</button></div
-                  ><div id="pbMsg" class="muted" style="font-size: 12px"></div></section
-                ><section class="panel" id="eventPanel" style="margin-bottom: 12px"
-                  ><div class="chartHead"><h3 data-i18n="ui.ereignisse">Ereignisse</h3><span id="evCount" class="muted"></span></div
-                  ><p class="muted" style="margin: 4px 0 6px"
-                     data-i18n="ui.automatisch_plan_importe_erkannte">Automatisch: Plan-Importe, eingetragene Packkäufe, erkannte Sprünge (nach oben, Bau) und Gebäudeänderungen aus dem JSON. Eigene Ereignisse sind nur Markierungen und ändern keine Berechnung. Alle erscheinen auch als Linie im Diagramm „Ressourcenentwicklung“.</p
-                  ><div class="evForm"
+                  ><div id="pbMsg" class="muted" style="font-size: 12px"></div></div><div id="logEvForm" class="logForm" hidden><p class="muted" style="margin: 4px 0 6px"
+                     data-i18n="ui.automatisch_plan_importe_erkannte">Automatisch: Plan-Importe, eingetragene Packkäufe, erkannte Sprünge (nach oben, Bau) und Gebäudeänderungen aus dem JSON. Eigene Ereignisse sind nur Markierungen und ändern keine Berechnung. Alle erscheinen auch als Linie im Diagramm „Ressourcenentwicklung“.</p><div class="evForm"
                     ><input id="evDate" type="date" /><input
                       id="evText"
                       type="text"
                       maxlength="120"
                       placeholder="z. B. Event „Raffinerie-Woche“ gestartet"
-                     data-i18n-ph="ui.z_b_2_stationspacks"/><button id="evAdd" class="btn" data-i18n="ui.ereignis_eintragen">Ereignis eintragen</button></div
-                  ><div class="histWrap"
-                    ><table class="histTable"
-                      ><thead
-                        ><tr><th data-i18n="ui.zeitpunkt">Zeitpunkt</th><th data-i18n="ui.art">Art</th><th data-i18n="ui.beschreibung">Beschreibung</th><th></th></tr></thead
-                      ><tbody id="evRows"></tbody></table></div></section
-                ><section class="panel" id="planHistPanel"
-                  ><div class="chartHead"><h3 data-i18n="ui.plan_verlauf">Plan-Verlauf</h3><span id="histCount" class="muted"></span></div
-                  ><p class="muted" style="margin: 4px 0 8px"
-                     data-i18n="ui.jeder_import_und_jede">Jeder Import und jede Fortschreibung des Upgrade-Plans wird als Messpunkt gespeichert. Σ-Werte gibt
-                    es nur hier, das JSON enthält sie nicht.</p
-                  ><div class="histWrap"
-                    ><table class="histTable"
-                      ><thead
-                        ><tr
-                          ><th data-i18n="ui.zeitpunkt">Zeitpunkt</th><th data-i18n="ui.art">Art</th><th data-i18n="ui.stufen">Stufen</th><th data-i18n="ui.parsteel">Σ-Parsteel</th><th data-i18n="ui.tritanium">Σ-Tritanium</th
-                          ><th data-i18n="ui.dilithium">Σ-Dilithium</th></tr
-                        ></thead
-                      ><tbody id="histRows"></tbody></table></div
-                  ></section></div></div></div></section
+                     data-i18n-ph="ui.z_b_2_stationspacks"/><button id="evAdd" class="btn" data-i18n="ui.ereignis_eintragen">Ereignis eintragen</button></div></div><div id="logSum" class="logSum"></div><div id="logList" class="logList"></div><div id="logCmp"></div></section></div></div></div></section
         ><section id="impView" class="view"
           ><div class="head"
             ><div
@@ -4297,20 +4398,14 @@ td:has(.prog) {
               ></div
               ><div id="storeUsage" class="storeUsage"></div></section
             ><section class="panel"
-              ><div class="chartHead"
-                ><h3 data-i18n="ui.stationspack">Stationspack</h3><button id="packEditBtn2" class="miniBtn" data-i18n="ui.bearbeiten">Bearbeiten</button></div
-              ><div id="packSummary" class="muted" style="font-size: 13px; margin-top: 6px"></div
-              ><h3 style="margin-top: 16px" data-i18n="ui.schiffs_packs">Schiffs-Packs</h3
-              ><p class="muted" style="font-size: 12.5px; margin: 4px 0 8px"
-                 data-i18n="ui.ein_pack_je_klasse">Ein Pack je Klasse, gilt für alle Schiffspläne dieser Klasse. Der Inhalt hängt von deiner OPS-Stufe ab –
-                nach einem OPS-Aufstieg hier aktualisieren. „Anderes Schiff“ hat keinen Pack.</p
-              ><div class="histWrap"
-                ><table class="histTable" style="width: 100%"
-                  ><thead
-                    ><tr><th data-i18n="ui.klasse">Klasse</th><th data-i18n="ui.pack">Pack</th><th data-i18n="ui.inhalt">Inhalt</th><th data-i18n="ui.gueltig_ab">Gültig ab</th><th data-i18n="ui.preis">Preis</th><th></th></tr></thead
-                  ><tbody id="shipPackRows"></tbody></table></div
-              ><div class="chartHead" style="margin-top: 16px"
-                ><h3 data-i18n="ui.multiphasic_pakete">Multiphasic-Pakete</h3><button id="mpLoadBtn2" class="miniBtn" data-i18n="ui.datei_einlesen">Datei einlesen</button></div
+              ><h3 data-i18n="ui.dateien_aus_der_mod">Dateien aus der Mod</h3
+              ><p class="muted" style="font-size: 12px; margin: 4px 0 8px" data-i18n="ui.dateien_aus_der_mod_hinweis">Aus dem Lesetest der Mod. Du kannst die Dateien auch einfach zusammen mit den Exporten auswählen oder hierher ziehen.</p
+              ><div class="chartHead"><h4 style="margin: 6px 0" data-i18n="ui.shop_datei">Shop-Datei</h4><button id="impShopBtn" class="miniBtn" type="button" data-i18n="ui.datei_einlesen">Datei einlesen</button></div
+              ><div id="impShopStand" class="muted" style="font-size: 13px"></div
+              ><div class="chartHead" style="margin-top: 12px"><h4 style="margin: 6px 0" data-i18n="ui.namen_datei">Namen-Datei</h4><button id="shopNamesBtn" class="miniBtn" type="button" data-i18n="shop.namen_btn">Namen einlesen …</button></div
+              ><div id="shopNames" class="muted" style="font-size: 13px"></div
+              ><div class="chartHead" style="margin-top: 12px"
+                ><h4 style="margin: 6px 0" data-i18n="ui.multiphasic_pakete">Multiphasic-Pakete</h4><button id="mpLoadBtn2" class="miniBtn" data-i18n="ui.datei_einlesen">Datei einlesen</button></div
               ><div id="mpSummary" class="muted" style="font-size: 13px; margin-top: 6px"></div
               ><input id="mpFile" type="file" accept=".json" hidden /><h3 style="margin-top: 16px" data-i18n="ui.letzte_aenderungen">Letzte Änderungen</h3
               ><div id="log" class="muted" style="font-size: 12px"></div></section></div
@@ -4330,63 +4425,6 @@ td:has(.prog) {
               ><button id="wkBack" class="btn primary" style="margin-left: 10px" data-i18n="ui.zum_dashboard">Zum Dashboard</button></div
             ></div
           ><div id="wkBody"></div></section
-        ><section id="wifView" class="view"
-          ><div class="head"><h1 data-i18n="ui.was_waere_wenn">Was-wäre-wenn</h1><button id="wifBack" class="btn primary" data-i18n="ui.zum_dashboard">Zum Dashboard</button></div
-          ><div id="wifPlan" class="muted"></div
-          ><div class="muted" style="font-size: 12px; margin-top: 2px"
-            ><span data-i18n="ui.effizienzen_durchspielen_das_geht">Effizienzen durchspielen? Das geht im</span> <button class="linkBtn" id="wifEffLink" data-i18n="ui.rechner_unter_ressourcen_und">Rechner unter Ressourcen &amp; Effizienzen</button>.</div
-          ><div class="wifGrid"
-            ><section class="panel"
-              ><h3 data-i18n="ui.stellschrauben">Stellschrauben</h3
-              ><div class="wifIn"
-                ><label><span data-i18n="ui.stationspacks_sofort">Stationspacks sofort</span><input id="wifNow" type="number" min="0" step="1" value="0" /></label
-                ><label><span data-i18n="ui.stationspacks_pro_woche">Stationspacks pro Woche</span><input id="wifWeek" type="number" min="0" step="1" value="0" /></label
-                ><label
-                  ><span data-i18n="ui.packinhalt_aendern">Packinhalt ändern (%)</span><input
-                    id="wifPct"
-                    type="number"
-                    min="-90"
-                    max="500"
-                    step="5"
-                    value="0" /></label
-                ><div
-                  ><b style="font-size: 12.5px"><span data-i18n="ui.einmaliger_zuwachs">Einmaliger Zuwachs</span></b
-                  ><div class="muted" style="font-size: 11px; margin: 2px 0 6px" data-i18n="ui.z_b_event_belohnung">z. B. Event-Belohnung oder Kisten</div
-                  ><div id="wifBonusRows" style="display: flex; flex-direction: column; gap: 6px"></div></div
-                ><button id="wifReset" class="miniBtn" style="align-self: flex-start" data-i18n="ui.zuruecksetzen">Zurücksetzen</button
-                ><p class="muted" style="font-size: 11px; margin: 0"
-                   data-i18n="ui.szenarien_werden_nicht_gespeichert">Szenarien werden nicht gespeichert und ändern keine Daten. Common-Materialien zählen wie in der
-                  Prognose nicht.</p
-                ></div
-              ></section
-            ><section class="panel"
-              ><h3 data-i18n="ui.ergebnis">Ergebnis</h3><div id="wifSummary"></div
-              ><div class="histWrap"
-                ><table class="histTable" style="width: 100%"
-                  ><thead
-                    ><tr
-                      ><th data-i18n="ui.material">Material</th><th data-i18n="ui.fehlt_heute">Fehlt heute</th><th data-i18n="ui.fehlt_nach_sofort_effekt">Fehlt nach Sofort-Effekt</th><th data-i18n="ui.fertig_heute">Fertig heute</th
-                      ><th data-i18n="ui.fertig_im_szenario">Fertig im Szenario</th><th data-i18n="ui.gewinn">Gewinn</th></tr
-                    ></thead
-                  ><tbody id="wifRows"></tbody></table></div
-              ><div id="wifNote" class="chartNote" style="margin-top: 8px"></div></section></div
-          ><section id="tdPanel" class="panel"
-            ><h3 data-i18n="ui.zieltermin_pruefen">Zieltermin prüfen</h3
-            ><p class="muted tdLead" data-i18n="ui.reicht_dein_einkommen_um">Reicht dein Einkommen, um bis zu einem Wunschdatum fertig zu sein?</p
-            ><div id="tdCards" class="tdCards"></div
-            ><div id="tdSel" class="tdSel"></div
-            ><div id="tdResult"></div></section></section
-        ><section id="snapView" class="view"
-          ><div class="head"><h1 data-i18n="ui.snapshot_historie">Snapshot-Historie</h1><button id="back" class="btn" data-i18n="ui.zurueck_zu_daten">← Zurück zu Daten</button></div
-          ><div class="snapGrid"
-            ><section class="panel"><div id="snapList"></div></section
-            ><section class="panel"
-              ><h3 data-i18n="ui.snapshot_vergleich">Snapshot-Vergleich</h3
-              ><div
-                ><select id="from"></select
-                ><select id="to"></select
-                ><button id="compare" class="btn primary" data-i18n="ui.vergleichen">Vergleichen</button></div
-              ><div id="compareResult"></div></section></div></section
         ><div class="footer" data-i18n="ui.je_besser_die_daten">„Je besser die Daten, desto klarer der Weg.“</div></div
       ></main
     ></div
@@ -5134,6 +5172,127 @@ function langDe() {
       "lang.auto": "Automatisch (Browsersprache)",
       "lang.note": "„Automatisch“ folgt der Sprache deines Browsers. Datum und Zahlen richten sich nach der Sprache.",
       "ui.res_und_eff": "Ressourcen & Effizienzen",
+      "ui.prognose_nav": "Prognose",
+      "ui.konto": "KONTO",
+      "nav.beschaffen": "Beschaffen",
+      "ui.weitere_aktionen": "Weitere Aktionen",
+      "get.lead": "Wie kommst du an das, was dir fehlt – außer über dein Einkommen?",
+      "get.bis_zum_ziel": "Bis zum Ziel",
+      "shop.angebote_titel": "Shop-Angebote",
+      "ui.dateien_aus_der_mod": "Dateien aus der Mod",
+      "ui.dateien_aus_der_mod_hinweis": "Aus dem Lesetest der Mod. Du kannst die Dateien auch einfach zusammen mit den Exporten auswählen oder hierher ziehen.",
+      "ui.shop_datei": "Shop-Datei",
+      "ui.namen_datei": "Namen-Datei",
+      "dash.hero_get": "Bis zum Ziel: {v}",
+      "dash.hero_get_link": "Details unter Beschaffen →",
+      "get.plan": "Plan",
+      "get.plan_hint": "Die Quellen gelten fürs ganze Konto, gerechnet wird für diesen Plan.",
+      "get.auswahl": "Deine Auswahl",
+      "get.katalog": "Passende Angebote",
+      "get.einklappen": "Einklappen unter",
+      "get.thr0": "0 Tagen",
+      "get.thr1": "1 Tag",
+      "get.thr3": "3 Tagen",
+      "get.katalog_hinweis": "Sortiert nach Tagen, die das Angebot <b>allein</b> bringt. Gleiche Wirkung ist zusammengefasst. Sobald du etwas ausgewählt hast, steht darunter, was es <b>zusätzlich</b> bringt – Wirkungen addieren sich nicht.",
+      "get.shopdatei": "Shop-Datei",
+      "get.neu_einlesen": "neu einlesen",
+      "get.details_titel": "Packs und Multiphasics im Detail",
+      "get.pflege": "Stationspack und Schiffs-Packs pflegen",
+      "get.alle": "alle {n}",
+      "get.allein_packs": "allein bis zum Ziel: ca. {n} Packs = {e} €",
+      "get.allein_pulls": "allein bis zum Ziel: {n} Pulls",
+      "get.angebot": "Angebot",
+      "get.bestand": "Bestand {c} Credits = {n} Pulls",
+      "get.bis_stufe": "bis Stufe",
+      "get.eff_leer": "Wähle Pulls, Packs oder Angebote – hier steht dann, was es bringt.",
+      "get.einzeln": "jedes einzeln kaufbar",
+      "get.engpass": "Engpass",
+      "get.engpass_gedeckt": "Engpass ({m}) zu {p} gedeckt",
+      "get.entfernen": "Aus der Auswahl entfernen",
+      "get.eur_offen_n": "{n}× € offen",
+      "get.fehlt_danach": "Fehlt danach:",
+      "get.fehlt_noch": "Fehlt noch:",
+      "get.fertig_einkommen": "Fertig nur mit Einkommen",
+      "get.fertig_mit": "Fertig mit Auswahl",
+      "get.gedeckt": "{m} gedeckt",
+      "get.gewinn": "Gewinn",
+      "get.in_tagen": "in ca. {n} Tagen (realistisch)",
+      "get.inhalt": "Inhalt",
+      "get.je": "je {v}",
+      "get.je_pack": "{e} € je Pack",
+      "get.kette": "Kette",
+      "get.kette_info": "Stufen nur der Reihe nach · ganze Kette: {p}× Echtgeld",
+      "get.kette_stufen": "bis Stufe {l}",
+      "get.kosten": "Kosten",
+      "get.latinum": "(per Latinum, zählt nicht)",
+      "get.leer": "Noch kein Angebot gewählt – unten mit + hinzufügen.",
+      "get.mehr_btn": "mehr",
+      "get.weniger_btn": "weniger",
+      "get.mp": "Multiphasics",
+      "get.mp_aus": "Keine Multiphasic-Pakete oder kein Credit-Bestand.",
+      "get.n_aehnliche": "{n} ähnliche Pakete",
+      "get.n_anzeigen": "{n} Pakete anzeigen",
+      "get.n_gewaehlt": "{n} gewählt",
+      "get.n_tage": "{n} Tage",
+      "get.ohne_plan": "Für Tage und Wirkung braucht es einen aktiven Plan mit Prognose.",
+      "get.ohne_wirkung": "{n} Angebote ohne Wirkung für diesen Plan",
+      "get.pack_leer": "Noch nicht gepflegt – unten unter „Stationspack und Schiffs-Packs pflegen“.",
+      "get.packs": "Packs",
+      "get.pulls_info": "Pulls eingesetzt: {u} ({o} aus deinem Bestand{x})",
+      "get.pulls_pakete": ", {n} aus den Credits der Pakete",
+      "get.pulls_rest": " – {n} Pulls bringen nichts mehr",
+      "get.reicht_nicht": "(Bestand reicht nicht)",
+      "get.sofort": "sofort",
+      "get.tage_frueher": "{n} Tage früher",
+      "get.unveraendert": "unverändert",
+      "get.weg": "{n} abgelaufen oder im Spiel nicht angezeigt",
+      "get.weniger": "{n} Angebote mit weniger als {t}",
+      "get.zur_auswahl": "{n} zur Auswahl",
+      "get.zusaetzlich": "zusätzlich {v}",
+      "dash.hero_sel_sofort": "Mit deiner Auswahl sofort fertig ({g})",
+      "dash.hero_sel": "Mit deiner Auswahl ≈ {g} ({d})",
+      "dash.hero_sel_null": "Deine Auswahl ändert das Fertigdatum nicht",
+      "dash.hero_sel_pct": "Mit deiner Auswahl: {t}",
+      "log.titel": "Protokoll",
+      "log.lead": "Was ist wann passiert?",
+      "log.packkauf": "+ Packkauf",
+      "log.ereignis": "+ Ereignis",
+      "log.f_all": "Alle",
+      "log.f_snap": "Snapshots",
+      "log.f_plan": "Pläne",
+      "log.f_bld": "Gebäude",
+      "log.f_jump": "Sprünge & Bau",
+      "log.f_pack": "Packkäufe",
+      "log.f_manual": "Eigene",
+      "log.n_eintraege": "{n} Einträge",
+      "log.snap_lab": "Snapshot",
+      "log.snap_geaendert": "{n} von {k} Werten geändert",
+      "log.snap_erster": "erster Snapshot",
+      "log.groesste": "Größte Änderungen zum Snapshot davor:",
+      "log.importiert": "importiert {d}",
+      "log.stufen": "Stufen",
+      "log.bestand": "{m} (Bestand)",
+      "log.plan_det": "Messpunkt aus dem Plan-Import.",
+      "log.spike_det": "Zählt in der Prognose mit (z. B. Event-Belohnung). Übersteuern kannst du das in der Prognose unter „Abschnitte“.",
+      "log.bau_det": "Großer ungeklärter Rückgang – zählt in der Prognose nicht. Übersteuern kannst du das in der Prognose unter „Abschnitte“.",
+      "log.betrifft": "Betrifft: {l}",
+      "log.bld_det": "Gebäudestufen laut Spock's-Export.",
+      "log.goal_det": "Plan mit „Ziel erreicht“ abgeschlossen.",
+      "log.manual_det": "Eigene Markierung – ändert keine Berechnung.",
+      "log.pack_det": "Der Packinhalt wird im passenden Abschnitt vom Einkommen abgezogen.",
+      "log.n_plaene": "{n} Pläne: {l}",
+      "log.mehr": "Ältere Einträge laden ({n})",
+      "log.keine": "Keine Einträge.",
+      "log.cmp_titel": "Vergleich {a} → {b}",
+      "log.cmp_einer": "Noch einen Snapshot anhaken, dann erscheint der Vergleich.",
+      "log.cmp_schliessen": "Schließen",
+      "log.cmp_waehlen": "Snapshot zum Vergleich wählen",
+      "log.summe": "Summe: {n} Packs · ca. {e} €",
+      "log.summe_leer": "Noch keine Packkäufe eingetragen.",
+      "log.plan_alle": "alle",
+      "vz.erreicht_zeile": "Erreicht ({n})",
+      "vz.n_ziele": "{n} Ziele",
+      "ui.erreichte_ziele_treff": "Erreichte Ziele und Treffsicherheit",
       "ui.prog_und_packs": "Prognose & Packs",
       "ui.daten_und_import": "Daten & Import",
       "ui.nur_prozent_und_datum": "Nur Prozent & Datum",
@@ -5219,7 +5378,7 @@ function langDe() {
       "ui.parsteel": "Σ-Parsteel",
       "ui.tritanium": "Σ-Tritanium",
       "ui.dilithium": "Σ-Dilithium",
-      "ui.account_snapshots_upgrade_plaene": "Account-Snapshots, Upgrade-Pläne, Sicherung und Stationspack an einer Stelle.",
+      "ui.account_snapshots_upgrade_plaene": "Account-Snapshots, Upgrade-Pläne, Sicherung und Dateien aus der Mod an einer Stelle.",
       "ui.einrichtung_wieder_einblenden": "Einrichtung wieder einblenden",
       "ui.zum_dashboard": "Zum Dashboard",
       "ui.was_ist_faellig": "Was ist fällig",
@@ -5493,13 +5652,13 @@ function langDe() {
       "wif.note_packsonly": "* Noch zu wenig Daten für eine Einkommensrate: Datum nur aus den Packs pro Woche, ohne dein normales Einkommen – also eher zu spät.",
       "common.fehlen_abschnitte": "Für eine Prognose fehlen noch Abschnitte (mindestens {n} mit je {h} Stunden Abstand).",
       "wif.ohne_packinhalt": "Materialien ohne Packinhalt profitieren nicht von Packs.",
-      "wif.note_gewinn": "Gewinn = Unterschied im realistischen Szenario. Packinhalt laut Daten & Import › {src}{pct}. Preis {p} € pro Pack.",
+      "wif.note_gewinn": "Gewinn = Unterschied im realistischen Szenario. Packinhalt laut Beschaffen › {src}{pct}. Preis {p} € pro Pack.",
       "wif.schiffs_packs": "Schiffs-Packs ({k})",
       "common.stationspack": "Stationspack",
       "wif.hier_pct": ", hier {v} %",
       "wif.werft_fehlt": "Schiffswerft {n} fehlt – die Termine zeigen nur, wann die Ressourcen gedeckt sind.",
       "wif.keine_wirkung": "Die Pack-Stellschrauben haben deshalb keine Wirkung; einmalige Zuwächse (z. B. Event-Belohnungen) wirken weiter.",
-      "wif.station_leer": "Hinweis: Dein Stationspack ist noch nicht gepflegt (Daten & Import › Stationspack) – Stationspacks haben deshalb hier noch keine Wirkung.",
+      "wif.station_leer": "Hinweis: Dein Stationspack ist noch nicht gepflegt (Beschaffen › Stationspack) – Stationspacks haben deshalb hier noch keine Wirkung.",
       "ev.veraltet_log": "Veraltet: {name} – {list} erledigt (erkannt bei {src})",
       "ev.outdated": "{name}: veraltet – {list} wurden erledigt (erkannt beim Import von {src}). Bitte die Plandaten aus Spock's Club aktualisieren.",
       "ev.outdated1": "{name}: veraltet – {list} wurde erledigt (erkannt beim Import von {src}). Bitte die Plandaten aus Spock's Club aktualisieren.",
@@ -5750,8 +5909,8 @@ function langDe() {
       "dash.ziel_erreicht_text": "Laut Export vom {d} steht {name} auf Stufe {n}. Schließe den Plan ab, dann erscheint er unter „Erreichte Ziele“ und im Wochenbericht.",
       "dash.plan_abschliessen": "Plan abschließen",
       "dash.anderes_kein_pack": "Für „Anderes Schiff“ gibt es keinen Pack",
-      "dash.schiffspack_pflegen": "Schiffs-Pack unter Daten & Import › Schiffs-Packs pflegen",
-      "dash.station_pflegen": "Stationspack unter Daten & Import › Stationspack pflegen",
+      "dash.schiffspack_pflegen": "Schiffs-Pack unter Beschaffen › Schiffs-Packs pflegen",
+      "dash.station_pflegen": "Stationspack unter Beschaffen › Stationspack pflegen",
       "dash.erst_aktiv": "erst wenn der Plan aktiv ist",
       "dash.keine_noetig": "Keine nötig",
       "dash.alle_relevanten": "alle relevanten Ressourcen gedeckt",
@@ -6136,8 +6295,8 @@ function langDe() {
       "eff.rechner": "Rechner",
       "eff.zusatz_hint": "Zusatz in %-Punkten – es wird nichts gespeichert.",
       "eff.was_waere": "Was wäre, wenn bei einem Material Effizienz dazukommt?",
-      "eff.fuer_packs": "Für Packs, Zuwachs und Wunschtermin:",
-      "eff.wif": "Was-wäre-wenn",
+      "eff.fuer_packs": "Für Packs und Multiphasics:",
+      "eff.wif": "Beschaffen",
       "eff.keine_kosten": "Keine planabhängige Kostengrundlage – der Plan ist nicht aktiv.",
       "eff.th_ben": "Benötigt",
       "eff.th_fort": "Fortschritt",
@@ -6211,7 +6370,7 @@ function langDe() {
       "ch.note": "Fehlt = Kosten des Schiffswerft-Plans + Kosten des Schiffs − Bestand. Prognose, Engpass und Zieltermin des Schiffs rechnen mit diesem Wert. Ändern unter „Plandaten verwalten“ › „Schiffswerft-Plan“.",
       "sp.inkl": "inkl. {list}",
       "sp.anderes": "Für „Anderes Schiff“ gibt es keinen Pack – hier zählt nur dein Einkommen.",
-      "sp.leer": "Der Pack für {k} ist noch nicht gepflegt (Daten & Import › Schiffs-Packs).",
+      "sp.leer": "Der Pack für {k} ist noch nicht gepflegt (Beschaffen › Schiffs-Packs).",
       "sp.n_mat": "{n} Materialien",
       "sp.n_mat1": "{n} Material",
       "sp.nicht_gepflegt": "noch nicht gepflegt",
@@ -6507,7 +6666,7 @@ function langDe() {
       "shop.import_hinweis": "Ein Import ersetzt den bisherigen Stand vollständig (Schlüssel: bundle_id). Ist die Datei kaputt oder passt nicht, bleibt der bisherige Stand erhalten. Deine Bauziele ändern sich dabei nicht.",
       "shop.leer_hinweis": "Noch keine Shop-Angebote eingelesen. Lies die Datei store_offers_planner.json aus dem Lesetest der Mod ein (Knopf oben oder auf „Daten & Import“).",
       "shop.bauziele_titel": "Shop und dein Bauziel",
-      "shop.bauziele_hinweis": "Verglichen wird nur, was dem Plan noch fehlt (wie unter „Prognose & Packs“). Tokens zählen mit ihrem umgerechneten Wert. Jeder Plan rechnet für sich – Ergebnisse mehrerer Pläne nicht addieren.",
+      "shop.bauziele_hinweis": "Verglichen wird nur, was dem Plan noch fehlt (wie oben unter „Bis zum Ziel“). Tokens zählen mit ihrem umgerechneten Wert. Jeder Plan rechnet für sich – Ergebnisse mehrerer Pläne nicht addieren.",
       "shop.bauziel": "Bauziel",
       "shop.bauziel_wahl": "(oben unter Zielpläne wählen)",
       "shop.deckung_fuer": "Deckung für",
@@ -6636,6 +6795,127 @@ function langEn() {
       "lang.auto": "Automatic (browser language)",
       "lang.note": "“Automatic” follows your browser language. Dates and numbers follow the language.",
       "ui.res_und_eff": "Resources & Efficiencies",
+      "ui.prognose_nav": "Forecast",
+      "ui.konto": "ACCOUNT",
+      "nav.beschaffen": "Acquire",
+      "ui.weitere_aktionen": "More actions",
+      "get.lead": "How do you get what you're missing – besides your income?",
+      "get.bis_zum_ziel": "To the goal",
+      "shop.angebote_titel": "Shop offers",
+      "ui.dateien_aus_der_mod": "Files from the mod",
+      "ui.dateien_aus_der_mod_hinweis": "From the mod's read test. You can also simply select or drop these files together with the exports.",
+      "ui.shop_datei": "Shop file",
+      "ui.namen_datei": "Names file",
+      "dash.hero_get": "To the goal: {v}",
+      "dash.hero_get_link": "Details under Acquire →",
+      "get.plan": "Plan",
+      "get.plan_hint": "The sources apply to the whole account; the calculation is for this plan.",
+      "get.auswahl": "Your selection",
+      "get.katalog": "Matching offers",
+      "get.einklappen": "Collapse below",
+      "get.thr0": "0 days",
+      "get.thr1": "1 day",
+      "get.thr3": "3 days",
+      "get.katalog_hinweis": "Sorted by the days an offer brings <b>on its own</b>. Offers with the same effect are grouped. Once you've selected something, each offer also shows what it adds <b>on top</b> – effects don't add up.",
+      "get.shopdatei": "Shop file",
+      "get.neu_einlesen": "reload",
+      "get.details_titel": "Packs and multiphasics in detail",
+      "get.pflege": "Maintain station pack and ship packs",
+      "get.alle": "all {n}",
+      "get.allein_packs": "alone to the goal: approx. {n} packs = €{e}",
+      "get.allein_pulls": "alone to the goal: {n} pulls",
+      "get.angebot": "Offer",
+      "get.bestand": "Balance {c} credits = {n} pulls",
+      "get.bis_stufe": "up to stage",
+      "get.eff_leer": "Choose pulls, packs or offers – the effect shows up here.",
+      "get.einzeln": "each bought separately",
+      "get.engpass": "Bottleneck",
+      "get.engpass_gedeckt": "Bottleneck ({m}) {p} covered",
+      "get.entfernen": "Remove from selection",
+      "get.eur_offen_n": "{n}× € open",
+      "get.fehlt_danach": "Still missing:",
+      "get.fehlt_noch": "Still missing:",
+      "get.fertig_einkommen": "Done with income only",
+      "get.fertig_mit": "Done with selection",
+      "get.gedeckt": "{m} covered",
+      "get.gewinn": "Gain",
+      "get.in_tagen": "in approx. {n} days (realistic)",
+      "get.inhalt": "Contents",
+      "get.je": "{v} each",
+      "get.je_pack": "€{e} per pack",
+      "get.kette": "Chain",
+      "get.kette_info": "Stages in order only · whole chain: {p}× real money",
+      "get.kette_stufen": "up to stage {l}",
+      "get.kosten": "Cost",
+      "get.latinum": "(buyable with latinum, doesn't count)",
+      "get.leer": "No offer selected yet – add one below with +.",
+      "get.mehr_btn": "more",
+      "get.weniger_btn": "fewer",
+      "get.mp": "Multiphasics",
+      "get.mp_aus": "No multiphasic bundles or no credit balance.",
+      "get.n_aehnliche": "{n} similar bundles",
+      "get.n_anzeigen": "Show {n} bundles",
+      "get.n_gewaehlt": "{n} selected",
+      "get.n_tage": "{n} days",
+      "get.ohne_plan": "Days and effect need an active plan with a forecast.",
+      "get.ohne_wirkung": "{n} offers without effect for this plan",
+      "get.pack_leer": "Not set up yet – below under “Maintain station pack and ship packs”.",
+      "get.packs": "Packs",
+      "get.pulls_info": "Pulls used: {u} ({o} from your balance{x})",
+      "get.pulls_pakete": ", {n} from the bundles' credits",
+      "get.pulls_rest": " – {n} pulls add nothing more",
+      "get.reicht_nicht": "(balance not enough)",
+      "get.sofort": "right away",
+      "get.tage_frueher": "{n} days earlier",
+      "get.unveraendert": "unchanged",
+      "get.weg": "{n} expired or not shown in game",
+      "get.weniger": "{n} offers with less than {t}",
+      "get.zur_auswahl": "Add {n} to selection",
+      "get.zusaetzlich": "on top {v}",
+      "dash.hero_sel_sofort": "With your selection done right away ({g})",
+      "dash.hero_sel": "With your selection ≈ {g} ({d})",
+      "dash.hero_sel_null": "Your selection doesn't change the finish date",
+      "dash.hero_sel_pct": "With your selection: {t}",
+      "log.titel": "Log",
+      "log.lead": "What happened when?",
+      "log.packkauf": "+ Pack purchase",
+      "log.ereignis": "+ Event",
+      "log.f_all": "All",
+      "log.f_snap": "Snapshots",
+      "log.f_plan": "Plans",
+      "log.f_bld": "Buildings",
+      "log.f_jump": "Jumps & builds",
+      "log.f_pack": "Pack purchases",
+      "log.f_manual": "Own",
+      "log.n_eintraege": "{n} entries",
+      "log.snap_lab": "Snapshot",
+      "log.snap_geaendert": "{n} of {k} values changed",
+      "log.snap_erster": "first snapshot",
+      "log.groesste": "Largest changes since the previous snapshot:",
+      "log.importiert": "imported {d}",
+      "log.stufen": "Levels",
+      "log.bestand": "{m} (on hand)",
+      "log.plan_det": "Measuring point from the plan import.",
+      "log.spike_det": "Counts in the forecast (e.g. an event reward). You can override this in the forecast under “Sections”.",
+      "log.bau_det": "Large unexplained drop – doesn't count in the forecast. You can override this in the forecast under “Sections”.",
+      "log.betrifft": "Affects: {l}",
+      "log.bld_det": "Building levels from the Spock's export.",
+      "log.goal_det": "Plan completed with “Goal reached”.",
+      "log.manual_det": "Your own marker – doesn't change any calculation.",
+      "log.pack_det": "The pack contents are deducted from income in the matching section.",
+      "log.n_plaene": "{n} plans: {l}",
+      "log.mehr": "Load older entries ({n})",
+      "log.keine": "No entries.",
+      "log.cmp_titel": "Comparison {a} → {b}",
+      "log.cmp_einer": "Tick one more snapshot to see the comparison.",
+      "log.cmp_schliessen": "Close",
+      "log.cmp_waehlen": "Select snapshot for comparison",
+      "log.summe": "Total: {n} packs · approx. €{e}",
+      "log.summe_leer": "No pack purchases entered yet.",
+      "log.plan_alle": "all",
+      "vz.erreicht_zeile": "Reached ({n})",
+      "vz.n_ziele": "{n} goals",
+      "ui.erreichte_ziele_treff": "Reached goals and accuracy",
       "ui.prog_und_packs": "Forecast & Packs",
       "ui.daten_und_import": "Data & Import",
       "ui.nur_prozent_und_datum": "Percent & date only",
@@ -6721,7 +7001,7 @@ function langEn() {
       "ui.parsteel": "Σ-Parsteel",
       "ui.tritanium": "Σ-Tritanium",
       "ui.dilithium": "Σ-Dilithium",
-      "ui.account_snapshots_upgrade_plaene": "Account snapshots, upgrade plans, backup and station pack in one place.",
+      "ui.account_snapshots_upgrade_plaene": "Account snapshots, upgrade plans, backup and files from the mod in one place.",
       "ui.einrichtung_wieder_einblenden": "Show setup again",
       "ui.zum_dashboard": "To the dashboard",
       "ui.was_ist_faellig": "What is due",
@@ -6995,13 +7275,13 @@ function langEn() {
       "wif.note_packsonly": "* Not enough data for an income rate yet: date based only on packs per week, without your normal income – so probably too late.",
       "common.fehlen_abschnitte": "A forecast still needs more intervals (at least {n}, each {h} hours apart).",
       "wif.ohne_packinhalt": "Materials without pack contents don't benefit from packs.",
-      "wif.note_gewinn": "Gain = difference in the realistic scenario. Pack contents per Data & Import › {src}{pct}. Price €{p} per pack.",
+      "wif.note_gewinn": "Gain = difference in the realistic scenario. Pack contents per Acquire › {src}{pct}. Price €{p} per pack.",
       "wif.schiffs_packs": "Ship packs ({k})",
       "common.stationspack": "Station pack",
       "wif.hier_pct": ", here {v}%",
       "wif.werft_fehlt": "Shipyard {n} missing – the dates only show when the resources are covered.",
       "wif.keine_wirkung": "The pack settings therefore have no effect; one-time gains (e.g. event rewards) still apply.",
-      "wif.station_leer": "Note: your station pack is not set up yet (Data & Import › Station pack) – station packs therefore have no effect here yet.",
+      "wif.station_leer": "Note: your station pack is not set up yet (Acquire › Station pack) – station packs therefore have no effect here yet.",
       "ev.veraltet_log": "Outdated: {name} – {list} done (detected in {src})",
       "ev.outdated": "{name}: outdated – {list} were completed (detected when importing {src}). Please update the plan data from Spock's Club.",
       "ev.outdated1": "{name}: outdated – {list} was completed (detected when importing {src}). Please update the plan data from Spock's Club.",
@@ -7252,8 +7532,8 @@ function langEn() {
       "dash.ziel_erreicht_text": "According to the export from {d}, {name} is at level {n}. Complete the plan and it appears under “Goals reached” and in the weekly report.",
       "dash.plan_abschliessen": "Complete plan",
       "dash.anderes_kein_pack": "There is no pack for “Other ship”",
-      "dash.schiffspack_pflegen": "Set up the ship pack under Data & Import › Ship packs",
-      "dash.station_pflegen": "Set up the station pack under Data & Import › Station pack",
+      "dash.schiffspack_pflegen": "Set up the ship pack under Acquire › Ship packs",
+      "dash.station_pflegen": "Set up the station pack under Acquire › Station pack",
       "dash.erst_aktiv": "only once the plan is active",
       "dash.keine_noetig": "None needed",
       "dash.alle_relevanten": "all relevant resources covered",
@@ -7638,8 +7918,8 @@ function langEn() {
       "eff.rechner": "Calculator",
       "eff.zusatz_hint": "Addition in percentage points – nothing is saved.",
       "eff.was_waere": "What if a material gains efficiency?",
-      "eff.fuer_packs": "For packs, gains and desired date:",
-      "eff.wif": "What-if",
+      "eff.fuer_packs": "For packs and multiphasics:",
+      "eff.wif": "Acquire",
       "eff.keine_kosten": "No plan-specific cost basis – the plan is not active.",
       "eff.th_ben": "Needed",
       "eff.th_fort": "Progress",
@@ -7713,7 +7993,7 @@ function langEn() {
       "ch.note": "Missing = cost of the shipyard plan + cost of the ship − stock. Forecast, bottleneck and target date of the ship use this value. Change under “Manage plan data” › “Shipyard plan”.",
       "sp.inkl": "incl. {list}",
       "sp.anderes": "There is no pack for “Other ship” – only your income counts here.",
-      "sp.leer": "The pack for {k} is not set up yet (Data & Import › Ship packs).",
+      "sp.leer": "The pack for {k} is not set up yet (Acquire › Ship packs).",
       "sp.n_mat": "{n} materials",
       "sp.n_mat1": "{n} material",
       "sp.nicht_gepflegt": "not set up yet",
@@ -8009,7 +8289,7 @@ function langEn() {
       "shop.import_hinweis": "An import fully replaces the previous offers (key: bundle_id). If the file is broken or doesn't fit, the previous offers stay. Your build goals don't change.",
       "shop.leer_hinweis": "No shop offers loaded yet. Load the file store_offers_planner.json from the mod's read test (button above or on “Data & Import”).",
       "shop.bauziele_titel": "Shop and your build goal",
-      "shop.bauziele_hinweis": "Only what the plan still needs is compared (as on “Forecast & Packs”). Tokens count at their converted value. Each plan is calculated on its own – don't add up the results of several plans.",
+      "shop.bauziele_hinweis": "Only what the plan still needs is compared (as under “To the goal” above). Tokens count at their converted value. Each plan is calculated on its own – don't add up the results of several plans.",
       "shop.bauziel": "Build goal",
       "shop.bauziel_wahl": "(choose above under target plans)",
       "shop.deckung_fuer": "Coverage for",
@@ -9488,9 +9768,9 @@ function moveSeqStep(p, key, to) {
 let dragSeqKey = null;
 function importPage() {
   document.querySelectorAll(".nav [data-tab]").forEach((b) => b.classList.remove("on"));
-  ["nd", "nw", "nwk"].forEach((i) => $(i).classList.remove("on"));
+  ["nd", "nwk"].forEach((i) => $(i).classList.remove("on"));
   $("dash").classList.add("off");
-  ["snapView", "wifView", "wkView"].forEach((i) => $(i).classList.remove("on"));
+  ["wkView"].forEach((i) => $(i).classList.remove("on"));
   $("impView").classList.add("on");
   $("ni").classList.add("on");
   renderImportPage();
@@ -9633,10 +9913,8 @@ function weekly() {
   $("impView").classList.remove("on");
   $("ni").classList.remove("on");
   document.querySelectorAll(".nav [data-tab]").forEach((b) => b.classList.remove("on"));
-  ["nd", "nw"].forEach((i) => $(i).classList.remove("on"));
+  ["nd"].forEach((i) => $(i).classList.remove("on"));
   $("dash").classList.add("off");
-  $("snapView").classList.remove("on");
-  $("wifView").classList.remove("on");
   $("wkView").classList.add("on");
   $("nwk").classList.add("on");
   renderWeekly();
@@ -9823,57 +10101,8 @@ function wkEffLine(p, a, end) {
     );
   return lead + (ch.length ? ch.join(" · ") : _t("common.keine_aenderung")) + "</p>";
 }
-function wif() {
-  $("impView").classList.remove("on");
-  $("ni").classList.remove("on");
-  $("wkView").classList.remove("on");
-  $("nwk").classList.remove("on");
-  document.querySelectorAll(".nav [data-tab]").forEach((b) => b.classList.remove("on"));
-  $("dash").classList.add("off");
-  $("snapView").classList.remove("on");
-  $("nd").classList.remove("on");
-  $("wifView").classList.add("on");
-  $("nw").classList.add("on");
-  wifBonusInit(false);
-  renderWif();
-}
-function wifMats() {
-  return trackedMats().filter(
-    (m) => !isLatinumMat(m),
-  );
-}
-function wifBonusInit(force) {
-  const box = $("wifBonusRows");
-  if (box.children.length && !force) return;
-  box.innerHTML = [0, 1, 2]
-    .map(
-      (i) =>
-        `<div class="wifBonus"><select data-wb="${i}"><option value="">– ${_t("common.material")} –</option>${wifMats()
-          .map((m) => `<option>${m}</option>`)
-          .join("")}</select><input data-wv="${i}" type="number" min="0" step="1" placeholder="${_t("common.menge")}"></div>`,
-    )
-    .join("");
-  box.querySelectorAll("select,input").forEach((e) => (e.oninput = e.onchange = renderWif));
-}
-function wifInput() {
-  const n = (id) => {
-    const v = +$(id).value;
-    return Number.isFinite(v) ? v : 0;
-  };
-  const bonus = {};
-  $("wifBonusRows")
-    .querySelectorAll("[data-wb]")
-    .forEach((sl) => {
-      const v = +(($("wifBonusRows").querySelector(`[data-wv="${sl.dataset.wb}"]`) || {}).value || 0);
-      if (sl.value && v > 0) bonus[sl.value] = (bonus[sl.value] || 0) + v;
-    });
-  return {
-    now: Math.max(0, Math.floor(n("wifNow"))),
-    week: Math.max(0, n("wifWeek")),
-    pct: Math.max(-90, n("wifPct")),
-    bonus,
-  };
-}
+// Rechenkern der früheren Seite Was-wäre-wenn (Seite entfällt ab 5.7). wifCalc rechnet Packs sofort / pro Woche,
+// Packinhalt in % und einmaligen Zuwachs durch – genutzt von der Engpass-Karte („Mit 1 Pack“) und vom Szenario der Übersicht.
 function wifCalc(p, inp) {
   if (!p || !p.hasPlanData) return null;
   const fc = planForecast(p),
@@ -9930,66 +10159,6 @@ function wifCalc(p, inp) {
 }
 function wifDate(start, d) {
   return d == null ? _t("common.offen") : d === 0 ? _t("common.gedeckt") : fcTooFar(d) ? _t("fc.far") : fcDate(start, d);
-}
-function wifGain(a, b) {
-  if (a == null || b == null) return "–";
-  const g = Math.round(a - b);
-  return g === 0
-    ? _t("wif.null_tage")
-    : `<span class="${g > 0 ? "wifGain" : "wifLoss"}">${g > 0 ? _t("wif.tage_frueher", { n: g }) : _t("wif.tage_spaeter", { n: -g })}</span>`;
-}
-function renderWif() {
-  if (typeof renderTarget === "function") renderTarget();
-  const p = activePlan(),
-    inp = wifInput(),
-    w = wifCalc(p, inp);
-  $("wifPlan").textContent = p ? _t("wif.planlabel", { name: p.name, st: statusLabel(calcPlanStatus(p)) }) : "";
-  if (!w) {
-    $("wifSummary").innerHTML =
-      `<p class="muted">${_t("wif.braucht_plan")}</p>`;
-    $("wifRows").innerHTML = "";
-    $("wifNote").textContent = "";
-    return;
-  }
-  const B = w.base.real,
-    S = w.scen.real,
-    weeks = S.d != null ? Math.ceil(S.d / 7) : null,
-    cost = inp.now * w.price + (inp.week && weeks != null ? inp.week * weeks * w.price : 0);
-  $("wifSummary").innerHTML =
-    `<div class="wifSum"><div><span class="muted">${_t("wif.heute_real")}</span><b>${wifDate(w.start, B.d)}</b><span class="muted">${B.driver ? _t("common.engpass_x", { m: escAttr(B.driver.replace("7★ ", "")) }) : B.d === 0 ? _t("wif.alles_vorhanden") : _t("wif.zu_wenig_daten")}</span></div><div><span class="muted">${_t("wif.szenario_real")}</span><b>${wifDate(w.start, S.d)}</b><span class="muted">${S.driver ? _t("common.engpass_x", { m: escAttr(S.driver.replace("7★ ", "")) }) : S.d === 0 ? _t("wif.sofort_gedeckt") : _t("wif.nicht_berechenbar")} · ${_t("wif.kons_opt", { a: wifDate(w.start, w.scen.cons.d), b: wifDate(w.start, w.scen.opt.d) })}</span></div><div><span class="muted">${_t("wif.gewinn_kosten")}</span><b>${B.d != null && S.d != null ? wifGain(B.d, S.d) : "–"}</b><span class="muted">${cost ? "≈ " + fx(cost) + " € (" + (inp.now ? _t("wif.sofort", { n: inp.now }) : "") + (inp.now && inp.week ? " + " : "") + (inp.week ? _t("wif.pro_woche", { n: inp.week }) + (weeks != null ? _t("wif.x_wochen", { n: weeks }) : "") : "") + ")" : _t("wif.keine_packs")}</span></div></div>`;
-  $("wifRows").innerHTML = w.rows
-    .map(
-      (x) =>
-        `<tr><td>${escAttr(x.m)}</td><td>${x.miss > 0 ? fmt(x.miss) : _t("common.gedeckt")}</td><td>${x.miss <= 0 ? "–" : x.rem > 0 ? fmt(x.rem) : _t("common.gedeckt")}${x.miss > 0 && x.approx && x.amt && (inp.now || inp.week) ? ` <span class="muted">(${_t("common.ca")})</span>` : ""}</td><td>${wifDate(w.start, x.base.real)}</td><td>${wifDate(w.start, x.scen.real)}${x.packsOnly ? " *" : ""}</td><td>${x.miss > 0 ? wifGain(x.base.real, x.scen.real) : "–"}</td></tr>`,
-    )
-    .join("");
-  const notes = [];
-  if (w.packsOnly)
-    notes.push(
-      _t("wif.note_packsonly"),
-    );
-  if (B.d == null && B.missing)
-    notes.push(
-      _t("common.fehlen_abschnitte", { n: FC_MIN, h: FC_GAP_H }),
-    );
-  if (w.rows.some((x) => x.miss > 0 && !x.amt && (inp.now || inp.week)))
-    notes.push(_t("wif.ohne_packinhalt"));
-  notes.push(
-    _t("wif.note_gewinn", {
-      src: isShip(p) ? _t("wif.schiffs_packs", { k: packLabel(p) }) : _t("common.stationspack"),
-      pct: inp.pct ? _t("wif.hier_pct", { v: (inp.pct > 0 ? "+" : "") + inp.pct }) : "",
-      p: fx(w.price),
-    }),
-  );
-  const yb = typeof shipYardBlock === "function" ? shipYardBlock(p) : null;
-  $("wifNote").textContent = isShip(p)
-    ? (yb ? _t("wif.werft_fehlt", { n: yb.yard }) + " " : "") +
-      (shipPackMissingText(p)
-        ? shipPackMissingText(p) + " " + _t("wif.keine_wirkung")
-        : notes.join(" "))
-    : (packEmpty()
-      ? _t("wif.station_leer") + " "
-      : "") + notes.join(" ");
 }
 function propagateDone(src, oldReq, newBlds) {
   const lv = {},
@@ -10330,44 +10499,15 @@ function allEvents(p) {
     .filter((e) => Number.isFinite(e.t))
     .sort((a, b) => b.t - a.t);
 }
+// ab 5.9: Ereignisse, Packkäufe, Plan-Messpunkte und Snapshots stehen gemeinsam im Journal (36-journal.js)
 function renderEvents() {
-  const el = $("evRows");
-  if (!el) return;
   renderPackBuys();
-  const p = activePlan(),
-    ev = allEvents(p);
-  if (!$("evDate").value) {
+  if ($("evDate") && !$("evDate").value) {
     const d = new Date(),
       z = (n) => String(n).padStart(2, "0");
     $("evDate").value = d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate());
   }
-  $("evCount").textContent = ev.length ? _t(ev.length === 1 ? "ev.ereignisse_1" : "ev.ereignisse_n", { n: ev.length }) : "";
-  el.innerHTML = ev.length
-    ? ev
-        .map(
-          (e) =>
-            `<tr><td>${e.type === "manual" ? new Date(e.t).toLocaleDateString(LOC()) : fdt(e.t)}</td><td><span class="evTag" style="border-left:3px solid ${EV_COL[e.type]}">${escAttr(EV_LAB[e.type])}</span></td><td style="white-space:normal">${escAttr(e.text)}</td><td>${e.type === "manual" ? `<button class="evDel" data-ev="${escAttr(e.id)}" title="${_t("ev.ereignis_loeschen")}">✕</button>` : e.pb ? `<button class="evDel" data-pb="${escAttr(e.pb)}" title="${_t("ev.ereignis_loeschen")}">✕</button>` : ""}</td></tr>`,
-        )
-        .join("")
-    : `<tr><td colspan="4" class="muted">${_t("ev.keine_ereignisse")}</td></tr>`;
-  el.querySelectorAll("[data-ev]").forEach(
-    (b) =>
-      (b.onclick = () => {
-        const e = (s.events || []).find((x) => x.id === b.dataset.ev);
-        s.events = (s.events || []).filter((x) => x.id !== b.dataset.ev);
-        if (e) s.logs.push(_t("ev.ereignis_geloescht", { t: e.text }));
-        save();
-      }),
-  );
-  el.querySelectorAll("[data-pb]").forEach(
-    (b) =>
-      (b.onclick = () => {
-        const x = (s.packBuys || []).find((y) => y.id === b.dataset.pb);
-        s.packBuys = (s.packBuys || []).filter((y) => y.id !== b.dataset.pb);
-        if (x) s.logs.push(_t("pb.geloescht", { t: _t("pb.ev_text", { n: x.n, name: packBuyName(x) }) + " · " + fdt(new Date(x.t)) }));
-        save();
-      }),
-  );
+  if (typeof renderJournal === "function") renderJournal();
 }
 function careHints() {
   const p = activePlan(),
@@ -11082,7 +11222,7 @@ function bkPayload(d) {
     {
       app: "Bens STFC Progress Planner",
       type: "backup",
-      version: "5.6.0",
+      version: "5.9.0",
       createdAt: d.toISOString(),
       state: JSON.parse(serializeState()),
     },
@@ -11561,10 +11701,12 @@ function setTab(t) {
   ["ov", "bld", "res", "fc", "shop", "hist", "log"].forEach((k) => $("pane-" + k).classList.toggle("on", k === t));
   if (typeof navSync === "function") setTimeout(navSync, 0);
   document.querySelector(".hero").classList.toggle("slim", t !== "ov");
-  const cp = $("chartPanel");
-  if (t === "hist") {
-    if (cp.parentElement !== $("pane-hist")) $("iwPanel").after(cp);
-  } else if (cp.parentElement === $("pane-hist")) $("pane-ov").querySelector(".bottom > div").prepend(cp);
+  // ab 5.7: Verlauf gilt fürs ganze Konto – ohne Zielpläne-Leiste und Plan-Kopf; Ressourcenentwicklung bleibt in der Übersicht
+  // ab 5.8 auch Beschaffen: eigene Planwahl auf der Seite
+  // ab 5.9 auch Protokoll: eigener Planfilter im Journal
+  $("dash").classList.toggle("acct", t === "hist" || t === "shop" || t === "log");
+  if (t === "fc" && typeof renderTarget === "function") renderTarget();
+  if ($("heroMore")) $("heroMore").open = false;
   document.querySelectorAll(".nav [data-tab]").forEach((b) => b.classList.remove("on"));
   if (t !== "ov") {
     const nb = document.querySelector('.nav [data-tab="' + t + '"]');
@@ -11572,7 +11714,7 @@ function setTab(t) {
       $("nd").classList.remove("on");
       nb.classList.add("on");
     }
-  } else if (!$("snapView").classList.contains("on")) $("nd").classList.add("on");
+  } else $("nd").classList.add("on");
   renderChart();
 }
 function renderNextCard(p) {
@@ -11686,6 +11828,7 @@ function render() {
   if (!s.plans.length) {
     renderEmpty();
     if (shopReady) renderShop(null);
+    if (dashTab === "fc" && typeof renderTarget === "function") renderTarget();
     return;
   }
   let p = s.plans.find((x) => x.id === s.active) || s.plans[0];
@@ -11697,7 +11840,7 @@ function render() {
     s.plans
       .map(
         (x, xi) =>
-          `<article class="plan ${x.id === p.id ? "active" : ""}" data-id="${x.id}" draggable="true"><div class="cardMove"><button data-mv="-1" data-mid="${x.id}" aria-label="${_t("seq.nach_links")}"${xi === 0 ? " disabled" : ""}>◀</button><button data-mv="1" data-mid="${x.id}" aria-label="${_t("seq.nach_rechts")}"${xi === s.plans.length - 1 ? " disabled" : ""}>▶</button></div><div class="pt"><img src="${ART[artKey(x)]}"><div><h3>${escAttr(x.name)}${x.isMain ? `<span class="mainStar"> ★ ${_t("common.hauptplan")}</span>` : ""}</h3><span class="muted">${isShip(x) ? shipLabel(x) : _t("common.level_von_bis", { a: x.start, b: x.target })}</span>${validAfter(x) ? `<br><span class="chain">⛓ ${_t("dash.nach", { name: escAttr(validAfter(x).name) })}</span>` : ""}</div></div>${(() => {
+          `<article class="plan ${x.id === p.id ? "active" : ""}" data-id="${x.id}" draggable="true" title="${escAttr(x.name + " · " + (isShip(x) ? shipLabel(x) : _t("common.level_von_bis", { a: x.start, b: x.target })) + (validAfter(x) ? " · ⛓ " + _t("dash.nach", { name: validAfter(x).name }) : ""))}"><div class="cardMove"><button data-mv="-1" data-mid="${x.id}" aria-label="${_t("seq.nach_links")}"${xi === 0 ? " disabled" : ""}>◀</button><button data-mv="1" data-mid="${x.id}" aria-label="${_t("seq.nach_rechts")}"${xi === s.plans.length - 1 ? " disabled" : ""}>▶</button></div><div class="pt"><img src="${ART[artKey(x)]}"><div><h3>${escAttr(x.name)}${x.isMain ? `<span class="mainStar"> ★ ${_t("common.hauptplan")}</span>` : ""}</h3><span class="muted">${isShip(x) ? shipLabel(x) : _t("common.level_von_bis", { a: x.start, b: x.target })}</span>${validAfter(x) ? `<br><span class="chain">⛓ ${_t("dash.nach", { name: escAttr(validAfter(x).name) })}</span>` : ""}</div></div>${(() => {
             if (isShip(x)) return `<div class="bar"><i style="width:0%"></i></div><div class="meta"><span>${_t("dash.schiff")}</span><b></b></div>`;
             const pr = planProgress(x),
               d = pr ? pr.done : x.done,
@@ -11906,20 +12049,6 @@ function render() {
   $("resSource2").textContent = resourceSourceNote(p, planRows);
   const ce = ((p.planData || {}).efficiencies || {})["Σ-Construction Time"],
     cc = p.hasPlanData ? (p.planData || {}).construction : null;
-  (() => {
-    const h = (p.planData || {}).history || [];
-    $("histCount").textContent = h.length ? _t(h.length === 1 ? "dash.messpunkte1" : "dash.messpunkte", { n: h.length }) : "";
-    $("histRows").innerHTML = h.length
-      ? [...h]
-          .reverse()
-          .map((x) => {
-            const r = x.resources || {},
-              v = (k) => (r[k] ? fmt(r[k].onHand) : "–");
-            return `<tr><td>${fdt(x.at)}</td><td>${escAttr(histKindLabel(x.kind))}</td><td>${x.progress ? x.progress.done + " / " + x.progress.total : "–"}</td><td>${v("Σ-Parsteel")}</td><td>${v("Σ-Tritanium")}</td><td>${v("Σ-Dilithium")}</td></tr>`;
-          })
-          .join("")
-      : `<tr><td colspan="6" class="muted">${_t("dash.keine_messpunkte")}</td></tr>`;
-  })();
   $("effConstr").textContent = cc
     ? _t("dash.bauzeit_eff", { a: fmtDuration(cc.cost), b: fmtDuration(cc.base) }) +
       (Number.isFinite(ce) ? _t("dash.eff_ct", { v: fx(ce) }) : "")
@@ -11940,6 +12069,8 @@ function render() {
     : _t("imp.kein_snapshot");
   $("log").innerHTML = s.logs.slice(-4).reverse().map(escAttr).join("<br>");
   renderForecast(p);
+  // Zieltermin (ab 5.7 im Tab Prognose) nur rechnen, wenn der Tab offen ist – beim Start ist 23-target-date noch nicht geladen
+  if (dashTab === "fc" && typeof renderTarget === "function") renderTarget();
   // ab 3.4: grüner Kasten, wenn der Export das Gebäudeziel zeigt
   {
     const gb = goalByExport(p),
@@ -11980,6 +12111,7 @@ function render() {
         (packInclText(p) ? " · " + packInclText(p) : "");
     }
   }
+  renderHeroGet();
   $("packSum").innerHTML = $("packsValue").textContent === "–"
     ? ""
     : _t("dash.packsum", { v: escAttr($("packsValue").textContent), d: escAttr($("packsDetail").textContent) });
@@ -11996,42 +12128,9 @@ function render() {
   renderImportPage();
   flashChanged(p);
 }
+// ab 5.9: keine eigene Snapshot-Historie mehr – Snapshots stehen im Protokoll (Filter „Snapshots“, löschen und vergleichen dort)
 function renderSnaps() {
-  $("snapList").innerHTML = s.snapshots.length
-    ? [...s.snapshots]
-        .reverse()
-        .map(
-          (x) =>
-            `<div class="snapItem"><b>${_t("dash.snap_export", { d: fdt(snapTime(x)) })}${snapHasExport(x) ? "" : _t("dash.importzeit")}</b><br><span class="muted">${_t("dash.importiert", { d: fdt(x.createdAt) })}</span><br><span class="muted" style="font-size:11px;word-break:break-all">${escAttr(x.fileName)}</span><button data-del="${x.id}" class="snapDel" title="${_t("dash.snap_loeschen")}">${_t("common.loeschen")}</button></div>`,
-        )
-        .join("")
-    : _t("dash.keine_snaps");
-  $("snapList")
-    .querySelectorAll("[data-del]")
-    .forEach(
-      (b) =>
-        (b.onclick = () => {
-          if (confirm(_t("dash.snap_loeschen_q"))) {
-            s.snapshots = s.snapshots.filter((x) => x.id !== b.dataset.del);
-            syncResources();
-            save();
-          }
-        }),
-    );
-  let o = [...s.snapshots]
-    .sort((a, b) => new Date(snapTime(a)) - new Date(snapTime(b)))
-    .map((x) => `<option value="${x.id}">${fdt(snapTime(x))}</option>`)
-    .join("");
-  $("from").innerHTML = o;
-  $("to").innerHTML = o;
-  $("compare").disabled = s.snapshots.length < 2;
-  if (s.snapshots.length > 1) {
-    $("from").selectedIndex = $("from").options.length - 2;
-    $("to").selectedIndex = $("to").options.length - 1;
-    if ($("compare").onclick) $("compare").onclick();
-  } else
-    $("compareResult").innerHTML =
-      `<p class="muted">${_t("dash.zwei_snaps")}</p>`;
+  if (typeof renderJournal === "function") renderJournal();
 }
 function renderChart() {
   if ($("resourceSelect").options.length !== trackedMats().length) {
@@ -13439,30 +13538,21 @@ $("cancel").onclick = () => {
 $("file").onchange = (e) => ingestFiles([...e.target.files]);
 window.addEventListener("dragover", (e) => e.preventDefault());
 window.addEventListener("drop", (e) => e.preventDefault());
+// ab 5.9: „Snapshot-Historie“ öffnet das Protokoll mit dem Filter „Snapshots“
 function snaps() {
-  $("impView").classList.remove("on");
-  $("ni").classList.remove("on");
-  $("wifView").classList.remove("on");
-  $("nw").classList.remove("on");
-  $("wkView").classList.remove("on");
-  $("nwk").classList.remove("on");
-  document.querySelectorAll(".nav [data-tab]").forEach((b) => b.classList.remove("on"));
-  $("dash").classList.add("off");
-  $("snapView").classList.add("on");
-  $("nd").classList.remove("on");
+  dash();
+  if (typeof journalFilter === "function") journalFilter("snap");
+  setTab("log");
 }
 function dash() {
   $("impView").classList.remove("on");
   $("ni").classList.remove("on");
   $("dash").classList.remove("off");
-  $("snapView").classList.remove("on");
-  $("wifView").classList.remove("on");
-  $("nw").classList.remove("on");
   $("wkView").classList.remove("on");
   $("nwk").classList.remove("on");
   $("nd").classList.add("on");
 }
-$("nd").onclick = $("back").onclick = () => {
+$("nd").onclick = () => {
   dash();
   setTab("ov");
 };
@@ -13606,7 +13696,6 @@ $("impDrop").addEventListener("drop", (e) => {
   $("impDrop").classList.remove("drag");
   ingestFiles([...e.dataTransfer.files]);
 });
-$("nw").onclick = wif;
 $("nwk").onclick = () => {
   wkOffset = 0;
   weekly();
@@ -13628,18 +13717,6 @@ $("wkNext").onclick = () => {
     wkOffset++;
     renderWeekly();
   }
-};
-$("wifBack").onclick = () => {
-  dash();
-  setTab("ov");
-};
-["wifNow", "wifWeek", "wifPct"].forEach((id) => ($(id).oninput = renderWif));
-$("wifReset").onclick = () => {
-  $("wifNow").value = 0;
-  $("wifWeek").value = 0;
-  $("wifPct").value = 0;
-  wifBonusInit(true);
-  renderWif();
 };
 $("closePack").onclick = $("cancelPack").onclick = () => $("packModal").classList.remove("on");
 $("packModal").onclick = (e) => {
@@ -13687,31 +13764,6 @@ $("savePack").onclick = () => {
   s.logs.push(ship ? _t("w.schiffspack_log", { k: SHIP_CLASSES[ship].label }) : _t("w.station_log"));
   $("packModal").classList.remove("on");
   save();
-};
-$("compare").onclick = () => {
-  let a = s.snapshots.find((x) => x.id === $("from").value),
-    b = s.snapshots.find((x) => x.id === $("to").value);
-  if (!a || !b || a.id === b.id) {
-    $("compareResult").innerHTML = `<p>${_t("w.zwei_snaps")}</p>`;
-    return;
-  }
-  const days = (new Date(snapTime(b)) - new Date(snapTime(a))) / 864e5;
-  $("compareResult").innerHTML =
-    '<p class="muted" style="font-size:12px">' +
-    fdt(snapTime(a)) +
-    " → " +
-    fdt(snapTime(b)) +
-    " (" +
-    _t("w.cmp_tage", { n: Math.abs(days).toLocaleString(LOC(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }) }) +
-    `)</p><table class="histTable" style="width:100%"><thead><tr><th>${_t("common.material")}</th><th>${_t("w.stand_a")}</th><th>${_t("w.stand_b")}</th><th>${_t("wk.veraenderung")}</th></tr></thead><tbody>` +
-    trackedMats()
-      .map((n) => {
-        const ok = Number.isFinite(b.values[n]) && Number.isFinite(a.values[n]),
-          d = ok ? b.values[n] - a.values[n] : null;
-        return `<tr><td>${n}</td><td>${ok ? fmt(a.values[n]) : "–"}</td><td>${ok ? fmt(b.values[n]) : "–"}</td><td class="${d > 0 ? "green" : d < 0 ? "red" : ""}">${d == null ? "–" : (d > 0 ? "+" : "") + fmt(d)}</td></tr>`;
-      })
-      .join("") +
-    "</tbody></table>";
 };
 $("backup").onclick = () => doBackup("manual");
 $("chartBox").onclick = () => {
@@ -13843,7 +13895,6 @@ document.querySelectorAll("#shInc input[data-inc]").forEach((i) => (i.onchange =
 $("shSave").onclick = shareSave;
 $("shCopy").onclick = shareCopy;
 
-$("wifEffLink").onclick = () => $("navRes").click();
 
 var chartResizeT;
 window.addEventListener("resize", () => {
@@ -13907,8 +13958,7 @@ function navSync() {
   if (!nav) return;
   nav.querySelectorAll("button").forEach((b) => b.classList.remove("on"));
   let id = null;
-  if ($("impView").classList.contains("on") || $("snapView").classList.contains("on")) id = "ni";
-  else if ($("wifView").classList.contains("on")) id = "nw";
+  if ($("impView").classList.contains("on")) id = "ni";
   else if ($("wkView").classList.contains("on")) id = "nwk";
   else if (typeof dashTab !== "undefined" && dashTab && dashTab !== "ov") {
     const b = nav.querySelector('[data-tab="' + dashTab + '"]');
@@ -13923,8 +13973,7 @@ function navSync() {
   dot.title = full ? _t("nav.speicher_knapp") : _t("nav.backup_faellig");
 }
 document.addEventListener("click", () => setTimeout(navSync, 0));
-$("back").onclick = importPage;
-["impBack", "wkBack", "wifBack"].forEach((i) => {
+["impBack", "wkBack"].forEach((i) => {
   const e = $(i);
   if (e) e.remove();
 });
@@ -14184,12 +14233,12 @@ setTimeout(() => document.body.classList.remove("firstPaint"), 1500);
 
 renderSetup();
 autoScanOnOpen();
-// Zieltermin prüfen (ab 2.1, F09) – Seite Was-wäre-wenn.
+// Zieltermin prüfen (ab 2.1, F09) – ab 5.7 im Tab Prognose (vorher Seite Was-wäre-wenn).
 // Benötigter Tageszuwachs = fehlende Menge ÷ verbleibende Tage. Verglichen wird mit dem Einkommen der
 // Prognose (konservativ / realistisch / optimistisch). Packs aus den Stellschrauben fließen nicht ein,
 // die Bauzeit ist nicht berücksichtigt. Das Datum wird je Plan gespeichert (p.targetDate, "JJJJ-MM-TT").
 
-// "var": renderWif() kann vor dem Ausführen dieser Datei laufen
+// "var": render() kann vor dem Ausführen dieser Datei laufen
 var tdPlanId;
 // Texte als Getter: werden erst beim Anzeigen in der gewählten Sprache geholt
 const TD_LV = {
@@ -14488,7 +14537,7 @@ function renderResMerged(p, planRows, bn) {
         ? _t("eff.was_waere")
         : _t("td.braucht_aktiv")) +
     ` ${_t("eff.fuer_packs")} <button class="linkBtn" id="esWifLink">${_t("eff.wif")}</button>`;
-  $("esWifLink").onclick = () => $("nw").click();
+  $("esWifLink").onclick = () => $("navShop").click();
   $("esSum").hidden = !on;
   $("esToggle").onclick = () => {
     effSimOn = !effSimOn;
@@ -15158,7 +15207,18 @@ function renderTimeline() {
   if (!el) return;
   const now = Date.now(),
     D = vzDay(),
-    rows = timelineRows(now);
+    all = timelineRows(now);
+  // ab 5.9: erreichte Ziele nicht mehr je eine Zeile, sondern als ✓ in einer gemeinsamen Zeile „Erreicht“;
+  // am selben Tag erreichte werden zu einem Haken zusammengefasst (Namen im Tooltip und in der Beschriftung)
+  const done = all.filter((r) => r.kind === "done").sort((x, y) => x.b - y.b),
+    rows = all.filter((r) => r.kind !== "done");
+  const clusters = [];
+  for (const r of done) {
+    const k = new Date(r.b).toDateString(),
+      c = clusters.find((x) => x.k === k);
+    c ? c.items.push(r) : clusters.push({ k, t: r.b, items: [r] });
+  }
+  if (done.length) rows.unshift({ kind: "doneRow", name: _t("vz.erreicht_zeile", { n: done.length }), a: Math.min(...done.map((r) => r.a)), b: null, clusters });
   if (!rows.length) {
     el.innerHTML = `<p class="muted">${_t("vz.keine")}</p>`;
     return;
@@ -15172,7 +15232,7 @@ function renderTimeline() {
     R = 150,
     T = 34,
     RH = 50,
-    H = T + rows.length * RH + 34,
+    H = T + rows.length * RH + 34 + (done.length ? 16 : 0),
     X = (t) => L + ((t - t0) / (t1 - t0)) * (W - L - R);
   let g = "";
   const m0 = new Date(t0);
@@ -15187,12 +15247,25 @@ function renderTimeline() {
     g += `<line x1="${x}" x2="${x}" y1="${T - 8}" y2="${H - 26}" class="vzGrid"/><text x="${x + 4}" y="${T - 14}" class="vzAx">${m.toLocaleDateString(LOC(), { month: "short", year: "2-digit" })}</text>`;
   }
   rows.forEach((r, i) => {
-    const y = T + i * RH,
+    const y = T + i * RH + (done.length && i ? 16 : 0),
       xa = X(r.a),
       cut = r.b != null && r.b > t1,
       xb = r.b != null ? X(Math.min(r.b, t1)) : xa + 90;
     g += `<text x="${L - 12}" y="${y + 22}" class="vzName${r.kind === "done" ? " dim" : ""}" text-anchor="end">${escAttr(r.name)}</text>`;
-    if (r.kind === "done")
+    if (r.kind === "doneRow")
+      g += r.clusters
+        .map((c, ci) => {
+          const x = X(c.t),
+            n = c.items.length,
+            lab = _t("vz.erreicht", { d: vzFmtDY(c.t) }) + " · " + (n > 1 ? _t("vz.n_ziele", { n }) : c.items[0].name);
+          return (
+            `<g class="vzDoneMark"><title>${escAttr(c.items.map((x2) => x2.name).join(", "))}</title><circle cx="${x}" cy="${y + 16}" r="10" class="vzDoneDot"/>` +
+            `<text x="${x}" y="${y + 20}" class="vzOk" text-anchor="middle">${n > 1 ? n : "✓"}</text>` +
+            `<text x="${x}" y="${y + 40 + (ci % 2) * 14}" class="vzAx" text-anchor="middle">${escAttr(lab)}</text></g>`
+          );
+        })
+        .join("");
+    else if (r.kind === "done")
       g += `<rect x="${xa}" y="${y + 8}" width="${Math.max(xb - xa, 8)}" height="20" rx="6" class="vzDone"/><text x="${xb + 8}" y="${y + 23}" class="vzOk">✓</text><text x="${xb + 26}" y="${y + 23}" class="vzAx">${_t("vz.erreicht", { d: vzFmtDY(r.b) })}</text>`;
     else if (r.kind === "active") {
       if (r.lo != null && r.hi != null)
@@ -16566,8 +16639,10 @@ $("mpLoadBtn2").onclick = () => $("mpFile").click();
 // dem Fertigdatum), gilt für alle Pläne. Das große Fertigdatum bleibt immer „nur Einkommen“.
 // Die gewählte Quelle wird gespeichert (s.ovScen), Packs und Pulls starten bei jedem Öffnen bei 1 (nicht gespeichert).
 // ovPacks, ovPulls und OV_SCEN stehen in 00-assets.js (render() läuft beim Start, bevor diese Datei geladen ist).
+// ab 5.8: Die Leiste „Engpass rechnen mit“ entfällt (ersetzt durch die Auswahl unter Beschaffen) – immer „nur Einkommen“.
+// ovCalc bleibt für die Fußzeile der Engpass-Karte („Mit 1 Pack“ / „Mit 1 Pull“).
 function ovScen() {
-  return OV_SCEN.includes(s.ovScen) ? s.ovScen : "none";
+  return "none";
 }
 // Höchstzahl Pulls aus dem Credit-Bestand (0: Multiphasics nicht nutzbar)
 function ovMaxPulls() {
@@ -16771,6 +16846,7 @@ function renderMpHero(p) {
       : (c.full.ok ? " · " : "") +
         _t(gain != null ? "mpc.reicht" : "mpc.reicht_kurz", { b: fx(c.budget), g: gain != null ? ovGain(gain) : "" })) +
     (c.notInPack.length ? " · " + _t("mpc.ohne", { list: c.notInPack.join(", ") }) : "");
+  if (typeof renderHeroGet === "function") renderHeroGet();
 }
 // ab 5.6: Seite „Shop“ – aktuelle Shop-Angebote (Datei store_offers_planner.json aus dem Lesetest der Mod) gegen den
 // Restbedarf des aktiven Plans. Der Import ersetzt den alten Stand vollständig (Schlüssel bundle_id), Format 1 und 2.
@@ -16782,12 +16858,10 @@ const SHOP_MP_ID = "1546490552",
   SHOP_OLD_DAYS = 3,
   SHOP_PIECE = "planetary_base_building_piece",
   SHOP_SHARD = "officer_shard";
-// Laufzeitzustand der Seite (nicht gespeichert): Material für die Sortierung, Auswahl der Gesamtsicht, Abgelaufene zeigen
+// Laufzeitzustand (nicht gespeichert). Ab 5.8 steht die Darstellung (Auswahl, Katalog) in 35-beschaffen.js;
+// shopMat bleibt "auto" (Anteil am Engpass in shopEval).
 let shopMat = "auto",
-  shopShowExp = false,
   shopTimer = null;
-const shopSel = {},
-  shopChainSel = {};
 
 // ---------- Zuordnung zu Planner-Materialien ----------
 // summe_aufgeloest hat die Tokens schon umgerechnet: hier nur die Rohwert-IDs zuordnen, sonst zählte doppelt
@@ -17144,48 +17218,6 @@ const shopMatLabel = (ctx) => (shopMat === "auto" ? _t("shop.engpass_x", { m: sh
 
 // ---------- Auswahl (Gesamtsicht) ----------
 // Gesamtsicht: am Anfang nichts ausgewählt – Ben hakt an, was er in Betracht zieht
-function shopSelDefaults(chains) {
-  for (const c of chains) shopChainSel[c.id] = Math.min(shopChainSel[c.id] || 0, shopChainMax(c));
-}
-function shopSelectAll(on) {
-  for (const p of shopPkgs(s.shop)) if (!p.k) shopSel[p.id] = !!on && shopBuyable(p);
-  for (const c of shopChains()) shopChainSel[c.id] = on ? shopChainMax(c) : 0;
-}
-function shopSelection(chains) {
-  const give = {};
-  let mp = 0,
-    paid = 0,
-    eur = 0,
-    eurOpen = 0,
-    n = 0;
-  const add = (g, m) => {
-    for (const [k, q] of Object.entries(g)) give[k] = (give[k] || 0) + q;
-    mp += m;
-  };
-  for (const p of shopPkgs(s.shop)) {
-    if (p.k || !shopSel[p.id] || !shopBuyable(p)) continue;
-    const g = shopGive(p);
-    n++;
-    add(g.give, g.mp);
-    if (p.pa === "echtgeld") {
-      paid++;
-      const e = shopEurNum(p.eur);
-      if (e != null) eur += e;
-      else eurOpen++;
-    }
-  }
-  for (const c of chains) {
-    const k = shopChainSel[c.id];
-    if (!(k > 0)) continue;
-    const cc = shopChainCum(c, k);
-    n++;
-    add(cc.give, cc.mp);
-    paid += cc.paid;
-    eur += cc.eur;
-    eurOpen += cc.eurOpen;
-  }
-  return { give, mp, paid, eur, eurOpen, n };
-}
 function shopEurSum(eur, open) {
   const a = eur ? _t("shop.eur_gesehen", { e: shopEurTxt(eur) }) : "",
     b = open ? `<span class="shOpen">${!eur && open === 1 ? _t("shop.eur_offen") : _t("shop.eur_offen_n", { n: open })}</span>` : "";
@@ -17233,6 +17265,7 @@ function renderShopHead() {
             "</details>"
           : "");
   }
+  if ($("impShopStand")) $("impShopStand").innerHTML = el.innerHTML;
   const rn = s.resNames;
   $("shopNames").textContent = rn ? _t("shop.namen_stand", { n: rn.n, d: fdt(rn.importedAt) }) : _t("shop.namen_leer");
 }
@@ -17270,215 +17303,6 @@ function shopPriceHtml(p) {
   if (p.pa === "gratis") return `<span class="shTag free">${_t("shop.gratis")}</span>`;
   return `<span class="shTag res">${_t("shop.ressource")}</span>`;
 }
-function shopCardHtml(p, ctx, need, opt) {
-  const ex = shopExp(p.bis),
-    hid = p.show === false,
-    e = ctx ? shopEval(ctx, shopGive(p).give, shopGive(p).mp) : null,
-    title = opt && opt.title != null ? opt.title : p.n ? shopEsc(p.n) : `<span class="shOpen">${_t("shop.name_offen")}</span>`;
-  return (
-    `<div class="shCard${ex || hid ? " off" : ""}"><h4>${title}${ex ? ` <span class="shTag warn">${_t("shop.abgelaufen")}</span>` : ""}${hid ? ` <span class="shTag warn">${_t("shop.nicht_angezeigt")}</span>` : ""}</h4>` +
-    `<div class="shMeta">${shopPriceHtml(p)}${p.ku > 1 ? `<span class="shTag">${_t("shop.n_kaufbar", { n: p.ku })}</span>` : ""}</div>` +
-    `<div class="shMeta">${shopTimeHtml(p.bis)}</div>` +
-    (e && !e.none && !ex && !hid && !(opt && opt.inChain)
-      ? `<div class="shMeta"><span>${_t("shop.karte_wert", { p: shopPct(e.pct), m: shopEsc(shopMatLabel(ctx)), d: shopDays(e.days) })}</span></div>`
-      : "") +
-    shopItemsHtml(p, need) +
-    (ex || hid || (opt && opt.inChain) ? "" : `<label class="shSel"><input type="checkbox" data-shsel="${shopEsc(p.id)}"${shopSel[p.id] ? " checked" : ""}> ${_t("shop.in_auswahl")}</label>`) +
-    "</div>"
-  );
-}
-function shopAllocTxt(e) {
-  if (!e.useMp || !e.pullsAll) return "";
-  return `<span class="shMp">${_t("shop.inkl_pulls", { a: e.pullsUsed, b: e.pullsAll })}${e.alloc.length ? " (" + e.alloc.map((a) => a.c + "× " + shopEsc(a.n)).join(", ") + ")" : ""}</span>`;
-}
-function shopChainHtml(c, ctx, need) {
-  const n = c.st.length,
-    mk = shopChainMax(c),
-    paidN = c.st.filter((x) => x.p && x.p.pa === "echtgeld").length;
-  let h =
-    `<div class="shChain${c.show ? "" : " off"}"><div class="shRow shBetween"><b class="shChainName">${shopEsc(c.name)}` +
-    (c.nameOpen ? ` <span class="shOpen">${_t("shop.name_offen_intern", { n: shopEsc(c.ni || "?") })}</span>` : "") +
-    (c.show ? "" : ` <span class="shTag warn">${_t("shop.nicht_angezeigt_kaufbar")}</span>`) +
-    `</b><span class="muted">${_t("shop.kette_info", { n, p: paidN })}${c.bis ? " · " + shopTimeHtml(c.bis) : ""}</span></div>`;
-  const gap = c.st.find((x, i) => i && x.p && c.st[i - 1].p && new Date(x.p.bis) < new Date(c.st[i - 1].p.bis));
-  if (gap && c.show && !shopExp(gap.p.bis))
-    h += `<div class="shNote shAm">${_t("shop.kette_luecke", { d: new Date(gap.p.bis).toLocaleString(LOC(), { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }), k: gap.st - 1 })}</div>`;
-  h +=
-    '<div class="shSteps">' +
-    c.st
-      .map((x, i) => {
-        const p = x.p,
-          off = !shopBuyable(p),
-          g = p ? shopGive(p) : null,
-          relN = g ? Object.keys(g.give).length : 0;
-        return (
-          (i ? '<span class="shArrow" aria-hidden="true">→</span>' : "") +
-          `<div class="shStep${p && p.pa === "gratis" ? " free" : ""}${off ? " off" : ""}"><b>${_t("shop.stufe_n", { n: x.st })}</b> ` +
-          (p && p.pa === "echtgeld"
-            ? `<span class="shTag paid">${p.eur ? shopEsc(p.eur) + " €" : _t("shop.echtgeld_stufe", { s: shopEsc(p.ps || "?") })}</span>`
-            : `<span class="shTag free">${_t("shop.gratis_nach", { n: x.st - 1 })}</span>`) +
-          `<div>${p ? (p.n ? shopEsc(p.n) : `<span class="shOpen">${_t("shop.name_offen")}</span>`) : _t("shop.fehlt_in_datei")}</div>` +
-          (p ? `<div>${shopTimeHtml(p.bis)}</div>` : "") +
-          `<div>${relN ? _t("shop.n_planner_mat", { n: relN }) : `<span class="muted">${_t("shop.kein_material")}</span>`}${g && g.mp ? ` · <span class="shMp">${_t("shop.n_credits", { n: fmt(g.mp) })}</span>` : ""}</div></div>`
-        );
-      })
-      .join("") +
-    "</div>";
-  if (ctx && ctx.res.length) {
-    h +=
-      `<div class="histWrap"><table class="histTable shTbl"><thead><tr><th>${_t("shop.bis_stufe")}</th><th class="num">${_t("shop.echtgeld_stufen")}</th>` +
-      ctx.res.map((x) => `<th class="num">${shopEsc(shopMatName(x.m))}</th>`).join("") +
-      `<th class="num">${shopEsc(shopMatLabel(ctx))}</th><th class="num">${_t("shop.tage_frueher")}</th></tr></thead><tbody>`;
-    for (let k = 1; k <= n; k++) {
-      const cc = shopChainCum(c, k),
-        e = shopEval(ctx, cc.give, cc.mp);
-      h +=
-        `<tr class="${cc.ok ? "" : "shDim"}"><td>${k === n ? _t("shop.ganze_kette") : _t("shop.bis_stufe_n", { n: k })}${cc.ok ? "" : ` <span class="shTag warn">${_t("shop.nicht_erreichbar")}</span>`}` +
-        (e.useMp && e.pullsUsed ? `<br><span class="shMp" title="${shopEsc(e.alloc.map((a) => a.c + "× " + a.n).join(", "))}">${_t("shop.inkl_n_pulls", { n: e.pullsUsed })}</span>` : "") +
-        `</td><td class="num">${cc.paid}</td>` +
-        e.rows.map((r) => `<td class="num">${r.g ? fmt(r.g) + ` <span class="muted">(${shopPct(r.cov)})</span>` : "–"}</td>`).join("") +
-        `<td class="num shPctC">${shopPct(e.pct)}</td><td class="num">${shopDaysE(e)}</td></tr>`;
-    }
-    h += "</tbody></table></div>";
-  }
-  if (mk)
-    h +=
-      `<div class="shRow" style="margin-top:8px"><label class="shRow">${_t("shop.in_auswahl_bis")} <select data-shchain="${shopEsc(c.id)}"><option value="0">${_t("shop.nicht")}</option>` +
-      Array.from({ length: mk }, (_, i) => `<option value="${i + 1}"${shopChainSel[c.id] === i + 1 ? " selected" : ""}>${i + 1 === n ? _t("shop.ganze_kette") : _t("shop.bis_stufe_n", { n: i + 1 })}</option>`).join("") +
-      `</select></label><span class="muted shSmall">${_t("shop.nie_einzeln")}</span></div>`;
-  h +=
-    `<details><summary>${_t("shop.inhalt_je_stufe")}</summary><div class="shCards">` +
-    c.st
-      .filter((x) => x.p)
-      .map((x) => shopCardHtml(x.p, ctx, need, { inChain: true, title: _t("shop.stufe_n", { n: x.st }) + " · " + (x.p.n ? shopEsc(x.p.n) : _t("shop.name_offen")) }))
-      .join("") +
-    "</div></details></div>";
-  return h;
-}
-function renderShopGoals(p, ctx, chains) {
-  const el = $("shopGoals");
-  if (!ctx) {
-    el.innerHTML = `<p class="muted">${_t("shop.kein_plan", { name: shopEsc(p ? p.name : "") })}</p>`;
-    return;
-  }
-  if (!ctx.res.length) {
-    el.innerHTML = `<p>${_t("shop.nichts_offen", { name: shopEsc(p.name) })}</p>`;
-    return;
-  }
-  const need = (m) => shopEsc(shopMatName(m));
-  let h =
-    `<h4>${_t("shop.restbedarf", { name: shopEsc(p.name) })}</h4><div class="histWrap"><table class="histTable shTbl"><thead><tr><th>${_t("ui.material")}</th><th class="num">${_t("ui.fehlt")}</th><th class="num">${_t("shop.gedeckt_in")}</th></tr></thead><tbody>` +
-    ctx.res
-      .map(
-        (x) =>
-          `<tr class="${x.common ? "shDim" : ""}"><td>${need(x.m)}${x.m === ctx.bott ? ` <span class="shTag warn">${_t("shop.engpass")}</span>` : ""}${x.common ? ` <span class="shTag">${_t("shop.latinum")}</span>` : ""}</td><td class="num">${fmt(x.miss)}</td><td class="num">${x.rate ? shopDays(x.miss / x.rate) : "–"}</td></tr>`,
-      )
-      .join("") +
-    "</tbody></table></div>";
-  // Gesamtsicht
-  const sg = shopSelection(chains),
-    e = shopEval(ctx, sg.give, sg.mp);
-  h +=
-    `<h4>${_t("shop.gesamtsicht", { n: sg.n })}</h4><div class="shRow shSmall"><span class="muted">${_t("shop.gesamtsicht_hinweis")}</span>` +
-    `<button class="miniBtn" type="button" data-shall="1">${_t("shop.alle_auswaehlen")}</button>` +
-    (sg.n ? `<button class="miniBtn" type="button" data-shall="0">${_t("shop.auswahl_leeren")}</button>` : "") +
-    "</div>";
-  if (!sg.n) h += `<p class="shEmptySel">${_t("shop.auswahl_leer")}</p>`;
-  else h +=
-    `<div class="histWrap"><table class="histTable shTbl"><thead><tr><th>${_t("ui.material")}</th><th class="num">${_t("ui.fehlt")}</th><th class="num">${_t("shop.paketinhalt")}</th>` +
-    (e.useMp ? `<th class="num">${_t("shop.ueber_credits")}</th>` : "") +
-    `<th>${_t("shop.deckung")}</th><th class="num">${_t("shop.ueberschuss")}</th></tr></thead><tbody>` +
-    e.rows
-      .map(
-        (r) =>
-          `<tr class="${r.common ? "shDim" : ""}"><td>${need(r.m)}</td><td class="num">${fmt(r.miss)}</td><td class="num">${fmt(r.gd)}</td>` +
-          (e.useMp ? `<td class="num shMp">${r.gm ? "+" + fmt(r.gm) : "–"}</td>` : "") +
-          `<td><div class="shBarRow"><div class="shBar"><i class="${r.cov >= 1 ? "full" : ""}" style="width:${(r.cov * 100).toFixed(1)}%"></i></div><b class="num">${shopPct(r.cov)}</b></div></td>` +
-          `<td class="num shSur">${r.sur ? "+" + fmt(r.sur) : "–"}</td></tr>`,
-      )
-      .join("") +
-    "</tbody></table></div>" +
-    `<p class="shLine">${_t("shop.echtgeld_kaeufe", { n: sg.paid, e: shopEurSum(sg.eur, sg.eurOpen) })}${e.full ? " · <b>" + _t("shop.sofort_fertig") + "</b>" : e.days != null ? " · " + _t("shop.fertig_frueher", { d: shopDays(e.days) }) : ""}</p>` +
-    (sg.mp
-      ? `<p class="shLine shMp">${
-          !ctx.mpOk
-            ? _t("shop.credits_ohne_pakete", { n: fmt(sg.mp) })
-            : s.shopMp === false
-              ? _t("shop.credits_aus", { n: fmt(sg.mp) })
-              : _t("shop.credits_auswahl", { n: fmt(sg.mp), a: e.pullsAll, b: e.pullsUsed }) +
-                (e.alloc.length ? ": " + e.alloc.map((a) => a.c + "× " + shopEsc(a.n)).join(", ") : "") +
-                "." +
-                (e.pullsAll > e.pullsUsed ? " " + _t("shop.credits_rest") : "")
-        }</p>`
-      : "");
-  // Rangliste: Einzelpakete und Ketten kumuliert; Stufen ohne Wirkung für das Ziel mit der Zeile davor zusammengelegt
-  const offers = [];
-  for (const q of shopPkgs(s.shop)) {
-    if (q.k || !shopBuyable(q)) continue;
-    const g = shopGive(q);
-    offers.push({ label: q.n || _t("shop.name_offen"), paid: q.pa === "echtgeld" ? 1 : 0, eur: shopEurNum(q.eur), eurOpen: q.pa === "echtgeld" && !q.eur ? 1 : 0, e: shopEval(ctx, g.give, g.mp) });
-  }
-  for (const c of chains) {
-    const mk = shopChainMax(c);
-    let last = null;
-    for (let k = 1; k <= mk; k++) {
-      const cc = shopChainCum(c, k),
-        ev = shopEval(ctx, cc.give, cc.mp);
-      if (last && last.paid === cc.paid && ev.rows.every((r, i) => r.g === last.e.rows[i].g)) {
-        last.same.push(k);
-        continue;
-      }
-      last = { label: c.name + " · " + _t("shop.bis_stufe_n", { n: k }), same: [], paid: cc.paid, eur: cc.eur, eurOpen: cc.eurOpen, e: ev };
-      offers.push(last);
-    }
-  }
-  offers.sort((a, b) => b.e.pct - a.e.pct || (b.e.days || 0) - (a.e.days || 0) || a.paid - b.paid);
-  const top = offers.filter((o) => o.e.rows.some((r) => r.g > 0));
-  const buy = (o) =>
-    o.paid
-      ? `<span class="shTag paid">${_t("shop.n_echtgeld", { n: o.paid })}</span> <span class="muted">${shopEurSum(o.eur, o.eurOpen)}</span>`
-      : `<span class="shTag free">${_t("shop.gratis")}</span>`;
-  h +=
-    `<h4>${_t("shop.lohnt", { name: shopEsc(p.name) })}</h4><div class="muted shSmall">${_t("shop.lohnt_hinweis", { m: shopEsc(shopMatLabel(ctx)) })}${e.useMp || (ctx.mpOk && s.shopMp !== false) ? " " + _t("shop.lohnt_credits") : ""}</div>` +
-    `<div class="histWrap"><table class="histTable shTbl shRank"><thead><tr><th>${_t("shop.angebot")}</th><th>${_t("shop.kauf")}</th><th class="num">${shopEsc(shopMatLabel(ctx))}</th><th class="num">${_t("shop.tage_frueher")}</th><th>${_t("shop.deckung_je")}</th><th>${_t("shop.ueberschuss")}</th></tr></thead><tbody>` +
-    top
-      .map((o) => {
-        const mats = o.e.rows.filter((r) => r.g > 0).map((r) => `<span class="${r.common ? "muted" : ""}">${need(r.m)} ${shopPct(r.cov)}</span>`).join(" · ");
-        const sur = o.e.rows.filter((r) => r.sur > 0).map((r) => need(r.m) + " +" + fmt(r.sur)).join(" · ") || "–";
-        return (
-          `<tr><td>${shopEsc(o.label)}${o.same && o.same.length ? `<br><span class="muted shSmall">${_t("shop.stufe_bringt_nichts", { l: o.same.join(", ") })}</span>` : ""}` +
-          (o.e.useMp && o.e.pullsAll ? "<br>" + shopAllocTxt(o.e) : "") +
-          `</td><td>${buy(o)}</td><td class="num shPctC">${shopPct(o.e.pct)}</td><td class="num">${shopDaysE(o.e)}</td><td class="shSmall">${mats}</td><td class="shSmall shSur">${sur}</td></tr>`
-        );
-      })
-      .join("") +
-    `</tbody></table></div><p class="shNote">${_t("shop.ausgeblendet", { n: offers.length - top.length })}</p>`;
-  el.innerHTML = h;
-}
-function renderShopGroups(ctx, chains) {
-  const need = new Set(ctx ? ctx.res.map((x) => x.m) : []);
-  let h = "";
-  for (const g of s.shop.groups) {
-    const isChain = g.p.some((p) => p.k),
-      off = g.p.filter((p) => !shopBuyable(p)).length;
-    h +=
-      `<h3 class="shGrp">${shopEsc(g.n)} <span class="muted">${_t("shop.n_kaufbar_grp", { n: g.p.length - off })}${off ? " · " + _t("shop.n_weg", { n: off }) : ""}</span>` +
-      (off && !isChain ? `<button class="miniBtn" type="button" data-shexp>${shopShowExp ? _t("shop.abgelaufene_aus") : _t("shop.abgelaufene_an")}</button>` : "") +
-      "</h3>";
-    if (isChain) {
-      const ids = new Set(g.p.filter((p) => p.k).map((p) => p.k.id));
-      h += chains.filter((c) => ids.has(c.id)).map((c) => shopChainHtml(c, ctx, need)).join("");
-    }
-    const list = g.p
-      .filter((p) => !p.k)
-      .slice()
-      .sort((a, b) => a.so - b.so)
-      .filter((p) => shopShowExp || shopBuyable(p));
-    if (list.length) h += `<div class="shCards">${list.map((p) => shopCardHtml(p, ctx, need)).join("")}</div>`;
-    else if (!isChain) h += `<p class="muted">${_t("shop.keine_kaufbaren")}</p>`;
-  }
-  $("shopGroups").innerHTML = h;
-}
 function renderShopNow() {
   if (!shopReady || !$("pane-shop")) return;
   const p = s.plans.find((x) => x.id === s.active) || s.plans[0] || null;
@@ -17489,39 +17313,22 @@ function renderShop(p) {
   renderShopHead();
   $("shopMpOn").checked = s.shopMp !== false;
   const has = !!(s.shop && shopPkgs(s.shop).length);
-  $("shopBody").hidden = !has;
   $("shopEmpty").hidden = has;
-  if (!has) return;
   shopDeNames = {};
-  shopPkgs(s.shop).forEach((q) => {
+  if (has)
+    shopPkgs(s.shop).forEach((q) => {
     delete q._g;
     shopGive(q);
   });
-  const chains = shopChains();
-  shopSelDefaults(chains);
   if (p) {
     p.status = calcPlanStatus(p);
     p.hasPlanData = p.status === "active";
   }
+  // ab 5.8: Pulls und Packs lassen sich auch ohne Shop-Datei durchrechnen
   const ctx = p ? shopCtx(p) : null;
-  // Materialwahl
-  const sel = $("shopMat");
-  if (ctx && shopMat !== "auto" && !ctx.res.some((x) => x.m === shopMat)) shopMat = "auto";
-  sel.innerHTML =
-    `<option value="auto">${_t("shop.engpass_auto", { m: ctx && ctx.bott ? shopEsc(shopMatName(ctx.bott)) : "–" })}</option>` +
-    (ctx ? ctx.res.map((x) => `<option value="${shopEsc(x.m)}">${shopEsc(shopMatName(x.m))}${x.common ? " " + _t("shop.latinum_kurz") : ""}</option>`).join("") : "");
-  sel.value = shopMat;
-  sel.disabled = !ctx || !ctx.res.length;
-  $("shopPlanName").textContent = p ? p.name : "–";
   $("shopMpHint").textContent = ctx && !ctx.mpOk ? _t("shop.mp_fehlt") : "";
-  renderShopGoals(p, ctx, chains);
-  renderShopGroups(ctx, chains);
+  renderGet(p, ctx);
 }
-function shopGoalsOnly() {
-  const p = s.plans.find((x) => x.id === s.active) || s.plans[0] || null;
-  renderShopGoals(p, p ? shopCtx(p) : null, shopChains());
-}
-// Restzeiten jede Minute nachführen; läuft ein Paket ab, die Seite neu zeichnen
 function shopTick() {
   if (!$("pane-shop") || !$("pane-shop").classList.contains("on")) return;
   let crossed = false;
@@ -17537,6 +17344,7 @@ function shopTick() {
 // ---------- Verdrahtung ----------
 $("shopFileBtn").onclick = () => $("shopFile").click();
 $("shopNamesBtn").onclick = () => $("shopNamesFile").click();
+$("impShopBtn").onclick = () => $("shopFile").click();
 $("shopFile").onchange = async (e) => {
   const f = e.target.files && e.target.files[0];
   $("shopFile").value = "";
@@ -17547,40 +17355,706 @@ $("shopNamesFile").onchange = async (e) => {
   $("shopNamesFile").value = "";
   if (f) importResNames(await f.text(), f.name);
 };
-$("shopMat").onchange = (e) => {
-  shopMat = e.target.value;
-  renderShopNow();
-};
 $("shopMpOn").onchange = (e) => {
   s.shopMp = e.target.checked;
   persist();
   renderShopNow();
 };
-$("pane-shop").addEventListener("change", (e) => {
-  const t = e.target;
-  // Auswahl ändert nur die Gesamtsicht – Karten und offene Abschnitte bleiben stehen
-  if (t.dataset.shsel) {
-    shopSel[t.dataset.shsel] = t.checked;
-    shopGoalsOnly();
-  } else if (t.dataset.shchain) {
-    shopChainSel[t.dataset.shchain] = +t.value;
-    shopGoalsOnly();
-  }
-});
-$("pane-shop").addEventListener("click", (e) => {
-  const all = e.target.closest("[data-shall]");
-  if (all) {
-    shopSelectAll(all.dataset.shall === "1");
-    renderShopNow();
-    return;
-  }
-  if (e.target.closest("[data-shexp]")) {
-    shopShowExp = !shopShowExp;
-    renderShopNow();
-  }
-});
 shopTimer = setInterval(shopTick, 60000);
 shopReady = true;
 renderShopNow();
+// ab 5.7: neue Aufteilung – Kurzzeile „Bis zum Ziel“ im Hero (Packs und Multiphasics stehen jetzt unter Beschaffen)
+// und das ⋯-Menü für „Plandaten verwalten“ und „Als Bild teilen“.
+function renderHeroGet() {
+  const el = $("heroGet");
+  if (!el) return;
+  // ab 5.8: solange unter Beschaffen etwas gewählt ist, steht hier dessen Wirkung
+  const sel = typeof getHeroLine === "function" ? getHeroLine(activePlan()) : null;
+  if (sel) {
+    el.hidden = false;
+    el.innerHTML = `<span>${escAttr(sel)}</span><button class="linkBtn" type="button" id="heroGetLink">${_t("dash.hero_get_link")}</button>`;
+    $("heroGetLink").onclick = () => $("navShop").click();
+    return;
+  }
+  const v = [$("packsValue"), $("mpHeroValue")]
+    .map((e) => (e ? e.textContent.trim() : ""))
+    .filter((x) => x && x !== "–");
+  el.hidden = !v.length;
+  if (!v.length) return (el.innerHTML = "");
+  el.innerHTML =
+    `<span>${escAttr(_t("dash.hero_get", { v: v.join(" · ") }))}</span>` +
+    `<button class="linkBtn" type="button" id="heroGetLink">${_t("dash.hero_get_link")}</button>`;
+  $("heroGetLink").onclick = () => $("navShop").click();
+}
+(() => {
+  const m = $("heroMore");
+  if (!m) return;
+  m.querySelectorAll(".heroMenu button").forEach((b) => b.addEventListener("click", () => (m.open = false)));
+  document.addEventListener("click", (e) => {
+    if (m.open && !m.contains(e.target)) m.open = false;
+  });
+})();
+// ab 5.8: Seite „Beschaffen“ – Auswahl aus eigenen Pulls, Packs und Shop-Angeboten mit live gerechneter Wirkung,
+// darunter der Katalog: Angebote nach Tagen sortiert, die sie allein bringen, gleiche Wirkung zusammengefasst,
+// unter der Schwelle eingeklappt (Entscheidungen Ben, 19.12.2026).
+// Die Auswahl startet bei jedem Öffnen leer und wird nicht gespeichert. Gerechnet wird wie im Shop bisher:
+// erst die direkten Inhalte, dann die Pulls (eigene + Credits aus den Paketen) Pull für Pull auf den größten Engpass.
+// Achtung: renderGet() kann laufen, bevor diese Datei ausgeführt ist (33-shop zeichnet beim Laden) – Zustand daher mit var.
+var getSel = { pulls: 0, packs: 0, offers: [], chains: {} },
+  getThr = 1,
+  getOpen = {};
+
+function getCost() {
+  return s.mp && s.mp.bundles && s.mp.bundles.length ? Math.max(...s.mp.bundles.map((b) => b.cost)) : 500;
+}
+function getBudget() {
+  return typeof ovMaxPulls === "function" ? ovMaxPulls() : 0;
+}
+function getSelEmpty(sel) {
+  sel = sel || getSel;
+  return !sel.pulls && !sel.packs && !sel.offers.length && !Object.values(sel.chains).some((k) => k > 0);
+}
+function getPkg(id) {
+  return s.shop ? shopPkgs(s.shop).find((q) => q.id === id) || null : null;
+}
+// Abgelaufenes fliegt aus der Auswahl, Ketten nur bis zur letzten erreichbaren Stufe
+function getClean() {
+  getSel.offers = getSel.offers.filter((id) => shopBuyable(getPkg(id)));
+  const ch = shopChains();
+  for (const id of Object.keys(getSel.chains)) {
+    const c = ch.find((x) => x.id === id),
+      mx = c ? shopChainMax(c) : 0;
+    if (!mx || !(getSel.chains[id] > 0)) delete getSel.chains[id];
+    else getSel.chains[id] = Math.min(getSel.chains[id], mx);
+  }
+  getSel.pulls = Math.max(0, Math.min(getSel.pulls, getBudget()));
+  getSel.packs = Math.max(0, Math.min(getSel.packs, 99));
+}
+
+// Wirkung einer Auswahl für Plan p (ctx aus shopCtx)
+function getCalc(p, ctx, sel) {
+  const give = {},
+    add = (g, k) => {
+      for (const [m, q] of Object.entries(g)) give[m] = (give[m] || 0) + q * k;
+    };
+  let credits = 0,
+    eur = 0,
+    eurOpen = 0,
+    paid = 0;
+  const pack = planPack(p);
+  if (sel.packs && pack && !packEmptyFor(p)) {
+    for (const [m, c] of Object.entries(pack.contents || {})) give[m] = (give[m] || 0) + (+(c && c.amount) || 0) * sel.packs;
+    eur += sel.packs * ((pack && +pack.priceEUR) || 100);
+    paid += sel.packs;
+  }
+  for (const id of sel.offers) {
+    const q = getPkg(id);
+    if (!shopBuyable(q)) continue;
+    const g = shopGive(q);
+    add(g.give, 1);
+    credits += g.mp;
+    if (q.pa === "echtgeld") {
+      paid++;
+      const e = shopEurNum(q.eur);
+      e != null ? (eur += e) : eurOpen++;
+    }
+  }
+  const ch = shopChains();
+  for (const [id, k] of Object.entries(sel.chains)) {
+    const c = ch.find((x) => x.id === id);
+    if (!c || !(k > 0)) continue;
+    const cc = shopChainCum(c, k);
+    add(cc.give, 1);
+    credits += cc.mp;
+    paid += cc.paid;
+    eur += cc.eur;
+    eurOpen += cc.eurOpen;
+  }
+  const cost = getCost(),
+    offerPulls = ctx.mpOk && s.shopMp !== false ? Math.floor(credits / cost) : 0,
+    own = ctx.mpOk ? sel.pulls : 0,
+    core = ctx.res.filter((x) => !x.common),
+    mats = core
+      .map((x) => ({ m: x.m, miss: x.miss - (give[x.m] || 0), rate: x.rate }))
+      .filter((x) => x.miss > 0)
+      .map((x) => ({ m: x.m, miss: x.miss, w: ctx.useDays ? 1 / x.rate : 1 / x.miss }));
+  const extra = {};
+  let used = 0;
+  if (ctx.mpOk && mats.length && own + offerPulls > 0) {
+    const a = mpAllocate(mats, s.mp.bundles, own + offerPulls);
+    used = a.pulls;
+    a.use.forEach((c, j) => {
+      if (c) for (const [m, q] of Object.entries(s.mp.bundles[j].give)) extra[m] = (extra[m] || 0) + q * c;
+    });
+  }
+  const rows = core.map((x) => {
+    const g = (give[x.m] || 0) + (extra[x.m] || 0);
+    return { m: x.m, miss: x.miss, g, rest: Math.max(0, x.miss - g), cov: Math.min(g, x.miss) / x.miss, rate: x.rate };
+  });
+  const out = { rows, eur, eurOpen, paid, used, offerPulls, ownUsed: Math.max(0, used - offerPulls), own, credits };
+  const bt = rows.find((r) => r.m === ctx.bott);
+  out.pct = bt ? bt.cov : 0;
+  if (ctx.useDays && rows.length) {
+    out.d0 = Math.max(...rows.map((r) => r.miss / r.rate));
+    out.d1 = Math.max(0, ...rows.map((r) => r.rest / r.rate));
+    out.gain = out.d0 - out.d1;
+  } else out.gain = null;
+  out.full = rows.length > 0 && rows.every((r) => r.rest <= 0);
+  return out;
+}
+function getEmptySel() {
+  return { pulls: 0, packs: 0, offers: [], chains: {} };
+}
+// Wert eines Angebots allein: Tage früher (mit Prognose) oder Anteil am Engpass
+function getVal(e, ctx) {
+  return ctx.useDays ? e.gain || 0 : e.pct;
+}
+// gleiche Wirkung = gleiche Tage (0,1) und gleicher Anteil am Engpass (0,1 %)
+function getKey(e, ctx) {
+  return (ctx.useDays ? Math.round((e.gain || 0) * 10) : "") + "|" + Math.round(e.pct * 1000);
+}
+function getValTxt(v, ctx) {
+  return ctx.useDays ? _t("get.n_tage", { n: getF1(v) }) : shopPct(v);
+}
+function getF1(v) {
+  return (Math.round(v * 10) / 10).toLocaleString(LOC(), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+}
+// Kettenstufen, an denen sich für den Plan etwas ändert (wie bisher in der Rangliste zusammengelegt)
+function getChainStages(c, p, ctx) {
+  const mx = shopChainMax(c),
+    out = [];
+  let last = null;
+  for (let k = 1; k <= mx; k++) {
+    const cc = shopChainCum(c, k),
+      key = ctx && ctx.res.length ? getKey(getCalc(p, ctx, { ...getEmptySel(), chains: { [c.id]: k } }), ctx) : String(cc.paid);
+    // Stufen, die für den Plan nichts dazubringen (gleicher Wert, nur teurer oder Gratis-Splitter), werden übersprungen
+    if (key === last) continue;
+    last = key;
+    out.push(k);
+  }
+  return out;
+}
+
+// ---------- Darstellung ----------
+function getPlanSelect(p) {
+  const sel = $("getPlan");
+  sel.innerHTML = s.plans
+    .map((x) => {
+      const st = calcPlanStatus(x);
+      return `<option value="${shopEsc(x.id)}">${shopEsc(x.name)}${st !== "active" ? " – " + shopEsc(statusLabel(st)) : ""}</option>`;
+    })
+    .join("");
+  sel.value = p ? p.id : "";
+  sel.disabled = !s.plans.length;
+}
+function getTopHtml(p, ctx) {
+  if (!p) return [`<span class="muted">${_t("dash.keine_plaene")}</span>`, ""];
+  if (!ctx) return [`<span class="muted">${_t("shop.kein_plan", { name: shopEsc(p.name) })}</span>`, ""];
+  if (!ctx.res.length) return [`<span>${_t("shop.nichts_offen", { name: shopEsc(p.name) })}</span>`, ""];
+  const miss =
+    `<span class="muted">${_t("get.fehlt_noch")}</span>` +
+    ctx.res
+      .map((x) =>
+        x.common
+          ? `<span class="muted">${shopEsc(shopMatName(x.m))} ${fmt(x.miss)} ${_t("get.latinum")}</span>`
+          : `<span class="${x.m === ctx.bott ? "getBn" : ""}">${shopEsc(shopMatName(x.m))} ${fmt(x.miss)}${x.m === ctx.bott ? " · " + _t("get.engpass") : ""}</span>`,
+      )
+      .join("");
+  const fc = planForecast(p),
+    e0 = getCalc(p, ctx, getEmptySel());
+  const eta =
+    ctx.useDays && fc
+      ? `<span class="muted shSmall">${_t("get.fertig_einkommen")}</span><b>≈ ${fcDate(fc.base, e0.d0)}</b><span class="muted shSmall">${_t("get.in_tagen", { n: Math.ceil(e0.d0) })}</span>`
+      : `<span class="muted shSmall">${_t("common.zu_wenig_daten")}</span>`;
+  return [miss, eta];
+}
+function getSelHtml(p, ctx) {
+  const budget = getBudget(),
+    pack = p ? planPack(p) : null,
+    noPack = !p || packEmptyFor(p),
+    price = (pack && +pack.priceEUR) || 100;
+  const pc = p && p.hasPlanData ? packCalc(p) : null,
+    mc = p && p.hasPlanData && typeof mpCalc === "function" ? mpCalc(p) : null;
+  const step = (k, v, max, lbl) =>
+    `<span class="getStep"><button class="btn" type="button" data-gst="${k}:-${k === "pulls" ? 50 : 1}" aria-label="${_t("get.weniger_btn")}">−</button>` +
+    `<input id="get_${k}" type="number" min="0" max="${max}" step="1" value="${v}" inputmode="numeric" aria-label="${shopEsc(lbl)}">` +
+    `<button class="btn" type="button" data-gst="${k}:${k === "pulls" ? 50 : 1}" aria-label="${_t("get.mehr_btn")}">+</button></span>`;
+  let h = "";
+  // Multiphasics
+  h +=
+    `<div class="getRow"><span class="getLab">${_t("get.mp")}</span>` +
+    (budget > 0
+      ? `<span class="getCtl">${step("pulls", getSel.pulls, budget, _t("get.mp"))}<button class="btn" type="button" data-gst="pulls:max">${_t("get.alle", { n: fx(budget) })}</button></span>`
+      : `<span class="getCtl muted shSmall">${_t("get.mp_aus")}</span>`) +
+    `<span class="getInfo muted shSmall">${budget > 0 ? _t("get.bestand", { c: fx(mpBalance().v || 0), n: fx(budget) }) : ""}` +
+    (mc && mc.full && mc.full.ok ? `<br>${_t("get.allein_pulls", { n: fx(mc.full.pulls) })}${mc.full.pulls > budget ? ` <span class="shAm">${_t("get.reicht_nicht")}</span>` : ""}` : "") +
+    `</span></div>`;
+  // Pack
+  h +=
+    `<div class="getRow"><span class="getLab">${shopEsc(pack && pack.name ? pack.name : _t("common.stationspack"))}</span>` +
+    (noPack
+      ? `<span class="getCtl muted shSmall">${_t("get.pack_leer")}</span>`
+      : `<span class="getCtl">${step("packs", getSel.packs, 99, _t("get.packs"))}</span>`) +
+    `<span class="getInfo muted shSmall">${noPack ? "" : _t("get.je_pack", { e: fx(price) })}` +
+    (pc && pc.total ? `<br>${_t("get.allein_packs", { n: fx(pc.total), e: fx(pc.total * price) })}` : "") +
+    `</span></div>`;
+  // gewählte Angebote und Ketten
+  for (const id of getSel.offers) {
+    const q = getPkg(id);
+    if (!q) continue;
+    h +=
+      `<div class="getRow"><span class="getLab muted shSmall">${_t("get.angebot")}</span><span class="getCtl">${shopEsc(q.n || _t("shop.name_offen"))} <span class="shLeft" data-bis="${shopEsc(q.bis)}">${shopLeft(q.bis)}</span></span>` +
+      `<span class="getInfo shRow"><span class="muted shSmall">${q.pa === "echtgeld" ? (q.eur ? shopEsc(q.eur) + " €" : _t("shop.eur_offen")) : _t("shop.gratis")}</span><button class="getX" type="button" data-grm="${shopEsc(id)}" aria-label="${_t("get.entfernen")}">✕</button></span></div>`;
+  }
+  const ch = shopChains();
+  for (const [id, k] of Object.entries(getSel.chains)) {
+    const c = ch.find((x) => x.id === id);
+    if (!c) continue;
+    const st = getChainStages(c, p, ctx);
+    if (!st.includes(k)) st.push(k), st.sort((a, b) => a - b);
+    const cc = shopChainCum(c, k);
+    h +=
+      `<div class="getRow"><span class="getLab muted shSmall">${_t("get.kette")}</span><span class="getCtl">${shopEsc(c.name)} ${_t("get.bis_stufe")} <select data-gch="${shopEsc(id)}">${st.map((x) => `<option value="${x}"${x === k ? " selected" : ""}>${x}</option>`).join("")}</select>` +
+      (c.bis ? ` <span class="shLeft" data-bis="${shopEsc(c.bis)}">${shopLeft(c.bis)}</span>` : "") +
+      `</span><span class="getInfo shRow"><span class="muted shSmall">${_t("shop.n_echtgeld", { n: cc.paid })}</span><button class="getX" type="button" data-grm="chain:${shopEsc(id)}" aria-label="${_t("get.entfernen")}">✕</button></span></div>`;
+  }
+  if (!getSel.offers.length && !Object.keys(getSel.chains).length && s.shop && shopPkgs(s.shop).length) h += `<div class="getNone muted">${_t("get.leer")}</div>`;
+  return h;
+}
+function getEffHtml(p, ctx) {
+  if (getSelEmpty()) return `<span class="muted">${_t("get.eff_leer")}</span>`;
+  if (!ctx || !ctx.res.length) return `<span class="muted">${ctx ? _t("shop.nichts_offen", { name: shopEsc(p.name) }) : _t("shop.kein_plan", { name: shopEsc(p ? p.name : "") })}</span>`;
+  const e = getCalc(p, ctx, getSel),
+    fc = planForecast(p);
+  const cost =
+    (e.eur ? fx(Math.round(e.eur)) + " €" : "") +
+    (e.eurOpen ? ` <span class="${e.eur ? "shSmall " : ""}shAm">${e.eur ? "+ " : ""}${_t("get.eur_offen_n", { n: e.eurOpen })}</span>` : e.eur ? "" : "0 €");
+  const k1 = ctx.useDays
+    ? `<div><span>${_t("get.fertig_mit")}</span><b class="${e.gain > 0.05 ? "green" : ""}">≈ ${e.d1 <= 0 ? _t("get.sofort") : fcDate(fc.base, e.d1)}</b></div>` +
+      `<div><span>${_t("get.gewinn")}</span><b>${e.gain > 0.05 ? _t("get.tage_frueher", { n: getF1(e.gain) }) : _t("get.unveraendert")}</b></div>`
+    : `<div><span>${_t("get.engpass")}</span><b>${_t("get.engpass_gedeckt", { m: shopEsc(shopMatName(ctx.bott || "")), p: shopPct(e.pct) })}</b></div><div><span>${_t("get.gewinn")}</span><b class="muted">${_t("common.zu_wenig_daten")}</b></div>`;
+  return (
+    `<div class="getKpi">${k1}<div><span>${_t("get.kosten")}</span><b>${cost}</b></div></div>` +
+    `<div class="getMats"><span class="muted">${_t("get.fehlt_danach")}</span>` +
+    e.rows.map((r) => (r.rest > 0 ? `<span>${shopEsc(shopMatName(r.m))} ${fmt(r.rest)}</span>` : `<span class="green">${_t("get.gedeckt", { m: shopEsc(shopMatName(r.m)) })}</span>`)).join("") +
+    `</div>` +
+    (e.used || e.own
+      ? `<div class="muted shSmall">${_t("get.pulls_info", { u: fx(e.used), o: fx(e.ownUsed), x: e.offerPulls ? _t("get.pulls_pakete", { n: fx(Math.min(e.offerPulls, e.used)) }) : "" })}${e.own > e.ownUsed ? _t("get.pulls_rest", { n: fx(e.own - e.ownUsed) }) : ""}.</div>`
+      : "")
+  );
+}
+function getCatHtml(p, ctx) {
+  if (!s.shop || !shopPkgs(s.shop).length) return "";
+  const all = shopPkgs(s.shop),
+    buy = all.filter((q) => !q.k && shopBuyable(q)),
+    gone = all.filter((q) => !q.k && !shopBuyable(q)),
+    chosen = new Set(getSel.offers),
+    any = !getSelEmpty(),
+    base = ctx && ctx.res.length && any ? getVal(getCalc(p, ctx, getSel), ctx) : 0;
+  const can = !!(ctx && ctx.res.length);
+  const info = (q) =>
+    `${q.pa === "echtgeld" ? (q.eur ? _t("shop.eur_gesehen", { e: shopEsc(q.eur) + " €" }) : _t("shop.eur_offen")) : _t("shop.gratis")}${shopGive(q).mp ? " · " + _t("shop.n_credits", { n: fmt(shopGive(q).mp) }) : ""}`;
+  const row = (q, v) => {
+    const isIn = chosen.has(q.id),
+      more = can && any && !isIn ? getVal(getCalc(p, ctx, { ...getSel, offers: [...getSel.offers, q.id] }), ctx) - base : null;
+    return (
+      `<div class="getO"><div class="getOn"><b>${q.n ? shopEsc(q.n) : `<span class="shOpen">${_t("shop.name_offen")}</span>`}</b><small>${info(q)}</small>` +
+      `<details class="getInh"><summary>${_t("get.inhalt")}</summary>${shopItemsHtml(q, new Set(ctx ? ctx.res.map((x) => x.m) : []))}</details></div>` +
+      `<div class="getOd">${v != null ? `<b>${getValTxt(v, ctx)}</b>` : ""}${more != null ? `<small>${_t("get.zusaetzlich", { v: ctx.useDays ? getF1(Math.max(0, more)) + " T" : shopPct(Math.max(0, more)) })}</small>` : ""}</div>` +
+      `<span class="shLeft${new Date(q.bis) - shopNow() < 864e5 ? " soon" : ""}" data-bis="${shopEsc(q.bis)}">${shopLeft(q.bis)}</span>` +
+      `<button class="getAdd" type="button" data-gadd="${shopEsc(q.id)}"${isIn ? " disabled" : ""} aria-label="${shopEsc(_t("get.zur_auswahl", { n: q.n || "" }))}">${isIn ? "✓" : "+"}</button></div>`
+    );
+  };
+  let h = "";
+  // Ketten zuerst (kumuliert)
+  for (const c of shopChains()) {
+    const mx = shopChainMax(c);
+    if (!mx) continue;
+    const st = getChainStages(c, p, ctx),
+      cg = shopChainCum(c, st[st.length - 1]),
+      vals = can ? st.map((k) => getVal(getCalc(p, ctx, { ...getEmptySel(), chains: { [c.id]: k } }), ctx)) : null,
+      isIn = getSel.chains[c.id] > 0;
+    h +=
+      `<div class="getO getChain"><div class="getOn"><b>${shopEsc(c.name)} <span class="muted">(${_t("get.kette")})</span></b><small>${_t("get.kette_info", { p: cg.paid })}${c.nameOpen ? ` · <span class="shOpen">${_t("shop.name_offen")}</span>` : ""}</small></div>` +
+      `<div class="getOd">${vals ? `<b>${vals.map((v) => (ctx.useDays ? getF1(v) : shopPct(v))).join(" / ")}${ctx.useDays ? " T" : ""}</b>` : ""}<small>${_t("get.kette_stufen", { l: st.join(" / ") })}</small></div>` +
+      `<span class="shLeft" ${c.bis ? `data-bis="${shopEsc(c.bis)}"` : ""}>${c.bis ? shopLeft(c.bis) : ""}</span>` +
+      `<button class="getAdd" type="button" data-gadd="chain:${shopEsc(c.id)}"${isIn ? " disabled" : ""} aria-label="${shopEsc(_t("get.zur_auswahl", { n: c.name }))}">${isIn ? "✓" : "+"}</button></div>`;
+  }
+  // Einzelangebote: nach Wert allein gruppiert
+  const items = buy.map((q) => {
+    const e = can ? getCalc(p, ctx, { ...getEmptySel(), offers: [q.id] }) : null;
+    return { q, e, v: e ? getVal(e, ctx) : null };
+  });
+  const groups = [];
+  if (can) {
+    const m = new Map();
+    for (const it of items) {
+      const key = getKey(it.e, ctx);
+      if (!m.has(key)) m.set(key, { k: ctx.useDays ? Math.round(it.v * 10) / 10 : it.v, pct: it.e.pct, items: [] });
+      m.get(key).items.push(it);
+    }
+    groups.push(...[...m.values()].sort((a, b) => b.k - a.k || b.pct - a.pct));
+  } else groups.push(...items.sort((a, b) => a.q.so - b.q.so).map((it) => ({ k: null, items: [it] })));
+  const thr = can && ctx.useDays ? getThr : 0,
+    lowKey = (g) => g.k != null && (ctx.useDays ? g.k < thr || g.k <= 0 : g.k <= 0);
+  const grp = (g) => {
+    if (g.items.length === 1) return row(g.items[0].q, g.items[0].v);
+    const key = "g" + g.k + "_" + Math.round(g.pct * 1000),
+      nIn = g.items.filter((x) => chosen.has(x.q.id)).length,
+      bis = g.items.map((x) => x.q.bis).sort()[0];
+    return (
+      `<div class="getO getGrp"><div class="getOn"><b>${_t("get.n_aehnliche", { n: g.items.length })}</b><small>${shopEsc(g.items.slice(0, 2).map((x) => x.q.n).join(", "))}${g.items.length > 2 ? " …" : ""}${nIn ? " · " + _t("get.n_gewaehlt", { n: nIn }) : ""}</small></div>` +
+      `<div class="getOd"><b>${_t("get.je", { v: getValTxt(g.k, ctx) })}</b><small>${_t("get.einzeln")}</small></div>` +
+      `<span class="shLeft" data-bis="${shopEsc(bis)}">${shopLeft(bis)}</span><span></span></div>` +
+      `<details class="getSub" data-gopen="${key}"${getOpen[key] ? " open" : ""}><summary>${_t("get.n_anzeigen", { n: g.items.length })}</summary>${g.items.map((x) => row(x.q, x.v)).join("")}</details>`
+    );
+  };
+  const vis = groups.filter((g) => !lowKey(g)),
+    low = groups.filter(lowKey);
+  h += vis.map(grp).join("");
+  if (low.length) {
+    const n = low.reduce((a, g) => a + g.items.length, 0);
+    h += `<details class="getSub getLow" data-gopen="low"${getOpen.low ? " open" : ""}><summary>${thr > 0 ? _t("get.weniger", { n, t: _t(thr === 1 ? "get.thr1" : "get.thr3") }) : _t("get.ohne_wirkung", { n })}</summary>${low.map(grp).join("")}</details>`;
+  }
+  const goneCh = shopChains().filter((c) => !shopChainMax(c));
+  if (gone.length || goneCh.length)
+    h += `<details class="getSub getGone"><summary>${_t("get.weg", { n: gone.length + goneCh.length })}</summary><ul class="getGoneL">${gone
+      .map((q) => `<li>${q.n ? shopEsc(q.n) : _t("shop.name_offen")} – ${q.show === false ? _t("shop.nicht_angezeigt") : _t("shop.abgelaufen")}</li>`)
+      .concat(goneCh.map((c) => `<li>${shopEsc(c.name)} – ${_t("shop.nicht_erreichbar")}</li>`))
+      .join("")}</ul></details>`;
+  if (!can && ctx === null && p) h = `<p class="muted shSmall">${_t("get.ohne_plan")}</p>` + h;
+  return h;
+}
+function getInit() {
+  if (!getSel) getSel = getEmptySel();
+  if (getThr == null) getThr = 1;
+  if (!getOpen) getOpen = {};
+}
+function renderGet(p, ctx) {
+  if (!$("getSel")) return;
+  getInit();
+  if (s.shop) getClean();
+  getPlanSelect(p);
+  const [miss, eta] = getTopHtml(p, ctx);
+  $("getMiss").innerHTML = miss;
+  $("getEta").innerHTML = eta;
+  $("getSel").innerHTML = getSelHtml(p, ctx);
+  $("getEff").innerHTML = getEffHtml(p, ctx);
+  $("getThr").value = String(getThr);
+  $("getThr").disabled = !(ctx && ctx.useDays);
+  $("getCat").innerHTML = getCatHtml(p, ctx);
+  if (typeof renderHeroGet === "function") renderHeroGet();
+}
+// Zeile in der Übersicht: Wirkung der Auswahl (nur solange etwas gewählt ist)
+function getHeroLine(p) {
+  getInit();
+  if (getSelEmpty() || !p) return null;
+  p.status = calcPlanStatus(p);
+  p.hasPlanData = p.status === "active";
+  const ctx = shopCtx(p);
+  if (!ctx || !ctx.res.length) return null;
+  const e = getCalc(p, ctx, getSel),
+    fc = planForecast(p);
+  if (ctx.useDays && fc)
+    return e.gain <= 0.05
+      ? _t("dash.hero_sel_null")
+      : e.d1 <= 0
+        ? _t("dash.hero_sel_sofort", { g: _t("get.tage_frueher", { n: getF1(e.gain) }) })
+        : _t("dash.hero_sel", { g: _t("get.tage_frueher", { n: getF1(e.gain) }), d: fcDate(fc.base, e.d1) });
+  return _t("dash.hero_sel_pct", { t: _t("get.engpass_gedeckt", { m: shopMatName(ctx.bott || ""), p: shopPct(e.pct) }) });
+}
+
+// ---------- Verdrahtung ----------
+(() => {
+  const pane = $("pane-shop");
+  if (!pane) return;
+  const redraw = () => renderShopNow();
+  pane.addEventListener("click", (e) => {
+    const st = e.target.closest("[data-gst]"),
+      ad = e.target.closest("[data-gadd]"),
+      rm = e.target.closest("[data-grm]");
+    if (st) {
+      const [k, v] = st.dataset.gst.split(":"),
+        max = k === "pulls" ? getBudget() : 99;
+      getSel[k] = v === "max" ? max : Math.max(0, Math.min(max, getSel[k] + +v));
+    } else if (ad) {
+      const v = ad.dataset.gadd;
+      if (v.startsWith("chain:")) {
+        const c = shopChains().find((x) => x.id === v.slice(6));
+        if (c) {
+          const p = activePlan(),
+            ctx = p ? shopCtx(p) : null,
+            st2 = getChainStages(c, p, ctx);
+          getSel.chains[c.id] = st2[st2.length - 1];
+        }
+      } else if (!getSel.offers.includes(v)) getSel.offers.push(v);
+    } else if (rm) {
+      const v = rm.dataset.grm;
+      if (v.startsWith("chain:")) delete getSel.chains[v.slice(6)];
+      else getSel.offers = getSel.offers.filter((x) => x !== v);
+    } else return;
+    redraw();
+  });
+  pane.addEventListener("change", (e) => {
+    const t = e.target;
+    if (t.id === "get_pulls") getSel.pulls = Math.max(0, Math.min(getBudget(), Math.round(+t.value || 0)));
+    else if (t.id === "get_packs") getSel.packs = Math.max(0, Math.min(99, Math.round(+t.value || 0)));
+    else if (t.id === "getThr") getThr = +t.value;
+    else if (t.dataset && t.dataset.gch) getSel.chains[t.dataset.gch] = +t.value;
+    else if (t.id === "getPlan") {
+      if (s.plans.some((x) => x.id === t.value)) {
+        s.active = t.value;
+        persist();
+        render();
+      }
+      return;
+    } else return;
+    redraw();
+  });
+  pane.addEventListener(
+    "toggle",
+    (e) => {
+      const d = e.target;
+      if (d.dataset && d.dataset.gopen) getOpen[d.dataset.gopen] = d.open;
+    },
+    true,
+  );
+})();
+// ab 5.9: Protokoll als ein Journal – Snapshots, Plan-Messpunkte, Gebäudeänderungen, Sprünge/Bau, erreichte Ziele,
+// Packkäufe und eigene Ereignisse chronologisch in einer Liste (Entscheidungen Ben, 19.12.2026).
+// Gleiche Sprünge/Bau-Markierungen mehrerer Pläne werden zu einem Eintrag zusammengefasst. Filter nach Art und Plan,
+// Einträge aufklappbar (Details, Löschen), zwei Snapshots anhaken → Vergleich. Zustand nur zur Laufzeit.
+// Achtung: renderJournal() kann laufen, bevor diese Datei ausgeführt ist – Zustand daher mit var.
+var jF, jPlan, jSel, jLimit, jForm;
+function jInit() {
+  if (jF == null) jF = "all";
+  if (jPlan == null) jPlan = "";
+  if (!jSel) jSel = [];
+  if (!jLimit) jLimit = 60;
+  if (jForm == null) jForm = "";
+}
+function journalFilter(f) {
+  jInit();
+  jF = f;
+  jLimit = 60;
+}
+function jGroups() {
+  return [
+    ["all", _t("log.f_all"), null],
+    ["snap", _t("log.f_snap"), ["snap"]],
+    ["plan", _t("log.f_plan"), ["plan", "goal"]],
+    ["bld", _t("log.f_bld"), ["bld"]],
+    ["jump", _t("log.f_jump"), ["spike", "bau"]],
+    ["pack", _t("log.f_pack"), ["pack"]],
+    ["manual", _t("log.f_manual"), ["manual"]],
+  ];
+}
+function jSnapsSorted() {
+  return s.snapshots.slice().sort((a, b) => new Date(snapTime(a)) - new Date(snapTime(b)));
+}
+function journalEntries() {
+  const out = [],
+    key = new Map(),
+    add = (e, p) => {
+      const per = p && (e.type === "plan" || e.type === "spike" || e.type === "bau"),
+        k = e.type + "|" + e.t + "|" + e.text + (e.type === "plan" && p ? "|" + p.id : "");
+      if (key.has(k)) {
+        const x = key.get(k);
+        if (per && !x.plans.includes(p.name)) x.plans.push(p.name);
+        return;
+      }
+      const x = Object.assign({}, e, { plans: per ? [p.name] : [], pid: e.type === "plan" && p ? p.id : null });
+      key.set(k, x);
+      out.push(x);
+    };
+  for (const p of s.plans) {
+    p.status = calcPlanStatus(p);
+    p.hasPlanData = p.status === "active";
+    for (const e of allEvents(p)) add(e, p);
+    for (const h of (p.planData && p.planData.history) || []) {
+      const x = out.find((o) => o.type === "plan" && o.pid === p.id && Math.abs(o.t - new Date(h.at).getTime()) < 1000);
+      if (x) x.hist = h;
+    }
+  }
+  if (!s.plans.length)
+    for (const e of bldEvents().concat(manualEvents(), packBuyEvents(), goalEvents()).filter((e) => Number.isFinite(e.t))) add(e, null);
+  const sn = jSnapsSorted();
+  sn.forEach((x, i) => {
+    const prev = sn[i - 1],
+      vals = x.values || {},
+      keys = Object.keys(vals);
+    let ch = [];
+    if (prev) {
+      const pv = prev.values || {};
+      ch = keys.filter((k) => (pv[k] || 0) !== (vals[k] || 0)).map((k) => [k, (vals[k] || 0) - (pv[k] || 0)]);
+      ch.sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+    }
+    out.push({
+      t: new Date(snapTime(x)).getTime(),
+      type: "snap",
+      text: prev ? _t("log.snap_geaendert", { n: ch.length, k: keys.length }) : _t("log.snap_erster"),
+      plans: [],
+      snap: x,
+      top: ch.slice(0, 6),
+    });
+  });
+  return out.filter((e) => Number.isFinite(e.t)).sort((a, b) => b.t - a.t);
+}
+function jLabel(type) {
+  return type === "snap" ? _t("log.snap_lab") : EV_LAB[type] || type;
+}
+function jDetail(e) {
+  const tbl = (rows) => `<table class="logT">${rows.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("")}</table>`;
+  if (e.type === "snap")
+    return (
+      `<div>${_t("log.importiert", { d: fdt(e.snap.createdAt) })}${snapHasExport(e.snap) ? "" : " · " + _t("dash.importzeit")}${e.snap.fileName ? ` · <span class="logFile">${escAttr(e.snap.fileName)}</span>` : ""}</div>` +
+      (e.top.length ? `<div>${_t("log.groesste")}</div>` + tbl(e.top.map(([m, v]) => [escAttr(m), (v > 0 ? "+" : "") + fmt(v)])) : "") +
+      `<button class="miniBtn logDel" type="button" data-del="${escAttr(e.snap.id)}">${_t("dash.snap_loeschen")}</button>`
+    );
+  if (e.type === "plan")
+    return e.hist
+      ? tbl(
+          [[_t("log.stufen"), e.hist.progress ? e.hist.progress.done + " / " + e.hist.progress.total : "–"]].concat(
+            ["Σ-Parsteel", "Σ-Tritanium", "Σ-Dilithium"].map((k) => [_t("log.bestand", { m: k }), e.hist.resources && e.hist.resources[k] ? fmt(e.hist.resources[k].onHand) : "–"]),
+          ),
+        )
+      : _t("log.plan_det");
+  if (e.type === "spike") return _t("log.spike_det") + (e.plans.length ? `<br>${_t("log.betrifft", { l: escAttr(e.plans.join(", ")) })}` : "");
+  if (e.type === "bau") return _t("log.bau_det") + (e.plans.length ? `<br>${_t("log.betrifft", { l: escAttr(e.plans.join(", ")) })}` : "");
+  if (e.type === "bld") return _t("log.bld_det");
+  if (e.type === "goal") return _t("log.goal_det");
+  if (e.type === "manual") return `${_t("log.manual_det")} <button class="miniBtn logDel" type="button" data-ev="${escAttr(e.id)}">${_t("ev.ereignis_loeschen")}</button>`;
+  if (e.type === "pack") return `${_t("log.pack_det")} <button class="miniBtn logDel" type="button" data-pb="${escAttr(e.pb)}">${_t("ev.ereignis_loeschen")}</button>`;
+  return "";
+}
+function jPackPrice(b) {
+  const pk = b.pack === "station" ? (s.packs || [])[0] : (s.shipPacks || {})[b.pack];
+  return (pk && +pk.priceEUR) || 100;
+}
+function renderJournal() {
+  const list = $("logList");
+  if (!list) return;
+  jInit();
+  if (jPlan && !s.plans.some((p) => p.name === jPlan)) jPlan = "";
+  const E = journalEntries(),
+    G = jGroups(),
+    allowed = (G.find((g) => g[0] === jF) || G[0])[2],
+    vis = E.filter((e) => (!allowed || allowed.includes(e.type)) && (!jPlan || !e.plans.length || e.plans.includes(jPlan)));
+  $("logChips").innerHTML = G.map(([k, l, ty]) => `<button class="chip${jF === k ? " on" : ""}" type="button" data-jf="${k}">${escAttr(l)}<b>${ty ? E.filter((e) => ty.includes(e.type)).length : E.length}</b></button>`).join("");
+  $("logPlan").innerHTML = `<option value="">${_t("log.plan_alle")}</option>` + s.plans.map((p) => `<option value="${escAttr(p.name)}"${jPlan === p.name ? " selected" : ""}>${escAttr(p.name)}</option>`).join("");
+  $("logCount").textContent = _t("log.n_eintraege", { n: vis.length });
+  $("logPbForm").hidden = jForm !== "pb";
+  $("logEvForm").hidden = jForm !== "ev";
+  $("logPbBtn").classList.toggle("on", jForm === "pb");
+  $("logEvBtn").classList.toggle("on", jForm === "ev");
+  if (jF === "pack") {
+    const pb = s.packBuys || [],
+      n = pb.reduce((a, b) => a + (+b.n || 0), 0),
+      eur = pb.reduce((a, b) => a + (+b.n || 0) * jPackPrice(b), 0);
+    $("logSum").innerHTML = pb.length ? _t("log.summe", { n: fx(n), e: fx(eur) }) : `<span class="muted">${_t("log.summe_leer")}</span>`;
+  } else $("logSum").innerHTML = "";
+  jSel = jSel.filter((id) => s.snapshots.some((x) => x.id === id));
+  let h = "",
+    lastDay = "";
+  for (const e of vis.slice(0, jLimit)) {
+    const d = new Date(e.t),
+      day = d.toLocaleDateString(LOC(), { weekday: "short", day: "numeric", month: "numeric", year: "numeric" });
+    if (day !== lastDay) {
+      h += `<div class="logDay">${day}</div>`;
+      lastDay = day;
+    }
+    const plans = e.plans.length ? `<small>${e.plans.length > 1 ? _t("log.n_plaene", { n: e.plans.length, l: escAttr(e.plans.join(", ")) }) : escAttr(e.plans[0])}</small>` : "";
+    h +=
+      `<div class="logE">` +
+      (e.type === "snap"
+        ? `<input type="checkbox" class="logCb" data-jsel="${escAttr(e.snap.id)}"${jSel.includes(e.snap.id) ? " checked" : ""} aria-label="${escAttr(_t("log.cmp_waehlen"))}">`
+        : "<span></span>") +
+      `<details><summary><span class="logTm">${e.type === "manual" ? "" : d.toLocaleTimeString(LOC(), { hour: "2-digit", minute: "2-digit" })}</span>` +
+      `<span class="logBadge" style="border-left-color:${EV_COL[e.type] || "#46c2ee"}">${escAttr(jLabel(e.type))}</span>` +
+      `<span class="logTx">${escAttr(e.text)}${plans}</span></summary><div class="logDet">${jDetail(e)}</div></details></div>`;
+  }
+  if (vis.length > jLimit) h += `<button class="btn logMore" type="button" data-jmore="1">${_t("log.mehr", { n: vis.length - jLimit })}</button>`;
+  list.innerHTML = h || `<p class="muted">${_t("log.keine")}</p>`;
+  // Vergleich zweier Snapshots
+  const cmp = $("logCmp");
+  if (jSel.length === 2) {
+    const [a, b] = jSel.map((id) => s.snapshots.find((x) => x.id === id)).sort((x, y) => new Date(snapTime(x)) - new Date(snapTime(y)));
+    const days = (new Date(snapTime(b)) - new Date(snapTime(a))) / 864e5;
+    cmp.innerHTML =
+      `<div class="logCmp"><div class="shRow shBetween"><b>${_t("log.cmp_titel", { a: fdt(snapTime(a)), b: fdt(snapTime(b)) })} <span class="muted">(${_t("w.cmp_tage", { n: Math.abs(days).toLocaleString(LOC(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }) })})</span></b>` +
+      `<button class="miniBtn" type="button" data-jcmpx="1">${_t("log.cmp_schliessen")}</button></div>` +
+      `<div class="histWrap"><table class="histTable" style="width:100%"><thead><tr><th>${_t("common.material")}</th><th>${_t("w.stand_a")}</th><th>${_t("w.stand_b")}</th><th>${_t("wk.veraenderung")}</th></tr></thead><tbody>` +
+      trackedMats()
+        .map((n) => {
+          const ok = Number.isFinite(b.values[n]) && Number.isFinite(a.values[n]),
+            dd = ok ? b.values[n] - a.values[n] : null;
+          return `<tr><td>${n}</td><td>${ok ? fmt(a.values[n]) : "–"}</td><td>${ok ? fmt(b.values[n]) : "–"}</td><td class="${dd > 0 ? "green" : dd < 0 ? "red" : ""}">${dd == null ? "–" : (dd > 0 ? "+" : "") + fmt(dd)}</td></tr>`;
+        })
+        .join("") +
+      "</tbody></table></div></div>";
+  } else cmp.innerHTML = jSel.length === 1 ? `<div class="logCmp muted">${_t("log.cmp_einer")}</div>` : "";
+}
+
+// ---------- Verdrahtung ----------
+(() => {
+  const panel = $("logPanel");
+  if (!panel) return;
+  panel.addEventListener("click", (e) => {
+    jInit();
+    const t = e.target;
+    const f = t.closest("[data-jf]");
+    if (f) {
+      journalFilter(f.dataset.jf);
+      return renderJournal();
+    }
+    if (t.closest("[data-jmore]")) {
+      jLimit += 60;
+      return renderJournal();
+    }
+    if (t.closest("[data-jcmpx]")) {
+      jSel = [];
+      return renderJournal();
+    }
+    if (t.id === "logPbBtn" || t.id === "logEvBtn") {
+      const k = t.id === "logPbBtn" ? "pb" : "ev";
+      jForm = jForm === k ? "" : k;
+      return renderJournal();
+    }
+    const del = t.closest("[data-del]"),
+      ev = t.closest("[data-ev]"),
+      pb = t.closest("[data-pb]");
+    if (del) {
+      if (confirm(_t("dash.snap_loeschen_q"))) {
+        s.snapshots = s.snapshots.filter((x) => x.id !== del.dataset.del);
+        jSel = jSel.filter((x) => x !== del.dataset.del);
+        syncResources();
+        save();
+      }
+    } else if (ev) {
+      const x = (s.events || []).find((y) => y.id === ev.dataset.ev);
+      s.events = (s.events || []).filter((y) => y.id !== ev.dataset.ev);
+      if (x) s.logs.push(_t("ev.ereignis_geloescht", { t: x.text }));
+      save();
+    } else if (pb) {
+      const x = (s.packBuys || []).find((y) => y.id === pb.dataset.pb);
+      s.packBuys = (s.packBuys || []).filter((y) => y.id !== pb.dataset.pb);
+      if (x) s.logs.push(_t("pb.geloescht", { t: _t("pb.ev_text", { n: x.n, name: packBuyName(x) }) + " · " + fdt(new Date(x.t)) }));
+      save();
+    }
+  });
+  panel.addEventListener("change", (e) => {
+    jInit();
+    const t = e.target;
+    if (t.id === "logPlan") {
+      jPlan = t.value;
+      jLimit = 60;
+      renderJournal();
+    } else if (t.dataset && t.dataset.jsel) {
+      const id = t.dataset.jsel;
+      jSel = t.checked ? jSel.filter((x) => x !== id).concat(id).slice(-2) : jSel.filter((x) => x !== id);
+      renderJournal();
+    }
+  });
+})();
 
 </script></body></html>

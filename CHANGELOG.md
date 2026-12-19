@@ -1,6 +1,12 @@
 # Changelog
 
-## [5.9.0] – in Arbeit
+## [5.9.0] – 2026-12-19
+
+Neue Aufteilung der Oberfläche in drei Schritten (5.7 Umzüge, 5.8 Beschaffen, 5.9 Protokoll und Verlauf) – alle drei sind in diesem Release enthalten, Details in den Abschnitten unten.
+
+### Hinweis
+- Userguide und README beschreiben die neue Aufteilung, Fraktionsruf, Multiphasics und Beschaffen noch nicht; das folgt nach der Überarbeitung der Optik.
+
 
 ### Neu – Protokoll als Journal (Teil 3 der neuen Aufteilung)
 - **Ein Journal statt drei Tabellen:** Snapshots, Plan-Messpunkte, Gebäudeänderungen laut Export, Sprünge und vermutliche Bauten, erreichte Ziele, Packkäufe und eigene Ereignisse stehen chronologisch in einer Liste, nach Tagen gegliedert.

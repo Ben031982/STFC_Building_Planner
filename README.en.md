@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-5.6.0-46C2EE?style=flat-square" alt="Version 5.6.0">
+  <img src="https://img.shields.io/badge/Version-5.9.0-46C2EE?style=flat-square" alt="Version 5.9.0">
   <img src="https://img.shields.io/badge/runs-offline%20in%20the%20browser-5BD2A0?style=flat-square" alt="runs offline in the browser">
   <img src="https://img.shields.io/badge/Browser-Chrome%20%7C%20Edge-F4A53A?style=flat-square" alt="Chrome or Edge">
   <img src="https://img.shields.io/badge/Language-English%20%7C%20Deutsch-93A7B9?style=flat-square" alt="English and German">
@@ -62,7 +62,7 @@ All changes in detail (in German): [CHANGELOG.md](CHANGELOG.md).
 ## Quick start
 
 1. **Set up Spock's Club** – create an account on [next.spocks.club](https://next.spocks.club) and sync your game account: on PC with the [STFC Community Mod](https://github.com/netniv/stfc-mod/releases) (sync token under *Syncing › Community Mod*) or with the Spock's Club app.
-2. **Download the planner** – open [`Bens_G7_STFC_Progress_Planner_v5.6.0.html`](Bens_G7_STFC_Progress_Planner_v5.6.0.html), click *Download raw file* at the top right and save the file in a fixed place (or take the file from the latest [release](https://github.com/Ben031982/STFC_Building_Planner/releases)). Open it with a double-click in **Chrome or Edge** – a short introduction and the setup in the overview guide you through the first steps.
+2. **Download the planner** – open [`Bens_G7_STFC_Progress_Planner_v5.9.0.html`](Bens_G7_STFC_Progress_Planner_v5.9.0.html), click *Download raw file* at the top right and save the file in a fixed place (or take the file from the latest [release](https://github.com/Ben031982/STFC_Building_Planner/releases)). Open it with a double-click in **Chrome or Edge** – a short introduction and the setup in the overview guide you through the first steps.
 3. **Read in an account snapshot** – in Spock's Club under *Syncing › Export Data*, download at least *Buildings* and *Resources* as **JSON** and take it over in the planner with **“Import new exports”**.
 4. **Create a goal plan** – put exactly **one** goal into the Spock's upgrade planner, copy the three texts *Included upgrades*, *Total resources* and *Item costs & efficiencies* and paste them in the planner under **“Manage plan data › Import upgrade plan”**. Check, confirm – done. For a ship, choose *Ship* when creating the plan; you only need *Total resources* and *Item costs & efficiencies*.
 
