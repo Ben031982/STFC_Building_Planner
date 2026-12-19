@@ -394,6 +394,7 @@ function render() {
     if (gb) $("goalBoxBtn").onclick = () => completePlan(p);
   }
   renderPacks(p);
+  renderMp(p);
   if (typeof renderEffPanel === "function") renderEffPanel(p);
   if (typeof renderChainPanel === "function") renderChainPanel(p);
   {

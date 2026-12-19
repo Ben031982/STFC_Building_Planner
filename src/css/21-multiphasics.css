@@ -1,0 +1,20 @@
+/* ab 5.5: Multiphasics (Prognose-Tab, Daten & Import) */
+.mpOpt{font-weight:400;font-size:12px}
+.mpCard{margin:6px 0 0}
+.mpTop{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between}
+.mpSw{display:flex;gap:8px;align-items:center;font-weight:600;cursor:pointer;min-height:32px}
+.mpSw input{width:16px;height:16px;accent-color:var(--a)}
+.mpEmpty{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}.mpEmpty p{margin:0;flex:1 1 320px}
+.mpKpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0 4px}
+.mpKpi>div{background:#0a2031;border:1px solid var(--l);border-radius:7px;padding:9px 11px;display:flex;flex-direction:column;gap:2px}
+.mpKpi b{font-family:Oxanium,"IBM Plex Sans",sans-serif;font-size:19px;font-weight:700;color:var(--t)}
+.mpKpi .on{border-color:var(--a)}.mpKpi .on b{color:var(--a)}
+.mpShare,.mpWarn{border-radius:6px;padding:8px 10px;margin:10px 0 4px;font-size:12.5px}
+.mpShare{background:#0d1d2b;border:1px solid #31556f;color:#b4c3d1}
+.mpWarn{background:#2a1d0a;border:1px solid var(--am);color:#ffd993}.mpWarnTxt{color:var(--am)}
+.mpCard h4{margin:14px 0 6px;font-size:13.5px;font-weight:600;color:var(--t)}
+.mpT{width:100%}.mpT td:not(:first-child),.mpT th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.mpT tr.sum td{font-weight:700;border-top:1px solid var(--l)}
+.mpT tr.drv td{color:#ffd993;font-weight:700}
+.mpCard .ok{color:var(--g)}
+.mpCard p{margin:6px 0}.mpNote{font-size:11.5px;margin-top:12px!important}

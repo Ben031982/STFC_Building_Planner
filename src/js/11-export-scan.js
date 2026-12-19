@@ -19,12 +19,15 @@ async function parseExport(raw, name) {
   // ab 5.4: Fraktionsruf – optional und getrennt von den Materialien; darf negativ sein
   const repIds = new Map(Object.entries(REP_FACTIONS).map(([k, r]) => [String(r.id), k])),
     rep = {};
+  // ab 5.5: Multiphasic Credits – optional (null: Export ohne Credits)
+  let mp = null;
   let map = new Map(),
     values = {};
   for (const x of j.resources) {
     if (!x || x.id == null) continue;
     const id = String(x.id);
     if (repIds.has(id) && isNum(x.amount)) rep[repIds.get(id)] = x.amount;
+    if (id === String(MP_ID) && isNum(x.amount) && x.amount >= 0) mp = x.amount;
     if (!used.has(id)) continue;
     const v = x.amount;
     const n = typeof v === "number" ? v : typeof v === "string" && v.trim() !== "" ? +v : NaN;
@@ -49,6 +52,7 @@ async function parseExport(raw, name) {
     hash: h,
     values,
     rep,
+    mp,
     bld,
     resourceCount: j.resources.length,
     buildingCount: j.buildings.length,
@@ -91,8 +95,12 @@ function backfillParts(sn, values) {
 function snapNeedsRep(sn) {
   return !!(sn && sn.values && sn.rep === undefined);
 }
+// ab 5.5: Snapshots von vor 5.5 kennen die Multiphasic Credits noch nicht (mp fehlt ganz; null = Export ohne Credits)
+function snapNeedsMp(sn) {
+  return !!(sn && sn.values && sn.mp === undefined);
+}
 function snapNeedsFill(sn) {
-  return snapNeedsParts(sn) || snapNeedsRep(sn);
+  return snapNeedsParts(sn) || snapNeedsRep(sn) || snapNeedsMp(sn);
 }
 // Fehlendes aus derselben Exportdatei nachtragen; filled zählt Snapshots mit neuen Schiffsteilen bzw. neuem Ruf
 function backfillSnap(old, snap, filled) {
@@ -101,11 +109,16 @@ function backfillSnap(old, snap, filled) {
     old.rep = Object.assign({}, snap.rep);
     if (Object.keys(old.rep).length) filled.rep++;
   }
+  if (snapNeedsMp(old)) {
+    old.mp = snap.mp === undefined ? null : snap.mp;
+    if (old.mp != null) filled.mp = (filled.mp || 0) + 1;
+  }
 }
 function backfillDone(filled) {
   const msg = [];
   if (filled.rep) msg.push(_t(filled.rep === 1 ? "rep.nachgetragen1" : "rep.nachgetragen", { n: filled.rep }));
   if (filled.parts) msg.push(_t(filled.parts === 1 ? "exp.teile1" : "exp.teile", { n: filled.parts }));
+  if (filled.mp) msg.push(_t(filled.mp === 1 ? "mp.nachgetragen1" : "mp.nachgetragen", { n: filled.mp }));
   if (!msg.length) return;
   s.logs.push(...msg);
   persist();
@@ -127,6 +140,13 @@ function sameValues(a, b) {
 async function ingestFiles(files) {
   $("file").value = "";
   files = (files || []).filter(Boolean);
+  // ab 5.5: Paketdatei der Multiphasics (multiphasic_bundles.json) gesondert übernehmen
+  const rest = [];
+  for (const f of files) {
+    if (await isMpBundleFile(f)) await importMpBundles(await f.text(), f.name);
+    else rest.push(f);
+  }
+  files = rest;
   if (!files.length) return;
   if (files.length === 1) return ingest(files[0]);
   return openBatch(
@@ -137,7 +157,7 @@ async function ingestFiles(files) {
 async function openBatch(entries, source, skipped, quiet) {
   const known = new Set(s.snapshots.map((x) => x.hash)),
     items = [],
-    filled = { parts: 0, rep: 0 };
+    filled = { parts: 0, rep: 0, mp: 0 };
   for (const e of entries) {
     try {
       const snap = await parseExport(await e.read(), e.name);
@@ -341,7 +361,7 @@ async function scanExports(change, quiet) {
     if (!quiet) toast(scanMsg);
     return;
   }
-  const filled = { parts: 0, rep: 0 };
+  const filled = { parts: 0, rep: 0, mp: 0 };
   for (const b of backfill) {
     try {
       const snap = await parseExport(await (await b.h.getFile()).text(), b.n);

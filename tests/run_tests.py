@@ -92,7 +92,7 @@ class App:
     def text(self, sel):
         return self.p.inner_text(sel)
 
-    def make_exports(self, days=(10, 8, 6, 4, 2, 0), yard=None):
+    def make_exports(self, days=(10, 8, 6, 4, 2, 0), yard=None, mp=None):
         """Erfundene Spock's-Exporte mit gleichmäßigem Einkommen erzeugen (ab 3.0 mit Schiffsteilen)."""
         r = self.js("()=>({ids:IDS, sigma:Object.fromEntries(Object.entries(SIGMA).map(([k,v])=>[k,v.raw])),"
                     " parts:typeof SHIP_PART_IDS!=='undefined'?SHIP_PART_IDS:{}})")
@@ -104,6 +104,8 @@ class App:
             res = [{"id": v, "amount": 20000 + 1500 * age + 37 * j} for j, v in enumerate(ids.values())]
             res += [{"id": v, "amount": 400_000_000 + 60_000_000 * age} for v in sigma.values()]
             res += [{"id": v, "amount": 300_000 + 4_000 * age + 11 * j} for j, v in enumerate(parts.values())]
+            if mp is not None:  # ab 5.5: Multiphasic Credits
+                res.append({"id": 1546490552, "amount": mp})
             blds = [{"id": 0, "level": 75}, {"id": 1, "level": 74}] + ([{"id": 15, "level": yard}] if yard else [])
             data = {"buildings": blds, "resources": res}
             name = "spocksclub-data-export_" + t.strftime("%Y-%m-%dT%H-%M-%S") + "-000Z.json"
@@ -2192,7 +2194,7 @@ def prognose_tab_reihenfolge_und_schmaler_kopf(b, html, tmp):
     a.click("#navFc")
     a.wait_for_timeout(200)
     order = a.js("()=>[...document.querySelectorAll('#pane-fc > section')].map(e=>e.id||'x')")
-    check(order == ["x", "fhPanel", "packPanel", "x"], f"Reihenfolge im Prognose-Tab: {order}")
+    check(order == ["x", "fhPanel", "packPanel", "mpPanel", "x"], f"Reihenfolge im Prognose-Tab: {order}")
     check(a.js("()=>document.querySelector('.hero').classList.contains('slim')"), "Kopfbereich ist im Prognose-Tab nicht schmal")
     check(not a.js("()=>!!document.querySelector('.hero .heroCards').offsetParent"), "Engpass/Packs/Bauzeit-Karten sind im Prognose-Tab noch sichtbar")
     check(a.js("()=>!!document.querySelector('#pane-fc > section:first-child #packSum')"), "Pack-Zusammenfassung fehlt oben")
@@ -2228,6 +2230,74 @@ def effizienzrechner_rechnet_und_speichert_nichts(b, html, tmp):
     a.click("#esToggle")
     a.wait_for_timeout(150)
     check(a.js("()=>document.querySelectorAll('#effPanelRows .esIn').length")==0, "Rechner lässt sich nicht ausschalten")
+    a.done()
+
+
+
+def mp_bundle_file(tmp, ids):
+    """Erfundene Paketdatei im Format der Mod: A bringt Rare Crystal, B Rare Ore, C nur Unbekanntes."""
+    cost = [{"pulls": 1, "resources": [{"id": 1546490552, "amount": 500}]}, {"pulls": 3, "resources": [{"id": 1546490552, "amount": 1500}]}]
+    b = lambda pos, name, contents: {"position": pos, "bundle_id": 100 + pos, "name": name, "cost_per_pull": cost,
+                                     "contents": [{"id": i, "type": "resource", "quantity": q} for i, q in contents],
+                                     "uses_left": -1, "custom_quantity": True}
+    data = {"category": "multiphasic", "read": "2026-10-24", "bundles": [
+        b(1, "Paket A", [(ids["7★ Rare Crystal"], 50), (999, 7)]),
+        b(2, "Paket B", [(ids["7★ Rare Ore"], 40), (4275314946, 1000), (3569229621, 2)]),
+        b(3, "Paket C", [(998, 5)])]}
+    f = tmp / "multiphasic_bundles.json"
+    f.write_text(json.dumps(data), encoding="utf-8")
+    return f
+
+
+@test
+def multiphasics_verteilung_gleicht_engpaesse_aus(b, html, tmp):
+    a = App(b, html, tmp)
+    r = a.js("""()=>{const M=[{m:'X',miss:100,w:1},{m:'Y',miss:50,w:1}],B=[{give:{X:10}},{give:{Y:10}},{give:{X:5,Y:5}}];
+      return {full:mpAllocate(M,B,1e6), three:mpAllocate(M,B,3),
+              stuck:mpAllocate([{m:'Z',miss:500,w:1},{m:'X',miss:100,w:1}],B,100)}}""")
+    check(all(v <= 0 for v in r["full"]["rem"]), f"Bedarf nicht gedeckt: {r['full']}")
+    check(15 <= r["full"]["pulls"] <= 20, f"Unplausible Zahl Pulls: {r['full']['pulls']}")
+    check(r["three"]["pulls"] == 3 and r["three"]["use"] == [3, 0, 0], f"Bestand/Engpass falsch verteilt: {r['three']}")
+    check(r["stuck"]["pulls"] == 0, f"Pulls, obwohl der Engpass in keinem Paket ist: {r['stuck']}")
+    a.done()
+
+
+@test
+def multiphasics_bestand_pakete_und_prognose_karte(b, html, tmp):
+    a = App(b, html, tmp)
+    a.import_exports(a.make_exports(mp=100_000))
+    a.create_active_plan()
+    check(a.js("()=>mpBalance().v") == 100_000, "Credit-Bestand nicht aus dem Export gelesen")
+    f = mp_bundle_file(tmp, a.js("()=>IDS"))
+    a.p.set_input_files("#file", [str(f)])
+    a.wait_for_timeout(400)
+    check(a.js("()=>!document.querySelector('#batchModal.on')"), "Paketdatei landet im Sammelimport")
+    mp = a.js("()=>s.mp")
+    check(mp and len(mp["bundles"]) == 3, f"Pakete nicht übernommen: {mp}")
+    check(mp["ops"] == 75, f"OPS-Stufe nicht aus dem Export übernommen: {mp['ops']}")
+    bb = mp["bundles"][1]
+    check(bb["give"] == {"7★ Rare Ore": 40, "Σ-Parsteel": 21000} and bb["other"] == 0, f"Inhalt falsch zugeordnet: {bb}")
+    check(mp["bundles"][0]["other"] == 1, "Unbekannte ID nicht gezählt")
+    c = a.js("()=>{const c=mpCalc(s.plans.find(p=>p.id===s.active));return {pulls:c.pulls,budget:c.budget,alloc:c.alloc.map(x=>[x.b.name,x.n]),d0:c.d0,d1:c.d1,drv:c.driver,full:c.full.ok,notIn:c.notInPack}}")
+    check(c["budget"] == 200, f"Pulls aus dem Bestand falsch: {c['budget']}")
+    # 7★ Uncommon Gas liegt mit 7★ Rare Ore gleichauf vorn und ist in keinem Paket: kein Pull zieht das Datum vor
+    check(c["pulls"] == 0 and c["d1"] == c["d0"] and c["drv"] == "7★ Uncommon Gas", f"Verteilung unerwartet: {c}")
+    check(c["notIn"] == ["7★ Uncommon Gas"] and c["full"], f"Komplett decken falsch: {c}")
+    # ohne das Material ohne Paket: Pulls gehen in Paket B (Rare Ore), das Datum rückt vor
+    c = a.js("()=>{const p=s.plans.find(p=>p.id===s.active);latestSnapshot().values['7★ Uncommon Gas']=1e9;const c=mpCalc(p);return {pulls:c.pulls,alloc:c.alloc.map(x=>[x.b.name,x.n]),d0:c.d0,d1:c.d1,drv:c.driver}}")
+    check(c["pulls"] == 200 and c["alloc"] == [["Paket B", 200]] and c["d1"] < c["d0"] and c["drv"] == "7★ Rare Ore", f"Verteilung unerwartet: {c}")
+    a.click("#navFc")
+    a.wait_for_timeout(200)
+    txt = a.js("()=>document.getElementById('mpCard').textContent")
+    check("Paket B" in txt and "100.000" in txt and "nicht addieren" in txt and "Komplett" in txt.title(), f"Karte unvollständig: {txt[:300]}")
+    a.click("#mpOn")
+    a.wait_for_timeout(200)
+    check(a.js("()=>s.mpOn===false && !document.querySelector('#mpCard .mpT')"), "Ausschalten wirkt nicht")
+    a.click("#mpOn")
+    # alter Snapshot ohne Credits: Hinweis statt Zahl
+    a.js("()=>{for(const x of s.snapshots) delete x.mp; render();}")
+    a.wait_for_timeout(200)
+    check("vor 5.5" in a.js("()=>document.getElementById('mpCard').textContent"), "Hinweis auf alten Export fehlt")
     a.done()
 
 

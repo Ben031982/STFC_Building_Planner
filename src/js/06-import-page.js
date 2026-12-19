@@ -28,6 +28,7 @@ function renderImportPage() {
   if (!el) return;
   renderPackSummary();
   renderShipPacks();
+  renderMpImport();
   renderScan();
   renderUpdateBars();
   renderSetupToggle();

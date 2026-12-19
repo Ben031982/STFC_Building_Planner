@@ -1,5 +1,20 @@
 # Changelog
 
+## [5.5.0] – noch nicht veröffentlicht
+
+### Neu
+- **Mit Multiphasics (Prognose-Tab, optional):** Der Planner rechnet aus, was deine Multiphasic Credits für den aktiven Plan bringen. Jeder Pull geht in das Paket aus dem Shop „Mehrphasisch“, das den aktuell größten Engpass am stärksten verkürzt; danach wird neu gerechnet, bis der Bestand aufgebraucht ist oder kein Pull das Datum mehr vorzieht. Die Karte zeigt Pulls und Credits je Paket, das neue Fertigdatum (realistisch), den Gewinn in Tagen, die Wirkung je Material und was es kostet, den Bedarf komplett zu decken. Gilt für Gebäude- und Schiffspläne. Jeder Plan rechnet mit dem ganzen Bestand – die Credits sind für alle Pläne gemeinsam, Ergebnisse nicht addieren.
+- **Credit-Bestand aus dem Export:** Die Multiphasic Credits (Ressource 1546490552) werden aus jedem Spock's-Export gelesen; „Neue Exporte einlesen“ trägt sie für schon eingelesene Exporte nach.
+- **Paketdatei einlesen:** `multiphasic_bundles.json` aus dem Lesetest der Mod über „Daten & Import › Multiphasic-Pakete“ oder einfach mit den Exporten auswählen/ziehen. Gespeichert wird, was die Pakete an 7★-Materialien, Schiffsteilen und Σ-Ressourcen (Tokens aufgelöst) bringen, und die OPS-Stufe beim Auslesen. Passt die OPS-Stufe im neuesten Export nicht mehr, erscheint eine Warnung.
+
+### Hinweis
+- 7★ Common zählt wie bisher nicht (per Latinum kaufbar); das Latinum aus den Pulls ist nicht eingerechnet; die Bauzeit bleibt unverändert.
+
+## [5.4.0] – nicht einzeln veröffentlicht, enthalten in 5.5.0
+
+### Neu
+- **Fraktionsruf (Seite Verlauf):** Fraktion wählbar (Romulaner voreingestellt), Stufe, Fortschritt, Verlauf und Schätzung bis zur nächsten Stufe; „Neue Exporte einlesen“ trägt den Ruf in ältere Snapshots nach.
+
 ## [5.3.0] – 2026-11-29
 
 Dieses Release enthält auch alle Änderungen aus 5.2.0 – vor allem: **Den Planner gibt es jetzt auch auf Englisch.** Er startet in der Sprache des Browsers, umstellbar unter Daten & Import › Sprache. Details im CHANGELOG, Abschnitt 5.2.0.

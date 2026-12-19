@@ -182,6 +182,8 @@
                   ><div id="fhBody"></div></section
                 ><section class="panel" id="packPanel"
                   ><h3 data-i18n="ui.packs_bis_zum_ziel">Packs bis zum Ziel</h3><div id="packCard" class="packCard"></div></section
+                ><section class="panel" id="mpPanel"
+                  ><h3><span data-i18n="ui.mit_multiphasics">Mit Multiphasics</span> <span class="muted mpOpt" data-i18n="ui.optional">(optional)</span></h3><div id="mpCard" class="mpCard"></div></section
                 ><section class="panel"
                   ><h3><span data-i18n="ui.abschnitte">Abschnitte</span><span class="termInfo" tabindex="0" data-term="abschnitt">i</span></h3
                   ><p class="muted" style="margin: 4px 0 8px"
@@ -321,7 +323,10 @@
                   ><thead
                     ><tr><th data-i18n="ui.klasse">Klasse</th><th data-i18n="ui.pack">Pack</th><th data-i18n="ui.inhalt">Inhalt</th><th data-i18n="ui.gueltig_ab">Gültig ab</th><th data-i18n="ui.preis">Preis</th><th></th></tr></thead
                   ><tbody id="shipPackRows"></tbody></table></div
-              ><h3 style="margin-top: 16px" data-i18n="ui.letzte_aenderungen">Letzte Änderungen</h3
+              ><div class="chartHead" style="margin-top: 16px"
+                ><h3 data-i18n="ui.multiphasic_pakete">Multiphasic-Pakete</h3><button id="mpLoadBtn2" class="miniBtn" data-i18n="ui.datei_einlesen">Datei einlesen</button></div
+              ><div id="mpSummary" class="muted" style="font-size: 13px; margin-top: 6px"></div
+              ><input id="mpFile" type="file" accept=".json" hidden /><h3 style="margin-top: 16px" data-i18n="ui.letzte_aenderungen">Letzte Änderungen</h3
               ><div id="log" class="muted" style="font-size: 12px"></div></section></div
           ><input id="file" type="file" accept=".json" multiple hidden /><details class="dangerZone"
             ><summary data-i18n="ui.gefahrenzone_lokale_daten_loeschen">Gefahrenzone: Lokale Daten löschen</summary
