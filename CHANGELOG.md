@@ -20,6 +20,12 @@ Neue Aufteilung der Oberfläche in drei Schritten (5.7 Umzüge, 5.8 Beschaffen, 
 - Die eigene Ansicht „Snapshot-Historie“ entfällt; der Knopf unter Daten & Import öffnet das Protokoll mit dem Filter „Snapshots“.
 - Protokoll zeigt wie Verlauf und Beschaffen keine Zielpläne-Reiter mehr (eigener Planfilter). Verlauf und Protokoll sind auch ohne Zielplan erreichbar.
 
+### Ebenfalls enthalten (5.7 und 5.8, nicht einzeln veröffentlicht – Details in den Abschnitten unten)
+- **Menü neu gegliedert:** Plan (Übersicht, Bau-Reihenfolge, Ressourcen & Effizienzen, Prognose) · Konto (Beschaffen, Verlauf, Protokoll) · Auswertung · Daten. Was-wäre-wenn entfällt, „Zieltermin prüfen“ steht im Tab Prognose.
+- **Beschaffen** (vorher „Shop“): Auswahl aus eigenen Pulls, Packs und Shop-Angeboten mit live gerechneter Wirkung (Fertigdatum, Tage früher, Kosten); Katalog nach Tagen sortiert, gleiche Wirkung zusammengefasst, Kleinkram eingeklappt, „zusätzlich“ bei bestehender Auswahl.
+- **Übersicht schlanker:** zwei Karten (Engpass, Bauzeit), Zeile mit der Wirkung deiner Auswahl, „Plandaten verwalten“ und „Als Bild teilen“ im Menü ⋯, Zielpläne als kompakte Reiter; „Engpass rechnen mit“ entfällt.
+- **Daten & Import:** Kasten „Dateien aus der Mod“ (Shop-Datei, Namen-Datei, Multiphasic-Pakete); Stationspack und Schiffs-Packs pflegst du unter Beschaffen.
+
 ## [5.8.0] – nicht einzeln veröffentlicht, enthalten in 5.9.0
 
 ### Neu – Beschaffen (Teil 2 der neuen Aufteilung)
