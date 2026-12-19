@@ -81,6 +81,12 @@ class App:
     def __getattr__(self, name):
         return getattr(self.p, name)
 
+    def click(self, sel, **kw):
+        # ab 5.7 stecken „Plandaten verwalten“ und „Als Bild teilen“ im ⋯-Menü des Plan-Kopfs
+        if sel in ("#managePlanBtn", "#shareBtn"):
+            self.p.evaluate("()=>{const m=document.getElementById('heroMore'); if(m) m.open=true}")
+        return self.p.click(sel, **kw)
+
     def js(self, expr, arg=None):
         return self.p.evaluate(expr, arg) if arg is not None else self.p.evaluate(expr)
 
@@ -142,14 +148,14 @@ class App:
 
     def confirm_plan(self):
         if not self.has_class("#planDataModal", "on"):
-            self.p.click("#managePlanBtn")
+            self.click("#managePlanBtn")
         self.p.check("#vConfirmed")
         self.p.click("#savePlanData")
         self.p.wait_for_timeout(300)
 
     def create_active_plan(self, name="Operations 76", start="75", target="76"):
         self.create_plan(name, start, target)
-        self.p.click("#managePlanBtn")
+        self.click("#managePlanBtn")
         self.p.click("#openOcrBtn")
         self.import_texts(fixture("plan_upgrades.txt"), fixture("plan_resources.txt"), fixture("plan_efficiencies.txt"))
         self.confirm_plan()
@@ -189,7 +195,7 @@ def leerer_start_zeigt_einfuehrung(b, html, tmp):
 @test
 def alle_seiten_ohne_daten_fehlerfrei(b, html, tmp):
     a = App(b, html, tmp)
-    for sel in ("#navBld", "#navRes", "#navFc", "#navHist", "#nwk", "#nw", "#ni", "#ntut", "#nd"):
+    for sel in ("#navBld", "#navRes", "#navFc", "#navHist", "#nwk", "#navShop", "#ni", "#ntut", "#nd"):
         a.close_modals()
         a.click(sel)
         a.wait_for_timeout(150)
@@ -223,7 +229,7 @@ def plan_importieren_und_prognose(b, html, tmp):
     # Σ-Dilithium fehlt im Ressourcentext -> gilt als erfüllt
     dil = a.js("()=>getPlanResources(s.plans[0]).find(r=>r[0]==='Σ-Dilithium')")
     check(dil is None or dil[2] == 0, f"Fehlendes Material nicht als erfüllt gewertet: {dil}")
-    for sel in ("#navBld", "#navRes", "#navFc", "#navHist", "#nwk", "#nw", "#ni", "#nd"):
+    for sel in ("#navBld", "#navRes", "#navFc", "#navHist", "#nwk", "#navShop", "#ni", "#nd"):
         a.close_modals()
         a.click(sel)
         a.wait_for_timeout(150)
@@ -603,9 +609,7 @@ def engpass_karte_breit_nur_mit_prognose_und_packhinweis(b, html, tmp):
     st = load_v10_state()
     a = App(b, html, tmp, state=st)
     check(a.eval_on_selector(".heroCards", "e=>e.classList.contains('bnWide')"), "Mit Prognose ist die Karte nicht breit")
-    check("Daten & Import › Stationspack" in a.text("#packsDetail"), f"Pack-Hinweis falsch: {a.text('#packsDetail')!r}")
-    a.click("#nw")
-    check("„Packs“" not in a.text("#wifView"), "Was-wäre-wenn verweist noch auf den Menüpunkt „Packs“")
+    check("Beschaffen › Stationspack" in a.text("#packsDetail"), f"Pack-Hinweis falsch: {a.text('#packsDetail')!r}")
     a.done()
     a = App(b, html, tmp, state=dict(st, snapshots=st["snapshots"][-1:]))
     check(not a.eval_on_selector(".heroCards", "e=>e.classList.contains('bnWide')"), "Ohne Prognose ist die Karte breit")
@@ -740,9 +744,10 @@ def exportordner_und_knopf_nebeneinander(b, html, tmp):
 @test
 def symbole_in_navigation_und_karten(b, html, tmp):
     a = App(b, html, tmp, state=load_v10_state())
-    missing = a.js("()=>['nd','navBld','navRes','navFc','navHist','nwk','nw','ni'].filter(id=>!document.querySelector('#'+id+' svg.ico'))")
+    missing = a.js("()=>['nd','navBld','navRes','navFc','navShop','navHist','navLog','nwk','ni'].filter(id=>!document.querySelector('#'+id+' svg.ico'))")
     check(not missing, f"Symbole fehlen in: {missing}")
-    check(a.locator(".heroCards .cIco").count() == 4, "Symbole in den Kennzahl-Karten fehlen")
+    check(a.locator(".heroCards .cIco").count() == 2, "Symbole in den Kennzahl-Karten fehlen")
+    check(a.locator(".getCards .cIco").count() == 2, "Symbole in den Karten unter Beschaffen fehlen")
     a.done()
 
 
@@ -954,7 +959,7 @@ BAD_TEXT = ("Invalid", "NaN", "Infinity", "undefined")
 
 def page_texts(a):
     out = []
-    for sel in ("#nd", "#navFc", "#navRes", "#nw", "#nwk", "#nd"):
+    for sel in ("#nd", "#navFc", "#navRes", "#navShop", "#nwk", "#nd"):
         a.close_modals()
         a.click(sel)
         a.wait_for_timeout(150)
@@ -1146,7 +1151,7 @@ def set_target(a, v, idx=0):
 @test
 def zieltermin_bewertet_und_speichert_je_plan(b, html, tmp):
     a = App(b, html, tmp, state=load_v10_state())
-    a.click("#nw")
+    a.click("#navFc")
     check("Wunschdatum wählen" in a.text("#tdPanel"), "Hinweis ohne Datum fehlt")
     set_target(a, "2026-10-01")
     check("nicht in der Zukunft" in a.text("#tdResult"), "Vergangenes Datum nicht abgefangen")
@@ -1163,7 +1168,7 @@ def zieltermin_bewertet_und_speichert_je_plan(b, html, tmp):
     check(a.stored()["plans"][0].get("targetDate") == eta, "Datum nicht beim Plan gespeichert")
     check(a.js("()=>calcPlanStatus(s.plans[0])") == "active", "Zieltermin verändert den Plan-Status")
     a = reopen(a, b, html, tmp)
-    a.click("#nw")
+    a.click("#navFc")
     check(a.input_value("#tdCards input[type=date]") == eta, "Datum nach erneutem Öffnen weg")
     card = a.text("#tdCards .plan.active")
     check("ERREICHBAR" in card.upper() and "noch" in card, f"Bewertung fehlt auf der Karte: {card!r}")
@@ -1174,14 +1179,14 @@ def zieltermin_bewertet_und_speichert_je_plan(b, html, tmp):
 @test
 def zieltermin_ohne_aktiven_plan_und_ohne_daten(b, html, tmp):
     a = App(b, html, tmp)
-    a.click("#nw")
+    a.click("#navFc")
     check("aktiven Plan" in a.text("#tdPanel"), "Hinweis ohne aktiven Plan fehlt")
     a.done()
     st = load_v10_state()
     st["snapshots"] = st["snapshots"][-2:]
     st["plans"][0]["targetDate"] = "2027-01-15"
     a = App(b, html, tmp, state=st)
-    a.click("#nw")
+    a.click("#navFc")
     txt = a.text("#tdResult")
     check("NICHT BEWERTBAR" in txt.upper() and "zu wenig Daten" in txt, f"Zu wenig Daten nicht gekennzeichnet: {txt[:160]!r}")
     check("Prognose heute: zu wenig Daten" in a.text("#tdSel"), f"Zieltermin nennt fehlende Daten nicht: {a.text('#tdSel')!r}")
@@ -1224,7 +1229,7 @@ def zieltermin_plan_karten_je_plan_eigenes_datum(b, html, tmp):
     a.p.clock.set_fixed_time((NOW + dt.timedelta(minutes=2)).isoformat())
     a.create_plan("Entwurf")
     check(len(set(a.js("()=>s.plans.map(p=>p.id)"))) == 3, "Plan-IDs nicht eindeutig")
-    a.click("#nw")
+    a.click("#navFc")
     check(a.locator("#tdCards .plan").count() == 3, "Nicht alle Pläne als Karte")
     check(a.locator("#tdCards .plan.off").count() == 1 and "nicht aktiv" in a.text("#tdCards .plan.off"),
           "Entwurf nicht ausgegraut")
@@ -1333,7 +1338,7 @@ def wochenbericht_zeigt_effizienzaenderungen(b, html, tmp):
 def keine_doppelten_element_ids(b, html, tmp):
     """Fund nach 2.1.0: Die Effizienz-Tabelle hatte dieselbe ID wie die Liste im Import-Assistenten."""
     a = App(b, html, tmp, state=load_v10_state())
-    for sel in ("#navRes", "#navFc", "#nw", "#nwk", "#ni", "#nd"):
+    for sel in ("#navRes", "#navFc", "#navShop", "#nwk", "#ni", "#nd"):
         a.close_modals()
         a.click(sel)
         a.wait_for_timeout(150)
@@ -1405,7 +1410,7 @@ def schiffsplan_anlegen_importieren_und_prognose(b, html, tmp):
     new_ship_plan(a)
     p = a.js("()=>{const p=s.plans.at(-1);return {type:p.type,ship:p.ship,start:p.start,target:p.target,name:p.name}}")
     check(p["type"] == "ship" and p["ship"]["cls"] == "explorer" and p["start"] == 7 and p["target"] == 9, f"Plan falsch: {p}")
-    check("Tier 7 → 9 · Forschungsschiff" in a.text("#plans"), "Plankarte ohne Tier/Klasse")
+    check("Tier 7 → 9 · Forschungsschiff" in a.text_content("#plans"), "Plankarte ohne Tier/Klasse")
     check("ship-explorer" in a.js("()=>ART.ship_explorer.slice(0,40)") or a.js("()=>$('pImg').src===ART.ship_explorer"),
           "Schiffsgrafik fehlt")
     a.click("#managePlanBtn")
@@ -1439,9 +1444,8 @@ def schiffsplan_anlegen_importieren_und_prognose(b, html, tmp):
     check("keine Bau-Reihenfolge" in a.text("#pane-bld"), "Hinweis in der Bau-Reihenfolge fehlt")
     a.click("#navRes")
     check("7★ Common Explorer Parts" in a.text("#effPanelRows"), "Teile fehlen im Effizienz-Panel")
-    a.click("#nw")
+    a.click("#navShop")
     a.wait_for_timeout(150)
-    check("Pack für Forschungsschiff ist noch nicht gepflegt" in a.text("#wifNote"), f"Hinweis bei Was-wäre-wenn fehlt: {a.text('#wifNote')!r}")
     check("Schiffs-Pack" in a.text("#packsDetail"), f"Pack-Karte beim aktiven Schiff falsch: {a.text('#packsDetail')!r}")
     a.click("#nwk")
     check("7★ Rare Explorer Parts" in a.text("#wkBody"), "Schiffsteile fehlen im Wochenbericht")
@@ -1469,7 +1473,7 @@ def anderes_schiff_und_neubau(b, html, tmp):
     p = a.js("()=>{const p=s.plans.at(-1);return {ship:p.ship,start:p.start,target:p.target,name:p.name}}")
     check(p["ship"]["key"] == "other" and p["ship"]["cls"] == "interceptor" and p["ship"]["build"] and p["start"] == 0
           and p["target"] == 3 and p["ship"]["yard"] == 76, f"Plan falsch: {p}")
-    check("Bau → Tier 3 · Abfangjäger" in a.text("#plans"), "Neubau nicht beschriftet")
+    check("Bau → Tier 3 · Abfangjäger" in a.text_content("#plans"), "Neubau nicht beschriftet")
     check("Schiffswerft 76 noch nicht erreicht" in a.text("#pDone"), "Hinweis zur Schiffswerft fehlt in der Übersicht")
     a.done()
 
@@ -1577,7 +1581,7 @@ def schiff_nach_schiffswerft_plan_zieht_ihn_zuerst_ab(b, html, tmp):
     bars = a.js("()=>[...document.querySelectorAll('.prog i')].map(i=>parseFloat(i.style.width))")
     check(bars and all(0 <= x <= 100 for x in bars), f"Fortschrittsbalken außerhalb 0–100 %: {bars}")
     check(a.is_visible("#chainPanel") and "nach Schiffswerft 76" in a.text("#chainPanel"), "Kasten „nach Schiffswerft 76“ fehlt")
-    check("⛓ nach Schiffswerft 76" in a.text("#plans"), "Hinweis auf der Plankarte fehlt")
+    check("⛓ nach Schiffswerft 76" in a.text_content("#plans"), "Hinweis auf der Plankarte fehlt")
     check("nach Schiffswerft 76" in a.text("#etaDetail"), "Prognose nennt den Schiffswerft-Plan nicht")
     # Gebäudeplan: kein Vorgänger-Feld mehr, auch nicht im Neuanlage-Dialog
     a.js("()=>{s.active=s.plans[0].id;render()}")
@@ -2023,10 +2027,10 @@ def schiffs_pack_rechnet_mit_dem_pack_der_klasse(b, html, tmp):
     a.js(f"()=>{{s.plans[1].after='{ids[0]}';s.active=s.plans[1].id;save();render()}}")  # nach „Schiffswerft 76“
     a.click("#nd")
     check("Schiffs-Pack" in a.text("#packsDetail") and a.js("()=>packCalc(s.plans[1])") is None, f"Ohne Schiffs-Pack falsche Anzeige: {a.text('#packsDetail')!r}")
-    # Schiffs-Pack über Daten & Import pflegen
-    a.click("#ni")
+    # Schiffs-Pack unter Beschaffen pflegen (ab 5.7, vorher Daten & Import)
+    a.click("#navShop")
     a.wait_for_timeout(200)
-    check(a.locator("#shipPackRows tr").count() == 4, "Daten & Import zeigt nicht vier Schiffs-Packs")
+    check(a.locator("#shipPackRows tr").count() == 4, "Beschaffen zeigt nicht vier Schiffs-Packs")
     a.click('#shipPackRows [data-shippack="explorer"]')
     check(a.text("#packTitle") == "Schiffs-Pack pflegen: Forschungsschiff" and a.is_visible("#packNameLab"), "Editor für den Schiffs-Pack falsch")
     check(a.locator('[data-pm="7★ Rare Explorer Parts"]').count() == 1 and a.locator('[data-pm="Σ-Parsteel"]').count() == 0, "Editor zeigt falsche Materialien")
@@ -2043,7 +2047,7 @@ def schiffs_pack_rechnet_mit_dem_pack_der_klasse(b, html, tmp):
     det = a.text("#packsDetail")
     check("Ultra-Forschungsschiff-Machtpaket" in det and "inkl. Schiffswerft 76" in det, f"Pack-Karte nennt Pack oder Schiffswerft nicht: {det!r}")
     check("Mit 1 Ultra-Forschungsschiff-Machtpaket" in a.text("#bottleneckList") or "Pack" in a.text("#bottleneckList"), "Engpass-Karte ohne Pack-Effekt")
-    a.click("#navFc")
+    a.click("#navShop")
     check("Ultra-Forschungsschiff-Machtpakete" in a.text("#packCard") or "Ultra-Forschungsschiff-Machtpaket" in a.text("#packCard"), "Prognose-Seite ohne Schiffs-Pack")
     # „Anderes Schiff“ hat keinen Pack
     a.js("()=>{s.plans[1].ship.key='other';render()}")
@@ -2195,15 +2199,56 @@ def prognose_tab_reihenfolge_und_schmaler_kopf(b, html, tmp):
     a.click("#navFc")
     a.wait_for_timeout(200)
     order = a.js("()=>[...document.querySelectorAll('#pane-fc > section')].map(e=>e.id||'x')")
-    check(order == ["x", "fhPanel", "packPanel", "mpPanel", "x"], f"Reihenfolge im Prognose-Tab: {order}")
+    check(order == ["x", "fhPanel", "x", "tdPanel"], f"Reihenfolge im Prognose-Tab: {order}")
     check(a.js("()=>document.querySelector('.hero').classList.contains('slim')"), "Kopfbereich ist im Prognose-Tab nicht schmal")
     check(not a.js("()=>!!document.querySelector('.hero .heroCards').offsetParent"), "Engpass/Packs/Bauzeit-Karten sind im Prognose-Tab noch sichtbar")
-    check(a.js("()=>!!document.querySelector('#pane-fc > section:first-child #packSum')"), "Pack-Zusammenfassung fehlt oben")
-    check(a.js("()=>!!document.querySelector('#packPanel #packCard')"), "Pack-Tabelle ist nicht im unteren Panel")
+    # ab 5.7: Packs und Multiphasics stehen unter Beschaffen, nicht mehr im Prognose-Tab
+    check(a.js("()=>!document.querySelector('#pane-fc #packPanel') && !document.querySelector('#pane-fc #mpPanel')"), "Pack-Panels noch im Prognose-Tab")
+    check(a.js("()=>!!document.querySelector('#pane-shop #packPanel #packCard') && !!document.querySelector('#pane-shop #mpPanel')"), "Pack-Panels fehlen unter Beschaffen")
     a.click("#nd")
     a.wait_for_timeout(200)
     check(a.js("()=>!document.querySelector('.hero').classList.contains('slim')"), "Übersicht zeigt nicht den vollen Kopfbereich")
     check(a.js("()=>!!document.querySelector('.hero .heroCards').offsetParent"), "Karten fehlen in der Übersicht")
+    a.done()
+
+
+@test
+def neue_aufteilung_5_7(b, html, tmp):
+    """5.7: Menü neu, Was-wäre-wenn weg, Packs/Multiphasics unter Beschaffen, Dateien aus der Mod unter Daten & Import."""
+    a = App(b, html, tmp, state=load_v10_state())
+    check(a.js("()=>!document.getElementById('nw') && !document.getElementById('wifView')"), "Was-wäre-wenn ist noch da")
+    grp = a.js("()=>[...document.querySelectorAll('.nav .navGrp')].map(e=>e.textContent.trim())")
+    check(grp == ["PLAN", "KONTO", "AUSWERTUNG", "DATEN"], f"Menügruppen falsch: {grp}")
+    check(a.text("#navShop").strip() == "Beschaffen" and a.text("#navFc").strip() == "Prognose", "Menünamen falsch")
+    # Übersicht: zwei Karten, Kurzzeile „Bis zum Ziel“ mit Link
+    check(a.locator(".hero .heroCards > .stat").count() == 2, "Hero hat nicht genau zwei Karten")
+    # ohne gepflegten Pack und ohne Multiphasics bleibt die Zeile weg
+    check(a.js("()=>$('packsValue').textContent.trim()==='–' && $('heroGet').hidden"), "Kurzzeile trotz fehlender Werte sichtbar")
+    a.js("()=>{$('packsValue').textContent='ca. 3 Packs';renderHeroGet()}")
+    check("Bis zum Ziel: ca. 3 Packs" in a.text("#heroGet"), f"Kurzzeile fehlt: {a.text('#heroGet')!r}")
+    a.click("#heroGetLink")
+    a.wait_for_timeout(200)
+    check(a.js("()=>dashTab") == "shop", "Link führt nicht nach Beschaffen")
+    for sel in ("#packPanel", "#mpPanel", "#getPackCare", "#packsValue", "#mpHeroValue", "#shipPackRows"):
+        check(a.js(f"()=>!!document.querySelector('#pane-shop {sel}')"), f"{sel} fehlt unter Beschaffen")
+    # ⋯-Menü
+    a.click("#nd")
+    check(not a.is_visible("#managePlanBtn"), "Plandaten-Knopf ohne Menü sichtbar")
+    a.click("#heroMore summary")
+    check(a.is_visible("#managePlanBtn") and a.is_visible("#shareBtn"), "⋯-Menü zeigt die Knöpfe nicht")
+    a.click("#pTitle")
+    check(not a.js("()=>document.getElementById('heroMore').open"), "⋯-Menü schließt nicht beim Klick daneben")
+    # Verlauf ohne Plan-Kopf
+    a.click("#navHist")
+    a.wait_for_timeout(150)
+    check(not a.is_visible("#plans") and not a.is_visible(".hero"), "Verlauf zeigt noch Zielpläne/Plan-Kopf")
+    a.click("#navLog")
+    check(a.is_visible("#plans"), "Protokoll ohne Zielpläne")
+    # Daten & Import: Dateien aus der Mod, keine Pack-Pflege mehr
+    a.click("#ni")
+    for sel in ("#impShopBtn", "#shopNamesBtn", "#mpLoadBtn2", "#impShopStand"):
+        check(a.js(f"()=>!!document.querySelector('#impView {sel}')"), f"{sel} fehlt unter Daten & Import")
+    check(a.js("()=>!document.querySelector('#impView #shipPackRows')"), "Schiffs-Packs noch unter Daten & Import")
     a.done()
 
 
@@ -2287,7 +2332,7 @@ def multiphasics_bestand_pakete_und_prognose_karte(b, html, tmp):
     # ohne das Material ohne Paket: Pulls gehen in Paket B (Rare Ore), das Datum rückt vor
     c = a.js("()=>{const p=s.plans.find(p=>p.id===s.active);latestSnapshot().values['7★ Uncommon Gas']=1e9;const c=mpCalc(p);return {pulls:c.pulls,alloc:c.alloc.map(x=>[x.b.name,x.n]),d0:c.d0,d1:c.d1,drv:c.driver}}")
     check(c["pulls"] == 200 and c["alloc"] == [["Paket B", 200]] and c["d1"] < c["d0"] and c["drv"] == "7★ Rare Ore", f"Verteilung unerwartet: {c}")
-    a.click("#navFc")
+    a.click("#navShop")
     a.wait_for_timeout(200)
     txt = a.js("()=>document.getElementById('mpCard').textContent")
     check("Paket B" in txt and "100.000" in txt and "nicht addieren" in txt and "Komplett" in txt.title(), f"Karte unvollständig: {txt[:300]}")

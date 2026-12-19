@@ -1,5 +1,17 @@
 # Changelog
 
+## [5.7.0] – in Arbeit
+
+### Geändert – neue Aufteilung (Teil 1: Umzüge)
+- **Menü neu gegliedert:** Plan (Übersicht, Bau-Reihenfolge, Ressourcen & Effizienzen, Prognose) · Konto (Beschaffen, Verlauf, Protokoll) · Auswertung (Wochenbericht) · Daten (Daten & Import).
+- **Seite „Shop“ heißt jetzt „Beschaffen“** und bündelt alles, was dir außer dem Einkommen hilft: oben „Bis zum Ziel“ (Packs und Multiphasics), darunter „Packs bis zum Ziel“ und „Mit Multiphasics“ (vorher im Prognose-Tab), dann die Shop-Angebote und unten die Pflege von Stationspack und Schiffs-Packs (vorher Daten & Import).
+- **Prognose** (vorher „Prognose & Packs“) zeigt nur noch Fertigstellungsprognose, Verlauf der Prognose, Abschnitte und neu **Zieltermin prüfen**.
+- **Was-wäre-wenn entfällt.** Packs rechnest du unter Beschaffen durch, den Wunschtermin im Tab Prognose.
+- **Übersicht schlanker:** Die Karten „Packs bis zum Ziel“ und „Multiphasics bis zum Ziel“ sind nach Beschaffen umgezogen; im Kopf steht dafür eine Zeile „Bis zum Ziel: …“ mit Link. „Plandaten verwalten“ und „Als Bild teilen“ stecken im Menü ⋯ am Plan.
+- **Zielpläne als kompakte Reiter** (Name, Prozent, Status) statt großer Kacheln; Reihenfolge weiter per Ziehen oder ◀ ▶.
+- **Verlauf** gilt fürs ganze Konto und zeigt keinen Plan-Kopf mehr; die Ressourcenentwicklung bleibt in der Übersicht.
+- **Daten & Import:** neuer Kasten „Dateien aus der Mod“ mit Shop-Datei (Stand, einlesen), Namen-Datei und Multiphasic-Paketen.
+
 ## [5.6.0] – 2026-12-19
 
 ### Neu

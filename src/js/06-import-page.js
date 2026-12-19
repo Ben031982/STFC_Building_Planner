@@ -1,8 +1,8 @@
 function importPage() {
   document.querySelectorAll(".nav [data-tab]").forEach((b) => b.classList.remove("on"));
-  ["nd", "nw", "nwk"].forEach((i) => $(i).classList.remove("on"));
+  ["nd", "nwk"].forEach((i) => $(i).classList.remove("on"));
   $("dash").classList.add("off");
-  ["snapView", "wifView", "wkView"].forEach((i) => $(i).classList.remove("on"));
+  ["snapView", "wkView"].forEach((i) => $(i).classList.remove("on"));
   $("impView").classList.add("on");
   $("ni").classList.add("on");
   renderImportPage();

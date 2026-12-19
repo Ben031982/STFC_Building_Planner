@@ -130,7 +130,7 @@ function renderResMerged(p, planRows, bn) {
         ? _t("eff.was_waere")
         : _t("td.braucht_aktiv")) +
     ` ${_t("eff.fuer_packs")} <button class="linkBtn" id="esWifLink">${_t("eff.wif")}</button>`;
-  $("esWifLink").onclick = () => $("nw").click();
+  $("esWifLink").onclick = () => $("navShop").click();
   $("esSum").hidden = !on;
   $("esToggle").onclick = () => {
     effSimOn = !effSimOn;

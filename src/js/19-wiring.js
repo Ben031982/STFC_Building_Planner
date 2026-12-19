@@ -19,7 +19,6 @@ $("impDrop").addEventListener("drop", (e) => {
   $("impDrop").classList.remove("drag");
   ingestFiles([...e.dataTransfer.files]);
 });
-$("nw").onclick = wif;
 $("nwk").onclick = () => {
   wkOffset = 0;
   weekly();
@@ -41,18 +40,6 @@ $("wkNext").onclick = () => {
     wkOffset++;
     renderWeekly();
   }
-};
-$("wifBack").onclick = () => {
-  dash();
-  setTab("ov");
-};
-["wifNow", "wifWeek", "wifPct"].forEach((id) => ($(id).oninput = renderWif));
-$("wifReset").onclick = () => {
-  $("wifNow").value = 0;
-  $("wifWeek").value = 0;
-  $("wifPct").value = 0;
-  wifBonusInit(true);
-  renderWif();
 };
 $("closePack").onclick = $("cancelPack").onclick = () => $("packModal").classList.remove("on");
 $("packModal").onclick = (e) => {
@@ -256,7 +243,6 @@ document.querySelectorAll("#shInc input[data-inc]").forEach((i) => (i.onchange =
 $("shSave").onclick = shareSave;
 $("shCopy").onclick = shareCopy;
 
-$("wifEffLink").onclick = () => $("navRes").click();
 
 var chartResizeT;
 window.addEventListener("resize", () => {

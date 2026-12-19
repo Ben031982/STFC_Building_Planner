@@ -7,10 +7,10 @@ function setTab(t) {
   ["ov", "bld", "res", "fc", "shop", "hist", "log"].forEach((k) => $("pane-" + k).classList.toggle("on", k === t));
   if (typeof navSync === "function") setTimeout(navSync, 0);
   document.querySelector(".hero").classList.toggle("slim", t !== "ov");
-  const cp = $("chartPanel");
-  if (t === "hist") {
-    if (cp.parentElement !== $("pane-hist")) $("iwPanel").after(cp);
-  } else if (cp.parentElement === $("pane-hist")) $("pane-ov").querySelector(".bottom > div").prepend(cp);
+  // ab 5.7: Verlauf gilt fürs ganze Konto – ohne Zielpläne-Leiste und Plan-Kopf; Ressourcenentwicklung bleibt in der Übersicht
+  $("dash").classList.toggle("acct", t === "hist");
+  if (t === "fc" && typeof renderTarget === "function") renderTarget();
+  if ($("heroMore")) $("heroMore").open = false;
   document.querySelectorAll(".nav [data-tab]").forEach((b) => b.classList.remove("on"));
   if (t !== "ov") {
     const nb = document.querySelector('.nav [data-tab="' + t + '"]');
@@ -132,6 +132,7 @@ function render() {
   if (!s.plans.length) {
     renderEmpty();
     if (shopReady) renderShop(null);
+    if (dashTab === "fc" && typeof renderTarget === "function") renderTarget();
     return;
   }
   let p = s.plans.find((x) => x.id === s.active) || s.plans[0];
@@ -143,7 +144,7 @@ function render() {
     s.plans
       .map(
         (x, xi) =>
-          `<article class="plan ${x.id === p.id ? "active" : ""}" data-id="${x.id}" draggable="true"><div class="cardMove"><button data-mv="-1" data-mid="${x.id}" aria-label="${_t("seq.nach_links")}"${xi === 0 ? " disabled" : ""}>◀</button><button data-mv="1" data-mid="${x.id}" aria-label="${_t("seq.nach_rechts")}"${xi === s.plans.length - 1 ? " disabled" : ""}>▶</button></div><div class="pt"><img src="${ART[artKey(x)]}"><div><h3>${escAttr(x.name)}${x.isMain ? `<span class="mainStar"> ★ ${_t("common.hauptplan")}</span>` : ""}</h3><span class="muted">${isShip(x) ? shipLabel(x) : _t("common.level_von_bis", { a: x.start, b: x.target })}</span>${validAfter(x) ? `<br><span class="chain">⛓ ${_t("dash.nach", { name: escAttr(validAfter(x).name) })}</span>` : ""}</div></div>${(() => {
+          `<article class="plan ${x.id === p.id ? "active" : ""}" data-id="${x.id}" draggable="true" title="${escAttr(x.name + " · " + (isShip(x) ? shipLabel(x) : _t("common.level_von_bis", { a: x.start, b: x.target })) + (validAfter(x) ? " · ⛓ " + _t("dash.nach", { name: validAfter(x).name }) : ""))}"><div class="cardMove"><button data-mv="-1" data-mid="${x.id}" aria-label="${_t("seq.nach_links")}"${xi === 0 ? " disabled" : ""}>◀</button><button data-mv="1" data-mid="${x.id}" aria-label="${_t("seq.nach_rechts")}"${xi === s.plans.length - 1 ? " disabled" : ""}>▶</button></div><div class="pt"><img src="${ART[artKey(x)]}"><div><h3>${escAttr(x.name)}${x.isMain ? `<span class="mainStar"> ★ ${_t("common.hauptplan")}</span>` : ""}</h3><span class="muted">${isShip(x) ? shipLabel(x) : _t("common.level_von_bis", { a: x.start, b: x.target })}</span>${validAfter(x) ? `<br><span class="chain">⛓ ${_t("dash.nach", { name: escAttr(validAfter(x).name) })}</span>` : ""}</div></div>${(() => {
             if (isShip(x)) return `<div class="bar"><i style="width:0%"></i></div><div class="meta"><span>${_t("dash.schiff")}</span><b></b></div>`;
             const pr = planProgress(x),
               d = pr ? pr.done : x.done,
@@ -386,6 +387,8 @@ function render() {
     : _t("imp.kein_snapshot");
   $("log").innerHTML = s.logs.slice(-4).reverse().map(escAttr).join("<br>");
   renderForecast(p);
+  // Zieltermin (ab 5.7 im Tab Prognose) nur rechnen, wenn der Tab offen ist – beim Start ist 23-target-date noch nicht geladen
+  if (dashTab === "fc" && typeof renderTarget === "function") renderTarget();
   // ab 3.4: grüner Kasten, wenn der Export das Gebäudeziel zeigt
   {
     const gb = goalByExport(p),
@@ -426,6 +429,7 @@ function render() {
         (packInclText(p) ? " · " + packInclText(p) : "");
     }
   }
+  renderHeroGet();
   $("packSum").innerHTML = $("packsValue").textContent === "–"
     ? ""
     : _t("dash.packsum", { v: escAttr($("packsValue").textContent), d: escAttr($("packsDetail").textContent) });

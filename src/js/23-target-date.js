@@ -1,9 +1,9 @@
-// Zieltermin prüfen (ab 2.1, F09) – Seite Was-wäre-wenn.
+// Zieltermin prüfen (ab 2.1, F09) – ab 5.7 im Tab Prognose (vorher Seite Was-wäre-wenn).
 // Benötigter Tageszuwachs = fehlende Menge ÷ verbleibende Tage. Verglichen wird mit dem Einkommen der
 // Prognose (konservativ / realistisch / optimistisch). Packs aus den Stellschrauben fließen nicht ein,
 // die Bauzeit ist nicht berücksichtigt. Das Datum wird je Plan gespeichert (p.targetDate, "JJJJ-MM-TT").
 
-// "var": renderWif() kann vor dem Ausführen dieser Datei laufen
+// "var": render() kann vor dem Ausführen dieser Datei laufen
 var tdPlanId;
 // Texte als Getter: werden erst beim Anzeigen in der gewählten Sprache geholt
 const TD_LV = {

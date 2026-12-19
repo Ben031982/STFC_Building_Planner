@@ -1,0 +1,38 @@
+/* ab 5.7: neue Aufteilung (Menü, schlanker Kopf, Beschaffen, Dateien aus der Mod) */
+.hero .heroCards,.hero .heroCards.bnWide{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+@media (max-width:800px){.hero .heroCards,.hero .heroCards.bnWide{grid-template-columns:1fr}.hero .heroCards .bnCard{grid-column:auto}}
+.heroGet{margin-top:10px;font-size:13px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.heroGet .muted{font-size:12px}
+.hero.slim .heroGet{display:none}
+/* ⋯-Menü statt zweier Knöpfe */
+.heroMore{position:relative;display:inline-block}
+.heroMore>summary{list-style:none;cursor:pointer;min-width:38px;text-align:center;font-weight:700;letter-spacing:.1em}
+.heroMore>summary::-webkit-details-marker{display:none}
+.heroMenu{position:absolute;right:0;top:calc(100% + 4px);z-index:30;display:flex;flex-direction:column;gap:6px;padding:8px;min-width:190px;background:var(--p,#0d2033);border:1px solid var(--l,#24425c);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.heroMenu .btn{width:100%;text-align:left}
+/* Zielpläne als kompakte Reiter */
+.chipHead>.muted{display:none}
+.plans .plan{flex:0 0 auto;max-width:300px;grid-template-columns:auto auto auto auto;grid-template-areas:"title pct badge move";padding:6px 10px 6px 12px;column-gap:8px;border-radius:18px}
+.plans .plan .pt img,.plans .plan .pt .muted,.plans .plan .chain,.plans .plan .pt br,.plans .plan .bar{display:none}
+.plans .plan h3{max-width:190px}
+.plans .plan > .statusBadge{margin:0;font-size:10px;padding:1px 6px}
+.plans .plan > .statusBadge.status-active{display:none}
+.plans .plan .cardMove button{padding:0 4px}
+/* Verlauf gilt fürs Konto: ohne Plan-Kopf */
+.dash.acct .chipHead,.dash.acct #plans,.dash.acct .hero,.dash.acct #nextCard,.dash.acct #updBar{display:none}
+/* Beschaffen */
+.getHead{margin:2px 0 10px}
+.getHead h2{margin:0;font-size:22px}
+.getHead p{margin:4px 0 0}
+.getStats{margin-bottom:12px}
+.getCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.getGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.getGrid>.panel{margin:0}
+@media (max-width:1000px){.getGrid,.getCards{grid-template-columns:1fr}}
+#getPackCare{margin-top:12px}
+/* Unterseiten: schlanker Kopf mit Planname und Fortschritt neben dem ⋯ */
+.hero.slim .heroIdTxt{flex-direction:row;align-items:center;flex-wrap:wrap;gap:6px 14px}
+.hero.slim h2{display:block;margin:0;font-size:18px}
+.hero.slim .heroProgRow>span:first-child{display:inline}
+.hero.slim .heroProgRow{margin:0}
+#impShopStand small{margin-left:6px}

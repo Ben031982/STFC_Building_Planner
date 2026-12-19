@@ -459,6 +459,7 @@ function renderShopHead() {
             "</details>"
           : "");
   }
+  if ($("impShopStand")) $("impShopStand").innerHTML = el.innerHTML;
   const rn = s.resNames;
   $("shopNames").textContent = rn ? _t("shop.namen_stand", { n: rn.n, d: fdt(rn.importedAt) }) : _t("shop.namen_leer");
 }
@@ -763,6 +764,7 @@ function shopTick() {
 // ---------- Verdrahtung ----------
 $("shopFileBtn").onclick = () => $("shopFile").click();
 $("shopNamesBtn").onclick = () => $("shopNamesFile").click();
+$("impShopBtn").onclick = () => $("shopFile").click();
 $("shopFile").onchange = async (e) => {
   const f = e.target.files && e.target.files[0];
   $("shopFile").value = "";

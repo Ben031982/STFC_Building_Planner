@@ -208,4 +208,5 @@ function renderMpHero(p) {
       : (c.full.ok ? " · " : "") +
         _t(gain != null ? "mpc.reicht" : "mpc.reicht_kurz", { b: fx(c.budget), g: gain != null ? ovGain(gain) : "" })) +
     (c.notInPack.length ? " · " + _t("mpc.ohne", { list: c.notInPack.join(", ") }) : "");
+  if (typeof renderHeroGet === "function") renderHeroGet();
 }

@@ -35,7 +35,7 @@ Die JS-Dateien sind **klassische Skripte ohne Module**: Sie teilen sich einen ge
 | `05-plan-order-sequence` | Reihenfolge von Plänen und Bauschritten |
 | `06-import-page` | Seite „Daten & Import“ |
 | `07-weekly` | Wochenbericht mit Vorwochen-Vergleich und Ausblick |
-| `08-what-if` | Was-wäre-wenn |
+| `08-what-if` | Rechenkern `wifCalc` (Packs sofort/pro Woche, Zuwachs) für Engpass-Karte und Szenario der Übersicht; die Seite Was-wäre-wenn entfällt ab 5.7 |
 | `09-outdated-events` | Veraltete Pläne, Ereignisse, Packkäufe (ab 5.3, `s.packBuys`) |
 | `10-care` | Datenpflege-Hinweise |
 | `11-export-scan` | Spock's-Exporte einlesen und prüfen, Bestand aus dem neuesten Snapshot |
@@ -50,7 +50,7 @@ Die JS-Dateien sind **klassische Skripte ohne Module**: Sie teilen sich einen ge
 | `20-tutorial` | Einführung beim ersten Öffnen |
 | `21-nav` | Navigation |
 | `22-setup-help` | Einrichtungs-Karte, Begriffserklärungen (ⓘ), Exportsuche beim Öffnen, Aufleuchten geänderter Kennzahlen |
-| `23-target-date` | Zieltermin prüfen mit Plan-Karten (Seite Was-wäre-wenn), Datum je Plan in `targetDate` |
+| `23-target-date` | Zieltermin prüfen mit Plan-Karten (ab 5.7 im Tab Prognose), Datum je Plan in `targetDate` |
 | `24-efficiency` | Effizienzen: Wirkung und Verlauf (Seite Ressourcen & Effizienzen) |
 | `25-ships` | Schiffe: Schiffsplan anlegen, Schiffswerft-Stufe (Gebäude 15) |
 | `26-chain` | Schiffswerft-Plan (ab 3.1, vorher „Startet nach“): Kosten der Schiffswerft zuerst vom Bestand abziehen, Kasten in der Übersicht |
@@ -60,7 +60,8 @@ Die JS-Dateien sind **klassische Skripte ohne Module**: Sie teilen sich einen ge
 | `30-reputation` | Fraktionsruf (Seite Verlauf) |
 | `31-multiphasics` | Multiphasics: Paketdatei, Credit-Bestand, Verteilung der Pulls (`mpAllocate`), Karte im Prognose-Tab |
 | `32-ov-scenario` | Szenario der Übersicht („Engpass rechnen mit“) |
-| `33-shop` | Seite Shop: Import der Shop-Datei (Format 1/2, ersetzt den Stand, Änderungen), Namen-Datei, Bewertung gegen den aktiven Plan, Ketten kumuliert, Credits über `mpAllocate` |
+| `33-shop` | Seite Beschaffen (bis 5.6 „Shop“): Import der Shop-Datei (Format 1/2, ersetzt den Stand, Änderungen), Namen-Datei, Bewertung gegen den aktiven Plan, Ketten kumuliert, Credits über `mpAllocate` |
+| `34-ui57` | Aufteilung ab 5.7: Kurzzeile „Bis zum Ziel“ im Hero (`renderHeroGet`), ⋯-Menü am Plan |
 
 **Texte:** Feste Texte im Seitengerüst tragen `data-i18n="schlüssel"` (bzw. `-html`, `-title`, `-ph`, `-aria`), Texte aus dem Programm kommen aus `_t("schlüssel")`. Ein Test prüft, dass jeder benutzte Schlüssel auf Deutsch und Englisch existiert und die Platzhalter übereinstimmen. Gespeicherte Daten bleiben intern deutsch (z. B. Pack-Standardnamen), angezeigt wird über `shipPackName()`, `histKindLabel()` usw.
 

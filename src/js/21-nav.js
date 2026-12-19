@@ -4,7 +4,6 @@ function navSync() {
   nav.querySelectorAll("button").forEach((b) => b.classList.remove("on"));
   let id = null;
   if ($("impView").classList.contains("on") || $("snapView").classList.contains("on")) id = "ni";
-  else if ($("wifView").classList.contains("on")) id = "nw";
   else if ($("wkView").classList.contains("on")) id = "nwk";
   else if (typeof dashTab !== "undefined" && dashTab && dashTab !== "ov") {
     const b = nav.querySelector('[data-tab="' + dashTab + '"]');
@@ -20,7 +19,7 @@ function navSync() {
 }
 document.addEventListener("click", () => setTimeout(navSync, 0));
 $("back").onclick = importPage;
-["impBack", "wkBack", "wifBack"].forEach((i) => {
+["impBack", "wkBack"].forEach((i) => {
   const e = $(i);
   if (e) e.remove();
 });

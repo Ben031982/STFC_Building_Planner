@@ -240,8 +240,6 @@ window.addEventListener("drop", (e) => e.preventDefault());
 function snaps() {
   $("impView").classList.remove("on");
   $("ni").classList.remove("on");
-  $("wifView").classList.remove("on");
-  $("nw").classList.remove("on");
   $("wkView").classList.remove("on");
   $("nwk").classList.remove("on");
   document.querySelectorAll(".nav [data-tab]").forEach((b) => b.classList.remove("on"));
@@ -254,8 +252,6 @@ function dash() {
   $("ni").classList.remove("on");
   $("dash").classList.remove("off");
   $("snapView").classList.remove("on");
-  $("wifView").classList.remove("on");
-  $("nw").classList.remove("on");
   $("wkView").classList.remove("on");
   $("nwk").classList.remove("on");
   $("nd").classList.add("on");
