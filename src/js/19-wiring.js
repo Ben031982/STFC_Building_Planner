@@ -88,31 +88,6 @@ $("savePack").onclick = () => {
   $("packModal").classList.remove("on");
   save();
 };
-$("compare").onclick = () => {
-  let a = s.snapshots.find((x) => x.id === $("from").value),
-    b = s.snapshots.find((x) => x.id === $("to").value);
-  if (!a || !b || a.id === b.id) {
-    $("compareResult").innerHTML = `<p>${_t("w.zwei_snaps")}</p>`;
-    return;
-  }
-  const days = (new Date(snapTime(b)) - new Date(snapTime(a))) / 864e5;
-  $("compareResult").innerHTML =
-    '<p class="muted" style="font-size:12px">' +
-    fdt(snapTime(a)) +
-    " → " +
-    fdt(snapTime(b)) +
-    " (" +
-    _t("w.cmp_tage", { n: Math.abs(days).toLocaleString(LOC(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }) }) +
-    `)</p><table class="histTable" style="width:100%"><thead><tr><th>${_t("common.material")}</th><th>${_t("w.stand_a")}</th><th>${_t("w.stand_b")}</th><th>${_t("wk.veraenderung")}</th></tr></thead><tbody>` +
-    trackedMats()
-      .map((n) => {
-        const ok = Number.isFinite(b.values[n]) && Number.isFinite(a.values[n]),
-          d = ok ? b.values[n] - a.values[n] : null;
-        return `<tr><td>${n}</td><td>${ok ? fmt(a.values[n]) : "–"}</td><td>${ok ? fmt(b.values[n]) : "–"}</td><td class="${d > 0 ? "green" : d < 0 ? "red" : ""}">${d == null ? "–" : (d > 0 ? "+" : "") + fmt(d)}</td></tr>`;
-      })
-      .join("") +
-    "</tbody></table>";
-};
 $("backup").onclick = () => doBackup("manual");
 $("chartBox").onclick = () => {
   $("chartModal").classList.add("on");

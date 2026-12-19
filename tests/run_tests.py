@@ -1058,6 +1058,7 @@ def verbautes_nur_mit_baufortschritt(b, html, tmp):
 def packkauf_eintragen_und_loeschen(b, html, tmp):
     a = App(b, html, tmp, state=load_v10_state())
     a.click("#navLog")
+    a.click("#logPbBtn")  # ab 5.9 öffnet „+ Packkauf“ das Formular über dem Journal
     check(a.js("()=>document.getElementById('pbPack').options.length") == 5, "Pack-Auswahl unvollständig")
     a.fill("#pbTime", "2026-10-24T12:00")
     a.select_option("#pbPack", "station")
@@ -1065,9 +1066,9 @@ def packkauf_eintragen_und_loeschen(b, html, tmp):
     a.click("#pbAdd")
     a.wait_for_timeout(200)
     check(a.js("()=>s.packBuys.length") == 1 and a.js("()=>s.packBuys[0].n") == 2, "Packkauf nicht gespeichert")
-    check("Pack gekauft" in a.text("#evRows") and "2× Stationspack" in a.text("#evRows"), "Packkauf fehlt in den Ereignissen")
+    check("Pack gekauft" in a.text("#logList") and "2× Stationspack" in a.text("#logList"), "Packkauf fehlt im Journal")
     check(a.js("()=>s.logs.at(-1)").startswith("Packkauf eingetragen"), "Kein Protokolleintrag")
-    a.click("#evRows [data-pb]")
+    a.click("#logList [data-pb]")
     a.wait_for_timeout(200)
     check(a.js("()=>s.packBuys.length") == 0 and a.js("()=>s.logs.at(-1)").startswith("Packkauf gelöscht"), "Löschen geht nicht")
     a.fill("#pbN", "0")
@@ -1647,10 +1648,10 @@ def ziel_erreicht_plan_abschliessen(b, html, tmp):
     a.click("#nd")
     a.click("#navHist")
     a.wait_for_timeout(200)
-    check(main_name in a.text("#goalRows") and a.text("#goalCount") == "1 Ziel", f"Liste „Erreichte Ziele“ falsch: {a.text('#goalList')!r}")
+    check(main_name in a.text_content("#goalRows") and a.text("#goalCount") == "1 Ziel", f"Liste „Erreichte Ziele“ falsch: {a.text_content('#goalList')!r}")
     a.click("#goalRows [data-goal]")
     a.wait_for_timeout(200)
-    check(a.js("()=>s.goals.length") == 0 and "Noch kein Ziel abgeschlossen" in a.text("#goalList"), "Eintrag nicht gelöscht")
+    check(a.js("()=>s.goals.length") == 0 and "Noch kein Ziel abgeschlossen" in a.text_content("#goalList"), "Eintrag nicht gelöscht")
     check(a.js("()=>s.plans.length") == 1, "Löschen des Eintrags hat Pläne verändert")
     a.done()
 
@@ -1675,14 +1676,14 @@ def treffsicherheit_ziele_speichern_prognosen(b, html, tmp):
     a.click("#nd")
     a.click("#navHist")
     a.wait_for_timeout(300)
-    t = a.text("#goalList")
+    t = a.text_content("#goalList")
     check("zu wenig Daten" in t, f"Bei nur einem Ziel mit Prognose sollte „zu wenig Daten“ stehen: {t!r}")
     check(a.js("()=>document.querySelectorAll('#goalRows tr').length") == 2, "Tabelle zeigt nicht beide Ziele")
     check(a.js("()=>document.querySelectorAll('#goalRows .tsDev').length") >= 3, "Abweichungen nicht angezeigt")
     # zweites Ziel mit Prognosen -> Kennzahlen erscheinen
     a.js("""()=>{const D=n=>Date.now()-n*864e5;s.goals.push({id:'g2',at:new Date(D(5)).toISOString(),name:'Zweit',since:new Date(D(50)).toISOString(),eta:new Date(D(4)).toISOString(),fc:{start:D(-3),mid:D(10)}});save();render()}""")
     a.wait_for_timeout(200)
-    t = a.text("#goalList")
+    t = a.text_content("#goalList")
     check("zu wenig Daten" not in t.split("Prognose bei Planstart")[0] and "Ø ±" in t, f"Kennzahlen fehlen bei 2 Zielen: {t[:300]!r}")
     a.done()
 
@@ -1846,12 +1847,12 @@ def protokoll_tab_und_ziel_erreicht_karte(b, html, tmp):
     a.click("#navLog")
     a.wait_for_timeout(300)
     check(a.js("()=>document.getElementById('pane-log').classList.contains('on')"), "Protokoll-Tab öffnet nicht")
-    check(a.js("()=>!!document.querySelector('#pane-log #eventPanel') && !!document.querySelector('#pane-log #planHistPanel')"), "Ereignisse/Plan-Verlauf nicht im Protokoll")
-    check(a.js("()=>!document.querySelector('#pane-hist #eventPanel') && !!document.querySelector('#pane-hist #goalPanel')"), "Verlauf enthält falsche Panels")
+    check(a.js("()=>!!document.querySelector('#pane-log #logPanel') && !!document.querySelector('#pane-log #logList')"), "Journal nicht im Protokoll")
+    check(a.js("()=>!document.querySelector('#pane-hist #logPanel') && !!document.querySelector('#pane-hist #goalPanel')"), "Verlauf enthält falsche Panels")
     check(a.js("()=>document.getElementById('navLog').classList.contains('on') && !document.getElementById('navHist').classList.contains('on')"), "Navigation markiert falschen Eintrag")
     a.js("()=>{document.getElementById('evText').value='Test-Marke';document.getElementById('evAdd').click()}")
     a.wait_for_timeout(300)
-    check("Test-Marke" in a.text("#evRows"), "Eigenes Ereignis wurde im Protokoll nicht eingetragen")
+    check("Test-Marke" in a.text("#logList"), "Eigenes Ereignis wurde im Protokoll nicht eingetragen")
     # Ziel-erreicht-Karte
     a.js("""()=>{const D=n=>Date.now()-n*864e5,I=n=>new Date(D(n)).toISOString();
       s.goals=[{id:'gk',at:I(3),name:'Operations 75',since:I(50),eta:I(2),fc:{start:D(-10),mid:D(-6)}}];save();render()}""")
@@ -2249,12 +2250,52 @@ def neue_aufteilung_5_7(b, html, tmp):
     a.wait_for_timeout(150)
     check(not a.is_visible("#plans") and not a.is_visible(".hero"), "Verlauf zeigt noch Zielpläne/Plan-Kopf")
     a.click("#navLog")
-    check(a.is_visible("#plans"), "Protokoll ohne Zielpläne")
+    check(not a.is_visible("#plans"), "Protokoll zeigt noch die Zielpläne (ab 5.9 eigener Planfilter)")
+    a.click("#navFc")
+    check(a.is_visible("#plans"), "Prognose ohne Zielpläne")
     # Daten & Import: Dateien aus der Mod, keine Pack-Pflege mehr
     a.click("#ni")
     for sel in ("#impShopBtn", "#shopNamesBtn", "#mpLoadBtn2", "#impShopStand"):
         check(a.js(f"()=>!!document.querySelector('#impView {sel}')"), f"{sel} fehlt unter Daten & Import")
     check(a.js("()=>!document.querySelector('#impView #shipPackRows')"), "Schiffs-Packs noch unter Daten & Import")
+    a.done()
+
+
+@test
+def journal_und_verlauf_5_9(b, html, tmp):
+    """5.9: Protokoll als Journal (Filter, Zusammenfassen über Pläne, Snapshot-Vergleich und -Löschen), Verlauf mit Zeile „Erreicht“."""
+    a = App(b, html, tmp)
+    a.import_exports(a.make_exports())
+    a.create_active_plan()
+    second_plan(a)
+    a.js("""()=>{const D=n=>new Date(Date.now()-n*864e5).toISOString();
+      s.goals=[{id:'g1',at:D(5),name:'Ziel A',since:D(30)},{id:'g2',at:D(5),name:'Ziel B',since:D(20)},{id:'g3',at:D(2),name:'Ziel C',since:D(10)}];save();render()}""")
+    a.click("#navHist")
+    a.wait_for_timeout(150)
+    t = a.text("#tlBody")
+    check("Erreicht (3)" in t and "2 Ziele" in t and "Ziel C" in t, f"Zeile „Erreicht“ falsch: {t[:300]!r}")
+    check(a.js("()=>!document.getElementById('goalDetails').open"), "Erreichte Ziele nicht eingeklappt")
+    check(a.js("()=>getComputedStyle(document.querySelector('.histTwo')).display") == "grid", "Einkommen/Fraktionsruf nicht nebeneinander")
+    a.click("#navLog")
+    a.wait_for_timeout(150)
+    chips = a.js("()=>[...document.querySelectorAll('#logChips .chip')].map(c=>c.textContent)")
+    check(chips[0].startswith("Alle") and any(c.startswith("Snapshots") for c in chips), f"Filter fehlen: {chips}")
+    n_snap = a.js("()=>s.snapshots.length")
+    a.click("#logChips [data-jf='snap']")
+    check(a.locator("#logList .logE").count() == n_snap, "Filter Snapshots zeigt nicht alle Snapshots")
+    # gleiche Sprung-/Bau-Markierung in zwei Plänen ergibt einen Eintrag
+    dup = a.js("()=>{const E=journalEntries();const k=e=>e.type+'|'+e.t+'|'+e.text;const seen={};let d=0;for(const e of E.filter(e=>e.type==='spike'||e.type==='bau')){if(seen[k(e)])d++;seen[k(e)]=1}return d}")
+    check(dup == 0, "Sprünge mehrfach im Journal")
+    # Vergleich: zwei Snapshots anhaken
+    a.click("#logList .logCb >> nth=0")
+    check("Noch einen Snapshot" in a.text("#logCmp"), "Hinweis bei einem gewählten Snapshot fehlt")
+    a.click("#logList .logCb >> nth=1")
+    check("Vergleich" in a.text("#logCmp") and a.locator("#logCmp tbody tr").count() > 3, "Vergleich erscheint nicht")
+    # Snapshot-Historie aus Daten & Import führt ins Journal
+    a.click("#ni")
+    a.click("#impSnapsBtn")
+    a.wait_for_timeout(150)
+    check(a.js("()=>dashTab") == "log" and a.js("()=>jF") == "snap", "Snapshot-Historie öffnet nicht das Journal")
     a.done()
 
 

@@ -67,7 +67,6 @@ function weekly() {
   document.querySelectorAll(".nav [data-tab]").forEach((b) => b.classList.remove("on"));
   ["nd"].forEach((i) => $(i).classList.remove("on"));
   $("dash").classList.add("off");
-  $("snapView").classList.remove("on");
   $("wkView").classList.add("on");
   $("nwk").classList.add("on");
   renderWeekly();

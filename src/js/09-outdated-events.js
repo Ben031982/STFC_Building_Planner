@@ -337,42 +337,13 @@ function allEvents(p) {
     .filter((e) => Number.isFinite(e.t))
     .sort((a, b) => b.t - a.t);
 }
+// ab 5.9: Ereignisse, Packkäufe, Plan-Messpunkte und Snapshots stehen gemeinsam im Journal (36-journal.js)
 function renderEvents() {
-  const el = $("evRows");
-  if (!el) return;
   renderPackBuys();
-  const p = activePlan(),
-    ev = allEvents(p);
-  if (!$("evDate").value) {
+  if ($("evDate") && !$("evDate").value) {
     const d = new Date(),
       z = (n) => String(n).padStart(2, "0");
     $("evDate").value = d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate());
   }
-  $("evCount").textContent = ev.length ? _t(ev.length === 1 ? "ev.ereignisse_1" : "ev.ereignisse_n", { n: ev.length }) : "";
-  el.innerHTML = ev.length
-    ? ev
-        .map(
-          (e) =>
-            `<tr><td>${e.type === "manual" ? new Date(e.t).toLocaleDateString(LOC()) : fdt(e.t)}</td><td><span class="evTag" style="border-left:3px solid ${EV_COL[e.type]}">${escAttr(EV_LAB[e.type])}</span></td><td style="white-space:normal">${escAttr(e.text)}</td><td>${e.type === "manual" ? `<button class="evDel" data-ev="${escAttr(e.id)}" title="${_t("ev.ereignis_loeschen")}">✕</button>` : e.pb ? `<button class="evDel" data-pb="${escAttr(e.pb)}" title="${_t("ev.ereignis_loeschen")}">✕</button>` : ""}</td></tr>`,
-        )
-        .join("")
-    : `<tr><td colspan="4" class="muted">${_t("ev.keine_ereignisse")}</td></tr>`;
-  el.querySelectorAll("[data-ev]").forEach(
-    (b) =>
-      (b.onclick = () => {
-        const e = (s.events || []).find((x) => x.id === b.dataset.ev);
-        s.events = (s.events || []).filter((x) => x.id !== b.dataset.ev);
-        if (e) s.logs.push(_t("ev.ereignis_geloescht", { t: e.text }));
-        save();
-      }),
-  );
-  el.querySelectorAll("[data-pb]").forEach(
-    (b) =>
-      (b.onclick = () => {
-        const x = (s.packBuys || []).find((y) => y.id === b.dataset.pb);
-        s.packBuys = (s.packBuys || []).filter((y) => y.id !== b.dataset.pb);
-        if (x) s.logs.push(_t("pb.geloescht", { t: _t("pb.ev_text", { n: x.n, name: packBuyName(x) }) + " · " + fdt(new Date(x.t)) }));
-        save();
-      }),
-  );
+  if (typeof renderJournal === "function") renderJournal();
 }

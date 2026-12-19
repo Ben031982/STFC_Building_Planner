@@ -237,26 +237,21 @@ $("cancel").onclick = () => {
 $("file").onchange = (e) => ingestFiles([...e.target.files]);
 window.addEventListener("dragover", (e) => e.preventDefault());
 window.addEventListener("drop", (e) => e.preventDefault());
+// ab 5.9: „Snapshot-Historie“ öffnet das Protokoll mit dem Filter „Snapshots“
 function snaps() {
-  $("impView").classList.remove("on");
-  $("ni").classList.remove("on");
-  $("wkView").classList.remove("on");
-  $("nwk").classList.remove("on");
-  document.querySelectorAll(".nav [data-tab]").forEach((b) => b.classList.remove("on"));
-  $("dash").classList.add("off");
-  $("snapView").classList.add("on");
-  $("nd").classList.remove("on");
+  dash();
+  if (typeof journalFilter === "function") journalFilter("snap");
+  setTab("log");
 }
 function dash() {
   $("impView").classList.remove("on");
   $("ni").classList.remove("on");
   $("dash").classList.remove("off");
-  $("snapView").classList.remove("on");
   $("wkView").classList.remove("on");
   $("nwk").classList.remove("on");
   $("nd").classList.add("on");
 }
-$("nd").onclick = $("back").onclick = () => {
+$("nd").onclick = () => {
   dash();
   setTab("ov");
 };

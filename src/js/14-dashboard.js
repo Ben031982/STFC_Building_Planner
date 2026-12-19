@@ -9,7 +9,8 @@ function setTab(t) {
   document.querySelector(".hero").classList.toggle("slim", t !== "ov");
   // ab 5.7: Verlauf gilt fürs ganze Konto – ohne Zielpläne-Leiste und Plan-Kopf; Ressourcenentwicklung bleibt in der Übersicht
   // ab 5.8 auch Beschaffen: eigene Planwahl auf der Seite
-  $("dash").classList.toggle("acct", t === "hist" || t === "shop");
+  // ab 5.9 auch Protokoll: eigener Planfilter im Journal
+  $("dash").classList.toggle("acct", t === "hist" || t === "shop" || t === "log");
   if (t === "fc" && typeof renderTarget === "function") renderTarget();
   if ($("heroMore")) $("heroMore").open = false;
   document.querySelectorAll(".nav [data-tab]").forEach((b) => b.classList.remove("on"));
@@ -19,7 +20,7 @@ function setTab(t) {
       $("nd").classList.remove("on");
       nb.classList.add("on");
     }
-  } else if (!$("snapView").classList.contains("on")) $("nd").classList.add("on");
+  } else $("nd").classList.add("on");
   renderChart();
 }
 function renderNextCard(p) {
@@ -354,20 +355,6 @@ function render() {
   $("resSource2").textContent = resourceSourceNote(p, planRows);
   const ce = ((p.planData || {}).efficiencies || {})["Σ-Construction Time"],
     cc = p.hasPlanData ? (p.planData || {}).construction : null;
-  (() => {
-    const h = (p.planData || {}).history || [];
-    $("histCount").textContent = h.length ? _t(h.length === 1 ? "dash.messpunkte1" : "dash.messpunkte", { n: h.length }) : "";
-    $("histRows").innerHTML = h.length
-      ? [...h]
-          .reverse()
-          .map((x) => {
-            const r = x.resources || {},
-              v = (k) => (r[k] ? fmt(r[k].onHand) : "–");
-            return `<tr><td>${fdt(x.at)}</td><td>${escAttr(histKindLabel(x.kind))}</td><td>${x.progress ? x.progress.done + " / " + x.progress.total : "–"}</td><td>${v("Σ-Parsteel")}</td><td>${v("Σ-Tritanium")}</td><td>${v("Σ-Dilithium")}</td></tr>`;
-          })
-          .join("")
-      : `<tr><td colspan="6" class="muted">${_t("dash.keine_messpunkte")}</td></tr>`;
-  })();
   $("effConstr").textContent = cc
     ? _t("dash.bauzeit_eff", { a: fmtDuration(cc.cost), b: fmtDuration(cc.base) }) +
       (Number.isFinite(ce) ? _t("dash.eff_ct", { v: fx(ce) }) : "")
@@ -447,42 +434,9 @@ function render() {
   renderImportPage();
   flashChanged(p);
 }
+// ab 5.9: keine eigene Snapshot-Historie mehr – Snapshots stehen im Protokoll (Filter „Snapshots“, löschen und vergleichen dort)
 function renderSnaps() {
-  $("snapList").innerHTML = s.snapshots.length
-    ? [...s.snapshots]
-        .reverse()
-        .map(
-          (x) =>
-            `<div class="snapItem"><b>${_t("dash.snap_export", { d: fdt(snapTime(x)) })}${snapHasExport(x) ? "" : _t("dash.importzeit")}</b><br><span class="muted">${_t("dash.importiert", { d: fdt(x.createdAt) })}</span><br><span class="muted" style="font-size:11px;word-break:break-all">${escAttr(x.fileName)}</span><button data-del="${x.id}" class="snapDel" title="${_t("dash.snap_loeschen")}">${_t("common.loeschen")}</button></div>`,
-        )
-        .join("")
-    : _t("dash.keine_snaps");
-  $("snapList")
-    .querySelectorAll("[data-del]")
-    .forEach(
-      (b) =>
-        (b.onclick = () => {
-          if (confirm(_t("dash.snap_loeschen_q"))) {
-            s.snapshots = s.snapshots.filter((x) => x.id !== b.dataset.del);
-            syncResources();
-            save();
-          }
-        }),
-    );
-  let o = [...s.snapshots]
-    .sort((a, b) => new Date(snapTime(a)) - new Date(snapTime(b)))
-    .map((x) => `<option value="${x.id}">${fdt(snapTime(x))}</option>`)
-    .join("");
-  $("from").innerHTML = o;
-  $("to").innerHTML = o;
-  $("compare").disabled = s.snapshots.length < 2;
-  if (s.snapshots.length > 1) {
-    $("from").selectedIndex = $("from").options.length - 2;
-    $("to").selectedIndex = $("to").options.length - 1;
-    if ($("compare").onclick) $("compare").onclick();
-  } else
-    $("compareResult").innerHTML =
-      `<p class="muted">${_t("dash.zwei_snaps")}</p>`;
+  if (typeof renderJournal === "function") renderJournal();
 }
 function renderChart() {
   if ($("resourceSelect").options.length !== trackedMats().length) {

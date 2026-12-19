@@ -81,7 +81,18 @@ function renderTimeline() {
   if (!el) return;
   const now = Date.now(),
     D = vzDay(),
-    rows = timelineRows(now);
+    all = timelineRows(now);
+  // ab 5.9: erreichte Ziele nicht mehr je eine Zeile, sondern als ✓ in einer gemeinsamen Zeile „Erreicht“;
+  // am selben Tag erreichte werden zu einem Haken zusammengefasst (Namen im Tooltip und in der Beschriftung)
+  const done = all.filter((r) => r.kind === "done").sort((x, y) => x.b - y.b),
+    rows = all.filter((r) => r.kind !== "done");
+  const clusters = [];
+  for (const r of done) {
+    const k = new Date(r.b).toDateString(),
+      c = clusters.find((x) => x.k === k);
+    c ? c.items.push(r) : clusters.push({ k, t: r.b, items: [r] });
+  }
+  if (done.length) rows.unshift({ kind: "doneRow", name: _t("vz.erreicht_zeile", { n: done.length }), a: Math.min(...done.map((r) => r.a)), b: null, clusters });
   if (!rows.length) {
     el.innerHTML = `<p class="muted">${_t("vz.keine")}</p>`;
     return;
@@ -95,7 +106,7 @@ function renderTimeline() {
     R = 150,
     T = 34,
     RH = 50,
-    H = T + rows.length * RH + 34,
+    H = T + rows.length * RH + 34 + (done.length ? 16 : 0),
     X = (t) => L + ((t - t0) / (t1 - t0)) * (W - L - R);
   let g = "";
   const m0 = new Date(t0);
@@ -110,12 +121,25 @@ function renderTimeline() {
     g += `<line x1="${x}" x2="${x}" y1="${T - 8}" y2="${H - 26}" class="vzGrid"/><text x="${x + 4}" y="${T - 14}" class="vzAx">${m.toLocaleDateString(LOC(), { month: "short", year: "2-digit" })}</text>`;
   }
   rows.forEach((r, i) => {
-    const y = T + i * RH,
+    const y = T + i * RH + (done.length && i ? 16 : 0),
       xa = X(r.a),
       cut = r.b != null && r.b > t1,
       xb = r.b != null ? X(Math.min(r.b, t1)) : xa + 90;
     g += `<text x="${L - 12}" y="${y + 22}" class="vzName${r.kind === "done" ? " dim" : ""}" text-anchor="end">${escAttr(r.name)}</text>`;
-    if (r.kind === "done")
+    if (r.kind === "doneRow")
+      g += r.clusters
+        .map((c, ci) => {
+          const x = X(c.t),
+            n = c.items.length,
+            lab = _t("vz.erreicht", { d: vzFmtDY(c.t) }) + " · " + (n > 1 ? _t("vz.n_ziele", { n }) : c.items[0].name);
+          return (
+            `<g class="vzDoneMark"><title>${escAttr(c.items.map((x2) => x2.name).join(", "))}</title><circle cx="${x}" cy="${y + 16}" r="10" class="vzDoneDot"/>` +
+            `<text x="${x}" y="${y + 20}" class="vzOk" text-anchor="middle">${n > 1 ? n : "✓"}</text>` +
+            `<text x="${x}" y="${y + 40 + (ci % 2) * 14}" class="vzAx" text-anchor="middle">${escAttr(lab)}</text></g>`
+          );
+        })
+        .join("");
+    else if (r.kind === "done")
       g += `<rect x="${xa}" y="${y + 8}" width="${Math.max(xb - xa, 8)}" height="20" rx="6" class="vzDone"/><text x="${xb + 8}" y="${y + 23}" class="vzOk">✓</text><text x="${xb + 26}" y="${y + 23}" class="vzAx">${_t("vz.erreicht", { d: vzFmtDY(r.b) })}</text>`;
     else if (r.kind === "active") {
       if (r.lo != null && r.hi != null)

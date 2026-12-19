@@ -1,0 +1,37 @@
+/* ab 5.9: Verlauf (zwei Spalten, Erreichte Ziele eingeklappt) und Protokoll-Journal */
+.histTwo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.histTwo>.panel{margin:0}
+@media (max-width:1100px){.histTwo{grid-template-columns:1fr}}
+.goalSum{cursor:pointer;font-size:15px;padding:2px 0}
+#goalDetails[open] .goalSum{margin-bottom:8px}
+.vzDoneDot{fill:#173a2a;stroke:#5bd2a0;stroke-width:1.2}
+.vzDoneMark .vzOk{font-size:12px;font-weight:600}
+.logHead{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:8px}
+.logHead h3{margin:0}
+.logChips{display:flex;flex-wrap:wrap;gap:6px}
+.logChips .chip{border:1px solid var(--l,#24425c);background:transparent;border-radius:16px;padding:5px 12px;cursor:pointer;font-size:13px;min-height:34px;color:inherit}
+.logChips .chip.on{background:#1f3b52;border-color:#46c2ee;color:#fff}
+.logChips .chip b{font-weight:400;color:#93a8ba;margin-left:5px}
+.logTools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0 4px}
+.logTools select{background:transparent;border:1px solid var(--l,#24425c);border-radius:7px;padding:5px 9px;min-height:34px;color:inherit}
+.logTools .btn.on{border-color:#46c2ee}
+.logForm{border:1px solid var(--l,#24425c);border-radius:8px;padding:8px 12px;margin:8px 0}
+.logSum{margin:8px 0 0;font-size:13px}
+.logDay{font-size:12px;color:#93a8ba;margin:14px 0 2px;letter-spacing:.03em}
+.logE{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:start;border-top:1px solid var(--l,#24425c)}
+.logCb{width:18px;height:18px;margin-top:11px;accent-color:#46c2ee}
+.logE summary{display:grid;grid-template-columns:52px 150px minmax(0,1fr) 16px;gap:4px 10px;align-items:center;padding:8px 0;cursor:pointer;list-style:none}
+.logE summary::-webkit-details-marker{display:none}
+.logE summary::after{content:"▸";color:#93a8ba}.logE details[open] summary::after{content:"▾"}
+.logTm{font-size:12px;color:#93a8ba}
+.logBadge{font-size:12px;border-left:3px solid #46c2ee;padding:1px 8px;justify-self:start;white-space:nowrap}
+.logTx small{display:block;font-size:12px;color:#93a8ba}
+.logDet{padding:2px 0 10px 62px;font-size:13px;color:#93a8ba}
+.logT{border-collapse:collapse;margin:4px 0 6px}.logT td{padding:2px 16px 2px 0}.logT td:last-child{text-align:right;color:inherit}
+.logFile{word-break:break-all;font-size:11px}
+.logDel{margin-top:4px}
+.logMore{display:block;margin:14px auto 0}
+.logCmp{border:1px solid #46c2ee;border-radius:10px;padding:10px 14px;margin-top:12px}
+@media (max-width:700px){.logE summary{grid-template-columns:44px minmax(0,1fr) 16px}.logBadge{grid-column:2}.logTx{grid-column:1/-1}.logDet{padding-left:0}}
+/* ohne Zielpläne: Protokoll und Verlauf bleiben erreichbar (Snapshots, Ereignisse, erreichte Ziele) */
+.noPlans .grid > div:first-child > #pane-log.on,.noPlans .grid > div:first-child > #pane-hist.on{display:block}

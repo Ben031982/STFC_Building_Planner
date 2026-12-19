@@ -244,58 +244,33 @@
                 ><section class="panel" id="tlPanel" style="margin-bottom: 12px"
                   ><div class="chartHead"><h3 data-i18n="ui.zeitleiste_aller_ziele">Zeitleiste aller Ziele</h3><span class="muted"><span data-i18n="ui.erreicht_gelbes_band_konservativ">✓ erreicht · gelbes Band = konservativ bis optimistisch</span></span></div
                   ><div id="tlBody"></div></section
-                ><section class="panel" id="repPanel" style="margin-bottom: 12px"
-                  ><div class="chartHead"><h3 data-i18n="rep.titel">Fraktionsruf</h3><select id="repSel" class="vzSel" aria-label="Fraktion" data-i18n-aria="rep.fraktion"></select></div
-                  ><div id="repBody"></div></section
-                ><section class="panel" id="iwPanel" style="margin-bottom: 12px"
+                ><div class="histTwo"
+                ><section class="panel" id="iwPanel"
                   ><div class="chartHead"><h3 data-i18n="ui.einkommen_je_woche">Einkommen je Woche</h3><select id="iwSel" class="vzSel"></select></div
                   ><p class="muted" style="margin: 4px 0 8px"
                      data-i18n="ui.durchschnittliches_tageseinkommen_je_kalenderwoche">Durchschnittliches Tageseinkommen je Kalenderwoche aus den Abschnitten der Prognose (ohne als Pack oder Bau markierte). Nur Ausbauten, die dieses Material betreffen, sind als Linie eingezeichnet. Wochen mit Nebengebäuden (blass) zählen nicht in Ø und Trend – ein Klick auf den Balken zählt sie trotzdem mit.</p
                   ><div id="iwBody"></div></section
-                ><section class="panel" id="goalPanel" style="margin-bottom: 12px"
-                  ><div class="chartHead"><h3 data-i18n="ui.erreichte_ziele">Erreichte Ziele</h3><span id="goalCount" class="muted"></span></div
+                ><section class="panel" id="repPanel"
+                  ><div class="chartHead"><h3 data-i18n="rep.titel">Fraktionsruf</h3><select id="repSel" class="vzSel" aria-label="Fraktion" data-i18n-aria="rep.fraktion"></select></div
+                  ><div id="repBody"></div></section
+                ></div
+                ><section class="panel" id="goalPanel" style="margin-bottom: 12px"><details id="goalDetails"><summary class="goalSum"><b data-i18n="ui.erreichte_ziele_treff">Erreichte Ziele und Treffsicherheit</b> <span id="goalCount" class="muted"></span></summary
                   ><p class="muted" style="margin: 4px 0 6px"
                      data-i18n="ui.plaene_die_du_mit">Pläne, die du mit „Ziel erreicht“ abgeschlossen hast. Löschen entfernt nur den Eintrag, nicht den
                     Plan – der ist schon weg.</p
-                  ><div id="goalList"></div></section
+                  ><div id="goalList"></div></details></section
                 ></div
                 ><div id="pane-log" class="tabPane"
-                ><section class="panel" id="packBuyPanel" style="margin-bottom: 12px"
-                  ><div class="chartHead"><h3 data-i18n="pb.titel">Packkäufe</h3><span id="pbCount" class="muted"></span></div
-                  ><p class="muted" style="margin: 4px 0 6px" data-i18n="pb.hinweis">Trag jeden gekauften Pack ein. Der Planner zieht den gepflegten Packinhalt im passenden Abschnitt vom Einkommen ab – so zählt als Einkommen nur, was du im Spiel und bei Events bekommst. Packs rechnet er separat unter „Packs bis zum Ziel“.</p
-                  ><div class="evForm"
+                ><section class="panel" id="logPanel"><div class="logHead"><h3 data-i18n="log.titel">Protokoll</h3><span class="muted shSmall" data-i18n="log.lead">Was ist wann passiert?</span></div><div id="logChips" class="logChips"></div><div class="logTools"><label class="shSmall"><span data-i18n="get.plan">Plan</span> <select id="logPlan"></select></label><button id="logPbBtn" class="btn" type="button" data-i18n="log.packkauf">+ Packkauf</button><button id="logEvBtn" class="btn" type="button" data-i18n="log.ereignis">+ Ereignis</button><span id="logCount" class="muted shSmall"></span><span id="pbCount" hidden></span><span id="evCount" hidden></span></div><div id="logPbForm" class="logForm" hidden><p class="muted" style="margin: 4px 0 6px" data-i18n="pb.hinweis">Trag jeden gekauften Pack ein. Der Planner zieht den gepflegten Packinhalt im passenden Abschnitt vom Einkommen ab – so zählt als Einkommen nur, was du im Spiel und bei Events bekommst. Packs rechnet er separat unter „Packs bis zum Ziel“.</p><div class="evForm"
                     ><input id="pbTime" type="datetime-local" /><select id="pbPack"></select><input id="pbN" type="number" min="1" step="1" value="1" style="width: 64px" /><button id="pbAdd" class="btn" data-i18n="pb.eintragen">Kauf eintragen</button></div
-                  ><div id="pbMsg" class="muted" style="font-size: 12px"></div></section
-                ><section class="panel" id="eventPanel" style="margin-bottom: 12px"
-                  ><div class="chartHead"><h3 data-i18n="ui.ereignisse">Ereignisse</h3><span id="evCount" class="muted"></span></div
-                  ><p class="muted" style="margin: 4px 0 6px"
-                     data-i18n="ui.automatisch_plan_importe_erkannte">Automatisch: Plan-Importe, eingetragene Packkäufe, erkannte Sprünge (nach oben, Bau) und Gebäudeänderungen aus dem JSON. Eigene Ereignisse sind nur Markierungen und ändern keine Berechnung. Alle erscheinen auch als Linie im Diagramm „Ressourcenentwicklung“.</p
-                  ><div class="evForm"
+                  ><div id="pbMsg" class="muted" style="font-size: 12px"></div></div><div id="logEvForm" class="logForm" hidden><p class="muted" style="margin: 4px 0 6px"
+                     data-i18n="ui.automatisch_plan_importe_erkannte">Automatisch: Plan-Importe, eingetragene Packkäufe, erkannte Sprünge (nach oben, Bau) und Gebäudeänderungen aus dem JSON. Eigene Ereignisse sind nur Markierungen und ändern keine Berechnung. Alle erscheinen auch als Linie im Diagramm „Ressourcenentwicklung“.</p><div class="evForm"
                     ><input id="evDate" type="date" /><input
                       id="evText"
                       type="text"
                       maxlength="120"
                       placeholder="z. B. Event „Raffinerie-Woche“ gestartet"
-                     data-i18n-ph="ui.z_b_2_stationspacks"/><button id="evAdd" class="btn" data-i18n="ui.ereignis_eintragen">Ereignis eintragen</button></div
-                  ><div class="histWrap"
-                    ><table class="histTable"
-                      ><thead
-                        ><tr><th data-i18n="ui.zeitpunkt">Zeitpunkt</th><th data-i18n="ui.art">Art</th><th data-i18n="ui.beschreibung">Beschreibung</th><th></th></tr></thead
-                      ><tbody id="evRows"></tbody></table></div></section
-                ><section class="panel" id="planHistPanel"
-                  ><div class="chartHead"><h3 data-i18n="ui.plan_verlauf">Plan-Verlauf</h3><span id="histCount" class="muted"></span></div
-                  ><p class="muted" style="margin: 4px 0 8px"
-                     data-i18n="ui.jeder_import_und_jede">Jeder Import und jede Fortschreibung des Upgrade-Plans wird als Messpunkt gespeichert. Σ-Werte gibt
-                    es nur hier, das JSON enthält sie nicht.</p
-                  ><div class="histWrap"
-                    ><table class="histTable"
-                      ><thead
-                        ><tr
-                          ><th data-i18n="ui.zeitpunkt">Zeitpunkt</th><th data-i18n="ui.art">Art</th><th data-i18n="ui.stufen">Stufen</th><th data-i18n="ui.parsteel">Σ-Parsteel</th><th data-i18n="ui.tritanium">Σ-Tritanium</th
-                          ><th data-i18n="ui.dilithium">Σ-Dilithium</th></tr
-                        ></thead
-                      ><tbody id="histRows"></tbody></table></div
-                  ></section></div></div></div></section
+                     data-i18n-ph="ui.z_b_2_stationspacks"/><button id="evAdd" class="btn" data-i18n="ui.ereignis_eintragen">Ereignis eintragen</button></div></div><div id="logSum" class="logSum"></div><div id="logList" class="logList"></div><div id="logCmp"></div></section></div></div></div></section
         ><section id="impView" class="view"
           ><div class="head"
             ><div
@@ -385,17 +360,6 @@
               ><button id="wkBack" class="btn primary" style="margin-left: 10px" data-i18n="ui.zum_dashboard">Zum Dashboard</button></div
             ></div
           ><div id="wkBody"></div></section
-        ><section id="snapView" class="view"
-          ><div class="head"><h1 data-i18n="ui.snapshot_historie">Snapshot-Historie</h1><button id="back" class="btn" data-i18n="ui.zurueck_zu_daten">← Zurück zu Daten</button></div
-          ><div class="snapGrid"
-            ><section class="panel"><div id="snapList"></div></section
-            ><section class="panel"
-              ><h3 data-i18n="ui.snapshot_vergleich">Snapshot-Vergleich</h3
-              ><div
-                ><select id="from"></select
-                ><select id="to"></select
-                ><button id="compare" class="btn primary" data-i18n="ui.vergleichen">Vergleichen</button></div
-              ><div id="compareResult"></div></section></div></section
         ><div class="footer" data-i18n="ui.je_besser_die_daten">„Je besser die Daten, desto klarer der Weg.“</div></div
       ></main
     ></div

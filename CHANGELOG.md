@@ -1,6 +1,20 @@
 # Changelog
 
-## [5.8.0] – in Arbeit
+## [5.9.0] – in Arbeit
+
+### Neu – Protokoll als Journal (Teil 3 der neuen Aufteilung)
+- **Ein Journal statt drei Tabellen:** Snapshots, Plan-Messpunkte, Gebäudeänderungen laut Export, Sprünge und vermutliche Bauten, erreichte Ziele, Packkäufe und eigene Ereignisse stehen chronologisch in einer Liste, nach Tagen gegliedert.
+- **Filter** nach Art (mit Anzahl) und nach Plan; der Planfilter zeigt die Einträge des Plans plus alles, was fürs ganze Konto gilt. Gleiche Sprünge oder Bau-Markierungen mehrerer Pläne erscheinen als ein Eintrag („4 Pläne: …“).
+- **Einträge aufklappbar:** Snapshot mit den größten Änderungen und „Snapshot löschen“, Plan-Messpunkt mit Stufen und Σ-Beständen, Packkäufe und eigene Ereignisse löschbar.
+- **Snapshot-Vergleich:** zwei Snapshots anhaken, der Vergleich erscheint darunter. Beim Filter „Packkäufe“ steht eine Summenzeile.
+- „+ Packkauf“ und „+ Ereignis“ öffnen das Formular über der Liste. Ab 60 Einträgen lassen sich ältere nachladen.
+
+### Geändert
+- **Verlauf:** Erreichte Ziele haben in der Zeitleiste keine eigene Zeile mehr, sondern stehen als ✓ in einer Zeile „Erreicht“; am selben Tag erreichte sind zusammengefasst. Einkommen je Woche und Fraktionsruf stehen nebeneinander, „Erreichte Ziele und Treffsicherheit“ ist eingeklappt.
+- Die eigene Ansicht „Snapshot-Historie“ entfällt; der Knopf unter Daten & Import öffnet das Protokoll mit dem Filter „Snapshots“.
+- Protokoll zeigt wie Verlauf und Beschaffen keine Zielpläne-Reiter mehr (eigener Planfilter). Verlauf und Protokoll sind auch ohne Zielplan erreichbar.
+
+## [5.8.0] – nicht einzeln veröffentlicht, enthalten in 5.9.0
 
 ### Neu – Beschaffen (Teil 2 der neuen Aufteilung)
 - **Deine Auswahl:** Pulls aus deinem Credit-Bestand, Packs und Shop-Angebote zusammenstellen. Mit „+“ kommt ein Angebot in die Auswahl, mit ✕ wieder heraus; Ketten kommen bis zur letzten Stufe, die für den Plan etwas bringt, die Stufe ist änderbar. Die Auswahl startet bei jedem Öffnen leer.
@@ -12,7 +26,7 @@
 - **Übersicht:** Die Leiste „Engpass rechnen mit …“ entfällt. Die Zeile unter den Karten zeigt die Wirkung deiner Auswahl („Mit deiner Auswahl ≈ x Tage früher“), ohne Auswahl wie bisher „Bis zum Ziel: …“.
 - Die bisherige Shop-Ansicht (Gesamtsicht mit Häkchen, Rangliste, Karten je Gruppe, Materialwahl) ist durch Auswahl und Katalog ersetzt. „Packs bis zum Ziel“, „Mit Multiphasics“ und die Pflege von Stationspack und Schiffs-Packs stehen eingeklappt unten auf der Seite.
 
-## [5.7.0] – nicht einzeln veröffentlicht, enthalten in 5.8.0
+## [5.7.0] – nicht einzeln veröffentlicht, enthalten in 5.9.0
 
 ### Geändert – neue Aufteilung (Teil 1: Umzüge)
 - **Menü neu gegliedert:** Plan (Übersicht, Bau-Reihenfolge, Ressourcen & Effizienzen, Prognose) · Konto (Beschaffen, Verlauf, Protokoll) · Auswertung (Wochenbericht) · Daten (Daten & Import).
