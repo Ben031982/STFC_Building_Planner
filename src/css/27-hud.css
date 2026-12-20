@@ -662,6 +662,136 @@ h3,
   }
 }
 
+/* Prognose (5.10): Szenarien als Kennzahlen, Material-Tabelle mit eingeklapptem Gedecktem, Abschnitte mit Chips */
+#pane-fc .fcCard {
+  gap: 10px;
+  margin: 10px 0 6px;
+}
+#pane-fc .fcCard > div {
+  background: var(--hudFill2);
+  border: 1px solid var(--hudLine);
+  border-radius: 3px;
+  padding: 11px 13px;
+}
+#pane-fc .fcCard > div > .muted:first-child {
+  font: 600 10.5px Oxanium, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--m);
+}
+#pane-fc .fcCard b {
+  font: 500 20px "IBM Plex Mono", monospace;
+  color: #b0cbdc;
+  margin: 3px 0 2px;
+}
+#pane-fc .fcCard b small {
+  font: 400 13px "IBM Plex Sans", sans-serif;
+  color: var(--m);
+  margin-left: 6px;
+}
+#pane-fc .fcCard .real {
+  border-color: var(--a);
+  box-shadow: 0 0 14px rgba(79, 214, 255, 0.18), inset 0 0 20px rgba(79, 214, 255, 0.06);
+}
+#pane-fc .fcCard .real > .muted:first-child {
+  color: var(--a);
+}
+#pane-fc .fcCard .real b {
+  color: var(--a);
+  font-size: 22px;
+  text-shadow: 0 0 10px rgba(79, 214, 255, 0.4);
+}
+#pane-fc .fcCard > div > .muted:last-child {
+  font-size: 12px;
+}
+#fcRows td:not(:first-child):not(:last-child) {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+#fcRows tr.fcBn td:first-child {
+  color: var(--am);
+  font-weight: 600;
+}
+.fcFold td {
+  padding: 8px !important;
+}
+.fcFold td,
+.fcFold .linkBtn {
+  font: 500 13px "IBM Plex Sans", sans-serif !important;
+  white-space: normal;
+}
+table.fcIv {
+  table-layout: fixed;
+  width: 100%;
+}
+table.fcIv th:nth-child(1) {
+  width: 200px;
+}
+table.fcIv th:nth-child(2) {
+  width: 60px;
+}
+table.fcIv th:nth-child(4) {
+  width: 180px;
+}
+#fcIntervals td {
+  vertical-align: top;
+  white-space: normal;
+}
+#fcIntervals td:nth-child(1),
+#fcIntervals td:nth-child(2) {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.fcMkL {
+  display: block;
+  margin: 1px 0;
+  color: #b0cbdc;
+}
+.fcChip {
+  display: inline-block;
+  font: 600 10.5px Oxanium, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  padding: 0 6px;
+  margin-right: 4px;
+  white-space: nowrap;
+}
+.fcChip.spike {
+  color: #ffd166;
+}
+.fcChip.bau {
+  color: #ff9f6b;
+}
+.fhBox {
+  position: relative;
+}
+.fhHl {
+  stroke: rgba(223, 244, 255, 0.5);
+  stroke-dasharray: 3 3;
+}
+.fhK {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  margin-top: 12px;
+}
+@media (max-width: 800px) {
+  #pane-fc .fcCard {
+    grid-template-columns: 1fr;
+  }
+  table.fcIv th:nth-child(1) {
+    width: 110px;
+  }
+  table.fcIv th:nth-child(4) {
+    width: 120px;
+  }
+  .fhK {
+    grid-template-columns: 1fr !important;
+  }
+}
+
 /* Checkboxen im HUD-Stil (für den ganzen Planner) */
 input[type="checkbox"] {
   appearance: none;

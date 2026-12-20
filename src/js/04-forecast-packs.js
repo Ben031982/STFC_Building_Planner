@@ -314,6 +314,8 @@ function renderQuality(fc) {
   l.innerHTML = qualityHtml(q);
   return q;
 }
+var fcShowDone = false,
+  fcShowAllIv = false;
 function renderForecast(p) {
   const fc = planForecast(p),
     sg = (v) => (v > 0 ? "+" : "") + fmt(Math.abs(v) >= 1000 && Math.abs(v) < 1e6 ? Math.round(v) : v);
@@ -389,7 +391,10 @@ function renderForecast(p) {
   }
   const q = renderQuality(fc),
     // fehlen Daten, ist das Szenario offen – nicht „nicht absehbar“ (das heißt: über 100 Jahre)
-    card = (d, far) => (d == null && !far && o.missingData.length ? _t("common.zu_wenig_daten") : fmtEta(d, fc.base, far));
+    card = (d, far) =>
+      d == null && !far && o.missingData.length
+        ? _t("common.zu_wenig_daten")
+        : escAttr(fmtEta(d, fc.base, far)).replace(/\s*\(([^()]*)\)$/, " <small>$1</small>");
   if (yb) $("fcQBadge").hidden = $("fcQLine").hidden = true;
   $("fcSummary").innerHTML =
     (yb
@@ -398,20 +403,32 @@ function renderForecast(p) {
     (q
       ? `<div class="fcQuality"><div><span class="muted">${_t("fc.qualitaet")}</span><span class="qBadge ${q.cls}">${q.label.toUpperCase()}</span></div><p>${qualityHtml(q)}.</p><details class="fcNote"><summary>${_t("fc.so_bewertet")}</summary><p class="muted">${_t("fc.q_erkl", { bn: FC_Q.brauchbar.n, bd: FC_Q.brauchbar.days, sn: FC_Q.stabil.n, sd: FC_Q.stabil.days })}</p></details></div>`
       : "") +
-    `<div class="fcCard"><div><span class="muted">${_t("fc.card_kons")}</span><b>${card(o.cons, o.consFar)}</b><span class="muted">${o.consDriver ? escAttr(o.consDriver) : ""}</span></div><div class="real"><span class="muted">${_t("fc.card_real")}</span><b>${card(o.real, o.realFar)}</b><span class="muted">${o.realDriver ? _t("fc.bestimmt", { m: escAttr(o.realDriver) }) : ""}</span></div><div><span class="muted">${_t("fc.card_opt")}</span><b>${card(o.opt, o.optFar)}</b><span class="muted">${o.optDriver ? escAttr(o.optDriver) : ""}</span></div></div>` +
+    `<div class="fcCard"><div><span class="muted">${_t("fc.card_kons")}</span><b>${card(o.cons, o.consFar)}</b><span class="muted">${o.consDriver ? _t("fc.engpass_x", { m: escAttr(o.consDriver) }) : ""}</span></div><div class="real"><span class="muted">${_t("fc.card_real")}</span><b>${card(o.real, o.realFar)}</b><span class="muted">${o.realDriver ? _t("fc.bestimmt", { m: escAttr(o.realDriver) }) : ""}</span></div><div><span class="muted">${_t("fc.card_opt")}</span><b>${card(o.opt, o.optFar)}</b><span class="muted">${o.optDriver ? _t("fc.engpass_x", { m: escAttr(o.optDriver) }) : ""}</span></div></div>` +
     (o.missingData.length
       ? `<p class="muted">${_t("fc.zu_wenig_fuer", { list: o.missingData.map(escAttr).join(", "), n: FC_MIN, h: FC_GAP_H })}</p>`
       : "") +
     `<p class="muted" style="font-size:11px">${_t("fc.ausgang", { d: fdt(fc.base) })}</p>`;
-  $("fcRows").innerHTML = fc.res
-    .map((x) => {
+  // ab 5.10: gedeckte Materialien eingeklappt (Klick auf die Zeile darunter klappt sie auf)
+  const fcRow = (x) => {
       const st = x.st,
         dq = st.rows.length
           ? _t("dash.von", { a: st.n, b: st.rows.length }) + (st.rows.length - st.n ? _t("fc.markiert", { n: st.rows.length - st.n }) : "")
           : _t("fc.keine");
-      return `<tr${x.common ? ' class="muted"' : ""}><td>${x.m}${x.common ? ` <span class="muted">(${_t("fc.zaehlt_nicht")})</span>` : ""}</td><td>${fmt(x.miss)}</td><td>${st.n >= FC_MIN ? sg(st.real) + "/" + _t("common.tag") : "–"}</td><td>${x.status === "done" ? _t("common.gedeckt") : x.status === "data" ? "–" : fmtEta(x.eta.cons, fc.base, x.far.cons)}</td><td>${x.status === "done" ? _t("common.gedeckt") : x.status === "data" ? _t("common.zu_wenig_daten") : fmtEta(x.eta.real, fc.base, x.far.real)}</td><td>${x.status === "done" ? _t("common.gedeckt") : x.status === "data" ? "–" : fmtEta(x.eta.opt, fc.base, x.far.opt)}</td><td>${dq}</td></tr>`;
-    })
-    .join("");
+      return `<tr class="${x.common ? "muted " : ""}${x.status === "done" ? "fcDone" : ""}${x.m === o.realDriver ? " fcBn" : ""}"><td>${x.m}${x.common ? ` <span class="muted">(${_t("fc.zaehlt_nicht")})</span>` : ""}</td><td>${fmt(x.miss)}</td><td>${st.n >= FC_MIN ? sg(st.real) + "/" + _t("common.tag") : "–"}</td><td>${x.status === "done" ? _t("common.gedeckt") : x.status === "data" ? "–" : fmtEta(x.eta.cons, fc.base, x.far.cons)}</td><td>${x.status === "done" ? _t("common.gedeckt") : x.status === "data" ? _t("common.zu_wenig_daten") : fmtEta(x.eta.real, fc.base, x.far.real)}</td><td>${x.status === "done" ? _t("common.gedeckt") : x.status === "data" ? "–" : fmtEta(x.eta.opt, fc.base, x.far.opt)}</td><td>${dq}</td></tr>`;
+  };
+  const fcOpen = fc.res.filter((x) => x.status !== "done"),
+    fcDoneL = fc.res.filter((x) => x.status === "done");
+  $("fcRows").innerHTML =
+    fcOpen.map(fcRow).join("") +
+    (fcDoneL.length
+      ? `<tr class="fcFold"><td colspan="7"><button type="button" class="linkBtn" id="fcDoneBtn">${fcShowDone ? "▾ " : "▸ "}${_t(fcShowDone ? "fc.gedeckt_aus" : "fc.gedeckt_an", { n: fcDoneL.length })}</button></td></tr>` +
+        (fcShowDone ? fcDoneL.map(fcRow).join("") : "")
+      : "");
+  if ($("fcDoneBtn"))
+    $("fcDoneBtn").onclick = () => {
+      fcShowDone = !fcShowDone;
+      renderForecast(p);
+    };
   const ivs = new Map();
   for (const x of fc.res) {
     if (x.common) continue;
@@ -422,22 +439,31 @@ function renderForecast(p) {
     }
   }
   const ov = s.rateOverrides || {};
+  const ivAll = [...ivs.values()].sort((a, b) => b.to - a.to),
+    IV_N = 8,
+    ivShow = fcShowAllIv ? ivAll : ivAll.slice(0, IV_N);
   $("fcIntervals").innerHTML = ivs.size
-    ? [...ivs.values()]
-        .sort((a, b) => b.to - a.to)
+    ? ivShow
         .map((v) => {
+          // ab 5.10: Markierungen als Chips (Farben wie die Ereignisse im Diagramm), Listen brechen um
           const mk =
               [
-                v.spike.length ? _t("fc.spike", { list: v.spike.join(", ") }) : "",
-                v.bau.length ? _t("fc.verm_bau", { list: v.bau.join(", ") }) : "",
-              ]
-                .filter(Boolean)
-                .join(" · ") || "–",
+                v.spike.length ? `<span class="fcMkL"><span class="fcChip spike">${_t("fc.chip_spike")}</span> ${escAttr(v.spike.join(", "))}</span>` : "",
+                v.bau.length ? `<span class="fcMkL"><span class="fcChip bau">${_t("fc.chip_bau")}</span> ${escAttr(v.bau.join(", "))}</span>` : "",
+              ].join("") || '<span class="muted">–</span>',
             o = ov[v.key] || "auto";
-          return `<tr><td>${new Date(v.from).toLocaleDateString(LOC())} – ${new Date(v.to).toLocaleDateString(LOC())}</td><td>${v.days.toLocaleString(LOC(), { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</td><td class="${v.bau.length ? "red" : ""}">${escAttr(mk)}</td><td><select data-ov="${v.key}"><option value="auto"${o !== "exclude" ? " selected" : ""}>${_t("fc.ov_auto")}</option><option value="exclude"${o === "exclude" ? " selected" : ""}>${_t("fc.ov_excl")}</option></select></td></tr>`;
+          return `<tr><td>${new Date(v.from).toLocaleDateString(LOC())} – ${new Date(v.to).toLocaleDateString(LOC())}</td><td>${v.days.toLocaleString(LOC(), { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</td><td class="fcMk">${mk}</td><td><select data-ov="${v.key}"><option value="auto"${o !== "exclude" ? " selected" : ""}>${_t("fc.ov_auto")}</option><option value="exclude"${o === "exclude" ? " selected" : ""}>${_t("fc.ov_excl")}</option></select></td></tr>`;
         })
-        .join("")
+        .join("") +
+      (ivAll.length > IV_N
+        ? `<tr class="fcFold"><td colspan="4"><button type="button" class="linkBtn" id="fcIvBtn">${fcShowAllIv ? "▾ " + _t("fc.aeltere_aus") : "▸ " + _t("fc.aeltere_an", { n: ivAll.length - IV_N })}</button></td></tr>`
+        : "")
     : `<tr><td colspan="4" class="muted">${_t("fc.keine_abschnitte", { h: FC_GAP_H })}</td></tr>`;
+  if ($("fcIvBtn"))
+    $("fcIvBtn").onclick = () => {
+      fcShowAllIv = !fcShowAllIv;
+      renderForecast(p);
+    };
   $("fcIntervals")
     .querySelectorAll("[data-ov]")
     .forEach(

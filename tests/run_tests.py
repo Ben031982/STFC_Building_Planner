@@ -2308,6 +2308,28 @@ def diagramm_neu_5_10(b, html, tmp):
 
 
 @test
+def prognose_5_10(b, html, tmp):
+    """5.10: Prognose – Gedecktes eingeklappt, Abschnitte mit Chips, höchstens 8 + ältere, Auswahl sichtbar, Verlauf mit Hover."""
+    a = App(b, html, tmp, state=load_v10_state())
+    a.click("#navFc")
+    a.wait_for_timeout(300)
+    done = a.js("()=>planForecast(activePlan()).res.filter(x=>x.status==='done').length")
+    if done:
+        check(a.locator("#fcRows tr.fcDone").count() == 0, "Gedeckte Materialien nicht eingeklappt")
+        a.click("#fcDoneBtn")
+        check(a.locator("#fcRows tr.fcDone").count() == done, "Gedeckte Materialien lassen sich nicht aufklappen")
+    n = a.locator("#fcIntervals select[data-ov]").count()
+    check(n <= 8, f"Mehr als 8 Abschnitte sichtbar: {n}")
+    if a.locator("#fcIvBtn").count():
+        a.click("#fcIvBtn")
+        check(a.locator("#fcIntervals select[data-ov]").count() > n, "Ältere Abschnitte lassen sich nicht aufklappen")
+    w = a.js("()=>{const t=document.querySelector('table.fcIv');return t.scrollWidth-t.parentElement.clientWidth}")
+    check(w <= 1, f"Abschnitte-Tabelle breiter als ihr Platz ({w}px)")
+    check(a.js("()=>!document.querySelector('#fcIntervals td.red')"), "Markierungen noch als roter Text")
+    a.done()
+
+
+@test
 def journal_und_verlauf_5_9(b, html, tmp):
     """5.9: Protokoll als Journal (Filter, Zusammenfassen über Pläne, Snapshot-Vergleich und -Löschen), Verlauf mit Zeile „Erreicht“."""
     a = App(b, html, tmp)

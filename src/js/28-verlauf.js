@@ -168,52 +168,68 @@ function renderFcHistory() {
       `<p class="muted">${_t("vz.fh_leer")}</p>`;
     return;
   }
+  // ab 5.10: Stil wie das Ressourcen-Diagramm – Linie + Band, Ereignisse als Leiste unter der Achse,
+  // „heute“, Tages-Achse, Werte beim Darüberfahren
   const D = vzDay(),
     W = 1100,
     H = 300,
-    Lm = 70,
+    Lm = 86,
     Rm = 20,
-    T = 20,
-    B = 40,
+    T = 18,
+    EV = 26,
+    B = 28,
+    plotB = H - B - EV,
+    evY = plotB + EV / 2 + 2,
     tOf = (x) => new Date(x.d + "T12:00:00").getTime(),
-    tmin = tOf(L[0]),
-    tmax = Math.max(tOf(L[L.length - 1]), tmin + D),
+    now = Date.now(),
+    tmin = tOf(L[0]) - D / 2,
+    tmax = Math.max(tOf(L[L.length - 1]), now) + D * 0.8,
     lo = Math.min(...L.map((x) => x.opt || x.eta)) - 3 * D,
     hi = Math.max(...L.map((x) => x.cons || x.eta)) + 3 * D,
     X = (t) => Lm + ((t - tmin) / (tmax - tmin)) * (W - Lm - Rm),
-    Y = (e) => T + ((hi - e) / (hi - lo)) * (H - T - B);
-  let g = "";
-  for (let k = 0; k <= 4; k++) {
-    const e = lo + ((hi - lo) * k) / 4;
-    g += `<line x1="${Lm}" x2="${W - Rm}" y1="${Y(e)}" y2="${Y(e)}" class="vzGrid"/><text x="${Lm - 8}" y="${Y(e) + 4}" class="vzAx" text-anchor="end">${vzFmtD(e)}</text>`;
-  }
-  const step = Math.max(1, Math.round(L.length / 6));
-  for (let i = 0; i < L.length; i += step) g += `<text x="${X(tOf(L[i]))}" y="${H - 12}" class="vzAx" text-anchor="middle">${vzFmtD(tOf(L[i]))}</text>`;
+    Y = (e) => T + ((hi - e) / (hi - lo)) * (plotB - T),
+    dd = (t) => new Date(t).toLocaleDateString(LOC(), { day: "2-digit", month: "2-digit" }),
+    mono = 'font-family="IBM Plex Mono,monospace" font-size="11.5"';
+  let g = `<defs><filter id="fhGl" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+  // y-Achse: Datum, Raster alle 1/2/4 Wochen je nach Spanne
+  const spanW = (hi - lo) / (7 * D),
+    yStep = (spanW > 16 ? 28 : spanW > 8 ? 14 : 7) * D,
+    d0 = new Date(lo);
+  d0.setHours(0, 0, 0, 0);
+  while (d0.getDay() !== 1) d0.setDate(d0.getDate() + 1);
+  for (let t = d0.getTime(); t < hi; t += yStep)
+    g += `<line x1="${Lm}" x2="${W - Rm}" y1="${Y(t)}" y2="${Y(t)}" class="gridLine"/><text x="${Lm - 8}" y="${Y(t) + 4}" class="chartText" text-anchor="end" ${mono}>${dd(t)}</text>`;
+  // x-Achse: Tage (bei langen Zeiträumen ausgedünnt)
+  const days = Math.round((tmax - tmin) / D),
+    xStep = days > 60 ? 14 : days > 21 ? 7 : days > 10 ? 2 : 1,
+    x0 = new Date(tOf(L[0]));
+  for (let t = x0.getTime(), i = 0; t <= tmax; t += D, i++)
+    if (i % xStep === 0)
+      g += `<line class="axis" x1="${X(t)}" x2="${X(t)}" y1="${plotB}" y2="${plotB + 4}"/><text x="${X(t)}" y="${H - 8}" class="chartText" text-anchor="middle" ${mono}>${dd(t)}</text>`;
+  g += `<line class="axis" x1="${Lm}" x2="${W - Rm}" y1="${plotB}" y2="${plotB}"/>`;
+  if (now >= tmin && now <= tmax)
+    g += `<line class="chToday" x1="${X(now)}" x2="${X(now)}" y1="${T}" y2="${plotB}"/><text class="chTodayT" x="${X(now)}" y="${T - 4}" text-anchor="middle" font-size="10.5">${_t("chart.heute")}</text>`;
   const bandPts = L.filter((x) => x.cons && x.opt);
   if (bandPts.length > 1)
     g += `<polygon points="${bandPts.map((x) => X(tOf(x)) + "," + Y(x.cons)).join(" ")} ${bandPts
       .slice()
       .reverse()
       .map((x) => X(tOf(x)) + "," + Y(x.opt))
-      .join(" ")}" class="vzBandFill"/>`;
-  g += `<polyline points="${L.map((x) => X(tOf(x)) + "," + Y(x.eta)).join(" ")}" class="vzLine"/>`;
-  // Marker: Plan-Importe und geänderte Packs
+      .join(" ")}" class="chBand"/>`;
+  g += `<polyline points="${L.map((x) => X(tOf(x)) + "," + Y(x.eta)).join(" ")}" class="series" filter="url(#fhGl)"/>`;
+  g += L.map((x) => `<circle cx="${X(tOf(x))}" cy="${Y(x.eta)}" r="3" class="point"/>`).join("");
+  const last = L[L.length - 1];
+  g += `<circle cx="${X(tOf(last))}" cy="${Y(last.eta)}" r="5" class="chLast" filter="url(#fhGl)"/><text x="${X(tOf(last)) - 8}" y="${Y(last.eta) - 10}" text-anchor="end" class="chEndT" ${mono}>${new Date(last.eta).toLocaleDateString(LOC())}</text>`;
+  // Ereignis-Leiste: Plan-Importe und geänderte Packs
   const marks = [];
-  for (const e of planImportEvents(p)) if (e.t >= tmin && e.t <= tmax + D) marks.push({ t: e.t, l: _t("ev.lab_plan") });
+  for (const e of planImportEvents(p)) if (e.t >= tmin && e.t <= tmax) marks.push({ t: e.t, c: EV_COL.plan, l: _t("ev.lab_plan") });
   for (let i = 1; i < L.length; i++)
-    if (L[i].packs != null && L[i - 1].packs != null && L[i].packs !== L[i - 1].packs) marks.push({ t: tOf(L[i]), l: _t("dash.n_packs", { n: L[i].packs }) });
+    if (L[i].packs != null && L[i - 1].packs != null && L[i].packs !== L[i - 1].packs)
+      marks.push({ t: tOf(L[i]), c: EV_COL.pack, l: _t("vz.packs_geaendert", { a: L[i - 1].packs, b: L[i].packs }) });
   marks.sort((a, b) => a.t - b.t);
-  let lastX = -99;
-  for (const m of marks) {
-    const x = X(m.t);
-    g += `<line x1="${x}" x2="${x}" y1="${T}" y2="${H - B}" class="vzMark"/>`;
-    if (x - lastX > 70) {
-      g += `<text x="${x > W - 110 ? x - 4 : x + 4}" y="${T + 12}" class="vzMarkT" text-anchor="${x > W - 110 ? "end" : "start"}">${escAttr(m.l)}</text>`;
-      lastX = x;
-    }
-  }
-  const last = L[L.length - 1],
-    wk = L.filter((x) => tOf(last) - tOf(x) >= 6.5 * D).pop(),
+  if (marks.length) g += `<text x="${Lm - 8}" y="${evY + 4}" text-anchor="end" class="chartText" font-size="10" letter-spacing="1">${_t("chart.ev_lane")}</text>`;
+  for (const m of marks) g += `<path d="M${X(m.t)} ${evY - 5} l5 5 l-5 5 l-5 -5z" fill="${m.c}"/>`;
+  const wk = L.filter((x) => tOf(last) - tOf(x) >= 6.5 * D).pop(),
     diff = wk ? Math.round((wk.eta - last.eta) / D) : null,
     sub =
       diff == null
@@ -223,11 +239,59 @@ function renderFcHistory() {
           : diff < 0
             ? _t(diff === -1 ? "vz.spaeter1" : "vz.spaeter", { n: -diff })
             : _t("vz.unveraendert");
-  g += `<circle cx="${X(tOf(last))}" cy="${Y(last.eta)}" r="5" class="vzDot"/>`;
+  const leg =
+    `<div class="chLegend"><span><i class="lgLine"></i>${_t("vz.leg_real")}</span>` +
+    (bandPts.length > 1 ? `<span><i class="lgBand"></i>${_t("chart.leg_band")}</span>` : "") +
+    (marks.some((m) => m.c === EV_COL.plan) ? `<span><i class="lgEv" style="background:${EV_COL.plan}"></i>${_t("ev.lab_plan")}</span>` : "") +
+    (marks.some((m) => m.c === EV_COL.pack) ? `<span><i class="lgEv" style="background:${EV_COL.pack}"></i>${_t("vz.leg_packs")}</span>` : "") +
+    `</div>`;
   el.innerHTML =
+    `<div class="chartBox fhBox">` +
+    leg +
     vzSvgOpen(W, H) +
     g +
-    `</svg><div class="wkCards" style="margin-top:10px"><div><span class="muted">${_t("vz.aktuell")}</span><b>${new Date(last.eta).toLocaleDateString(LOC())}</b><span class="muted">${sub}</span></div><div><span class="muted">${_t("vz.frueh_spaet")}</span><b>${vzFmtD(Math.min(...L.map((x) => x.eta)))} – ${vzFmtD(Math.max(...L.map((x) => x.eta)))}</b><span class="muted">${_t("vz.zeitraum")}</span></div><div><span class="muted">${_t("vz.eintraege")}</span><b>${L.length}</b><span class="muted">${_t("vz.seit", { d: new Date(tOf(L[0])).toLocaleDateString(LOC()) })}</span></div></div>`;
+    `<line class="fhHl" y1="${T}" y2="${plotB}" style="display:none"/></svg><div class="chartTip"></div></div>` +
+    `<div class="chartStats chK4 fhK"><div><span class="muted">${_t("vz.aktuell")}</span><b>${new Date(last.eta).toLocaleDateString(LOC())}</b><small>${sub}</small></div><div><span class="muted">${_t("vz.frueh_spaet")}</span><b>${dd(Math.min(...L.map((x) => x.eta)))} – ${dd(Math.max(...L.map((x) => x.eta)))}</b><small>${_t("vz.zeitraum")}</small></div><div><span class="muted">${_t("vz.eintraege")}</span><b>${L.length}</b><small>${_t("vz.seit", { d: new Date(tOf(L[0])).toLocaleDateString(LOC()) })}</small></div></div>`;
+  // Werte beim Darüberfahren
+  const box = el.querySelector(".fhBox"),
+    svg = box.querySelector("svg"),
+    tip = box.querySelector(".chartTip"),
+    hl = svg.querySelector(".fhHl");
+  const hide = () => {
+    tip.classList.remove("on");
+    hl.style.display = "none";
+  };
+  svg.addEventListener("mousemove", (e) => {
+    const m = svg.getScreenCTM();
+    if (!m) return;
+    const px = (e.clientX - m.e) / m.a,
+      py = (e.clientY - m.f) / m.d;
+    let x, html;
+    if (py > plotB + 2) {
+      const n = marks.map((v) => ({ v, d: Math.abs(X(v.t) - px) })).sort((a, b) => a.d - b.d)[0];
+      if (!n || n.d * m.a > 16) return hide();
+      x = X(n.v.t);
+      html = `<span class="muted">${dd(n.v.t)}</span><br>${escAttr(n.v.l)}`;
+    } else {
+      const n = L.map((v) => ({ v, d: Math.abs(X(tOf(v)) - px) })).sort((a, b) => a.d - b.d)[0].v;
+      x = X(tOf(n));
+      html =
+        `<span class="muted">${_t("vz.prognose_vom", { d: dd(tOf(n)) })}${n.packs != null ? " · " + _t("dash.n_packs", { n: n.packs }) : ""}</span><br><b>${new Date(n.eta).toLocaleDateString(LOC())}</b>` +
+        (n.cons && n.opt ? `<br><span class="muted">${new Date(n.opt).toLocaleDateString(LOC())} – ${new Date(n.cons).toLocaleDateString(LOC())}</span>` : "");
+    }
+    hl.setAttribute("x1", x);
+    hl.setAttribute("x2", x);
+    hl.style.display = "";
+    tip.innerHTML = html;
+    tip.classList.add("on");
+    const br = box.getBoundingClientRect(),
+      sx = m.a * x + m.e - br.left;
+    let left = sx + 14;
+    if (left + tip.offsetWidth > box.clientWidth - 4) left = sx - tip.offsetWidth - 14;
+    tip.style.left = Math.max(4, left) + "px";
+    tip.style.top = "40px";
+  });
+  svg.addEventListener("mouseleave", hide);
 }
 
 // ---------------------------------------------------------------- Einkommen je Woche
