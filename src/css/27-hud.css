@@ -834,6 +834,10 @@ table.fcIv th:nth-child(4) {
   text-shadow: 0 0 10px rgba(79, 214, 255, 0.35);
   margin: 3px 0 2px;
 }
+/* Variante A (Ben, 20.12.): Treffsicherheit bleibt, stark daneben ist orange statt rot */
+.tsDev.bad {
+  color: #ff9f6b;
+}
 #goalRows td:nth-child(n + 2):nth-child(-n + 5) {
   font-family: "IBM Plex Mono", monospace;
   font-size: 12.5px;
@@ -841,6 +845,162 @@ table.fcIv th:nth-child(4) {
 @media (max-width: 800px) {
   .tsCards {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Verlauf (5.10, Mock-up): Einkommen und Fraktionsruf je volle Breite, Diagramme im neuen Stil */
+.histTwo {
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 16px;
+}
+.vzAct {
+  fill: #4fd6ff;
+  opacity: 0.22;
+}
+.vzAct.ok {
+  fill: #46e8ac;
+}
+.vzActFill.ok {
+  fill: #46e8ac;
+}
+.vzLbl.ok {
+  fill: #46e8ac;
+}
+.vzAx {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11.5px;
+  fill: #9dbdd1;
+}
+.vzBar {
+  fill: #4fd6ff;
+  opacity: 0.9;
+}
+.vzBarNow {
+  fill: #4fd6ff;
+}
+.vzBarX {
+  fill: url(#iwHatch);
+  fill-opacity: 1;
+  stroke: rgba(79, 214, 255, 0.5);
+  stroke-dasharray: none;
+}
+.iwVal.on {
+  fill: #4fd6ff;
+}
+.iwAvg {
+  stroke: #ffb347;
+  stroke-width: 1.5;
+  stroke-dasharray: 6 5;
+}
+.iwAvgT {
+  fill: #ffb347;
+  font: 500 12px "IBM Plex Mono", monospace;
+}
+.iwBox,
+.fhBox {
+  position: relative;
+}
+.lgBar {
+  width: 12px;
+  height: 10px;
+  background: #4fd6ff;
+}
+.lgHatch {
+  width: 12px;
+  height: 10px;
+  background: repeating-linear-gradient(45deg, rgba(79, 214, 255, 0.35) 0 2px, transparent 2px 5px);
+  border: 1px solid rgba(79, 214, 255, 0.5);
+}
+.iwK,
+.repK {
+  margin-top: 12px;
+}
+.iwK {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+.chartStats.chK4 b.unk {
+  color: #b0cbdc;
+  text-shadow: none;
+  font-size: 15px;
+}
+.repTop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+}
+.repRankRow strong {
+  font-size: 30px;
+}
+.repRankRow span {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+}
+.repBar {
+  border-radius: 3px;
+}
+.repBar i {
+  background: var(--a);
+  box-shadow: 0 0 8px rgba(79, 214, 255, 0.6);
+}
+.repEta {
+  text-align: right;
+  align-items: flex-end;
+  padding-left: 24px !important;
+  border-left: 1px solid var(--hudLine) !important;
+}
+.repEta strong {
+  color: var(--a) !important;
+  text-shadow: var(--hudGlow);
+  font-size: 34px !important;
+}
+.repEta strong.off {
+  color: var(--m) !important;
+  text-shadow: none;
+}
+.repCharts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.repCharts > div {
+  background: rgba(6, 13, 22, 0.6);
+  border: 1px solid var(--hudLine);
+  border-radius: 3px;
+}
+.repCharts h4 {
+  font: 600 11px Oxanium, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--m);
+}
+#repBody .vzLine {
+  stroke: #4fd6ff;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 4px rgba(79, 214, 255, 0.6));
+}
+.repBand {
+  fill: rgba(79, 214, 255, 0.1);
+  stroke: rgba(79, 214, 255, 0.3);
+  opacity: 1;
+}
+.repGoal {
+  fill: #060d16;
+  stroke: #4fd6ff;
+}
+@media (max-width: 800px) {
+  .repTop,
+  .repCharts {
+    grid-template-columns: 1fr;
+  }
+  .repEta {
+    text-align: left;
+    align-items: flex-start;
+    border-left: 0 !important;
+    padding-left: 0 !important;
+  }
+  .iwK {
+    grid-template-columns: 1fr !important;
   }
 }
 

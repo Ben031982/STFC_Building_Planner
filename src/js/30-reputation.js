@@ -110,8 +110,8 @@ function repDates(t0, t1) {
 function repFrame(t0, t1, yt) {
   const W = 540,
     H = 270,
-    L = 74,
-    R = 14,
+    L = 90,
+    R = 18,
     T = 26,
     B = 34,
     lo = yt[0],
@@ -205,13 +205,19 @@ function renderReputation() {
     ok = !m.reason,
     stats = [];
   // Werte, die vom Plan unabhängig sind: letzte Änderung, dann Tempo – an der Sperre stattdessen Höchststand und Abstand
-  stats.push([_t("rep.letzte", { d: lastSec ? D(lastSec.days) : "–" }), lastSec ? repSigned(lastSec.delta) : "–"]);
+  // ab 5.10: Zeitraum der letzten Änderung in die Unterzeile (bricht sonst um), dazu „Fortschritt“
+  stats.push([_t("rep.letzte_k"), lastSec ? repSigned(lastSec.delta) : "–", lastSec ? _t("rep.in_d", { d: D(lastSec.days) }) : ""]);
   if (m.reason === "lock")
     stats.push(
       [_t("rep.hoch", { d: vzFmtDY(m.pts[0].t) }), repFmt(Math.max(...m.pts.map((p) => p.v)))],
       [_t("rep.abstand"), repFmt(m.last.v - m.lock)],
     );
-  else stats.push([_t("ui.pro_tag"), m.real == null ? "–" : repSigned(m.real)], [_t("ui.pro_woche"), m.real == null ? "–" : repSigned(m.real * 7)]);
+  else
+    stats.push(
+      [_t("ui.pro_tag"), m.real == null ? "–" : repSigned(m.real), m.real == null ? "" : _t("chart.real_n", { n: m.n })],
+      [_t("ui.pro_woche"), m.real == null ? "–" : repSigned(m.real * 7), ""],
+    );
+  if (m.next != null) stats.push([_t("rep.fortschritt"), pct.toLocaleString(LOC(), { maximumFractionDigits: 1 }) + " %", _t("rep.von_zu", { a: rank, b: nextName })]);
   let sub;
   if (!ok) sub = _t(`rep.g_${m.reason}`, { n: FC_MIN });
   else if (m.eta.cons == null) sub = _t("rep.spanne_offen", { d: fcDur(m.eta.real), a: fcDate(m.last.t, m.eta.opt) });
@@ -224,7 +230,7 @@ function renderReputation() {
     (m.next == null
       ? ""
       : `<div class="repEta"><span class="heroLbl">${escAttr(_t("rep.voraus", { r: nextName }))}</span><strong id="repEta"${ok ? "" : ' class="off"'}>${ok ? fcDate(m.last.t, m.eta.real) : _t("rep.kein_datum")}</strong><span id="repSub">${sub}</span></div>`) +
-    `</div><div class="chartStats">${stats.map((x) => `<div><span class="muted">${x[0]}</span><b>${x[1]}</b></div>`).join("")}</div>` +
+    `</div><div class="chartStats chK4 repK">${stats.map((x) => `<div><span class="muted">${x[0]}</span><b>${x[1]}</b><small>${x[2] || "&nbsp;"}</small></div>`).join("")}</div>` +
     (m.pts.length < 2
       ? `<div class="repEmpty"><p class="muted">${_t("rep.wenig")}</p>${scanBtn}</div>`
       : `<div class="repCharts"><div><h4>${_t("rep.verlauf", { d: vzFmtDY(m.pts[0].t) })}</h4>${repHistorySvg(m)}</div>` +

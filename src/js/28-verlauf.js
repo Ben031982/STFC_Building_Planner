@@ -126,19 +126,25 @@ function renderTimeline() {
       cut = r.b != null && r.b > t1,
       xb = r.b != null ? X(Math.min(r.b, t1)) : xa + 90;
     g += `<text x="${L - 12}" y="${y + 22}" class="vzName${r.kind === "done" ? " dim" : ""}" text-anchor="end">${escAttr(r.name)}</text>`;
-    if (r.kind === "doneRow")
+    if (r.kind === "doneRow") {
+      // ab 5.10: kurze Beschriftung („14.11. · 3“), nur bei nahen Nachbarn versetzt; Namen im Tooltip
+      let lastX = -999,
+        lane = 0;
       g += r.clusters
-        .map((c, ci) => {
+        .map((c) => {
           const x = X(c.t),
             n = c.items.length,
-            lab = _t("vz.erreicht", { d: vzFmtDY(c.t) }) + " · " + (n > 1 ? _t("vz.n_ziele", { n }) : c.items[0].name);
+            lab = vzFmtD(c.t) + " · " + (n > 1 ? n : c.items[0].name);
+          lane = x - lastX < 120 ? 1 - lane : 0;
+          lastX = x;
           return (
-            `<g class="vzDoneMark"><title>${escAttr(c.items.map((x2) => x2.name).join(", "))}</title><circle cx="${x}" cy="${y + 16}" r="10" class="vzDoneDot"/>` +
+            `<g class="vzDoneMark"><title>${escAttr(_t("vz.erreicht", { d: vzFmtDY(c.t) }) + ": " + c.items.map((x2) => x2.name).join(", "))}</title><circle cx="${x}" cy="${y + 16}" r="10" class="vzDoneDot"/>` +
             `<text x="${x}" y="${y + 20}" class="vzOk" text-anchor="middle">${n > 1 ? n : "✓"}</text>` +
-            `<text x="${x}" y="${y + 40 + (ci % 2) * 14}" class="vzAx" text-anchor="middle">${escAttr(lab)}</text></g>`
+            `<text x="${x}" y="${y + 40 + lane * 13}" class="vzAx" text-anchor="middle">${escAttr(lab)}</text></g>`
           );
         })
         .join("");
+    }
     else if (r.kind === "done")
       g += `<rect x="${xa}" y="${y + 8}" width="${Math.max(xb - xa, 8)}" height="20" rx="6" class="vzDone"/><text x="${xb + 8}" y="${y + 23}" class="vzOk">✓</text><text x="${xb + 26}" y="${y + 23}" class="vzAx">${_t("vz.erreicht", { d: vzFmtDY(r.b) })}</text>`;
     else if (r.kind === "active") {
@@ -146,7 +152,8 @@ function renderTimeline() {
         g += `<rect x="${X(Math.min(r.lo, t1))}" y="${y + 31}" width="${Math.max(X(Math.min(r.hi, t1)) - X(Math.min(r.lo, t1)), 4)}" height="6" rx="3" class="vzBand"/>${r.hi > t1 ? `<text x="${X(t1) + 4}" y="${y + 38}" class="vzAx">…</text>` : ""}`;
       const w = Math.max(xb - xa, 8),
         pc = r.pct == null ? 0 : r.pct / 100;
-      g += `<rect x="${xa}" y="${y + 8}" width="${w}" height="20" rx="6" class="vzAct"/><rect x="${xa}" y="${y + 8}" width="${w * pc}" height="20" rx="6" class="vzActFill"/><text x="${xb + 8}" y="${y + 23}" class="vzLbl">${_t(cut ? "vz.erst" : r.b <= now ? "vz.gedeckt_seit" : "vz.vorauss", { d: vzFmtDY(r.b) })}</text>`;
+      const cov = !cut && r.b <= now;
+      g += `<rect x="${xa}" y="${y + 8}" width="${w}" height="20" rx="3" class="vzAct${cov ? " ok" : ""}"/><rect x="${xa}" y="${y + 8}" width="${w * pc}" height="20" rx="3" class="vzActFill${cov ? " ok" : ""}"/><text x="${Math.max(xb, cov ? X(now) : xb) + 10}" y="${y + 23}" class="vzLbl${cov ? " ok" : ""}">${_t(cut ? "vz.erst" : cov ? "vz.gedeckt_seit" : "vz.vorauss", { d: vzFmtDY(r.b) })}</text>`;
     } else
       g += `<rect x="${xa}" y="${y + 8}" width="90" height="20" rx="6" class="vzWait"/><text x="${xa + 98}" y="${y + 23}" class="vzAx">${escAttr(r.note)}</text>`;
   });
@@ -373,41 +380,57 @@ function renderIncomeWeeks() {
     el.innerHTML = `<p class="muted">${_t("vz.zu_wenig")}</p>`;
     return;
   }
-  const D = vzDay(),
-    W = 1100,
-    H = 280,
-    Lm = 78,
+  const W = 1100,
+    H = 300,
+    Lm = 80,
     Rm = 20,
-    T = 36,
-    B = 40,
-    mx = Math.max(...W6.map((w) => w.rate), 1) * 1.15,
-    X = (i) => Lm + ((i + 0.5) * (W - Lm - Rm)) / W6.length,
-    Y = (v) => T + ((mx - v) / mx) * (H - T - B),
-    bw = ((W - Lm - Rm) / W6.length) * 0.55,
+    T = 22,
+    EV = 26,
+    B = 28,
+    plotB = H - B - EV,
+    evY = plotB + EV / 2 + 2,
+    mxRaw = Math.max(...W6.map((w) => w.rate), 1) * 1.12,
+    rawSt = mxRaw / 4,
+    p10 = Math.pow(10, Math.floor(Math.log10(rawSt))),
+    stp = [1, 2, 2.5, 5, 10].map((k) => k * p10).find((k) => k >= rawSt),
+    mx = Math.ceil(mxRaw / stp) * stp,
+    slot = (W - Lm - Rm) / W6.length,
+    X = (i) => Lm + slot * (i + 0.5),
+    Y = (v) => T + ((mx - v) / mx) * (plotB - T),
+    bw = Math.min(90, slot * 0.6),
     fv = (v) => (Math.abs(v) >= 1e6 ? _t("vz.mio", { n: (v / 1e6).toLocaleString(LOC(), { maximumFractionDigits: 2 }) }) : Math.round(v).toLocaleString(LOC()));
-  let g = "";
-  for (let k = 0; k <= 4; k++) {
-    const v = (mx * k) / 4;
-    g += `<line x1="${Lm}" x2="${W - Rm}" y1="${Y(v)}" y2="${Y(v)}" class="vzGrid"/><text x="${Lm - 8}" y="${Y(v) + 4}" class="vzAx" text-anchor="end">${fv(v)}</text>`;
-  }
+  let g = `<defs><pattern id="iwHatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="5" fill="rgba(79,214,255,.35)"/></pattern></defs>`;
+  for (let v = 0; v <= mx + stp / 2; v += stp)
+    g += `<line x1="${Lm}" x2="${W - Rm}" y1="${Y(v)}" y2="${Y(v)}" class="gridLine"/><text x="${Lm - 8}" y="${Y(v) + 4}" class="vzAx" text-anchor="end">${fv(v)}</text>`;
   W6.forEach((w, i) => {
     const last = i === W6.length - 1,
-      cls = w.unsure ? "vzBarX" : last ? "vzBarNow" : "vzBar";
-    g += `<rect x="${X(i) - bw / 2}" y="${Y(Math.max(w.rate, 0))}" width="${bw}" height="${Math.max(Y(0) - Y(Math.max(w.rate, 0)), 1)}" rx="4" class="${cls}" data-wk="${w.t}"/><text x="${X(i)}" y="${Y(Math.max(w.rate, 0)) - 6}" class="vzAx" text-anchor="middle">${fv(w.rate)}</text>`;
-    if (w.unsure)
-      g += `<text x="${X(i)}" y="${Y(Math.max(w.rate, 0)) + 18}" class="vzAx" text-anchor="middle">${_t("vz.nebengeb")}</text><text x="${X(i)}" y="${Y(Math.max(w.rate, 0)) + 31}" class="vzAx" text-anchor="middle">${_t("vz.unsicher")}</text>`;
+      cls = w.unsure ? "vzBarX" : last ? "vzBarNow" : "vzBar",
+      yv = Y(Math.max(w.rate, 0));
+    g += `<rect x="${X(i) - bw / 2}" y="${yv}" width="${bw}" height="${Math.max(plotB - yv, 1)}" class="${cls}" data-wk="${w.t}"/><text x="${X(i)}" y="${yv - 6}" class="vzAx iwVal${w.unsure ? "" : " on"}" text-anchor="middle">${fv(w.rate)}</text>`;
     if (w.rel)
-      g += `<line x1="${X(i) - bw / 2 - 8}" x2="${X(i) - bw / 2 - 8}" y1="${T - 20}" y2="${H - B}" class="vzMarkG"/><text x="${X(i) - bw / 2 - 4}" y="${T - 10}" class="vzMarkGT">${escAttr(bldChangeText(w.rel))}</text>`;
-    g += `<text x="${X(i)}" y="${H - 12}" class="vzAx" text-anchor="middle">${_t("vz.kw", { n: isoWeek(w.t) })}</text>`;
+      g += `<path d="M${X(i)} ${evY - 5} l5 5 l-5 5 l-5 -5z" fill="${EV_COL.bld}"/>${w.rel.length > 1 ? `<text x="${X(i) + 8}" y="${evY - 2}" class="vzAx" font-size="9">${w.rel.length}</text>` : ""}`;
+    g += `<text x="${X(i)}" y="${H - 8}" class="vzAx" text-anchor="middle">${_t("vz.kw", { n: isoWeek(w.t) })}${last ? " " + _t("vz.laufend") : ""}</text>`;
   });
+  g += `<line class="axis" x1="${Lm}" x2="${W - Rm}" y1="${plotB}" y2="${plotB}"/>`;
+  if (W6.some((w) => w.rel)) g += `<text x="${Lm - 8}" y="${evY + 4}" class="vzAx" text-anchor="end" font-size="10" letter-spacing="1">${_t("vz.ausbau_lane")}</text>`;
   const ok = W6.filter((w) => !w.unsure),
     avg = ok.length ? ok.reduce((a, w) => a + w.rate * w.incDays, 0) / ok.reduce((a, w) => a + w.incDays, 0) : null,
     cur = W6[W6.length - 1],
     tr = ok.length >= 3 && ok[0].rate > 0 ? (ok[ok.length - 1].rate / ok[0].rate - 1) * 100 : null;
+  if (avg != null)
+    g += `<line x1="${Lm}" x2="${W - Rm}" y1="${Y(avg)}" y2="${Y(avg)}" class="iwAvg"/><text x="${W - Rm - 4}" y="${Y(avg) - 6}" text-anchor="end" class="iwAvgT">Ø ${fv(avg)}</text>`;
+  const leg =
+    `<div class="chLegend"><span><i class="lgBar"></i>${_t("vz.leg_zaehlt")}</span>` +
+    (W6.some((w) => w.unsure) ? `<span><i class="lgHatch"></i>${_t("vz.leg_unsicher")}</span>` : "") +
+    (W6.some((w) => w.rel) ? `<span><i class="lgEv" style="background:${EV_COL.bld}"></i>${_t("vz.leg_ausbau")}</span>` : "") +
+    (avg != null ? `<span><i class="lgNeed"></i>${_t("vz.avg_wochen", { n: W6.length })}</span>` : "") +
+    `</div>`;
   el.innerHTML =
+    `<div class="chartBox iwBox">` +
+    leg +
     vzSvgOpen(W, H) +
     g +
-    `</svg><div class="wkCards" style="margin-top:10px"><div><span class="muted">${_t("vz.diese_woche")}</span><b>${fv(cur.rate)}/${_t("common.tag")}</b><span class="muted">${_t(Math.round(cur.incDays) === 1 ? "vz.bisher1" : "vz.bisher", { n: Math.round(cur.incDays) })}${cur.unsure ? " · " + _t("vz.nebengeb") : ""}</span></div><div><span class="muted">${_t("vz.avg_wochen", { n: W6.length })}</span><b>${avg == null ? "–" : fv(avg) + "/" + _t("common.tag")}</b><span class="muted">${_t("vz.von_wochen", { a: ok.length, b: W6.length })}${W6.length - ok.length ? _t("vz.ausgelassen", { n: W6.length - ok.length }) : ""}</span></div><div><span class="muted">${_t("common.trend")}</span><b>${tr == null ? _t("common.zu_wenig_daten") : (tr > 0 ? "+" : "") + Math.round(tr) + " %"}</b><span class="muted">${_t("vz.erste_letzte")}</span></div></div>`;
+    `</svg><div class="chartTip"></div></div><div class="chartStats chK4 iwK"><div><span class="muted">${_t("vz.diese_woche")}</span><b>${fv(cur.rate)}/${_t("common.tag")}</b><small>${_t(Math.round(cur.incDays) === 1 ? "vz.bisher1" : "vz.bisher", { n: Math.round(cur.incDays) })}${cur.unsure ? " · " + _t("vz.nebengeb") : ""}</small></div><div><span class="muted">${_t("vz.avg_wochen", { n: W6.length })}</span><b>${avg == null ? "–" : fv(avg) + "/" + _t("common.tag")}</b><small>${_t("vz.von_wochen", { a: ok.length, b: W6.length })}${W6.length - ok.length ? _t("vz.ausgelassen", { n: W6.length - ok.length }) : ""}</small></div><div><span class="muted">${_t("common.trend")}</span><b class="${tr == null ? "unk" : ""}">${tr == null ? _t("common.zu_wenig_daten") : (tr > 0 ? "+" : "") + Math.round(tr) + " %"}</b><small>${_t("vz.erste_letzte")}</small></div></div>`;
   el.querySelectorAll("rect.vzBarX").forEach((r) => {
     r.style.cursor = "pointer";
     r.onclick = () => {
@@ -416,6 +439,30 @@ function renderIncomeWeeks() {
       save();
     };
   });
+  // Werte und Ausbauten beim Darüberfahren
+  const box = el.querySelector(".iwBox"),
+    svg = box.querySelector("svg"),
+    tip = box.querySelector(".chartTip");
+  svg.addEventListener("mousemove", (e) => {
+    const mt = svg.getScreenCTM();
+    if (!mt) return;
+    const px = (e.clientX - mt.e) / mt.a,
+      i = Math.max(0, Math.min(W6.length - 1, Math.floor((px - Lm) / slot))),
+      w = W6[i];
+    if (px < Lm || px > W - Rm) return tip.classList.remove("on");
+    tip.innerHTML =
+      `<span class="muted">${_t("vz.woche_ab", { d: vzFmtD(w.t), n: w.days.toLocaleString(LOC(), { maximumFractionDigits: 1 }) })}</span><br><b>${fv(w.rate)}/${_t("common.tag")}</b>` +
+      (w.unsure ? `<br><span class="muted">${_t("vz.tip_unsicher", { n: (w.side || []).length })}</span>` : "") +
+      (w.rel ? `<br>${escAttr(bldChangeText(w.rel))}` : "");
+    tip.classList.add("on");
+    const br = box.getBoundingClientRect(),
+      sx = mt.a * X(i) + mt.e - br.left;
+    let left = sx + bw * mt.a * 0.5 + 10;
+    if (left + tip.offsetWidth > box.clientWidth - 4) left = sx - bw * mt.a * 0.5 - tip.offsetWidth - 10;
+    tip.style.left = Math.max(4, left) + "px";
+    tip.style.top = "40px";
+  });
+  svg.addEventListener("mouseleave", () => tip.classList.remove("on"));
 }
 function renderVerlauf() {
   renderTimeline();

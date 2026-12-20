@@ -2106,7 +2106,7 @@ def verlauf_zeitleiste_und_prognoseband(b, html, tmp):
     # Ziel erreicht → ✓ in der Zeitleiste
     a.js("()=>{s.goals=s.goals||[];s.goals.push({id:'g1',at:'2026-10-20T10:00:00Z',name:'Alt-Ziel',since:'2026-10-01T10:00:00Z',eta:null});save()}")
     a.click("#navHist")
-    check("erreicht" in a.text("#tlBody") and "Alt-Ziel" in a.text("#tlBody"), "Erreichtes Ziel fehlt in der Zeitleiste")
+    check("Erreicht" in a.text("#tlBody") and "Alt-Ziel" in a.text("#tlBody"), "Erreichtes Ziel fehlt in der Zeitleiste")
     a.done()
 
 
@@ -2341,7 +2341,9 @@ def journal_und_verlauf_5_9(b, html, tmp):
     a.click("#navHist")
     a.wait_for_timeout(150)
     t = a.text("#tlBody")
-    check("Erreicht (3)" in t and "2 Ziele" in t and "Ziel C" in t, f"Zeile „Erreicht“ falsch: {t[:300]!r}")
+    # ab 5.10: Beschriftung kurz („20.10. · 2“), Namen im Tooltip
+    tip = a.js("()=>[...document.querySelectorAll('#tlBody .vzDoneMark title')].map(x=>x.textContent).join(' | ')")
+    check("Erreicht (3)" in t and " · 2" in t and "Ziel C" in t and "Ziel A" in tip and "Ziel B" in tip, f"Zeile „Erreicht“ falsch: {t[:300]!r} / {tip!r}")
     check(a.js("()=>!document.getElementById('goalDetails').open"), "Erreichte Ziele nicht eingeklappt")
     check(a.js("()=>getComputedStyle(document.querySelector('.histTwo')).display") == "grid", "Einkommen/Fraktionsruf nicht nebeneinander")
     a.click("#navLog")
