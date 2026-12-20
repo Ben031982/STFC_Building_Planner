@@ -130,6 +130,7 @@ function langEn() {
       "get.inhalt_stufen": "Contents per stage",
       "get.stufe_ohne": "adds nothing for this plan",
       "get.pulls_pakete_liste": "Bundles: {l}",
+      "ui.mehr": "More",
       "ui.prog_und_packs": "Forecast & Packs",
       "ui.daten_und_import": "Data & Import",
       "ui.nur_prozent_und_datum": "Percent & date only",

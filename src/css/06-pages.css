@@ -194,7 +194,7 @@
   stroke-width: 2;
 }
 .chartText {
-  fill: #8fa9bb;
+  fill: #94b6cb;
   font-size: var(--fs, 10px);
 }
 #chartBox {
@@ -250,7 +250,7 @@
 .chartBigNote {
   font-size: 13px;
   margin-top: 8px;
-  color: #9ab2c4;
+  color: #94b6cb;
 }
 .drop {
   height: 145px;
@@ -308,10 +308,10 @@
   bottom: 22px;
   z-index: 40;
   max-width: 380px;
-  background: #152130;
+  background: #0f2234;
   border: 1px solid #2b4054;
-  border-left: 3px solid #46c2ee;
-  color: #e7eef5;
+  border-left: 3px solid #4fd6ff;
+  color: #dff4ff;
   border-radius: 10px;
   padding: 11px 14px;
   font-size: 13px;

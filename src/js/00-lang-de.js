@@ -130,6 +130,7 @@ function langDe() {
       "get.inhalt_stufen": "Inhalt je Stufe",
       "get.stufe_ohne": "bringt f\u00fcr diesen Plan nichts dazu",
       "get.pulls_pakete_liste": "Pakete: {l}",
+      "ui.mehr": "Mehr",
       "ui.prog_und_packs": "Prognose & Packs",
       "ui.daten_und_import": "Daten & Import",
       "ui.nur_prozent_und_datum": "Nur Prozent & Datum",

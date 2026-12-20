@@ -1,5 +1,18 @@
 # Changelog
 
+## [5.10.0] – in Arbeit
+
+Neue Optik „Kommando-HUD“ – Teil 1: Grundgerüst für alle Seiten.
+
+### Geändert
+- **Farben und Karten:** dunkleres Navy mit feinem Raster im Hintergrund, Karten mit abgeschrägten Ecken und Eck-Klammern, kräftigeres Cyan als Akzentfarbe; Orange bleibt für den Engpass.
+- **Schrift:** Überschriften, Menü und kleine Beschriftungen in Großbuchstaben (Oxanium), Fließtext und Tabellen unverändert. Hilfstexte etwas heller für besseren Kontrast.
+- **Leuchten** nur am Fertigdatum, an Kennzahlen und an Fortschrittsbalken.
+- **Knöpfe und Felder** kantiger; Hauptknöpfe als Umriss in Cyan.
+
+### Neu
+- **Mobil:** Leiste unten mit Übersicht, Prognose, Shop, Protokoll und „Mehr“ (öffnet das volle Menü). Bisher war das Menü auf schmalen Bildschirmen ausgeblendet.
+
 ## [5.9.0] – 2026-12-19
 
 Neue Aufteilung der Oberfläche in drei Schritten (5.7 Umzüge, 5.8 Shop neu, 5.9 Protokoll und Verlauf) – alle drei sind in diesem Release enthalten, Details in den Abschnitten unten.

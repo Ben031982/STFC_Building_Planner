@@ -28,13 +28,13 @@
 .bnBar {
   height: 6px;
   border-radius: 6px;
-  background: #22313f;
+  background: #10283a;
   overflow: hidden;
 }
 .bnBar i {
   display: block;
   height: 100%;
-  background: #46c2ee;
+  background: #4fd6ff;
 }
 .bnRow.first .bnBar i {
   background: var(--am);
@@ -47,15 +47,15 @@
 .bnFoot {
   margin-top: 2px;
   padding-top: 8px;
-  border-top: 1px solid #22313f;
+  border-top: 1px solid #10283a;
   font-size: 13px;
 }
 .bnFoot b {
-  color: #5bd2a0;
+  color: #46e8ac;
   font-weight: 600;
 }
 .bnFoot b.flat {
-  color: #e7eef5;
+  color: #dff4ff;
 }
 .bnFoot .miniBtn {
   margin-left: 6px;
@@ -63,5 +63,5 @@
 .heroNote {
   margin-top: 10px;
   font-size: 12px;
-  color: #8296a9;
+  color: #84a6bc;
 }

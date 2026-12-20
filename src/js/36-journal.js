@@ -148,7 +148,7 @@ function renderJournal() {
         ? `<input type="checkbox" class="logCb" data-jsel="${escAttr(e.snap.id)}"${jSel.includes(e.snap.id) ? " checked" : ""} aria-label="${escAttr(_t("log.cmp_waehlen"))}">`
         : "<span></span>") +
       `<details><summary><span class="logTm">${e.type === "manual" ? "" : d.toLocaleTimeString(LOC(), { hour: "2-digit", minute: "2-digit" })}</span>` +
-      `<span class="logBadge" style="border-left-color:${EV_COL[e.type] || "#46c2ee"}">${escAttr(jLabel(e.type))}</span>` +
+      `<span class="logBadge" style="border-left-color:${EV_COL[e.type] || "#4fd6ff"}">${escAttr(jLabel(e.type))}</span>` +
       `<span class="logTx">${escAttr(e.text)}${plans}</span></summary><div class="logDet">${jDetail(e)}</div></details></div>`;
   }
   if (vis.length > jLimit) h += `<button class="btn logMore" type="button" data-jmore="1">${_t("log.mehr", { n: vis.length - jLimit })}</button>`;

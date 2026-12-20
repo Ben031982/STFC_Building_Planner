@@ -53,7 +53,7 @@ function sharedPlans(p, x) {
     .map((q) => q.name);
 }
 const CARE_DAYS = 3,
-  EV_COL = { plan: "#5fb4ff", pack: "#ff8fcf", spike: "#ffd166", bau: "#ff9f6b", bld: "#7aeab0", manual: "#d9b8ff", goal: "#5bd2a0" },
+  EV_COL = { plan: "#5fb4ff", pack: "#ff8fcf", spike: "#ffd166", bau: "#ff9f6b", bld: "#7aeab0", manual: "#d9b8ff", goal: "#46e8ac" },
   EV_LAB = {
     get plan() {
       return _t("ev.lab_plan");

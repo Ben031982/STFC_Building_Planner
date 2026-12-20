@@ -1,6 +1,6 @@
 body {
-  background: #0a0f16;
-  color: #e7eef5;
+  background: #060d16;
+  color: #dff4ff;
   font:
     14px/1.45 "IBM Plex Sans",
     system-ui,
@@ -36,18 +36,18 @@ h3 {
 .shell {
   max-width: 1600px;
   grid-template-columns: 240px 1fr;
-  background: #0a0f16;
+  background: #060d16;
 }
 aside.side {
-  background: #0d141d;
-  border-right: 1px solid #1c2a39;
+  background: #07101b;
+  border-right: 1px solid #173246;
   padding: 18px 12px;
 }
 .brand {
   height: auto;
   gap: 12px;
   padding: 2px 6px 16px;
-  border-bottom: 1px solid #1c2a39;
+  border-bottom: 1px solid #173246;
   margin-bottom: 6px;
 }
 .brand svg {
@@ -64,7 +64,7 @@ aside.side {
   font-family: Oxanium, sans-serif;
   font-size: 10px;
   letter-spacing: 0.24em;
-  color: #f4a53a;
+  color: #ffb347;
   font-weight: 600;
 }
 .wmB {
@@ -76,10 +76,10 @@ aside.side {
   font-family: Oxanium, sans-serif;
   font-size: 11px;
   letter-spacing: 0.2em;
-  color: #93a7b9;
+  color: #94b6cb;
 }
 .nav button {
-  color: #b4c3d1;
+  color: #b0cbdc;
   padding: 10px 12px;
   border-radius: 8px;
   font: inherit;
@@ -87,46 +87,46 @@ aside.side {
   cursor: pointer;
 }
 .nav button:hover {
-  background: #121c28;
-  color: #e7eef5;
+  background: #0f2234;
+  color: #dff4ff;
 }
 .nav .on,
 .nav .on:hover {
-  background: #152130;
-  color: #e7eef5;
+  background: #0f2234;
+  color: #dff4ff;
   font-weight: 600;
-  box-shadow: inset 3px 0 0 #46c2ee;
+  box-shadow: inset 3px 0 0 #4fd6ff;
 }
 .navGrp {
-  color: #8296a9;
+  color: #84a6bc;
   font-size: 10.5px;
 }
 .navDot {
-  background: #f4a53a;
+  background: #ffb347;
 }
 #ntut {
-  border-top-color: #1c2a39 !important;
-  color: #93a7b9;
+  border-top-color: #173246 !important;
+  color: #94b6cb;
 }
 .work {
   padding: 20px 26px 32px;
 }
 .muted {
-  color: #93a7b9;
+  color: #94b6cb;
 }
 .red {
   color: #ff8a8a;
 }
 .green {
-  color: #5bd2a0;
+  color: #46e8ac;
 }
 .amber {
-  color: #f4a53a;
+  color: #ffb347;
 }
 .plan,
 .panel {
-  background: #101924;
-  border: 1px solid #1c2a39;
+  background: #0b1826;
+  border: 1px solid #173246;
   border-radius: 12px;
 }
 .panel {
@@ -137,45 +137,45 @@ aside.side {
   margin: 0 0 8px;
 }
 .plans .plan {
-  background: #101924;
+  background: #0b1826;
   border-radius: 12px;
 }
 .plan.active {
   outline: none;
-  border-color: #46c2ee;
-  background: #152130;
+  border-color: #4fd6ff;
+  background: #0f2234;
 }
 .plans .plan .meta b {
-  color: #93a7b9;
+  color: #94b6cb;
 }
 .chipLbl {
-  color: #8296a9;
+  color: #84a6bc;
 }
 .bar,
 .heroBar,
 .prog,
 .confidence,
 .tutDots i {
-  background: #22313f;
+  background: #10283a;
 }
 .bar i,
 .heroBar i,
 .prog i,
 .confidence i {
-  background: #46c2ee;
+  background: #4fd6ff;
 }
 .prog.done i {
-  background: #5bd2a0;
+  background: #46e8ac;
 }
 .resCommon .prog i {
   background: #4a5d70;
 }
 .resBn .prog i {
-  background: #f4a53a;
+  background: #ffb347;
 }
 .hero {
   background: linear-gradient(180deg, #121d2a, #0f1822);
-  border-color: #1f2f40;
+  border-color: #173246;
   border-radius: 14px;
   padding: 22px;
 }
@@ -185,28 +185,28 @@ aside.side {
 .heroLvl,
 .heroProgRow,
 .heroEta #etaDetail {
-  color: #93a7b9;
+  color: #94b6cb;
 }
 .heroEta {
-  border-left-color: #1f2e3d;
+  border-left-color: #173246;
 }
 .heroEta strong {
   font-size: 44px;
   font-weight: 700;
 }
 .heroLbl {
-  color: #93a7b9;
+  color: #94b6cb;
 }
 .badgeMain {
   background: #2a2312;
-  color: #f4a53a;
+  color: #ffb347;
 }
 .mainStar {
-  color: #f4a53a;
+  color: #ffb347;
 }
 .stat {
-  background: #131e2b;
-  border: 1px solid #22313f;
+  background: #0f2234;
+  border: 1px solid #10283a;
   border-radius: 10px;
   padding: 13px 15px;
 }
@@ -215,7 +215,7 @@ aside.side {
   letter-spacing: 0.12em;
   font-weight: 600;
   text-transform: uppercase;
-  color: #93a7b9;
+  color: #94b6cb;
 }
 .stat strong {
   font-size: 21px;
@@ -231,7 +231,7 @@ aside.side {
   border-color: #4a3a1c;
 }
 .heroCards .stat:first-child > .muted {
-  color: #f4a53a;
+  color: #ffb347;
 }
 .heroCards .stat:first-child > span:last-child {
   color: #c9b696;
@@ -241,7 +241,7 @@ select,
 .tabs button {
   background: transparent;
   border: 1px solid #2b4054;
-  color: #e7eef5;
+  color: #dff4ff;
   border-radius: 8px;
   padding: 8px 14px;
   font:
@@ -251,10 +251,10 @@ select,
   min-height: 36px;
 }
 .btn:hover {
-  background: #152130;
+  background: #0f2234;
 }
 .btn.primary {
-  background: #46c2ee;
+  background: #4fd6ff;
   color: #06131c;
   border: 0;
   font-weight: 600;
@@ -282,14 +282,14 @@ select,
   cursor: pointer;
 }
 .miniBtn:hover {
-  background: #152130;
+  background: #0f2234;
 }
 input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
 textarea,
 select {
-  background: #0d141d !important;
+  background: #07101b !important;
   border: 1px solid #2b4054 !important;
-  color: #e7eef5 !important;
+  color: #dff4ff !important;
   border-radius: 8px !important;
   font-family: "IBM Plex Sans", sans-serif;
 }
@@ -297,20 +297,20 @@ input:focus,
 textarea:focus,
 select:focus,
 button:focus-visible {
-  outline: 2px solid #46c2ee;
+  outline: 2px solid #4fd6ff;
   outline-offset: 1px;
 }
 input[type="checkbox"] {
-  accent-color: #46c2ee;
+  accent-color: #4fd6ff;
 }
 th,
 td {
   font-size: 13px;
-  border-bottom: 1px solid #172331;
+  border-bottom: 1px solid #12283c;
   padding: 7px 8px;
 }
 th {
-  color: #8296a9;
+  color: #84a6bc;
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -329,27 +329,27 @@ th {
   font-size: 12.5px;
 }
 .seqPhase td {
-  background: #0d141d;
-  color: #8296a9;
+  background: #07101b;
+  color: #84a6bc;
   letter-spacing: 0.12em;
   font-size: 11px;
   text-transform: uppercase;
 }
 .seqOps td {
-  color: #f4a53a;
+  color: #ffb347;
 }
 tr.seqDone td {
   color: #5e7387;
 }
 tr.seqDone td:first-child,
 tr.seqDone td:last-child {
-  color: #5bd2a0;
+  color: #46e8ac;
 }
 .seqMv button,
 .cardMove button {
-  background: #131e2b;
+  background: #0f2234;
   border-color: #2b4054;
-  color: #e7eef5;
+  color: #dff4ff;
 }
 .seqMv button:hover:not(:disabled) {
   background: #1c2a3a;
@@ -363,32 +363,32 @@ tr.seqDone td:last-child {
 }
 .status-active {
   background: #10291f;
-  color: #5bd2a0;
+  color: #46e8ac;
 }
 .status-review {
   background: #0f2433;
-  color: #46c2ee;
+  color: #4fd6ff;
 }
 .status-incomplete {
   background: #2a2312;
-  color: #f4a53a;
+  color: #ffb347;
 }
 .status-stale {
   background: #2a1418;
   color: #ff9aa2;
 }
 .status-draft {
-  background: #172331;
-  color: #93a7b9;
+  background: #12283c;
+  color: #94b6cb;
 }
 .sd-active {
-  color: #5bd2a0;
+  color: #46e8ac;
 }
 .sd-review {
-  color: #46c2ee;
+  color: #4fd6ff;
 }
 .sd-incomplete {
-  color: #f4a53a;
+  color: #ffb347;
 }
 .sd-stale {
   color: #ff9aa2;
@@ -396,12 +396,12 @@ tr.seqDone td:last-child {
 .chip.ok,
 .bNew {
   background: #10291f;
-  color: #5bd2a0;
+  color: #46e8ac;
 }
 .chip.todo,
 .bSame {
   background: #2a2312;
-  color: #f4a53a;
+  color: #ffb347;
 }
 .chip.err,
 .bErr {
@@ -410,74 +410,74 @@ tr.seqDone td:last-child {
 }
 .chip.neutral,
 .bDup {
-  background: #172331;
-  color: #93a7b9;
+  background: #12283c;
+  color: #94b6cb;
 }
 .bOld {
   background: #0f2433;
-  color: #46c2ee;
+  color: #4fd6ff;
 }
 .careItem {
-  background: #131e2b;
-  border-left-color: #f4a53a;
+  background: #0f2234;
+  border-left-color: #ffb347;
 }
 .careItem.info {
-  border-left-color: #46c2ee;
+  border-left-color: #4fd6ff;
 }
 .careState.ok,
 .careOk {
-  color: #5bd2a0;
+  color: #46e8ac;
 }
 .careState.warn,
 .linkBtn.due {
-  color: #f4a53a;
+  color: #ffb347;
 }
 .careMeta b {
-  color: #e7eef5;
+  color: #dff4ff;
 }
 .chartStats div {
-  background: #131e2b;
-  border: 1px solid #1c2a39;
+  background: #0f2234;
+  border: 1px solid #173246;
   border-radius: 8px;
 }
 .chartStats b {
-  color: #46c2ee;
+  color: #4fd6ff;
   font-family: "IBM Plex Mono", monospace;
   font-weight: 500;
 }
 .chartBox,
 .chartBigBox {
-  background: #0d141d;
-  border: 1px solid #1c2a39;
+  background: #07101b;
+  border: 1px solid #173246;
   border-radius: 10px;
 }
 .chartBigStats div {
-  background: #131e2b;
-  border-color: #1c2a39;
+  background: #0f2234;
+  border-color: #173246;
 }
 .chartNote {
   background: #0f1a26;
-  border-left-color: #46c2ee;
-  color: #93a7b9;
+  border-left-color: #4fd6ff;
+  color: #94b6cb;
   font-size: 12px;
   border-radius: 6px;
 }
 .series {
-  stroke: #46c2ee;
+  stroke: #4fd6ff;
   stroke-width: 2.5;
 }
 .point {
-  fill: #0a0f16;
-  stroke: #46c2ee;
+  fill: #060d16;
+  stroke: #4fd6ff;
 }
 .gridLine {
-  stroke: #1c2a39;
+  stroke: #173246;
 }
 .axis {
   stroke: #2b4054;
 }
 .fcReal {
-  stroke: #46c2ee;
+  stroke: #4fd6ff;
 }
 .fcCons {
   stroke: #ff9f6b;
@@ -486,14 +486,14 @@ tr.seqDone td:last-child {
   stroke: #a9e2f7;
 }
 .need {
-  stroke: #f4a53a;
+  stroke: #ffb347;
 }
 .chartText {
-  fill: #8296a9;
+  fill: #84a6bc;
   font-family: "IBM Plex Sans", sans-serif;
 }
 #chartBox:hover {
-  outline-color: #46c2ee;
+  outline-color: #4fd6ff;
 }
 .fcCard div,
 .wifSum > div,
@@ -505,12 +505,12 @@ tr.seqDone td:last-child {
 .sourceItem,
 .impSumBox,
 .impStepBtn {
-  background: #131e2b;
-  border: 1px solid #22313f;
+  background: #0f2234;
+  border: 1px solid #10283a;
   border-radius: 10px;
 }
 .fcCard .real {
-  border-color: #46c2ee;
+  border-color: #4fd6ff;
 }
 .checkCard.ok,
 .nextStep.done,
@@ -531,13 +531,13 @@ tr.seqDone td:last-child {
 .notice,
 .importHelp,
 .tutBody .tip {
-  background: #131e2b;
-  border: 1px solid #1c2a39;
+  background: #0f2234;
+  border: 1px solid #173246;
   border-radius: 8px;
   color: #c9d6e2;
 }
 .box {
-  background: #101924;
+  background: #0b1826;
   border: 1px solid #2b4054;
   border-radius: 14px;
   padding: 20px;
@@ -549,30 +549,30 @@ tr.seqDone td:last-child {
 .impFoot,
 .impRail,
 .impSum {
-  border-color: #1c2a39;
+  border-color: #173246;
 }
 .impRail,
 .impSum,
 .impFoot {
-  background: #0d141d;
+  background: #07101b;
 }
 .impStepBtn.on,
 .impStepBtn.on.done {
-  border-color: #46c2ee;
-  background: #152130;
+  border-color: #4fd6ff;
+  background: #0f2234;
 }
 .impNum {
-  background: #22313f;
+  background: #10283a;
 }
 .impStepBtn.on .impNum {
-  background: #46c2ee;
+  background: #4fd6ff;
   color: #06131c;
 }
 .impStepBtn.done .impNum {
   background: #2e6b4f;
 }
 .impSmall {
-  color: #8296a9;
+  color: #84a6bc;
 }
 .dangerZone {
   background: #1a1014;
@@ -584,13 +584,13 @@ tr.seqDone td:last-child {
 }
 .noPlansHint {
   border-color: #2b4054;
-  color: #93a7b9;
+  color: #94b6cb;
 }
 .tutStep {
-  color: #46c2ee;
+  color: #4fd6ff;
 }
 .tutDots i.on {
-  background: #46c2ee;
+  background: #4fd6ff;
 }
 #impDrop,
 .drop,
@@ -599,55 +599,55 @@ tr.seqDone td:last-child {
   border-radius: 10px;
 }
 #impDrop:hover {
-  border-color: #46c2ee;
+  border-color: #4fd6ff;
 }
 #impDrop.drag,
 .drop.drag {
-  border-color: #46c2ee;
+  border-color: #4fd6ff;
   background: #0f2433;
 }
 .wifGain {
-  color: #5bd2a0;
+  color: #46e8ac;
 }
 .wifLoss {
   color: #ff9aa2;
 }
 .evTag {
-  background: #172331;
+  background: #12283c;
   color: #c9d6e2;
 }
 .seqShare {
   color: #8adbf7;
 }
 .resGrp td {
-  color: #8296a9;
+  color: #84a6bc;
 }
 .resBn td {
   background: #17140e;
 }
 .bnTag {
   background: #2a2312;
-  color: #f4a53a;
+  color: #ffb347;
 }
 .snapDel {
   border-color: #4a242b;
   color: #ff9aa2;
 }
 .footer {
-  color: #8296a9;
+  color: #84a6bc;
 }
 .footer:after {
-  color: #46c2ee;
+  color: #4fd6ff;
 }
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0f16;
+  background: #060d16;
 }
 ::-webkit-scrollbar-thumb {
-  background: #22313f;
+  background: #10283a;
   border-radius: 6px;
 }
 ::-webkit-scrollbar-thumb:hover {

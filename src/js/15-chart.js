@@ -6,7 +6,7 @@ function drawChart(boxId, W, H, big) {
     $("chartBigTitle").textContent = _t("chart.big_title", { name: p.name });
   }
   const empty = (msg, note) => {
-    $(boxId).innerHTML = '<div style="padding:80px 20px;text-align:center;color:#8ca5b7">' + msg + "</div>";
+    $(boxId).innerHTML = '<div style="padding:80px 20px;text-align:center;color:#94b6cb">' + msg + "</div>";
     if (big) {
       $("chartBigNote").textContent = note;
       $("chartBigStats").innerHTML = "";
@@ -143,7 +143,7 @@ function drawChart(boxId, W, H, big) {
   const needSvg = needIn
     ? `<line class="need" x1="${L}" y1="${y(need)}" x2="${W - R}" y2="${y(need)}"/><text class="chartText" x="${W - R - 4}" y="${y(need) - 5}" text-anchor="end">${_t("chart.benoetigt", { n: fmt(need) })}</text>`
     : need > 0
-      ? `<text class="chartText" x="${W - R - 4}" y="${HY}" text-anchor="end" style="fill:${need > ymax ? "#F4A53A" : "#5BD2A0"}">${_t("chart.benoetigt", { n: fmt(need) })} ${need > ymax ? "↑ · " + _t("chart.fehlt", { n: fmt(miss) }) : "↓ · " + _t("common.gedeckt")}</text>`
+      ? `<text class="chartText" x="${W - R - 4}" y="${HY}" text-anchor="end" style="fill:${need > ymax ? "#ffb347" : "#46e8ac"}">${_t("chart.benoetigt", { n: fmt(need) })} ${need > ymax ? "↑ · " + _t("chart.fehlt", { n: fmt(miss) }) : "↓ · " + _t("common.gedeckt")}</text>`
       : "";
   const evSvg = chartEvents(p, name)
     .filter((e) => e.t >= tMin && e.t <= tEnd)

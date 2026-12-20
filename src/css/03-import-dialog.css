@@ -41,7 +41,7 @@
   border-radius: 7px;
   border: 1px solid #29495f;
   background: #0a2031;
-  color: #eaf4ff;
+  color: #dff4ff;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -130,7 +130,7 @@
 }
 .chip.neutral {
   background: #24384a;
-  color: #b8cbd8;
+  color: #b0cbdc;
 }
 .impWarn {
   border: 1px solid #c18a3c;
@@ -180,7 +180,7 @@ details.impEdit summary {
   color: #ffd07a;
 }
 .sd-draft {
-  color: #9ab2c4;
+  color: #94b6cb;
 }
 .sd-stale {
   color: #ff9daa;

@@ -1,0 +1,350 @@
+/* 5.10 Optik „Kommando-HUD“ – Grundgerüst: Raster, Karten mit Schräge und Eck-Klammern, Großbuchstaben nur für
+   Überschriften/Menü/Beschriftungen, Leuchten nur an Fertigdatum, Kennzahlen und Balken, mobile Leiste unten. */
+:root {
+  --b: #060d16;
+  --p: #0b1826;
+  --l: #173246;
+  --t: #dff4ff;
+  --m: #94b6cb;
+  --a: #4fd6ff;
+  --g: #46e8ac;
+  --am: #ffb347;
+  --hudFill: rgba(11, 26, 40, 0.88);
+  --hudFill2: rgba(16, 36, 54, 0.7);
+  --hudLine: rgba(79, 214, 255, 0.2);
+  --hudCut: 14px;
+  --hudGlow: 0 0 16px rgba(79, 214, 255, 0.45);
+}
+body {
+  background: #03080e;
+}
+.shell,
+.shell > main {
+  background-color: #060d16;
+}
+.shell > main {
+  background-image:
+    linear-gradient(rgba(79, 214, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(79, 214, 255, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+aside.side {
+  background: #07101b;
+  border-right: 1px solid var(--hudLine);
+}
+.brand {
+  border-bottom-color: var(--hudLine);
+}
+
+/* Menü */
+.nav button {
+  font: 600 12px Oxanium, "IBM Plex Sans", sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 3px;
+}
+.nav button:hover {
+  background: rgba(79, 214, 255, 0.06);
+}
+.nav .on,
+.nav .on:hover {
+  background: rgba(79, 214, 255, 0.12);
+  color: var(--a);
+  box-shadow: inset 3px 0 0 var(--a);
+}
+.navGrp {
+  font-family: Oxanium, sans-serif;
+  letter-spacing: 0.22em;
+}
+#ntut {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  border-top-color: var(--hudLine) !important;
+}
+
+/* Überschriften und Beschriftungen */
+h1,
+h2,
+h3,
+.hero h2 {
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+.panel h3 {
+  font-size: 15px;
+}
+.chipLbl,
+.heroLbl,
+.stat > .muted:first-child,
+.ovLbl {
+  font-family: Oxanium, sans-serif;
+  letter-spacing: 0.18em;
+  color: var(--a);
+}
+
+/* Karten: Schräge oben rechts/unten links, Eck-Klammern oben links/unten rechts.
+   Die Schräge sitzt auf ::before (hinter dem Inhalt), damit Menüs und Tooltips nicht abgeschnitten werden. */
+.panel {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+}
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--hudFill), var(--hudFill)) padding-box,
+    linear-gradient(var(--hudLine), var(--hudLine)) border-box;
+  clip-path: polygon(0 0, calc(100% - var(--hudCut)) 0, 100% var(--hudCut), 100% 100%, var(--hudCut) 100%, 0 calc(100% - var(--hudCut)));
+  pointer-events: none;
+}
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  --bc: var(--a);
+  background:
+    linear-gradient(var(--bc), var(--bc)) left top / 14px 2px no-repeat,
+    linear-gradient(var(--bc), var(--bc)) left top / 2px 14px no-repeat,
+    linear-gradient(var(--bc), var(--bc)) right bottom / 14px 2px no-repeat,
+    linear-gradient(var(--bc), var(--bc)) right bottom / 2px 14px no-repeat;
+}
+/* Jede Karte ist eine eigene Ebene – der Kopf muss darüber liegen, sonst verdeckt die nächste Karte das ⋯-Menü */
+.hero,
+.panel:has(details[open]) {
+  z-index: 3;
+}
+.panel .panel::after {
+  --bc: rgba(79, 214, 255, 0.55);
+}
+.hero::before {
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(79, 214, 255, 0.08), transparent 55%) padding-box,
+    linear-gradient(var(--hudFill), var(--hudFill)) padding-box,
+    linear-gradient(var(--hudLine), var(--hudLine)) border-box;
+}
+
+/* Kleine Karten in der Übersicht */
+.stat {
+  background: var(--hudFill2);
+  border: 1px solid var(--hudLine);
+  border-radius: 3px;
+  position: relative;
+}
+.heroCards .stat:first-child {
+  background: rgba(40, 26, 8, 0.4);
+  border-color: rgba(255, 179, 71, 0.4);
+}
+.heroCards .stat:first-child::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  --bc: var(--am);
+  background:
+    linear-gradient(var(--bc), var(--bc)) left top / 14px 2px no-repeat,
+    linear-gradient(var(--bc), var(--bc)) left top / 2px 14px no-repeat,
+    linear-gradient(var(--bc), var(--bc)) right bottom / 14px 2px no-repeat,
+    linear-gradient(var(--bc), var(--bc)) right bottom / 2px 14px no-repeat;
+}
+.heroCards .stat:first-child > .muted:first-child {
+  color: var(--am);
+}
+
+/* Zielpläne-Reiter: Namen in normaler Schreibweise, sonst wird „Hauptplan“ abgeschnitten */
+.plans .plan h3 {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+/* Zielpläne-Reiter */
+.plans .plan {
+  background: rgba(11, 26, 40, 0.7);
+  border: 1px solid var(--hudLine);
+  border-radius: 3px;
+}
+.plan.active {
+  background: rgba(79, 214, 255, 0.1);
+  border-color: var(--a);
+  box-shadow: 0 0 12px rgba(79, 214, 255, 0.18);
+}
+
+/* Leuchten: nur Fertigdatum, Kennzahlen, Balken */
+.heroEta strong {
+  color: var(--a);
+  text-shadow: var(--hudGlow);
+}
+.stat strong,
+.wkCards b,
+.fcCard b {
+  text-shadow: 0 0 10px rgba(79, 214, 255, 0.35);
+}
+.bar i,
+.heroBar i,
+.prog i,
+.confidence i,
+.bnBar i {
+  box-shadow: 0 0 8px rgba(79, 214, 255, 0.55);
+}
+.bnRow.first .bnBar i,
+.resBn .prog i {
+  box-shadow: 0 0 8px rgba(255, 179, 71, 0.55);
+}
+.prog.done i {
+  box-shadow: 0 0 8px rgba(70, 232, 172, 0.5);
+}
+.resCommon .prog i {
+  box-shadow: none;
+}
+
+/* Knöpfe und Felder: kantiger */
+.btn,
+select,
+.tabs button,
+.miniBtn {
+  border-radius: 3px;
+  border-color: var(--hudLine);
+}
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+textarea,
+select {
+  border-radius: 3px !important;
+  border-color: rgba(79, 214, 255, 0.24) !important;
+}
+.btn.primary {
+  background: transparent;
+  color: var(--a);
+  border: 1px solid var(--a);
+  box-shadow: inset 0 0 12px rgba(79, 214, 255, 0.15);
+}
+.btn.primary:hover {
+  background: rgba(79, 214, 255, 0.12);
+}
+.badgeMain,
+.statusBadge {
+  border-radius: 2px;
+  background: transparent !important;
+  border: 1px solid currentColor;
+}
+
+/* Hilfstexte etwas heller (Kontrast) */
+.muted,
+.heroLvl,
+.heroProgRow,
+.heroEta #etaDetail {
+  color: #9dbdd1;
+}
+
+/* Mobile Leiste unten (statt ausgeblendetem Menü) */
+.mobNav {
+  display: none;
+}
+@media (max-width: 800px) {
+  .mobNav {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    background: rgba(7, 16, 27, 0.97);
+    border-top: 1px solid var(--hudLine);
+    padding: 6px 4px calc(8px + env(safe-area-inset-bottom));
+    justify-content: space-around;
+  }
+  .mobNav button {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    background: none;
+    border: 0;
+    color: var(--m);
+    font: 600 10px Oxanium, sans-serif;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 0;
+    cursor: pointer;
+  }
+  .mobNav button svg {
+    width: 20px;
+    height: 20px;
+  }
+  .mobNav button.on {
+    color: var(--a);
+    text-shadow: 0 0 8px rgba(79, 214, 255, 0.5);
+  }
+  body.navOpen aside.side {
+    display: block !important;
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 260px;
+    z-index: 70;
+    overflow-y: auto;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+  }
+  body.navOpen::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 65;
+    background: rgba(2, 6, 10, 0.6);
+  }
+  :root {
+    --hudCut: 10px;
+  }
+  /* ohne Seitenmenü eine Spalte (vorher landete der Inhalt in der 240-px-Menüspalte) */
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .work {
+    padding: 14px 12px 86px !important;
+  }
+  /* nichts darf breiter als der Bildschirm werden */
+  .panel,
+  .hero,
+  .heroTop > *,
+  .heroIdTxt,
+  .heroCards > * {
+    min-width: 0;
+  }
+  .heroId img {
+    width: 64px;
+    height: 64px;
+  }
+  .hero h2 {
+    font-size: 22px;
+    overflow-wrap: anywhere;
+  }
+  .bnRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 10px;
+  }
+  .bnRow .bnBar {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+  .wkNav {
+    flex-wrap: wrap;
+  }
+  .wkNav b {
+    min-width: 0;
+  }
+  .chartHead {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .panel table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}

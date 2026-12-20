@@ -40,7 +40,7 @@
   gap: 8px;
   margin-top: 10px;
   font-size: 11.5px;
-  color: #93a7b9;
+  color: #94b6cb;
 }
 .tdRow input {
   background: #071b2a;
@@ -59,7 +59,7 @@
   flex-wrap: wrap;
   gap: 8px;
   font-size: 11.5px;
-  color: #93a7b9;
+  color: #94b6cb;
   min-height: 22px;
 }
 .tdCards .plan.off {
@@ -68,7 +68,7 @@
 }
 .tdSel {
   font-size: 12px;
-  color: #93a7b9;
+  color: #94b6cb;
   margin: 2px 0 8px;
 }
 .tdSum {
@@ -89,15 +89,15 @@
 }
 .tdV.t1 {
   background: #10291f;
-  color: #5bd2a0;
+  color: #46e8ac;
 }
 .tdV.t2 {
   background: #0f2433;
-  color: #46c2ee;
+  color: #4fd6ff;
 }
 .tdV.t3 {
   background: #2a2312;
-  color: #f4a53a;
+  color: #ffb347;
 }
 .tdV.t4 {
   background: #2c1419;

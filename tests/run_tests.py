@@ -191,7 +191,7 @@ def leerer_start_zeigt_einfuehrung(b, html, tmp):
     check(a.has_class("#tutModal", "on"), "Einführung erscheint beim ersten Öffnen nicht")
     a.click("#tutSkip")
     check(a.js("()=>s.plans.length") == 0, "Leerer Start hat schon Pläne")
-    check(a.is_visible("#setupCard") and "Willkommen" in a.text("#setupCard"), "Willkommens-/Einrichtungs-Karte fehlt")
+    check(a.is_visible("#setupCard") and "willkommen" in a.text("#setupCard").casefold(), "Willkommens-/Einrichtungs-Karte fehlt")
     a.done()
     a = App(b, html, tmp, state=None, tutorial_seen=True)
     check(not a.has_class("#tutModal", "on"), "Einführung erscheint erneut, obwohl schon gesehen")
@@ -1587,7 +1587,7 @@ def schiff_nach_schiffswerft_plan_zieht_ihn_zuerst_ab(b, html, tmp):
     a.click("#nd")
     bars = a.js("()=>[...document.querySelectorAll('.prog i')].map(i=>parseFloat(i.style.width))")
     check(bars and all(0 <= x <= 100 for x in bars), f"Fortschrittsbalken außerhalb 0–100 %: {bars}")
-    check(a.is_visible("#chainPanel") and "nach Schiffswerft 76" in a.text("#chainPanel"), "Kasten „nach Schiffswerft 76“ fehlt")
+    check(a.is_visible("#chainPanel") and "nach schiffswerft 76" in a.text("#chainPanel").casefold(), "Kasten „nach Schiffswerft 76“ fehlt")
     check("⛓ nach Schiffswerft 76" in a.text_content("#plans"), "Hinweis auf der Plankarte fehlt")
     check("nach Schiffswerft 76" in a.text("#etaDetail"), "Prognose nennt den Schiffswerft-Plan nicht")
     # Gebäudeplan: kein Vorgänger-Feld mehr, auch nicht im Neuanlage-Dialog
@@ -1763,12 +1763,12 @@ def i18n_effizienzen_und_packnamen_englisch(b, html, tmp):
 def i18n_englischer_browser_startet_englisch(b, html, tmp):
     a = App(b, html, tmp, locale="en-US")
     check(a.js("()=>curLang()") == "en" and a.js("()=>document.documentElement.lang") == "en", "Englischer Browser startet nicht auf Englisch")
-    check(a.text("[data-tab=bld]").strip() == "Build order", "Navigation nicht englisch")
+    check(a.text("[data-tab=bld]").strip().casefold() == "build order", "Navigation nicht englisch")
     a.import_exports(a.make_exports())
     a.create_active_plan()
     check("Bottleneck" in a.text("body") or "BOTTLENECK" in a.text("body"), "Dashboard nicht englisch")
     a.js("()=>setLang('de')")
-    check(a.text("[data-tab=bld]").strip() == "Bau-Reihenfolge", "Manuelle Wahl Deutsch greift nicht")
+    check(a.text("[data-tab=bld]").strip().casefold() == "bau-reihenfolge", "Manuelle Wahl Deutsch greift nicht")
     a.done()
 
 
@@ -2039,7 +2039,7 @@ def schiffs_pack_rechnet_mit_dem_pack_der_klasse(b, html, tmp):
     a.wait_for_timeout(200)
     check(a.locator("#shipPackRows tr").count() == 4, "Beschaffen zeigt nicht vier Schiffs-Packs")
     a.click('#shipPackRows [data-shippack="explorer"]')
-    check(a.text("#packTitle") == "Schiffs-Pack pflegen: Forschungsschiff" and a.is_visible("#packNameLab"), "Editor für den Schiffs-Pack falsch")
+    check(a.text("#packTitle").casefold() == "schiffs-pack pflegen: forschungsschiff" and a.is_visible("#packNameLab"), "Editor für den Schiffs-Pack falsch")
     check(a.locator('[data-pm="7★ Rare Explorer Parts"]').count() == 1 and a.locator('[data-pm="Σ-Parsteel"]').count() == 0, "Editor zeigt falsche Materialien")
     for m, v in {"Σ-Tritanium": 8650000, "7★ Rare Gas": 1700, "7★ Rare Ore": 965, "7★ Uncommon Gas": 7900, "7★ Uncommon Ore": 4470, "7★ Rare Explorer Parts": 770, "7★ Uncommon Explorer Parts": 14300, "7★ Common Explorer Parts": 36500}.items():
         a.fill(f'[data-pm="{m}"]', str(v))
@@ -2226,7 +2226,7 @@ def neue_aufteilung_5_7(b, html, tmp):
     check(a.js("()=>!document.getElementById('nw') && !document.getElementById('wifView')"), "Was-wäre-wenn ist noch da")
     grp = a.js("()=>[...document.querySelectorAll('.nav .navGrp')].map(e=>e.textContent.trim())")
     check(grp == ["PLAN", "KONTO", "AUSWERTUNG", "DATEN"], f"Menügruppen falsch: {grp}")
-    check(a.text("#navShop").strip() == "Shop" and a.text("#navFc").strip() == "Prognose", "Menünamen falsch")
+    check(a.text("#navShop").strip().casefold() == "shop" and a.text("#navFc").strip().casefold() == "prognose", "Menünamen falsch")
     # Übersicht: zwei Karten, Kurzzeile „Bis zum Ziel“ mit Link
     check(a.locator(".hero .heroCards > .stat").count() == 2, "Hero hat nicht genau zwei Karten")
     # ohne gepflegten Pack und ohne Multiphasics bleibt die Zeile weg
@@ -2258,6 +2258,33 @@ def neue_aufteilung_5_7(b, html, tmp):
     for sel in ("#impShopBtn", "#shopNamesBtn", "#mpLoadBtn2", "#impShopStand"):
         check(a.js(f"()=>!!document.querySelector('#impView {sel}')"), f"{sel} fehlt unter Daten & Import")
     check(a.js("()=>!document.querySelector('#impView #shipPackRows')"), "Schiffs-Packs noch unter Daten & Import")
+    a.done()
+
+
+@test
+def optik_hud_5_10(b, html, tmp):
+    """5.10: HUD-Grundgerüst – Karten mit Klammern, mobile Leiste unten statt ausgeblendetem Menü, nichts breiter als 390 px."""
+    a = App(b, html, tmp)
+    a.import_exports(a.make_exports())
+    a.create_active_plan()
+    check(a.js("()=>getComputedStyle(document.querySelector('.panel.hero'),'::after').backgroundImage.includes('gradient')"), "Eck-Klammern fehlen")
+    check(a.js("()=>getComputedStyle(document.getElementById('mobNav')).display") == "none", "Leiste unten auf dem Desktop sichtbar")
+    a.p.set_viewport_size({"width": 390, "height": 844})
+    a.p.wait_for_timeout(150)
+    check(a.js("()=>getComputedStyle(document.getElementById('mobNav')).display") == "flex", "Leiste unten fehlt mobil")
+    for tab in ("nd", "navBld", "navRes", "navFc", "navShop", "navHist", "navLog", "nwk", "ni"):
+        a.js(f"()=>document.getElementById('{tab}').click()")
+        a.p.wait_for_timeout(120)
+        w = a.js("()=>document.documentElement.scrollWidth")
+        check(w <= 391, f"{tab} mobil zu breit: {w}px")
+    a.p.click('#mobNav [data-go="navShop"]')
+    check(a.js("()=>dashTab") == "shop", "Leiste unten öffnet den Shop nicht")
+    check(a.js("()=>document.querySelector('#mobNav .on').dataset.go") == "navShop", "Shop unten nicht markiert")
+    a.p.click('#mobNav [data-go="more"]')
+    check(a.js("()=>document.body.classList.contains('navOpen') && getComputedStyle(document.querySelector('aside.side')).display!=='none'"), "„Mehr“ öffnet das Menü nicht")
+    a.p.click("#navHist")
+    check(a.js("()=>dashTab") == "hist" and a.js("()=>!document.body.classList.contains('navOpen')"), "Menü schließt nach Auswahl nicht")
+    check(a.js("()=>document.querySelector('#mobNav .on').dataset.go") == "more", "„Mehr“ bei Verlauf nicht markiert")
     a.done()
 
 

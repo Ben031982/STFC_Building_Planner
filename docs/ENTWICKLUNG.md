@@ -64,6 +64,7 @@ Die JS-Dateien sind **klassische Skripte ohne Module**: Sie teilen sich einen ge
 | `34-ui57` | Aufteilung ab 5.7: Kurzzeile „Bis zum Ziel“ im Hero (`renderHeroGet`), ⋯-Menü am Plan |
 | `35-beschaffen` | Beschaffen ab 5.8: Auswahl (`getSel`, nicht gespeichert), Wirkung (`getCalc`), Katalog gruppiert nach Wirkung, Zeile für die Übersicht (`getHeroLine`) |
 | `36-journal` | Protokoll ab 5.9: Journal aus `allEvents` aller Pläne + Snapshots (`journalEntries`), Filter, Details/Löschen, Snapshot-Vergleich; `journalFilter()` |
+| `37-hud` | ab 5.10: mobile Leiste unten (`#mobNav`) – leitet auf die Menüknöpfe weiter, „Mehr“ öffnet das Menü als Schublade (`body.navOpen`). Optik „Kommando-HUD“ steht in `css/27-hud.css` (zuletzt geladen, überschreibt Farben, Karten mit `::before` = Schräge, `::after` = Eck-Klammern) |
 
 **Texte:** Feste Texte im Seitengerüst tragen `data-i18n="schlüssel"` (bzw. `-html`, `-title`, `-ph`, `-aria`), Texte aus dem Programm kommen aus `_t("schlüssel")`. Ein Test prüft, dass jeder benutzte Schlüssel auf Deutsch und Englisch existiert und die Platzhalter übereinstimmen. Gespeicherte Daten bleiben intern deutsch (z. B. Pack-Standardnamen), angezeigt wird über `shipPackName()`, `histKindLabel()` usw.
 

@@ -1,13 +1,13 @@
 :root {
-  --b: #0a0f16;
-  --p: #101924;
-  --l: #1f2e3d;
-  --t: #e7eef5;
-  --m: #93a7b9;
-  --a: #46c2ee;
-  --g: #5bd2a0;
+  --b: #060d16;
+  --p: #0b1826;
+  --l: #173246;
+  --t: #dff4ff;
+  --m: #94b6cb;
+  --a: #4fd6ff;
+  --g: #46e8ac;
   --r: #ff8a8a;
-  --am: #f4a53a;
+  --am: #ffb347;
 }
 * {
   box-sizing: border-box;
@@ -45,7 +45,7 @@ aside.side {
   width: 100%;
   border: 0;
   background: none;
-  color: #b8cbd8;
+  color: #b0cbdc;
   text-align: left;
   padding: 11px 9px;
   border-radius: 6px;
@@ -57,7 +57,7 @@ aside.side {
 .navGrp {
   font-size: 10px;
   letter-spacing: 0.16em;
-  color: #7f97aa;
+  color: #84a6bc;
   font-weight: 700;
   padding: 14px 9px 5px;
 }
@@ -73,7 +73,7 @@ aside.side {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #f4a53a;
+  background: #ffb347;
   display: none;
 }
 .navDot.on {

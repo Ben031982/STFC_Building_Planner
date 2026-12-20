@@ -15,19 +15,19 @@
 }
 .qBadge.qv {
   background: #2a2312;
-  color: #f4a53a;
+  color: #ffb347;
 }
 .qBadge.qb {
   background: #0f2433;
-  color: #46c2ee;
+  color: #4fd6ff;
 }
 .qBadge.qs {
   background: #10291f;
-  color: #5bd2a0;
+  color: #46e8ac;
 }
 .qLine {
   font-size: 12px;
-  color: #8296a9;
+  color: #84a6bc;
 }
 .qSeg {
   display: inline-flex;
@@ -39,21 +39,21 @@
   width: 18px;
   height: 5px;
   border-radius: 3px;
-  background: #22313f;
+  background: #10283a;
 }
 .qSeg i.qv {
-  background: #f4a53a;
+  background: #ffb347;
 }
 .qSeg i.qb {
-  background: #46c2ee;
+  background: #4fd6ff;
 }
 .qSeg i.qs {
-  background: #5bd2a0;
+  background: #46e8ac;
 }
 .fcQuality {
   margin-bottom: 12px;
   padding: 10px 12px;
-  border: 1px solid #22313f;
+  border: 1px solid #10283a;
   border-radius: 8px;
   font-size: 13px;
 }

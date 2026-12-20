@@ -291,7 +291,7 @@ function shBackground(c) {
     c.arc(x, y, r, 0, 7);
     c.fill();
   });
-  [["#ff9c3b", 0, 0.22], ["#c26cff", 0.22, 0.46], ["#46c2ee", 0.46, 1]].forEach(([col, a, b]) => {
+  [["#ff9c3b", 0, 0.22], ["#c26cff", 0.22, 0.46], ["#4fd6ff", 0.46, 1]].forEach(([col, a, b]) => {
     c.fillStyle = col;
     c.fillRect(0, S * a, 14, S * (b - a));
   });
@@ -326,7 +326,7 @@ function shTimeline(c, list, y) {
     nowI = Math.max(0, list.findIndex((q) => q.st === "now"));
   c.fillStyle = "rgba(255,255,255,.14)";
   c.fillRect(x0, ty - 2, x1 - x0, 4);
-  c.fillStyle = "#46c2ee";
+  c.fillStyle = "#4fd6ff";
   c.fillRect(x0, ty - 2, cx(nowI) - x0, 4);
   list.forEach((q, i) => {
     const x = cx(i);
@@ -356,7 +356,7 @@ function shTimeline(c, list, y) {
     c.font = '400 11px "IBM Plex Sans", system-ui, sans-serif';
     while (c.measureText(t).width > 80 && t.length > 4) t = t.slice(0, -2);
     if (t !== q.name) t += "…";
-    shText(c, t, Math.min(Math.max(x, 48), 512), ty + 25, 11, q.st === "now" ? "#46c2ee" : "#9fc2d9", 400, "center");
+    shText(c, t, Math.min(Math.max(x, 48), 512), ty + 25, 11, q.st === "now" ? "#4fd6ff" : "#9fc2d9", 400, "center");
   });
 }
 function drawShare(c, m) {
@@ -380,12 +380,12 @@ function drawShare(c, m) {
       c.fill();
       const w = Math.max(9, (184 * Math.min(r.pct, 100)) / 100),
         g = c.createLinearGradient(196, 0, 196 + 184, 0);
-      g.addColorStop(0, "#46c2ee");
+      g.addColorStop(0, "#4fd6ff");
       g.addColorStop(1, "#7aeab0");
       shRound(c, 196, y + rh / 2 - 4.5, w, 9, 4.5);
       c.fillStyle = g;
       c.fill();
-      shText(c, (m.exact ? r.pct.toLocaleString(LOC()) : r.pct) + " %", 436, y + rh / 2 + 5, 13.5, "#46c2ee", 600, "right");
+      shText(c, (m.exact ? r.pct.toLocaleString(LOC()) : r.pct) + " %", 436, y + rh / 2 + 5, 13.5, "#4fd6ff", 600, "right");
       shText(c, r.date, 530, y + rh / 2 + 5, 13.5, "#ffc98b", 600, "right");
       c.fillStyle = "rgba(255,255,255,.08)";
       c.fillRect(38, y + rh, 492, 1);
@@ -416,7 +416,7 @@ function drawShare(c, m) {
       r = 75;
     if (m.pct) {
       c.save();
-      c.shadowColor = "rgba(70,194,238,.45)";
+      c.shadowColor = "rgba(79, 214, 255,.45)";
       c.shadowBlur = 24;
       c.beginPath();
       c.arc(cx, cy, (R + r) / 2, 0, 7);
@@ -425,7 +425,7 @@ function drawShare(c, m) {
       c.stroke();
       c.beginPath();
       c.arc(cx, cy, (R + r) / 2, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * Math.min(m.pctValue, 100)) / 100);
-      c.strokeStyle = "#46c2ee";
+      c.strokeStyle = "#4fd6ff";
       c.stroke();
       c.restore();
       c.beginPath();

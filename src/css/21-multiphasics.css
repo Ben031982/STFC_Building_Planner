@@ -10,7 +10,7 @@
 .mpKpi b{font-family:Oxanium,"IBM Plex Sans",sans-serif;font-size:19px;font-weight:700;color:var(--t)}
 .mpKpi .on{border-color:var(--a)}.mpKpi .on b{color:var(--a)}
 .mpShare,.mpWarn{border-radius:6px;padding:8px 10px;margin:10px 0 4px;font-size:12.5px}
-.mpShare{background:#0d1d2b;border:1px solid #31556f;color:#b4c3d1}
+.mpShare{background:#0d1d2b;border:1px solid #31556f;color:#b0cbdc}
 .mpWarn{background:#2a1d0a;border:1px solid var(--am);color:#ffd993}.mpWarnTxt{color:var(--am)}
 .mpCard h4{margin:14px 0 6px;font-size:13.5px;font-weight:600;color:var(--t)}
 .mpT{width:100%}.mpT td:not(:first-child),.mpT th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}

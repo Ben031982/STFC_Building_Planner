@@ -2,7 +2,7 @@
 .getTop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 18px;align-items:center}
 .getTop select,#getThr,.getRow select{background:var(--p2,#132536);border:1px solid var(--l,#24425c);border-radius:7px;padding:5px 9px;min-height:34px;color:inherit}
 .getMiss{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:13px}
-.getMiss .getBn{color:#f4a53a;font-weight:600}
+.getMiss .getBn{color:#ffb347;font-weight:600}
 .getEta{text-align:right;display:flex;flex-direction:column}
 .getEta b{font-size:22px;line-height:1.15}
 .getSel{display:flex;flex-direction:column;margin-top:4px}
@@ -12,24 +12,24 @@
 .getStep{display:inline-flex;align-items:center;gap:4px;margin-right:6px}
 .getStep input{width:84px;text-align:right;min-height:34px}
 .getStep .btn{min-width:34px;padding:4px 8px}
-.getX{background:none;border:1px solid var(--l,#24425c);border-radius:6px;min-width:34px;min-height:34px;cursor:pointer;color:#93a8ba}
+.getX{background:none;border:1px solid var(--l,#24425c);border-radius:6px;min-width:34px;min-height:34px;cursor:pointer;color:#94b6cb}
 .getX:hover{color:#f2777a;border-color:#f2777a}
 .getNone{padding:10px 0;font-size:13px}
 .getEff{margin-top:12px;background:rgba(255,255,255,.03);border:1px solid var(--l,#24425c);border-radius:8px;padding:12px 14px}
 .getKpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.getKpi span{display:block;font-size:12px;color:#93a8ba}.getKpi b{font-size:18px}
+.getKpi span{display:block;font-size:12px;color:#94b6cb}.getKpi b{font-size:18px}
 .getMats{display:flex;flex-wrap:wrap;gap:4px 16px;margin:10px 0 4px;font-size:13px}
 .getO{display:grid;grid-template-columns:minmax(0,1fr) 200px 130px 44px;gap:6px 14px;align-items:center;padding:9px 0;border-top:1px solid var(--l,#24425c)}
-.getOn small,.getOd small{display:block;font-size:12px;color:#93a8ba}
+.getOn small,.getOd small{display:block;font-size:12px;color:#94b6cb}
 .getOd b{font-size:15px}
-.getAdd{background:transparent;border:1px solid #46c2ee;color:#46c2ee;border-radius:7px;min-width:40px;min-height:36px;font-size:18px;cursor:pointer}
-.getAdd:disabled{border-color:var(--l,#24425c);color:#93a8ba;cursor:default;font-size:13px}
-.getInh>summary{font-size:12px;color:#46c2ee;cursor:pointer;margin-top:2px}
+.getAdd{background:transparent;border:1px solid #4fd6ff;color:#4fd6ff;border-radius:7px;min-width:40px;min-height:36px;font-size:18px;cursor:pointer}
+.getAdd:disabled{border-color:var(--l,#24425c);color:#94b6cb;cursor:default;font-size:13px}
+.getInh>summary{font-size:12px;color:#4fd6ff;cursor:pointer;margin-top:2px}
 .getSub{padding-left:14px;border-left:2px solid var(--l,#24425c);margin-left:4px}
-.getSub>summary,.getLow>summary,.getGone>summary{cursor:pointer;color:#46c2ee;font-size:13px;padding:6px 0}
+.getSub>summary,.getLow>summary,.getGone>summary{cursor:pointer;color:#4fd6ff;font-size:13px;padding:6px 0}
 .getLow,.getGone{border-left:0;padding-left:0;margin-left:0}
-.getGoneL{margin:4px 0 0;padding-left:18px;font-size:12px;color:#93a8ba}
-.getMore details>summary{cursor:pointer;color:#46c2ee;padding:4px 0}
+.getGoneL{margin:4px 0 0;padding-left:18px;font-size:12px;color:#94b6cb}
+.getMore details>summary{cursor:pointer;color:#4fd6ff;padding:4px 0}
 .getMore details[open]{margin-bottom:10px}
 #getCatHint{margin:2px 0 6px}
 @media (max-width:760px){.getTop{grid-template-columns:1fr}.getEta{text-align:left}.getRow{grid-template-columns:1fr auto}.getRow .getLab{grid-column:1/-1}.getInfo{text-align:left;grid-column:1/-1}.getKpi{grid-template-columns:1fr}.getO{grid-template-columns:minmax(0,1fr) auto}.getO .getOd,.getO .shLeft{grid-column:1}}
