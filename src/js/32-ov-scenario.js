@@ -169,6 +169,12 @@ function renderOvEta(p) {
 }
 // Karte „Multiphasics bis zum Ziel“
 function renderMpHero(p) {
+  // ab 5.10: die Kurzzeile „Bis zum Ziel“ immer danach neu bauen – vorher fehlte das bei „keine nötig“ & Co.,
+  // dann blieb nach einem Planwechsel der Pull-Wert des vorigen Plans stehen
+  renderMpHero0(p);
+  if (typeof renderHeroGet === "function") renderHeroGet();
+}
+function renderMpHero0(p) {
   const v = $("mpHeroValue"),
     d = $("mpHeroDetail");
   if (!v) return;
@@ -210,5 +216,4 @@ function renderMpHero(p) {
       : (c.full.ok ? " · " : "") +
         _t(gain != null ? "mpc.reicht" : "mpc.reicht_kurz", { b: fx(c.budget), g: gain != null ? ovGain(gain) : "" })) +
     (c.notInPack.length ? " · " + _t("mpc.ohne", { list: c.notInPack.join(", ") }) : "");
-  if (typeof renderHeroGet === "function") renderHeroGet();
 }

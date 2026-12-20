@@ -372,6 +372,7 @@ function renderForecast(p) {
   }
   $("etaValue").textContent = val;
   $("etaValue").classList.toggle("etaBlock", !!yb);
+  $("etaValue").classList.toggle("etaDone", o.real === 0 && !yb);
   $("etaDetail").textContent = det;
   // ab 3.3: alles gedeckt → dezenter Hinweis aufs Abschließen (gedeckt heißt noch nicht gebaut)
   if (o.real === 0 && !yb) {

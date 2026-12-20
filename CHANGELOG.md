@@ -11,6 +11,12 @@ Neue Optik „Kommando-HUD“ – Teil 1: Grundgerüst für alle Seiten.
 - **Knöpfe und Felder** kantiger; Hauptknöpfe als Umriss in Cyan.
 - **Zielpläne-Reiter** so breit wie ihr Inhalt, mit Statuspunkt (Orange = Hauptplan, Grün = in Arbeit, Grau = noch nichts erledigt) und ★ statt „★ Hauptplan“. Die Knöpfe ◀ ▶ entfallen – Reihenfolge per Ziehen.
 
+- **Übersicht:** Ist alles gedeckt, stehen „Gedeckt“ und die Karte „Kein Engpass“ in Grün statt Cyan/Orange. „Nächste Bauschritte“ und das Diagramm werden nicht mehr auf gleiche Höhe gezogen (keine leere Fläche mehr).
+
+### Behoben
+- Kopfzeile „Bis zum Ziel“: Nach einem Planwechsel blieben die Pulls des vorigen Plans stehen (z. B. „Keine nötig · 1.140 Pulls“ bei einem gedeckten Plan). Ist alles gedeckt, entfällt die Zeile jetzt, statt „Keine nötig · Keine nötig“ zu zeigen.
+- Mobil: Ohne Seitenmenü landete der Inhalt in der schmalen Menüspalte, Seiten wurden dadurch breiter als der Bildschirm.
+
 ### Neu
 - **Mobil:** Leiste unten mit Übersicht, Prognose, Shop, Protokoll und „Mehr“ (öffnet das volle Menü). Bisher war das Menü auf schmalen Bildschirmen ausgeblendet.
 

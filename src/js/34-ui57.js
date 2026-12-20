@@ -13,7 +13,7 @@ function renderHeroGet() {
   }
   const v = [$("packsValue"), $("mpHeroValue")]
     .map((e) => (e ? e.textContent.trim() : ""))
-    .filter((x) => x && x !== "–");
+    .filter((x) => x && x !== "–" && x !== _t("dash.keine_noetig"));
   el.hidden = !v.length;
   if (!v.length) return (el.innerHTML = "");
   el.innerHTML =
