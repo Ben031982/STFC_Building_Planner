@@ -155,19 +155,28 @@ function getPlanSelect(p) {
   sel.value = p ? p.id : "";
   sel.disabled = !s.plans.length;
 }
+// ab 5.10: Restzeit nur unter 24 Stunden hervorheben
+function getSoon(bis) {
+  return bis && new Date(bis) - shopNow() < 864e5 ? " soon" : "";
+}
 function getTopHtml(p, ctx) {
   if (!p) return [`<span class="muted">${_t("dash.keine_plaene")}</span>`, ""];
   if (!ctx) return [`<span class="muted">${_t("shop.kein_plan", { name: shopEsc(p.name) })}</span>`, ""];
   if (!ctx.res.length) return [`<span>${_t("shop.nichts_offen", { name: shopEsc(p.name) })}</span>`, ""];
+  // ab 5.10: Latinum-Materialien als ein gedämpfter Hinweis am Ende statt einzeln mit „(per Latinum, zählt nicht)“
+  const lat = ctx.res.filter((x) => x.common);
   const miss =
     `<span class="muted">${_t("get.fehlt_noch")}</span>` +
     ctx.res
-      .map((x) =>
-        x.common
-          ? `<span class="muted">${shopEsc(shopMatName(x.m))} ${fmt(x.miss)} ${_t("get.latinum")}</span>`
-          : `<span class="${x.m === ctx.bott ? "getBn" : ""}">${shopEsc(shopMatName(x.m))} ${fmt(x.miss)}${x.m === ctx.bott ? " · " + _t("get.engpass") : ""}</span>`,
+      .filter((x) => !x.common)
+      .map(
+        (x) =>
+          `<span class="${x.m === ctx.bott ? "getBn" : ""}">${shopEsc(shopMatName(x.m))} ${fmt(x.miss)}${x.m === ctx.bott ? " · " + _t("get.engpass") : ""}</span>`,
       )
-      .join("");
+      .join("") +
+    (lat.length
+      ? `<span class="muted shSmall getLat">${_t("get.latinum_note", { l: lat.map((x) => shopEsc(shopMatName(x.m)) + " " + fmt(x.miss)).join(", ") })}</span>`
+      : "");
   const fc = planForecast(p),
     e0 = getCalc(p, ctx, getEmptySel());
   const eta =
@@ -214,7 +223,7 @@ function getSelHtml(p, ctx) {
     const q = getPkg(id);
     if (!q) continue;
     h +=
-      `<div class="getRow"><span class="getLab muted shSmall">${_t("get.angebot")}</span><span class="getCtl">${shopEsc(q.n || _t("shop.name_offen"))} <span class="shLeft" data-bis="${shopEsc(q.bis)}">${shopLeft(q.bis)}</span></span>` +
+      `<div class="getRow"><span class="getLab muted shSmall">${_t("get.angebot")}</span><span class="getCtl">${shopEsc(q.n || _t("shop.name_offen"))} <span class="shLeft${getSoon(q.bis)}" data-bis="${shopEsc(q.bis)}">${shopLeft(q.bis)}</span></span>` +
       `<span class="getInfo shRow"><span class="muted shSmall">${q.pa === "echtgeld" ? (q.eur ? shopEsc(q.eur) + " €" : _t("shop.eur_offen")) : _t("shop.gratis")}</span><button class="getX" type="button" data-grm="${shopEsc(id)}" aria-label="${_t("get.entfernen")}">✕</button></span></div>`;
   }
   const ch = shopChains();
@@ -226,7 +235,7 @@ function getSelHtml(p, ctx) {
     const cc = shopChainCum(c, k);
     h +=
       `<div class="getRow"><span class="getLab muted shSmall">${_t("get.kette")}</span><span class="getCtl">${shopEsc(c.name)} ${_t("get.bis_stufe")} <select data-gch="${shopEsc(id)}">${st.map((x) => `<option value="${x}"${x === k ? " selected" : ""}>${x}</option>`).join("")}</select>` +
-      (c.bis ? ` <span class="shLeft" data-bis="${shopEsc(c.bis)}">${shopLeft(c.bis)}</span>` : "") +
+      (c.bis ? ` <span class="shLeft${getSoon(c.bis)}" data-bis="${shopEsc(c.bis)}">${shopLeft(c.bis)}</span>` : "") +
       `</span><span class="getInfo shRow"><span class="muted shSmall">${_t("shop.n_echtgeld", { n: cc.paid })}</span><button class="getX" type="button" data-grm="chain:${shopEsc(id)}" aria-label="${_t("get.entfernen")}">✕</button></span></div>`;
   }
   if (!getSel.offers.length && !Object.keys(getSel.chains).length && s.shop && shopPkgs(s.shop).length) h += `<div class="getNone muted">${_t("get.leer")}</div>`;
@@ -246,9 +255,11 @@ function getEffHtml(p, ctx) {
     : `<div><span>${_t("get.engpass")}</span><b>${_t("get.engpass_gedeckt", { m: shopEsc(shopMatName(ctx.bott || "")), p: shopPct(e.pct) })}</b></div><div><span>${_t("get.gewinn")}</span><b class="muted">${_t("common.zu_wenig_daten")}</b></div>`;
   return (
     `<div class="getKpi">${k1}<div><span>${_t("get.kosten")}</span><b>${cost}</b></div></div>` +
-    `<div class="getMats"><span class="muted">${_t("get.fehlt_danach")}</span>` +
-    e.rows.map((r) => (r.rest > 0 ? `<span>${shopEsc(shopMatName(r.m))} ${fmt(r.rest)}</span>` : `<span class="green">${_t("get.gedeckt", { m: shopEsc(shopMatName(r.m)) })}</span>`)).join("") +
-    `</div>` +
+    (e.rows.every((r) => !(r.rest > 0))
+      ? `<div class="getMats"><span class="green">✓ ${_t("get.alles_gedeckt")}</span></div>`
+      : `<div class="getMats"><span class="muted">${_t("get.fehlt_danach")}</span>` +
+        e.rows.map((r) => (r.rest > 0 ? `<span>${shopEsc(shopMatName(r.m))} ${fmt(r.rest)}</span>` : `<span class="green">${_t("get.gedeckt", { m: shopEsc(shopMatName(r.m)) })}</span>`)).join("") +
+        `</div>`) +
     (e.used || e.own
       ? `<div class="muted shSmall">${_t("get.pulls_info", { u: fx(e.used), o: fx(e.ownUsed), x: e.offerPulls ? _t("get.pulls_pakete", { n: fx(Math.min(e.offerPulls, e.used)) }) : "" })}${e.own > e.ownUsed ? _t("get.pulls_rest", { n: fx(e.own - e.ownUsed) }) : ""}.` +
         (e.alloc.length ? `<br>${_t("get.pulls_pakete_liste", { l: e.alloc.map((x) => fx(x.n) + "× " + escAttr(x.name)).join(", ") })}` : "") +
@@ -274,7 +285,7 @@ function getCatHtml(p, ctx) {
       `<div class="getO"><div class="getOn"><b>${q.n ? shopEsc(q.n) : `<span class="shOpen">${_t("shop.name_offen")}</span>`}</b><small>${info(q)}</small>` +
       `<details class="getInh"><summary>${_t("get.inhalt")}</summary>${shopItemsHtml(q, new Set(ctx ? ctx.res.map((x) => x.m) : []))}</details></div>` +
       `<div class="getOd">${v != null ? `<b>${getValTxt(v, ctx)}</b>` : ""}${more != null ? `<small>${_t("get.zusaetzlich", { v: ctx.useDays ? getF1(Math.max(0, more)) + " T" : shopPct(Math.max(0, more)) })}</small>` : ""}</div>` +
-      `<span class="shLeft${new Date(q.bis) - shopNow() < 864e5 ? " soon" : ""}" data-bis="${shopEsc(q.bis)}">${shopLeft(q.bis)}</span>` +
+      `<span class="shLeft${getSoon(q.bis)}" data-bis="${shopEsc(q.bis)}">${shopLeft(q.bis)}</span>` +
       `<button class="getAdd" type="button" data-gadd="${shopEsc(q.id)}"${isIn ? " disabled" : ""} aria-label="${shopEsc(_t("get.zur_auswahl", { n: q.n || "" }))}">${isIn ? "✓" : "+"}</button></div>`
     );
   };
@@ -307,7 +318,7 @@ function getCatHtml(p, ctx) {
       `<div class="getO getChain"><div class="getOn"><b>${shopEsc(c.name)} <span class="muted">(${_t("get.kette")})</span></b><small>${_t("get.kette_info", { p: cg.paid })}${c.nameOpen ? ` · <span class="shOpen">${_t("shop.name_offen")}</span>` : ""}</small>` +
       `<details class="getInh"><summary>${_t("get.inhalt_stufen")}</summary>${stagesHtml}</details></div>` +
       `<div class="getOd">${vals ? `<b>${vals.map((v) => (ctx.useDays ? getF1(v) : shopPct(v))).join(" / ")}${ctx.useDays ? " T" : ""}</b>` : ""}<small>${_t("get.kette_stufen", { l: st.join(" / ") })}</small></div>` +
-      `<span class="shLeft" ${c.bis ? `data-bis="${shopEsc(c.bis)}"` : ""}>${c.bis ? shopLeft(c.bis) : ""}</span>` +
+      `<span class="shLeft${getSoon(c.bis)}" ${c.bis ? `data-bis="${shopEsc(c.bis)}"` : ""}>${c.bis ? shopLeft(c.bis) : ""}</span>` +
       `<button class="getAdd" type="button" data-gadd="chain:${shopEsc(c.id)}"${isIn ? " disabled" : ""} aria-label="${shopEsc(_t("get.zur_auswahl", { n: c.name }))}">${isIn ? "✓" : "+"}</button></div>`;
   }
   // Einzelangebote: nach Wert allein gruppiert
@@ -335,7 +346,7 @@ function getCatHtml(p, ctx) {
     return (
       `<div class="getO getGrp"><div class="getOn"><b>${_t("get.n_aehnliche", { n: g.items.length })}</b><small>${shopEsc(g.items.slice(0, 2).map((x) => x.q.n).join(", "))}${g.items.length > 2 ? " …" : ""}${nIn ? " · " + _t("get.n_gewaehlt", { n: nIn }) : ""}</small></div>` +
       `<div class="getOd"><b>${_t("get.je", { v: getValTxt(g.k, ctx) })}</b><small>${_t("get.einzeln")}</small></div>` +
-      `<span class="shLeft" data-bis="${shopEsc(bis)}">${shopLeft(bis)}</span><span></span></div>` +
+      `<span class="shLeft${getSoon(bis)}" data-bis="${shopEsc(bis)}">${shopLeft(bis)}</span><span></span></div>` +
       `<details class="getSub" data-gopen="${key}"${getOpen[key] ? " open" : ""}><summary>${_t("get.n_anzeigen", { n: g.items.length })}</summary>${g.items.map((x) => row(x.q, x.v)).join("")}</details>`
     );
   };

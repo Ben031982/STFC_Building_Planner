@@ -18,6 +18,9 @@ Neue Optik „Kommando-HUD“ – Teil 1: Grundgerüst für alle Seiten.
 - Kopfzeile „Bis zum Ziel“: Nach einem Planwechsel blieben die Pulls des vorigen Plans stehen (z. B. „Keine nötig · 1.140 Pulls“ bei einem gedeckten Plan). Ist alles gedeckt, entfällt die Zeile jetzt, statt „Keine nötig · Keine nötig“ zu zeigen.
 - Mobil: Ohne Seitenmenü landete der Inhalt in der schmalen Menüspalte, Seiten wurden dadurch breiter als der Bildschirm.
 
+- **Shop:** „Fehlt danach“ zeigt „Alles gedeckt“, wenn nichts mehr fehlt. Angebote ohne Euro-Preis heißen „Preis unbekannt“ statt „€ offen“. Latinum-Materialien stehen oben als ein gedämpfter Hinweis statt einzeln mit „(per Latinum, zählt nicht)“. Restzeiten sind grau und werden erst unter 24 Stunden orange.
+- **Checkboxen** im HUD-Stil im ganzen Planner.
+
 ### Neu
 - **Mobil:** Leiste unten mit Übersicht, Prognose, Shop, Protokoll und „Mehr“ (öffnet das volle Menü). Bisher war das Menü auf schmalen Bildschirmen ausgeblendet.
 

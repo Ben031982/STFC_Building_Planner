@@ -486,6 +486,7 @@ function shopTick() {
     const t = shopLeft(e.dataset.bis);
     if (t !== e.textContent && t === _t("shop.abgelaufen")) crossed = true;
     e.textContent = t;
+    e.classList.toggle("soon", new Date(e.dataset.bis) - shopNow() < 864e5);
   });
   renderShopHead();
   if (crossed) renderShopNow();

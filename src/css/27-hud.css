@@ -474,6 +474,58 @@ h3,
   font-family: "IBM Plex Sans", sans-serif;
 }
 
+/* Shop (5.10): Restzeit grau, erst unter 24 Stunden orange; Latinum-Hinweis gedämpft */
+#pane-shop .shLeft {
+  color: var(--m);
+  font-weight: 400;
+}
+#pane-shop .shLeft.soon {
+  color: var(--am);
+  font-weight: 600;
+}
+.getLat {
+  flex-basis: 100%;
+}
+
+/* Checkboxen im HUD-Stil (für den ganzen Planner) */
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin: 0 6px 0 0;
+  border: 1px solid rgba(79, 214, 255, 0.55);
+  border-radius: 2px;
+  background: #07101b;
+  display: inline-grid;
+  place-content: center;
+  vertical-align: middle;
+  cursor: pointer;
+  flex: none;
+}
+input[type="checkbox"]::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--a);
+  box-shadow: 0 0 6px rgba(79, 214, 255, 0.8);
+  transform: scale(0);
+  transition: transform 0.1s;
+}
+input[type="checkbox"]:checked {
+  border-color: var(--a);
+}
+input[type="checkbox"]:checked::before {
+  transform: scale(1);
+}
+input[type="checkbox"]:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+input[type="radio"] {
+  accent-color: var(--a);
+}
+
 /* Knöpfe und Felder: kantiger */
 .btn,
 select,
