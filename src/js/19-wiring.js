@@ -102,6 +102,7 @@ document.addEventListener("keydown", (e) => {
 });
 $("chartBigSelect").onchange = () => {
   $("resourceSelect").value = $("chartBigSelect").value;
+  if (s.active) chartPick[s.active] = $("chartBigSelect").value;
   renderChart();
 };
 $("reset").onclick = () => {

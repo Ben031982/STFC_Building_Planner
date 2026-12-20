@@ -11,7 +11,8 @@ Neue Optik „Kommando-HUD“ – Teil 1: Grundgerüst für alle Seiten.
 - **Knöpfe und Felder** kantiger; Hauptknöpfe als Umriss in Cyan.
 - **Zielpläne-Reiter** so breit wie ihr Inhalt, mit Statuspunkt (Orange = Hauptplan, Grün = in Arbeit, Grau = noch nichts erledigt) und ★ statt „★ Hauptplan“. Die Knöpfe ◀ ▶ entfallen – Reihenfolge per Ziehen.
 
-- **Übersicht:** Ist alles gedeckt, stehen „Gedeckt“ und die Karte „Kein Engpass“ in Grün statt Cyan/Orange. „Nächste Bauschritte“ und das Diagramm werden nicht mehr auf gleiche Höhe gezogen (keine leere Fläche mehr).
+- **Übersicht:** Ist alles gedeckt, stehen „Gedeckt“ und die Karte „Kein Engpass“ in Grün statt Cyan/Orange. „Nächste Bauschritte“ steht oben, die Ressourcenentwicklung darunter über die volle Breite.
+- **Ressourcenentwicklung neu:** öffnet mit dem Engpass des Plans (ohne Engpass: was noch fehlt, sonst das knappste Material; eigene Wahl bleibt je Plan bis zum Neuladen). Vier Kennzahlen: Bestand, Bedarf (fehlt/gedeckt), Ø pro Tag, Gedeckt am (mit konservativ/optimistisch). Legende über dem Diagramm, Ereignisse als Leiste unter der Achse – ein Punkt pro Tag mit Anzahl, Details beim Darüberfahren – statt senkrechter Linien. Prognose als Linie (realistisch) plus Band (konservativ bis optimistisch) mit Datum am Ziel, „heute“-Linie, Wochen-Achse, größere Schrift, große Zahlen als Mio./Mrd. „Letzte Änderung“ und „Ø pro Woche“ entfallen.
 
 ### Behoben
 - Kopfzeile „Bis zum Ziel“: Nach einem Planwechsel blieben die Pulls des vorigen Plans stehen (z. B. „Keine nötig · 1.140 Pulls“ bei einem gedeckten Plan). Ist alles gedeckt, entfällt die Zeile jetzt, statt „Keine nötig · Keine nötig“ zu zeigen.

@@ -2289,6 +2289,25 @@ def optik_hud_5_10(b, html, tmp):
 
 
 @test
+def diagramm_neu_5_10(b, html, tmp):
+    """5.10: Ressourcenentwicklung – vier Kennzahlen, Legende, Standard = Engpass des Plans, eigene Wahl bleibt je Plan."""
+    a = App(b, html, tmp, state=load_v10_state())
+    check(a.locator("#chartStats > div").count() == 4, "Nicht vier Kennzahlen über dem Diagramm")
+    check(a.is_visible("#chartBox .chLegend"), "Legende fehlt")
+    exp = a.js("()=>chartDefaultMat(s.plans.find(x=>x.id===s.active))")
+    check(a.js("()=>$('resourceSelect').value") == exp, f"Diagramm startet nicht mit dem Standard-Material {exp}")
+    bn = a.js("()=>{const p=s.plans.find(x=>x.id===s.active);const b=planBottleneck(p,getPlanResources(p));return b&&!b.none?b.name:null}")
+    if bn:
+        check(exp == bn, f"Standard ist nicht der Engpass ({exp} statt {bn})")
+        check(a.is_visible("#chartBnTag"), "Kennzeichnung „Engpass“ fehlt")
+    other = a.js("()=>[...$('resourceSelect').options].map(o=>o.value).find(v=>v!==$('resourceSelect').value)")
+    a.p.select_option("#resourceSelect", other)
+    a.wait_for_timeout(100)
+    check(a.js("()=>chartPick[s.active]") == other, "Eigene Wahl wird nicht gemerkt")
+    a.done()
+
+
+@test
 def journal_und_verlauf_5_9(b, html, tmp):
     """5.9: Protokoll als Journal (Filter, Zusammenfassen über Pläne, Snapshot-Vergleich und -Löschen), Verlauf mit Zeile „Erreicht“."""
     a = App(b, html, tmp)

@@ -146,7 +146,10 @@ $("ocrModal").onclick = (e) => {
   }
 };
 renderOcrTables();
-$("resourceSelect").onchange = renderChart;
+$("resourceSelect").onchange = () => {
+  if (s.active) chartPick[s.active] = $("resourceSelect").value;
+  renderChart();
+};
 async function hash(t) {
   let b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
   return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");

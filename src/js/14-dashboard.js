@@ -438,6 +438,24 @@ function render() {
 function renderSnaps() {
   if (typeof renderJournal === "function") renderJournal();
 }
+// ab 5.10: das Diagramm öffnet mit dem Engpass des Plans; ohne Engpass mit dem ersten Material, das noch fehlt,
+// sonst mit dem ersten mit Bedarf. Eine eigene Wahl gilt je Plan bis zum Neuladen.
+var chartPick = {},
+  chartPlanId = null;
+function chartDefaultMat(p) {
+  const ok = trackedMats();
+  if (!p || !p.hasPlanData) return ok.includes("7★ Rare Ore") ? "7★ Rare Ore" : ok[0];
+  const rows = getPlanResources(p),
+    bn = planBottleneck(p, rows);
+  if (bn && !bn.none && ok.includes(bn.name)) return bn.name;
+  // ohne Engpass: was noch fehlt, sonst das Material mit dem knappsten Polster (Bestand / Bedarf)
+  const r =
+    rows.find((r) => r[3] > 0 && ok.includes(r[0])) ||
+    rows
+      .filter((r) => r[2] > 0 && ok.includes(r[0]) && Number.isFinite(r[1]))
+      .sort((a, b) => a[1] / a[2] - b[1] / b[2])[0];
+  return r ? r[0] : ok.includes("7★ Rare Ore") ? "7★ Rare Ore" : ok[0];
+}
 function renderChart() {
   if ($("resourceSelect").options.length !== trackedMats().length) {
     const keep = $("resourceSelect").value;
@@ -448,10 +466,18 @@ function renderChart() {
     $("chartBigSelect").innerHTML = o;
     $("resourceSelect").value = keep && trackedMats().includes(keep) ? keep : "7★ Rare Ore";
   }
+  {
+    const p = s.plans.find((x) => x.id === s.active) || s.plans[0];
+    if (p && p.id !== chartPlanId) {
+      chartPlanId = p.id;
+      const m = chartPick[p.id] || chartDefaultMat(p);
+      if (trackedMats().includes(m)) $("resourceSelect").value = m;
+    }
+  }
   const cw = $("chartBox").clientWidth;
-  drawChart("chartBox", cw >= 600 ? Math.round(cw) : 600, 224, false);
+  drawChart("chartBox", cw >= 600 ? Math.round(cw) : 600, 300, false);
   if ($("chartModal").classList.contains("on")) {
     $("chartBigSelect").value = $("resourceSelect").value;
-    drawChart("chartBigBox", 1100, 470, true);
+    drawChart("chartBigBox", 1100, 480, true);
   }
 }

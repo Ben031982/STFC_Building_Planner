@@ -278,14 +278,200 @@ h3,
   color: #a9d9c4;
 }
 /* Nächste Bauschritte und Diagramm: Karten nicht auf gleiche Höhe ziehen */
+/* ab 5.10: Bauschritte oben, Diagramm darunter über die volle Breite (neben den Bauschritten war es zu eng) */
 #pane-ov .bottom {
-  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
   align-items: start;
 }
-@media (min-width: 1201px) {
-  #pane-ov .bottom {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  }
+
+/* Ressourcenentwicklung (5.10): vier Kennzahlen, Legende über dem Diagramm, Ereignis-Leiste, Prognose-Band */
+.chartStats.chK4,
+.chartBigStats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 4px 0 12px;
+}
+.chartStats.chK4 > div,
+.chartBigStats > div {
+  background: var(--hudFill2);
+  border: 1px solid var(--hudLine);
+  border-radius: 3px;
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.chartStats.chK4 .muted,
+.chartBigStats .muted {
+  font: 600 10.5px Oxanium, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--m);
+}
+.chartStats.chK4 b,
+.chartBigStats b {
+  font: 500 17px "IBM Plex Mono", monospace;
+  color: var(--a);
+  text-shadow: 0 0 10px rgba(79, 214, 255, 0.35);
+  margin: 2px 0 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chartStats.chK4 b.amber,
+.chartBigStats b.amber {
+  color: var(--am);
+  text-shadow: 0 0 10px rgba(255, 179, 71, 0.3);
+}
+.chartStats.chK4 b.green,
+.chartBigStats b.green {
+  color: var(--g);
+  text-shadow: 0 0 10px rgba(70, 232, 172, 0.3);
+}
+.chartStats.chK4 small,
+.chartBigStats small {
+  font-size: 12px;
+  color: var(--m);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chBnTag {
+  font: 600 10px Oxanium, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--am);
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  padding: 2px 6px;
+  margin-left: auto;
+  margin-right: 10px;
+}
+.chartBox,
+.chartBigBox {
+  background: rgba(6, 13, 22, 0.6);
+  border: 1px solid var(--hudLine);
+  border-radius: 3px;
+  padding: 10px 6px 4px;
+}
+.chartBox {
+  height: auto;
+}
+.chartBox svg,
+.chartBigBox svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.chLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  align-items: center;
+  font-size: 12px;
+  color: #b0cbdc;
+  margin: 0 8px 6px;
+}
+.chLegend i,
+.chartTip .lgEv {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.lgLine {
+  width: 18px;
+  height: 2px;
+  background: var(--a);
+}
+.lgDash {
+  width: 18px;
+  border-top: 2px dashed var(--a);
+}
+.lgBand {
+  width: 18px;
+  height: 10px;
+  background: rgba(79, 214, 255, 0.16);
+  border: 1px solid rgba(79, 214, 255, 0.35);
+}
+.lgNeed {
+  width: 18px;
+  border-top: 2px dashed var(--am);
+}
+.lgNeed.ok {
+  border-top-color: var(--g);
+}
+.lgEv {
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+}
+.chartTip .lgEv {
+  width: 7px;
+  height: 7px;
+  margin: 0 2px 0 1px;
+}
+.series {
+  stroke: var(--a);
+  stroke-width: 2;
+  fill: none;
+  stroke-linejoin: round;
+}
+.point {
+  fill: var(--a);
+  stroke: none;
+  opacity: 0.7;
+}
+.chLast {
+  fill: var(--a);
+}
+.need {
+  stroke-width: 1.5;
+  stroke-dasharray: 6 5;
+  opacity: 0.85;
+}
+.chBand {
+  fill: rgba(79, 214, 255, 0.1);
+  stroke: rgba(79, 214, 255, 0.3);
+  stroke-width: 1;
+}
+.fcLine.fcReal {
+  stroke: var(--a);
+  stroke-dasharray: 6 5;
+}
+.chEnd {
+  fill: #060d16;
+  stroke: var(--a);
+  stroke-width: 2;
+}
+.chEndT {
+  fill: var(--a);
+}
+.chToday {
+  stroke: rgba(223, 244, 255, 0.35);
+  stroke-dasharray: 2 4;
+}
+.chTodayT {
+  fill: #dff4ff;
+  font-family: Oxanium, sans-serif;
+  letter-spacing: 1.5px;
+}
+.gridLine {
+  stroke: rgba(79, 214, 255, 0.08);
+}
+.axis {
+  stroke: rgba(79, 214, 255, 0.35);
+}
+.chartTip {
+  background: rgba(5, 14, 24, 0.96) !important;
+  border: 1px solid var(--a) !important;
+  border-radius: 3px !important;
+  box-shadow: 0 0 18px rgba(79, 214, 255, 0.2) !important;
+  max-width: 340px;
+  white-space: normal !important;
+}
+.chartTip b {
+  font-family: "IBM Plex Sans", sans-serif;
 }
 
 /* Knöpfe und Felder: kantiger */
@@ -417,6 +603,10 @@ select {
   .bnRow .bnBar {
     grid-column: 1 / -1;
     order: 3;
+  }
+  .chartStats.chK4,
+  .chartBigStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .wkNav {
     flex-wrap: wrap;
