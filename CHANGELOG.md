@@ -9,6 +9,7 @@ Neue Optik „Kommando-HUD“ – Teil 1: Grundgerüst für alle Seiten.
 - **Schrift:** Überschriften, Menü und kleine Beschriftungen in Großbuchstaben (Oxanium), Fließtext und Tabellen unverändert. Hilfstexte etwas heller für besseren Kontrast.
 - **Leuchten** nur am Fertigdatum, an Kennzahlen und an Fortschrittsbalken.
 - **Knöpfe und Felder** kantiger; Hauptknöpfe als Umriss in Cyan.
+- **Zielpläne-Reiter** so breit wie ihr Inhalt, mit Statuspunkt (Orange = Hauptplan, Grün = in Arbeit, Grau = noch nichts erledigt) und ★ statt „★ Hauptplan“. Die Knöpfe ◀ ▶ entfallen – Reihenfolge per Ziehen.
 
 ### Neu
 - **Mobil:** Leiste unten mit Übersicht, Prognose, Shop, Protokoll und „Mehr“ (öffnet das volle Menü). Bisher war das Menü auf schmalen Bildschirmen ausgeblendet.

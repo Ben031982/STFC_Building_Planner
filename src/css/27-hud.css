@@ -157,21 +157,76 @@ h3,
   color: var(--am);
 }
 
-/* Zielpläne-Reiter: Namen in normaler Schreibweise, sonst wird „Hauptplan“ abgeschnitten */
-.plans .plan h3 {
-  text-transform: none;
-  letter-spacing: 0.02em;
+/* Zielpläne-Reiter wie im Mock-up: so breit wie der Inhalt, Statuspunkt vorn, nur ★ statt „★ Hauptplan“,
+   Name in Großbuchstaben, Prozent in Mono. Umsortieren per Ziehen (◀ ▶ entfallen ab 5.10). */
+.chipHead + .plans {
+  gap: 8px;
 }
-/* Zielpläne-Reiter */
-.plans .plan {
+.dash .plans .plan {
+  flex: 0 0 auto;
+  max-width: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 12px;
   background: rgba(11, 26, 40, 0.7);
   border: 1px solid var(--hudLine);
   border-radius: 3px;
 }
-.plan.active {
+.dash .plans .plan::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--g);
+  box-shadow: 0 0 6px currentColor;
+  color: var(--g);
+}
+.dash .plans .plan:has(.meta[data-pc="0"])::before,
+.dash .plans .plan:has(.meta:not([data-pc]))::before {
+  background: #5d7a8f;
+  color: transparent;
+}
+.dash .plans .plan:has(.mainStar)::before {
+  background: var(--am) !important;
+  color: var(--am) !important;
+}
+.dash .plans .plan .pt,
+.dash .plans .plan .pt > div,
+.dash .plans .plan .meta {
+  display: contents;
+}
+.dash .plans .plan h3 {
+  max-width: 260px;
+  margin: 0;
+  font: 600 12.5px Oxanium, "IBM Plex Sans", sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--t);
+}
+.dash .plans .plan .mainStar {
+  color: var(--am);
+  font-size: 12px;
+}
+.dash .plans .plan .msTxt {
+  display: none;
+}
+.dash .plans .plan .meta b {
+  font: 500 12px "IBM Plex Mono", monospace;
+  color: var(--m);
+}
+.dash .plans .plan .meta b:empty {
+  display: none;
+}
+.dash .plans .plan.active {
   background: rgba(79, 214, 255, 0.1);
   border-color: var(--a);
   box-shadow: 0 0 12px rgba(79, 214, 255, 0.18);
+}
+.dash .plans .plan.active h3,
+.dash .plans .plan.active .meta b {
+  color: var(--a);
 }
 
 /* Leuchten: nur Fertigdatum, Kennzahlen, Balken */

@@ -146,13 +146,13 @@ function render() {
     s.plans
       .map(
         (x, xi) =>
-          `<article class="plan ${x.id === p.id ? "active" : ""}" data-id="${x.id}" draggable="true" title="${escAttr(x.name + " · " + (isShip(x) ? shipLabel(x) : _t("common.level_von_bis", { a: x.start, b: x.target })) + (validAfter(x) ? " · ⛓ " + _t("dash.nach", { name: validAfter(x).name }) : ""))}"><div class="cardMove"><button data-mv="-1" data-mid="${x.id}" aria-label="${_t("seq.nach_links")}"${xi === 0 ? " disabled" : ""}>◀</button><button data-mv="1" data-mid="${x.id}" aria-label="${_t("seq.nach_rechts")}"${xi === s.plans.length - 1 ? " disabled" : ""}>▶</button></div><div class="pt"><img src="${ART[artKey(x)]}"><div><h3>${escAttr(x.name)}${x.isMain ? `<span class="mainStar"> ★ ${_t("common.hauptplan")}</span>` : ""}</h3><span class="muted">${isShip(x) ? shipLabel(x) : _t("common.level_von_bis", { a: x.start, b: x.target })}</span>${validAfter(x) ? `<br><span class="chain">⛓ ${_t("dash.nach", { name: escAttr(validAfter(x).name) })}</span>` : ""}</div></div>${(() => {
+          `<article class="plan ${x.id === p.id ? "active" : ""}" data-id="${x.id}" draggable="true" title="${escAttr(x.name + " · " + (isShip(x) ? shipLabel(x) : _t("common.level_von_bis", { a: x.start, b: x.target })) + (validAfter(x) ? " · ⛓ " + _t("dash.nach", { name: validAfter(x).name }) : ""))}"><div class="pt"><img src="${ART[artKey(x)]}"><div><h3>${escAttr(x.name)}${x.isMain ? `<span class="mainStar"> ★<span class="msTxt"> ${_t("common.hauptplan")}</span></span>` : ""}</h3><span class="muted">${isShip(x) ? shipLabel(x) : _t("common.level_von_bis", { a: x.start, b: x.target })}</span>${validAfter(x) ? `<br><span class="chain">⛓ ${_t("dash.nach", { name: escAttr(validAfter(x).name) })}</span>` : ""}</div></div>${(() => {
             if (isShip(x)) return `<div class="bar"><i style="width:0%"></i></div><div class="meta"><span>${_t("dash.schiff")}</span><b></b></div>`;
             const pr = planProgress(x),
               d = pr ? pr.done : x.done,
               t = pr ? pr.total : x.total,
               pc = pr ? pr.pct : Math.round((100 * x.done) / x.total);
-            return `<div class="bar"><i style="width:${pc}%"></i></div><div class="meta"><span>${d}/${t}${pr ? " " + _t("dash.stufen_suffix") : ""}</span><b>${pc}%</b></div>`;
+            return `<div class="bar"><i style="width:${pc}%"></i></div><div class="meta" data-pc="${pc}"><span>${d}/${t}${pr ? " " + _t("dash.stufen_suffix") : ""}</span><b>${pc}%</b></div>`;
           })()}<span class="statusBadge status-${calcPlanStatus(x)}">${statusLabel(calcPlanStatus(x))}</span></article>`,
       )
       .join("") + "";
