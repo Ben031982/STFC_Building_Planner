@@ -792,6 +792,58 @@ table.fcIv th:nth-child(4) {
   }
 }
 
+/* Verlauf (5.10): Band und „heute“ wie in den Diagrammen, Kennzahlen der Treffsicherheit im neuen Stil */
+.vzBand {
+  fill: #4fd6ff;
+  opacity: 0.35;
+}
+.vzNow {
+  stroke: rgba(223, 244, 255, 0.5);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+.vzNowT {
+  fill: #dff4ff;
+  font-family: Oxanium, sans-serif;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-size: 10.5px;
+}
+.tsCards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.tsCard {
+  background: var(--hudFill2);
+  border: 1px solid var(--hudLine);
+  border-radius: 3px;
+  padding: 11px 13px;
+}
+.tsCard > .muted:first-child {
+  font: 600 10.5px Oxanium, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--m);
+}
+.tsCard > .muted:last-child {
+  font-size: 12px;
+}
+.tsVal {
+  font: 500 20px "IBM Plex Mono", monospace;
+  color: var(--a);
+  text-shadow: 0 0 10px rgba(79, 214, 255, 0.35);
+  margin: 3px 0 2px;
+}
+#goalRows td:nth-child(n + 2):nth-child(-n + 5) {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12.5px;
+}
+@media (max-width: 800px) {
+  .tsCards {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Checkboxen im HUD-Stil (für den ganzen Planner) */
 input[type="checkbox"] {
   appearance: none;

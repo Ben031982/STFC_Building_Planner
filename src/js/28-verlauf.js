@@ -146,7 +146,7 @@ function renderTimeline() {
         g += `<rect x="${X(Math.min(r.lo, t1))}" y="${y + 31}" width="${Math.max(X(Math.min(r.hi, t1)) - X(Math.min(r.lo, t1)), 4)}" height="6" rx="3" class="vzBand"/>${r.hi > t1 ? `<text x="${X(t1) + 4}" y="${y + 38}" class="vzAx">…</text>` : ""}`;
       const w = Math.max(xb - xa, 8),
         pc = r.pct == null ? 0 : r.pct / 100;
-      g += `<rect x="${xa}" y="${y + 8}" width="${w}" height="20" rx="6" class="vzAct"/><rect x="${xa}" y="${y + 8}" width="${w * pc}" height="20" rx="6" class="vzActFill"/><text x="${xb + 8}" y="${y + 23}" class="vzLbl">${_t(cut ? "vz.erst" : "vz.vorauss", { d: vzFmtDY(r.b) })}</text>`;
+      g += `<rect x="${xa}" y="${y + 8}" width="${w}" height="20" rx="6" class="vzAct"/><rect x="${xa}" y="${y + 8}" width="${w * pc}" height="20" rx="6" class="vzActFill"/><text x="${xb + 8}" y="${y + 23}" class="vzLbl">${_t(cut ? "vz.erst" : r.b <= now ? "vz.gedeckt_seit" : "vz.vorauss", { d: vzFmtDY(r.b) })}</text>`;
     } else
       g += `<rect x="${xa}" y="${y + 8}" width="90" height="20" rx="6" class="vzWait"/><text x="${xa + 98}" y="${y + 23}" class="vzAx">${escAttr(r.note)}</text>`;
   });

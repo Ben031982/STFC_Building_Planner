@@ -24,6 +24,7 @@ Neue Optik „Kommando-HUD“ – Teil 1: Grundgerüst für alle Seiten.
 
 - **Prognose:** Raten ab 1.000 ohne Nachkommastelle (ab 1 Mio. weiter als „Mio.“). Bei Schiffen steht unter der Tabelle „Bauzeit: Bei Schiffen nicht berücksichtigt“ wie in der Übersicht (vorher „0 Min.“). Veralteter Hinweis „Band erst ab 4.0“ entfernt.
 - **Prognose – Aufbau:** Szenarien als drei Kennzahlen (Realistisch hervorgehoben, Engpass darunter). Die Material-Tabelle zeigt nur noch offene Materialien, gedeckte sind eingeklappt. Abschnitte: Markierungen als Chips („Sprung · zählt mit“ gelb, „Bau · zählt nicht“ orange) statt rotem Text, Listen brechen um, nur die letzten 8, ältere zum Aufklappen. „Verlauf der Prognose“ im Stil des neuen Ressourcen-Diagramms: Ereignisse (Plan-Import, Packs geändert) als Leiste unter der Achse, „heute“, Werte und Band beim Darüberfahren, Kennzahlen neu.
+- **Verlauf:** In der Zeitleiste steht bei gedeckten Plänen „gedeckt seit …“ statt „voraussichtlich“ mit vergangenem Datum. Band und „heute“-Linie wie in den Diagrammen (Cyan statt Gelb). Kennzahlen der Treffsicherheit im neuen Stil.
 
 ### Behoben (Prognose)
 - Abschnitte: Die Spalte „Behandlung“ (Automatisch/Nicht mitrechnen) lag rechts außerhalb des sichtbaren Bereichs, weil lange Markierungen die Tabelle verbreiterten.
