@@ -316,7 +316,7 @@ function renderQuality(fc) {
 }
 function renderForecast(p) {
   const fc = planForecast(p),
-    sg = (v) => (v > 0 ? "+" : "") + fmt(v);
+    sg = (v) => (v > 0 ? "+" : "") + fmt(Math.abs(v) >= 1000 && Math.abs(v) < 1e6 ? Math.round(v) : v);
   if (!fc) {
     $("etaValue").textContent = _t("dash.nicht_berechenbar");
     $("etaDetail").textContent = _t("fc.keine_kosten");
@@ -450,7 +450,9 @@ function renderForecast(p) {
         }),
     );
   const ct = (p.planData || {}).construction;
-  $("fcBuild").textContent = ct
+  $("fcBuild").textContent = isShip(p)
+    ? _t("fc.build_bauzeit", { d: _t("dash.bei_schiffen") })
+    : ct
     ? _t("fc.build_bauzeit", { d: fmtDuration(ct.cost) }) +
       " · " +
       (ct.needed > 0 ? _t("dash.speedups_fehlen", { d: fmtDuration(ct.needed) }) : _t("dash.speedups_ok")) +

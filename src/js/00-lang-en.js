@@ -202,7 +202,7 @@ function langEn() {
       "ui.so_wird_gerechnet": "How it is calculated",
       "ui.raten_aus_den_json": "Rates from the JSON snapshots of the last 6 weeks, intervals at least 20 hours apart. Spent resources are added back once a plan import shows more completed levels; recorded pack purchases are deducted. Realistic = average (event rewards count), conservative = weak weeks, optimistic = strong weeks. Forecast from 3 intervals on. 7★ Common is not part of the overall forecast (buyable with Latinum).",
       "ui.verlauf_der_prognose": "Forecast history",
-      "ui.wann_der_aktive_plan": "When the active plan was expected to be done on each day (realistic), with a band from conservative to optimistic – the band has only been stored since 4.0. Vertical lines: plan imports and changed packs.",
+      "ui.wann_der_aktive_plan": "When the active plan was expected to be done on each day (realistic), with a band from conservative to optimistic. Vertical lines: plan imports and changed packs.",
       "ui.abschnitte": "Sections",
       "ui.auffaellige_abschnitte_werden_automatisch": "Unusual intervals are marked: “probably construction” (large unexplained drop) doesn't count, “jump up” (e.g. an event) counts. Enter bought packs in the Log. You can set single intervals to “Exclude”.",
       "ui.zeitraum": "Period",

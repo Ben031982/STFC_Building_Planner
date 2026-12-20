@@ -202,7 +202,7 @@ function langDe() {
       "ui.so_wird_gerechnet": "So wird gerechnet",
       "ui.raten_aus_den_json": "Raten aus den JSON-Snapshots der letzten 6 Wochen, Abschnitte mit mindestens 20 Stunden Abstand. Verbautes wird herausgerechnet, sobald ein Plan-Import mehr erledigte Stufen zeigt; eingetragene Packkäufe werden abgezogen. Realistisch = Durchschnitt (Event-Belohnungen zählen mit), konservativ = schwache Wochen, optimistisch = starke Wochen. Prognose ab 3 Abschnitten. 7★ Common zählt nicht für die Gesamtprognose (per Latinum kaufbar).",
       "ui.verlauf_der_prognose": "Verlauf der Prognose",
-      "ui.wann_der_aktive_plan": "Wann der aktive Plan an jedem Tag voraussichtlich fertig gewesen wäre (realistisch), mit Band von konservativ bis optimistisch – das Band wird erst ab 4.0 mitgespeichert. Senkrechte Linien: Plan-Importe und geänderte Packs.",
+      "ui.wann_der_aktive_plan": "Wann der aktive Plan an jedem Tag voraussichtlich fertig gewesen wäre (realistisch), mit Band von konservativ bis optimistisch. Senkrechte Linien: Plan-Importe und geänderte Packs.",
       "ui.abschnitte": "Abschnitte",
       "ui.auffaellige_abschnitte_werden_automatisch": "Auffällige Abschnitte werden markiert: „vermutlich Bau“ (großer ungeklärter Rückgang) zählt nicht, „Sprung nach oben“ (z. B. Event) zählt mit. Gekaufte Packs trägst du im Protokoll ein. Einzelne Abschnitte kannst du auf „Nicht mitrechnen“ setzen.",
       "ui.zeitraum": "Zeitraum",

@@ -22,6 +22,8 @@ Neue Optik „Kommando-HUD“ – Teil 1: Grundgerüst für alle Seiten.
 - **Checkboxen** im HUD-Stil im ganzen Planner.
 - **Shop – Aufbau:** Erklärtexte der Auswahl stehen unter dem Namen, Bedienung rechts; Wirkung als drei Kennzahlen (Fertig mit Auswahl, Gewinn, Kosten) mit Unterzeile; gewählte Angebote im Katalog mit Streifen und Marke „in Auswahl“; „Fertig nur mit Einkommen“ groß wie in der Übersicht. Shop-Datei, Packs/Multiphasics im Detail und Pack-Pflege stehen zusammen in der Karte „Daten & Pflege“ (Import-Details eingeklappt).
 
+- **Prognose:** Raten ab 1.000 ohne Nachkommastelle (ab 1 Mio. weiter als „Mio.“). Bei Schiffen steht unter der Tabelle „Bauzeit: Bei Schiffen nicht berücksichtigt“ wie in der Übersicht (vorher „0 Min.“). Veralteter Hinweis „Band erst ab 4.0“ entfernt.
+
 ### Neu
 - **Mobil:** Leiste unten mit Übersicht, Prognose, Shop, Protokoll und „Mehr“ (öffnet das volle Menü). Bisher war das Menü auf schmalen Bildschirmen ausgeblendet.
 
