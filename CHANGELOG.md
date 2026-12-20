@@ -20,6 +20,7 @@ Neue Optik „Kommando-HUD“ – Teil 1: Grundgerüst für alle Seiten.
 
 - **Shop:** „Fehlt danach“ zeigt „Alles gedeckt“, wenn nichts mehr fehlt. Angebote ohne Euro-Preis heißen „Preis unbekannt“ statt „€ offen“. Latinum-Materialien stehen oben als ein gedämpfter Hinweis statt einzeln mit „(per Latinum, zählt nicht)“. Restzeiten sind grau und werden erst unter 24 Stunden orange.
 - **Checkboxen** im HUD-Stil im ganzen Planner.
+- **Shop – Aufbau:** Erklärtexte der Auswahl stehen unter dem Namen, Bedienung rechts; Wirkung als drei Kennzahlen (Fertig mit Auswahl, Gewinn, Kosten) mit Unterzeile; gewählte Angebote im Katalog mit Streifen und Marke „in Auswahl“; „Fertig nur mit Einkommen“ groß wie in der Übersicht. Shop-Datei, Packs/Multiphasics im Detail und Pack-Pflege stehen zusammen in der Karte „Daten & Pflege“ (Import-Details eingeklappt).
 
 ### Neu
 - **Mobil:** Leiste unten mit Übersicht, Prognose, Shop, Protokoll und „Mehr“ (öffnet das volle Menü). Bisher war das Menü auf schmalen Bildschirmen ausgeblendet.

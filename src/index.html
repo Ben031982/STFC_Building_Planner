@@ -206,17 +206,17 @@
                 ><section class="panel getTop" id="getTop"><div class="getTopL"><div class="shRow"><label for="getPlan" data-i18n="get.plan">Plan</label><select id="getPlan"></select><span class="muted shSmall" data-i18n="get.plan_hint">Die Quellen gelten fürs ganze Konto, gerechnet wird für diesen Plan.</span></div><div id="getMiss" class="getMiss"></div></div><div id="getEta" class="getEta"></div></section
                 ><section class="panel" id="getSelPanel"><div class="shRow shBetween"><h3 data-i18n="get.auswahl">Deine Auswahl</h3><span class="shRow"><label class="shSel"><input type="checkbox" id="shopMpOn" /> <span data-i18n="shop.mp_einrechnen">Mehrphasige Credits aus Paketen einrechnen</span></label><span id="shopMpHint" class="shSmall shAm"></span></span></div><div id="getSel" class="getSel"></div><div id="getEff" class="getEff"></div></section
                 ><section class="panel" id="getCatPanel"><div class="shRow shBetween"><h3 data-i18n="get.katalog">Passende Angebote</h3><label class="shSmall shRow"><span data-i18n="get.einklappen">Einklappen unter</span> <select id="getThr"><option value="0" data-i18n="get.thr0">0 Tagen</option><option value="1" data-i18n="get.thr1">1 Tag</option><option value="3" data-i18n="get.thr3">3 Tagen</option></select></label></div><p class="muted shSmall" id="getCatHint" data-i18n-html="get.katalog_hinweis">Sortiert nach Tagen, die das Angebot <b>allein</b> bringt. Gleiche Wirkung ist zusammengefasst. Sobald du etwas ausgewählt hast, steht darunter, was es <b>zusätzlich</b> bringt – Wirkungen addieren sich nicht.</p><p id="shopEmpty" class="muted" data-i18n="shop.leer_hinweis">Noch keine Shop-Angebote eingelesen. Lies die Datei store_offers_planner.json aus dem Lesetest der Mod ein (Knopf oben oder auf „Daten &amp; Import“).</p><div id="getCat" class="getCat"></div></section
-                ><section class="panel shHead"
-                  ><div class="shRow shBetween"
-                    ><div><h3 data-i18n="get.shopdatei">Shop-Datei</h3><div id="shopStand" class="shStand"></div></div
-                    ><div class="shRow"
-                      ><button id="shopFileBtn" class="btn" type="button" data-i18n="get.neu_einlesen">neu einlesen</button
-                      ><input id="shopFile" type="file" accept=".json" hidden /><input id="shopNamesFile" type="file" accept=".json" hidden /></div></div
+                ><section class="panel shHead getCare"
+                  ><div class="dpRow"
+                    ><h3 data-i18n="get.daten_pflege">Daten &amp; Pflege</h3
+                    ><span class="dpLab" data-i18n="get.shopdatei">Shop-Datei</span
+                    ><div id="shopStand" class="shStand"></div
+                    ><button id="shopFileBtn" class="btn" type="button" data-i18n="get.neu_einlesen">neu einlesen</button
+                    ><input id="shopFile" type="file" accept=".json" hidden /><input id="shopNamesFile" type="file" accept=".json" hidden /></div
                   ><div id="shopMsg" class="shMsg" role="status" hidden></div
-                  ><div id="shopDiffPanel" class="shDiff" hidden><div id="shopDiff"></div></div
-                  ><div class="muted shSmall" data-i18n="shop.import_hinweis">Ein Import ersetzt den bisherigen Stand vollständig (Schlüssel: bundle_id). Ist die Datei kaputt oder passt nicht, bleibt der bisherige Stand erhalten. Deine Bauziele ändern sich dabei nicht.</div
-                  ></section
-                ><section class="panel getMore"><details id="getPackDetails"><summary data-i18n="get.details_titel">Packs und Multiphasics im Detail</summary>><div class="getStats"><h3 data-i18n="get.bis_zum_ziel">Bis zum Ziel</h3><div class="getCards"
+                  ><details id="shopDiffPanel" class="getFold" hidden><summary><span data-i18n="get.letzter_import">Letzter Import</span> <span id="shopDiffSum" class="muted"></span></summary><div id="shopDiff"></div><div id="shopFmt" class="muted shSmall"></div
+                  ><div class="muted shSmall" data-i18n="shop.import_hinweis">Ein Import ersetzt den bisherigen Stand vollständig (Schlüssel: bundle_id). Ist die Datei kaputt oder passt nicht, bleibt der bisherige Stand erhalten. Deine Bauziele ändern sich dabei nicht.</div></details
+                  ><details id="getPackDetails" class="getFold"><summary data-i18n="get.details_titel">Packs und Multiphasics im Detail</summary><div class="getStats"><h3 data-i18n="get.bis_zum_ziel">Bis zum Ziel</h3><div class="getCards"
 ><div class="stat"
                     ><span class="muted"><svg class="cIco" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5l6.5 3.5v8L10 17.5 3.5 14V6z"/><path d="M3.5 6L10 9.5 16.5 6M10 9.5v8"/></svg><span data-i18n="ui.packs_bis_zum_ziel">Packs bis zum Ziel</span></span><strong id="packsValue">–</strong
                     ><span id="packsDetail"></span></div
@@ -231,7 +231,7 @@
                   ><h3><span data-i18n="ui.mit_multiphasics">Mit Multiphasics</span> <span class="muted mpOpt" data-i18n="ui.optional">(optional)</span></h3><div id="mpCard" class="mpCard"></div></section
                 ></div
                 ></details
-                ><details id="getCareDetails"><summary data-i18n="get.pflege">Stationspack und Schiffs-Packs pflegen</summary>><div id="getPackCare"><div class="chartHead"
+                ><details id="getCareDetails" class="getFold"><summary data-i18n="get.pflege">Stationspack und Schiffs-Packs pflegen</summary><div id="getPackCare"><div class="chartHead"
                 ><h3 data-i18n="ui.stationspack">Stationspack</h3><button id="packEditBtn2" class="miniBtn" data-i18n="ui.bearbeiten">Bearbeiten</button></div
               ><div id="packSummary" class="muted" style="font-size: 13px; margin-top: 6px"></div
               ><h3 style="margin-top: 16px" data-i18n="ui.schiffs_packs">Schiffs-Packs</h3

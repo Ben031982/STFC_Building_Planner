@@ -181,7 +181,7 @@ function getTopHtml(p, ctx) {
     e0 = getCalc(p, ctx, getEmptySel());
   const eta =
     ctx.useDays && fc
-      ? `<span class="muted shSmall">${_t("get.fertig_einkommen")}</span><b>≈ ${fcDate(fc.base, e0.d0)}</b><span class="muted shSmall">${_t("get.in_tagen", { n: Math.ceil(e0.d0) })}</span>`
+      ? `<span class="getEtaLab">${_t("get.fertig_einkommen")}</span><b>${fcDate(fc.base, e0.d0)}</b><span class="muted shSmall">${_t("get.in_tagen", { n: Math.ceil(e0.d0) })}</span>`
       : `<span class="muted shSmall">${_t("common.zu_wenig_daten")}</span>`;
   return [miss, eta];
 }
@@ -223,8 +223,9 @@ function getSelHtml(p, ctx) {
     const q = getPkg(id);
     if (!q) continue;
     h +=
-      `<div class="getRow"><span class="getLab muted shSmall">${_t("get.angebot")}</span><span class="getCtl">${shopEsc(q.n || _t("shop.name_offen"))} <span class="shLeft${getSoon(q.bis)}" data-bis="${shopEsc(q.bis)}">${shopLeft(q.bis)}</span></span>` +
-      `<span class="getInfo shRow"><span class="muted shSmall">${q.pa === "echtgeld" ? (q.eur ? shopEsc(q.eur) + " €" : _t("shop.eur_offen")) : _t("shop.gratis")}</span><button class="getX" type="button" data-grm="${shopEsc(id)}" aria-label="${_t("get.entfernen")}">✕</button></span></div>`;
+      `<div class="getRow"><span class="getLab">${shopEsc(q.n || _t("shop.name_offen"))} <span class="shLeft${getSoon(q.bis)}" data-bis="${shopEsc(q.bis)}">${shopLeft(q.bis)}</span></span>` +
+      `<span class="getCtl"><button class="getX" type="button" data-grm="${shopEsc(id)}" aria-label="${_t("get.entfernen")}">✕</button></span>` +
+      `<span class="getInfo muted shSmall">${_t("get.angebot")} · ${q.pa === "echtgeld" ? (q.eur ? shopEsc(q.eur) + " €" : _t("shop.eur_offen")) : _t("shop.gratis")}${shopGive(q).mp ? " · " + _t("shop.n_credits", { n: fmt(shopGive(q).mp) }) : ""}</span></div>`;
   }
   const ch = shopChains();
   for (const [id, k] of Object.entries(getSel.chains)) {
@@ -234,9 +235,10 @@ function getSelHtml(p, ctx) {
     if (!st.includes(k)) st.push(k), st.sort((a, b) => a - b);
     const cc = shopChainCum(c, k);
     h +=
-      `<div class="getRow"><span class="getLab muted shSmall">${_t("get.kette")}</span><span class="getCtl">${shopEsc(c.name)} ${_t("get.bis_stufe")} <select data-gch="${shopEsc(id)}">${st.map((x) => `<option value="${x}"${x === k ? " selected" : ""}>${x}</option>`).join("")}</select>` +
-      (c.bis ? ` <span class="shLeft${getSoon(c.bis)}" data-bis="${shopEsc(c.bis)}">${shopLeft(c.bis)}</span>` : "") +
-      `</span><span class="getInfo shRow"><span class="muted shSmall">${_t("shop.n_echtgeld", { n: cc.paid })}</span><button class="getX" type="button" data-grm="chain:${shopEsc(id)}" aria-label="${_t("get.entfernen")}">✕</button></span></div>`;
+      `<div class="getRow"><span class="getLab">${shopEsc(c.name)}${c.bis ? ` <span class="shLeft${getSoon(c.bis)}" data-bis="${shopEsc(c.bis)}">${shopLeft(c.bis)}</span>` : ""}</span>` +
+      `<span class="getCtl">${_t("get.bis_stufe")} <select data-gch="${shopEsc(id)}">${st.map((x) => `<option value="${x}"${x === k ? " selected" : ""}>${x}</option>`).join("")}</select>` +
+      `<button class="getX" type="button" data-grm="chain:${shopEsc(id)}" aria-label="${_t("get.entfernen")}">✕</button></span>` +
+      `<span class="getInfo muted shSmall">${_t("get.kette")} · ${_t("shop.n_echtgeld", { n: cc.paid })}</span></div>`;
   }
   if (!getSel.offers.length && !Object.keys(getSel.chains).length && s.shop && shopPkgs(s.shop).length) h += `<div class="getNone muted">${_t("get.leer")}</div>`;
   return h;
@@ -246,15 +248,16 @@ function getEffHtml(p, ctx) {
   if (!ctx || !ctx.res.length) return `<span class="muted">${ctx ? _t("shop.nichts_offen", { name: shopEsc(p.name) }) : _t("shop.kein_plan", { name: shopEsc(p ? p.name : "") })}</span>`;
   const e = getCalc(p, ctx, getSel),
     fc = planForecast(p);
-  const cost =
-    (e.eur ? fx(Math.round(e.eur)) + " €" : "") +
-    (e.eurOpen ? ` <span class="${e.eur ? "shSmall " : ""}shAm">${e.eur ? "+ " : ""}${_t("get.eur_offen_n", { n: e.eurOpen })}</span>` : e.eur ? "" : "0 €");
+  // ab 5.10: drei Kennzahlen mit Unterzeile; ohne bekannten Preis „Preis unbekannt“ statt „0 €“
+  const cost = e.eur ? fx(Math.round(e.eur)) + " €" : e.eurOpen ? _t("get.preis_unbekannt") : "0 €",
+    costCls = !e.eur && e.eurOpen ? "unk" : "",
+    costSub = e.eurOpen ? (e.eur ? "+ " : "") + _t("get.ohne_preis", { n: e.eurOpen }) : "";
   const k1 = ctx.useDays
-    ? `<div><span>${_t("get.fertig_mit")}</span><b class="${e.gain > 0.05 ? "green" : ""}">≈ ${e.d1 <= 0 ? _t("get.sofort") : fcDate(fc.base, e.d1)}</b></div>` +
-      `<div><span>${_t("get.gewinn")}</span><b>${e.gain > 0.05 ? _t("get.tage_frueher", { n: getF1(e.gain) }) : _t("get.unveraendert")}</b></div>`
-    : `<div><span>${_t("get.engpass")}</span><b>${_t("get.engpass_gedeckt", { m: shopEsc(shopMatName(ctx.bott || "")), p: shopPct(e.pct) })}</b></div><div><span>${_t("get.gewinn")}</span><b class="muted">${_t("common.zu_wenig_daten")}</b></div>`;
+    ? `<div><span>${_t("get.fertig_mit")}</span><b class="${e.gain > 0.05 ? "green" : ""}">≈ ${e.d1 <= 0 ? _t("get.sofort") : fcDate(fc.base, e.d1)}</b><small>${_t("get.statt", { d: fcDate(fc.base, e.d0) })}</small></div>` +
+      `<div><span>${_t("get.gewinn")}</span><b class="${e.gain > 0.05 ? "green" : ""}">${e.gain > 0.05 ? _t("get.tage_frueher", { n: getF1(e.gain) }) : _t("get.unveraendert")}</b><small>${_t("get.ggu_einkommen")}</small></div>`
+    : `<div><span>${_t("get.engpass")}</span><b>${_t("get.engpass_gedeckt", { m: shopEsc(shopMatName(ctx.bott || "")), p: shopPct(e.pct) })}</b><small>&nbsp;</small></div><div><span>${_t("get.gewinn")}</span><b class="unk">${_t("common.zu_wenig_daten")}</b><small>&nbsp;</small></div>`;
   return (
-    `<div class="getKpi">${k1}<div><span>${_t("get.kosten")}</span><b>${cost}</b></div></div>` +
+    `<div class="getKpi">${k1}<div><span>${_t("get.kosten")}</span><b class="${costCls}">${cost}</b><small>${costSub || "&nbsp;"}</small></div></div>` +
     (e.rows.every((r) => !(r.rest > 0))
       ? `<div class="getMats"><span class="green">✓ ${_t("get.alles_gedeckt")}</span></div>`
       : `<div class="getMats"><span class="muted">${_t("get.fehlt_danach")}</span>` +
@@ -282,9 +285,9 @@ function getCatHtml(p, ctx) {
     const isIn = chosen.has(q.id),
       more = can && any && !isIn ? getVal(getCalc(p, ctx, { ...getSel, offers: [...getSel.offers, q.id] }), ctx) - base : null;
     return (
-      `<div class="getO"><div class="getOn"><b>${q.n ? shopEsc(q.n) : `<span class="shOpen">${_t("shop.name_offen")}</span>`}</b><small>${info(q)}</small>` +
+      `<div class="getO${isIn ? " sel" : ""}"><div class="getOn"><b>${q.n ? shopEsc(q.n) : `<span class="shOpen">${_t("shop.name_offen")}</span>`}${isIn ? `<span class="getTagIn">${_t("get.in_auswahl")}</span>` : ""}</b><small>${info(q)}</small>` +
       `<details class="getInh"><summary>${_t("get.inhalt")}</summary>${shopItemsHtml(q, new Set(ctx ? ctx.res.map((x) => x.m) : []))}</details></div>` +
-      `<div class="getOd">${v != null ? `<b>${getValTxt(v, ctx)}</b>` : ""}${more != null ? `<small>${_t("get.zusaetzlich", { v: ctx.useDays ? getF1(Math.max(0, more)) + " T" : shopPct(Math.max(0, more)) })}</small>` : ""}</div>` +
+      `<div class="getOd">${v != null ? `<b>${getValTxt(v, ctx)}</b>` : ""}${more != null ? `<small>${_t("get.zusaetzlich", { v: ctx.useDays ? getF1(Math.max(0, more)) + " T" : shopPct(Math.max(0, more)) })}</small>` : isIn ? `<small>${_t("get.in_auswahl_kurz")}</small>` : ""}</div>` +
       `<span class="shLeft${getSoon(q.bis)}" data-bis="${shopEsc(q.bis)}">${shopLeft(q.bis)}</span>` +
       `<button class="getAdd" type="button" data-gadd="${shopEsc(q.id)}"${isIn ? " disabled" : ""} aria-label="${shopEsc(_t("get.zur_auswahl", { n: q.n || "" }))}">${isIn ? "✓" : "+"}</button></div>`
     );
@@ -315,7 +318,7 @@ function getCatHtml(p, ctx) {
         })
         .join("");
     h +=
-      `<div class="getO getChain"><div class="getOn"><b>${shopEsc(c.name)} <span class="muted">(${_t("get.kette")})</span></b><small>${_t("get.kette_info", { p: cg.paid })}${c.nameOpen ? ` · <span class="shOpen">${_t("shop.name_offen")}</span>` : ""}</small>` +
+      `<div class="getO getChain${isIn ? " sel" : ""}"><div class="getOn"><b>${shopEsc(c.name)} <span class="muted">(${_t("get.kette")})</span>${isIn ? `<span class="getTagIn">${_t("get.in_auswahl")}</span>` : ""}</b><small>${_t("get.kette_info", { p: cg.paid })}${c.nameOpen ? ` · <span class="shOpen">${_t("shop.name_offen")}</span>` : ""}</small>` +
       `<details class="getInh"><summary>${_t("get.inhalt_stufen")}</summary>${stagesHtml}</details></div>` +
       `<div class="getOd">${vals ? `<b>${vals.map((v) => (ctx.useDays ? getF1(v) : shopPct(v))).join(" / ")}${ctx.useDays ? " T" : ""}</b>` : ""}<small>${_t("get.kette_stufen", { l: st.join(" / ") })}</small></div>` +
       `<span class="shLeft${getSoon(c.bis)}" ${c.bis ? `data-bis="${shopEsc(c.bis)}"` : ""}>${c.bis ? shopLeft(c.bis) : ""}</span>` +

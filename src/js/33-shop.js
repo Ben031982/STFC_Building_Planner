@@ -397,11 +397,15 @@ function renderShopHead() {
     el.innerHTML =
       `<b>${_t("shop.stand", { d: read.toLocaleString(LOC(), { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }), ops: sh.ops != null ? sh.ops : "?" })}</b>` +
       (old ? ` <span class="shWarn">${_t("shop.alt", { n: SHOP_OLD_DAYS })}</span>` : "") +
-      (sh.ops != null && opsNow != null && opsNow !== sh.ops ? ` <span class="shWarn">${_t("shop.ops_warn", { a: sh.ops, b: opsNow })}</span>` : "") +
-      `<small class="muted">${_t("shop.nur_ops", { ops: sh.ops != null ? sh.ops : "?", f: sh.fmt })}</small>`;
+      (sh.ops != null && opsNow != null && opsNow !== sh.ops ? ` <span class="shWarn">${_t("shop.ops_warn", { a: sh.ops, b: opsNow })}</span>` : "");
+    if ($("shopFmt")) $("shopFmt").textContent = _t("shop.nur_ops", { ops: sh.ops != null ? sh.ops : "?", f: sh.fmt });
     const d = sh.diff || { first: true, neu: [], weg: [], inhalt: [], namen: 0 },
       list = (a) => a.map(shopEsc).join(", ");
     $("shopDiffPanel").hidden = false;
+    if ($("shopDiffSum"))
+      $("shopDiffSum").textContent = d.first
+        ? fdt(sh.importedAt)
+        : fdt(sh.importedAt) + " · " + [_t("shop.diff_neu", { n: d.neu.length }), _t("shop.diff_weg", { n: d.weg.length }), _t("shop.diff_inhalt", { n: d.inhalt.length })].join(" · ");
     $("shopDiff").innerHTML = d.first
       ? _t("shop.diff_erst", { n: shopPkgs(sh).length, d: fdt(sh.importedAt) })
       : `<b>${_t("shop.diff_titel", { d: fdt(sh.importedAt), v: d.prevRead ? new Date(d.prevRead).toLocaleString(LOC(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "?" })}</b> ` +

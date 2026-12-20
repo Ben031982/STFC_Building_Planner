@@ -2487,7 +2487,7 @@ def beschaffen_auswahl_mit_packs_und_pulls(b, html, tmp):
     check(r["sel"]["packs"] == 2 and r["sel"]["pulls"] == 40, f"Eingabe nicht übernommen: {r['sel']}")
     check(r["used"] == r["al"], f"Pulls weichen von mpAllocate ab: {r}")
     check(r["gain"] is not None and r["gain"] >= r["only"] - 1e-9 and r["eur"] == 200, f"Rechnung unplausibel: {r}")
-    check("Fertig mit Auswahl" in a.text("#getEff") and "200 €" in a.text("#getEff"), f"Wirkung fehlt: {a.text('#getEff')}")
+    check("fertig mit auswahl" in a.text("#getEff").casefold() and "200 €" in a.text("#getEff"), f"Wirkung fehlt: {a.text('#getEff')}")
     a.click("#nd")
     a.wait_for_timeout(150)
     check("Mit deiner Auswahl" in a.text("#heroGet") or "Auswahl ändert" in a.text("#heroGet"), f"Übersicht zeigt die Auswahl nicht: {a.text('#heroGet')}")
@@ -2591,7 +2591,7 @@ def shop_import_ersetzt_und_zeigt_aenderungen(b, html, tmp):
     check("Wähle Pulls" in a.text("#getEff"), "Auswahl ist nicht leer gestartet")
     a.click("#getCat [data-gadd='12']")
     a.wait_for_timeout(150)
-    check("Paket Erz" in a.text("#getSel") and "Fertig mit Auswahl" in a.text("#getEff"), f"Plus wirkt nicht: {a.text('#getEff')[:200]}")
+    check("Paket Erz" in a.text("#getSel") and "fertig mit auswahl" in a.text("#getEff").casefold(), f"Plus wirkt nicht: {a.text('#getEff')[:200]}")
     check(a.js("()=>document.querySelector(\"#getCat [data-gadd='12']\").disabled"), "Gewähltes Angebot nicht markiert")
     check("zusätzlich" in a.text("#getCat"), "„zusätzlich“ fehlt bei bestehender Auswahl")
     a.click("#getCat [data-gadd='chain:77']")
@@ -2609,7 +2609,8 @@ def shop_import_ersetzt_und_zeigt_aenderungen(b, html, tmp):
     d = a.js("()=>s.shop.diff")
     check(d["neu"] == ["Paket Neu"] and d["weg"] == ["Paket Erz"] and d["inhalt"] == ["Paket Gas"], f"Änderungen falsch: {d}")
     check(a.js("()=>s.shop.fmt") == 1 and not a.js("()=>shopPkgs(s.shop).some(p=>p.id==='12')"), "Alter Stand nicht ersetzt")
-    check("1 neu" in a.text("#shopDiff") and "1 weggefallen" in a.text("#shopDiff"), f"Änderungsanzeige fehlt: {a.text('#shopDiff')}")
+    dtx = a.js("()=>$('shopDiff').textContent + ' ' + $('shopDiffSum').textContent")  # ab 5.10 eingeklappt unter „Letzter Import“
+    check("1 neu" in dtx and "1 weggefallen" in dtx, f"Änderungsanzeige fehlt: {dtx}")
     check(a.js("()=>s.plans.length") == 1, "Bauziele verändert")
     # Format 1 ohne Kettennamen: „Kette 1“, Name als offen markiert
     check("Kette 1" in a.text("#getCat") and "Name offen" in a.text("#getCat"), "Kette ohne Namen nicht als offen markiert")

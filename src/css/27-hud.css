@@ -487,6 +487,181 @@ h3,
   flex-basis: 100%;
 }
 
+/* Shop (5.10): Auswahl kompakt, Wirkung als Kennzahlen, gewählte Angebote markiert, Kopf-Datum, „Daten & Pflege“ */
+#pane-shop .getRow {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "lab ctl" "info ctl";
+  gap: 2px 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(79, 214, 255, 0.1);
+}
+#pane-shop .getRow .getLab {
+  grid-area: lab;
+  grid-column: auto;
+  font-weight: 600;
+}
+#pane-shop .getRow .getLab .shLeft {
+  font-weight: 400;
+  font-size: 12.5px;
+  margin-left: 6px;
+}
+#pane-shop .getRow .getCtl {
+  grid-area: ctl;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#pane-shop .getRow .getInfo {
+  grid-area: info;
+  grid-column: auto;
+  text-align: left;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+#pane-shop .getX {
+  border-radius: 3px;
+  border-color: var(--hudLine);
+}
+#pane-shop .getEff {
+  background: rgba(6, 13, 22, 0.5);
+  border: 1px solid var(--hudLine);
+  border-radius: 3px;
+  padding: 14px;
+}
+#pane-shop .getKpi {
+  gap: 10px;
+}
+#pane-shop .getKpi > div {
+  background: var(--hudFill2);
+  border: 1px solid var(--hudLine);
+  border-radius: 3px;
+  padding: 10px 12px;
+  min-width: 0;
+}
+#pane-shop .getKpi span {
+  font: 600 10.5px Oxanium, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--m);
+}
+#pane-shop .getKpi b {
+  display: block;
+  font: 500 20px "IBM Plex Mono", monospace;
+  color: var(--a);
+  text-shadow: 0 0 10px rgba(79, 214, 255, 0.35);
+  margin-top: 2px;
+}
+#pane-shop .getKpi b.green {
+  color: var(--g);
+  text-shadow: 0 0 10px rgba(70, 232, 172, 0.35);
+}
+#pane-shop .getKpi b.unk {
+  color: var(--t2, #b0cbdc);
+  text-shadow: none;
+  font-size: 16px;
+}
+#pane-shop .getKpi small {
+  display: block;
+  font-size: 12px;
+  color: var(--m);
+}
+#pane-shop .getEta {
+  border-left: 1px solid var(--hudLine);
+  padding-left: 24px;
+}
+#pane-shop .getEtaLab {
+  font: 600 10.5px Oxanium, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--a);
+}
+#pane-shop .getEta b {
+  font: 700 38px/1.1 Oxanium, sans-serif;
+  color: var(--a);
+  text-shadow: var(--hudGlow);
+  margin: 4px 0 2px;
+}
+#pane-shop .getO {
+  padding: 12px;
+  border-top: 1px solid rgba(79, 214, 255, 0.1);
+}
+#pane-shop .getO.sel {
+  background: linear-gradient(90deg, rgba(79, 214, 255, 0.12), rgba(79, 214, 255, 0.02) 60%);
+  box-shadow: inset 3px 0 0 var(--a);
+}
+#pane-shop .getO .getOd b {
+  font: 500 15px "IBM Plex Mono", monospace;
+  white-space: nowrap;
+}
+#pane-shop .getAdd {
+  border-radius: 3px;
+}
+#pane-shop .getO.sel .getAdd:disabled {
+  border-color: var(--a);
+  color: var(--a);
+  background: rgba(79, 214, 255, 0.18);
+  box-shadow: 0 0 10px rgba(79, 214, 255, 0.35);
+}
+.getTagIn {
+  display: inline-block;
+  font: 600 10px Oxanium, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--a);
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  padding: 1px 5px;
+  margin-left: 8px;
+  vertical-align: 2px;
+}
+#pane-shop .dpRow {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+}
+#pane-shop .dpRow h3 {
+  margin: 0;
+}
+.dpLab {
+  font: 600 10.5px Oxanium, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--a);
+}
+#pane-shop .dpRow .shStand {
+  font-size: 13px;
+}
+#pane-shop .getCare {
+  padding-bottom: 6px;
+}
+#pane-shop .getFold {
+  border-top: 1px solid rgba(79, 214, 255, 0.1);
+  margin: 0;
+}
+#pane-shop .getCare > .getFold:first-of-type {
+  margin-top: 12px;
+}
+#pane-shop .getFold > summary {
+  cursor: pointer;
+  color: var(--a);
+  font-size: 13px;
+  padding: 9px 0;
+}
+#pane-shop .getFold[open] {
+  padding-bottom: 12px;
+}
+@media (max-width: 760px) {
+  #pane-shop .dpRow {
+    grid-template-columns: 1fr auto;
+  }
+  #pane-shop .getEta {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+
 /* Checkboxen im HUD-Stil (für den ganzen Planner) */
 input[type="checkbox"] {
   appearance: none;
