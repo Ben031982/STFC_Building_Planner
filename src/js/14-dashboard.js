@@ -116,9 +116,11 @@ function resTableHtml(p, rows, bn, eff) {
 function renderEmpty() {
   $("plans").innerHTML =
     `<div class="noPlansHint">${_t("dash.keine_plaene")}</div>`;
-  $("lastImport").textContent = s.snapshots.length
-    ? _t("dash.letzter_import", { d: fdt(s.snapshots.at(-1).createdAt) }) +
-      (latestSnapshot() ? "\n" + _t("dash.neuester_export", { d: fdt(snapTime(latestSnapshot())) }) : "")
+  $("lastImport").innerHTML = s.snapshots.length
+    ? _t("dash.letzter_import", { d: "\u0001" }).replace("\u0001", `<b class="mono">${fdt(s.snapshots.at(-1).createdAt)}</b>`) +
+      (latestSnapshot()
+        ? "\n" + _t("dash.neuester_export", { d: "\u0001" }).replace("\u0001", `<b class="mono">${fdt(snapTime(latestSnapshot()))}</b>`)
+        : "")
     : _t("imp.kein_snapshot");
   $("log").innerHTML = s.logs.slice(-4).reverse().map(escAttr).join("<br>");
   renderSnaps();
@@ -374,11 +376,11 @@ function render() {
         ? seqRowsHtml(seq, 6, true)
         : `<tr><td colspan="4" class="green">${_t("dash.alle_erledigt")}</td></tr>`
       : `<tr><td colspan="4" class="muted">${_t("dash.keine_schritte")}</td></tr>`;
-  $("lastImport").textContent = s.snapshots.length
-    ? _t("dash.letzter_import", { d: fdt(s.snapshots.at(-1).createdAt) }) +
+  $("lastImport").innerHTML = s.snapshots.length
+    ? _t("dash.letzter_import", { d: "\u0001" }).replace("\u0001", `<b class="mono">${fdt(s.snapshots.at(-1).createdAt)}</b>`) +
       (latestSnapshot()
         ? "\n" +
-          _t("dash.neuester_export", { d: fdt(snapTime(latestSnapshot())) }) +
+          _t("dash.neuester_export", { d: "\u0001" }).replace("\u0001", `<b class="mono">${fdt(snapTime(latestSnapshot()))}</b>`) +
           (snapHasExport(latestSnapshot()) ? "" : _t("dash.keine_exportzeit"))
         : "")
     : _t("imp.kein_snapshot");

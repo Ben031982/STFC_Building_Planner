@@ -40,7 +40,7 @@ function renderImportPage() {
     ? sn
         .map(
           (x) =>
-            `<tr><td>${fdt(snapTime(x))}</td><td class="muted" style="white-space:normal">${escAttr(x.fileName || "")}</td></tr>`,
+            `<tr><td class="mono">${fdt(snapTime(x))}</td><td class="muted" style="white-space:normal">${escAttr(x.fileName || "")}</td></tr>`,
         )
         .join("")
     : `<tr><td class="muted">${_t("imp.kein_snapshot")}</td></tr>`;
@@ -57,7 +57,7 @@ function renderImportPage() {
         st === "review"
           ? `<button class="miniBtn" data-impm="${escAttr(p.id)}">${_t("imp.pruefen_bestaetigen")}</button>`
           : `<button class="miniBtn" data-impo="${escAttr(p.id)}">${st === "draft" ? _t("imp.importieren") : _t("imp.neu_importieren")}</button>`;
-      return `<tr><td style="white-space:normal"><b>${escAttr(p.name)}</b>${p.isMain ? ` <span class="muted">· ${_t("common.hauptplan")}</span>` : ""}<div class="muted" style="font-size:11px">${isShip(p) ? shipLabel(p) : _t("common.level_von_bis", { a: p.start, b: p.target })}</div>${why}</td><td><span class="statusBadge status-${st}">${statusLabel(st)}</span></td><td>${imp ? fdt(imp) : "–"}</td><td>${btn}</td></tr>`;
+      return `<tr><td style="white-space:normal"><b>${escAttr(p.name)}</b>${p.isMain ? ` <span class="muted">· ${_t("common.hauptplan")}</span>` : ""}<div class="muted" style="font-size:11px">${isShip(p) ? shipLabel(p) : _t("common.level_von_bis", { a: p.start, b: p.target })}</div>${why}</td><td><span class="statusBadge status-${st}">${statusLabel(st)}</span></td><td class="mono">${imp ? fdt(imp) : "–"}</td><td>${btn}</td></tr>`;
     })
     .join("");
   el.querySelectorAll("[data-impo]").forEach(

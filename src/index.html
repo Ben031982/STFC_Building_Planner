@@ -279,7 +279,7 @@
         ><section id="impView" class="view"
           ><div class="head"
             ><div
-              ><h1 data-i18n="ui.daten2">Daten</h1
+              ><h1 data-i18n="ui.daten_und_import">Daten &amp; Import</h1
               ><div class="muted"
                 ><span data-i18n="ui.account_snapshots_upgrade_plaene">Account-Snapshots, Upgrade-Pläne, Sicherung und Stationspack an einer Stelle.</span><button
                   id="setupShowBtn"
@@ -303,7 +303,7 @@
                 ><button id="impScan" class="btn primary" data-i18n="ui.neue_exporte_einlesen">Neue Exporte einlesen</button
                 ><button id="impSnapsBtn" class="btn" data-i18n="ui.snapshot_historie">Snapshot-Historie</button></div
               ><div id="impScanInfo" class="muted" style="font-size: 12px; margin-top: 6px"></div
-              ><div id="lastImport" class="notice" style="white-space: pre-line; margin-top: 8px"
+              ><div id="lastImport" class="notice impStamp" style="white-space: pre-line; margin-top: 8px"
                 >Noch kein Snapshot importiert.</div
               ><h4 style="margin: 12px 0 4px" data-i18n="ui.letzte_snapshots">Letzte Snapshots</h4
               ><table class="histTable" style="width: 100%"><tbody id="impSnaps"></tbody></table></section
@@ -318,10 +318,7 @@
                 ><thead
                   ><tr><th data-i18n="ui.plan2">Plan</th><th data-i18n="ui.status">Status</th><th data-i18n="ui.letzter_import">Letzter Import</th><th></th></tr></thead
                 ><tbody id="impPlans"></tbody></table></section></div
-          ><section id="langPanel" class="panel" style="display: none; margin-bottom: 12px"
-            ><h3 data-i18n="ui.sprache">Sprache</h3
-            ><p class="muted" style="font-size: 12px; margin: 4px 0 8px" data-i18n="lang.note"></p
-            ><select id="langSel"></select></section
+          
           ><div class="impGrid"
             ><section class="panel"
               ><h3 data-i18n="ui.sicherung">Sicherung</h3
@@ -347,7 +344,14 @@
               ><div class="chartHead" style="margin-top: 12px"
                 ><h4 style="margin: 6px 0" data-i18n="ui.multiphasic_pakete">Multiphasic-Pakete</h4><button id="mpLoadBtn2" class="miniBtn" data-i18n="ui.datei_einlesen">Datei einlesen</button></div
               ><div id="mpSummary" class="muted" style="font-size: 13px; margin-top: 6px"></div
-              ><input id="mpFile" type="file" accept=".json" hidden /><h3 style="margin-top: 16px" data-i18n="ui.letzte_aenderungen">Letzte Änderungen</h3
+              ><input id="mpFile" type="file" accept=".json" hidden /></section></div
+          ><div class="impGrid impLow"
+            ><section id="langPanel" class="panel" style="display: none"
+            ><h3 data-i18n="ui.sprache">Sprache</h3
+            ><p class="muted" style="font-size: 12px; margin: 4px 0 8px" data-i18n="lang.note"></p
+            ><select id="langSel"></select></section
+            ><section class="panel"
+              ><h3 data-i18n="ui.letzte_aenderungen">Letzte Änderungen</h3
               ><div id="log" class="muted" style="font-size: 12px"></div></section></div
           ><input id="file" type="file" accept=".json" multiple hidden /><details class="dangerZone"
             ><summary data-i18n="ui.gefahrenzone_lokale_daten_loeschen">Gefahrenzone: Lokale Daten löschen</summary

@@ -1379,3 +1379,25 @@ select {
     overflow-x: auto;
   }
 }
+
+/* 5.10 · Daten & Import */
+.mono {
+  font-family: "IBM Plex Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+#lastImport.impStamp {
+  font-size: 12px;
+  line-height: 1.6;
+}
+#lastImport.impStamp b.mono {
+  font-weight: 500;
+  color: var(--tx, #e6f1f8);
+}
+#impSnaps td.mono,
+#impPlans td.mono {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.impLow {
+  margin-bottom: 4px;
+}
