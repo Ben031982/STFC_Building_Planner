@@ -1155,6 +1155,41 @@ table.fcIv th:nth-child(4) {
   }
 }
 
+/* Wochenbericht (5.10): Karten als Kennzahlen, Zahlen in Mono, Ereignisse mit Chip und kurzem Datum */
+.wkK {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  margin-bottom: 14px;
+}
+.wkK > div b {
+  white-space: normal !important;
+}
+.wkK > div > .muted:last-child,
+.effK > div > .muted:last-child {
+  font: 400 12px "IBM Plex Sans", sans-serif !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--m);
+}
+#wkBody .histTable td:nth-child(n + 2) {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12.5px;
+}
+#wkBody #wkEv td:nth-child(n + 2) {
+  font-family: "IBM Plex Sans", sans-serif;
+  font-size: 13px;
+}
+.wkEvT {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12.5px;
+  color: var(--m);
+  white-space: nowrap;
+}
+@media (max-width: 800px) {
+  .wkK {
+    grid-template-columns: 1fr !important;
+  }
+}
+
 /* Checkboxen im HUD-Stil (für den ganzen Planner) */
 input[type="checkbox"] {
   appearance: none;

@@ -139,6 +139,10 @@ function etaTxt(e) {
         ? _t("common.gedeckt")
         : fcDate(Date.now(), (e.eta - Date.now()) / 864e5);
 }
+// ab 5.10: Ø-Werte ab 1.000 ohne Nachkommastelle (ab 1 Mio. ohnehin „Mio.“)
+function wkF(v) {
+  return fmt(Math.abs(v) >= 1000 && Math.abs(v) < 1e6 ? Math.round(v) : v);
+}
 function renderWeekly() {
   if (!s.plans.length) {
     $("wkPlan").textContent = "";
@@ -170,8 +174,8 @@ function renderWeekly() {
           : `<span class="wifLoss">${_t("wk.tage_spaeter", { n: -g, d: dl(W.a) })}</span>`;
   } else shift = d.fcPrev ? _t("wk.vorwoche", { v: etaTxt(d.fcPrev) }) : _t("wk.kein_vergleich_vorwoche");
   const fcE = d.fcEnd;
-  let h = `<div class="wkCards"><div><span class="muted">${_t("wk.fortschritt")}</span><b>${steps == null ? "–" : _t(Math.abs(steps) === 1 ? "wk.stufen_1" : "wk.stufen_n", { n: (steps > 0 ? "+" : "") + steps })}</b><span class="muted">${pr ? _t("wk.gesamt", { a: pr.done, b: pr.total, p: pr.pct }) : _t("wk.kein_ausgang")}${steps === 0 ? _t("wk.kein_import_fortschritt") : ""}</span></div><div><span class="muted">${_t(d.current ? "wk.fertig_heute" : "wk.fertig_we")}</span><b>${d.current && shipYardBlock(p) ? _t("common.werft_fehlt", { n: shipYardBlock(p).yard }) : etaTxt(fcE)}</b><span class="muted">${shift}</span></div><div><span class="muted">${_t("common.engpass")}</span><b>${fcE && fcE.driver ? escAttr(fcE.driver.replace("7★ ", "")) : "–"}</b><span class="muted">${fcE && fcE.packs != null ? _t("wk.packs_bis_ziel", { v: fcE.packs ? "≈ " + fcE.packs : _t("wk.keine_noetig") }) : shipPackMissingText(p) ? (p.ship && p.ship.key === "other" ? _t("common.kein_pack_anderes") : _t("common.schiffspack_fehlt")) : packEmptyFor(p) ? _t("common.stationspack_fehlt") : _t("common.keine_packrechnung")}</span></div></div>`;
-  h += `<section class="panel"><h3>${_t("wk.res_titel")}</h3>${d.s0 && d.s1 && d.s1.t > d.s0.t ? `<p class="muted" style="margin:4px 0 8px;font-size:12px">${_t("wk.vergleich_snaps", { a: fdt(d.s0.t), b: fdt(d.s1.t) })}</p><div class="histWrap"><table class="histTable" style="width:100%"><thead><tr><th>${_t("common.material")}</th><th>${_t("wk.bestand_anfang")}</th><th>${_t("wk.bestand_ende")}</th><th>${_t("wk.veraenderung")}</th><th>${_t("wk.verbaut")}</th><th>${_t("common.einkommen")}</th><th>${_t("wk.pro_tag")}</th><th>${_t("wk.avg_vorwoche")}</th><th>${_t("common.trend")}</th></tr></thead><tbody id="wkRes">${d.res.map((r) => `<tr><td>${escAttr(r.m)}</td><td>${fmt(r.a)}</td><td>${fmt(r.b)}</td><td class="${r.delta >= 0 ? "green" : "red"}">${r.delta > 0 ? "+" : ""}${fmt(r.delta)}</td><td>${r.built ? fmt(r.built) : "–"}</td><td>${r.inc > 0 ? "+" : ""}${fmt(r.inc)}</td><td>${r.perDay == null ? "< " + FC_GAP_H + " h" : (r.perDay > 0 ? "+" : "") + fmt(r.perDay)}</td>${wkTrend(r.perDay, prevPer[r.m])}</tr>`).join("")}</tbody></table></div>` : `<p class="muted">${_t("wk.keine_zwei_snaps")}${d.s1 ? _t("wk.letzter_stand", { d: fdt(d.s1.t) }) : ""}.</p>`}</section>`;
+  let h = `<div class="wkCards chartStats chK4 wkK"><div><span class="muted">${_t("wk.fortschritt")}</span><b>${steps == null ? "–" : _t(Math.abs(steps) === 1 ? "wk.stufen_1" : "wk.stufen_n", { n: (steps > 0 ? "+" : "") + steps })}</b><span class="muted">${pr ? _t("wk.gesamt", { a: pr.done, b: pr.total, p: pr.pct }) : _t("wk.kein_ausgang")}${steps === 0 ? _t("wk.kein_import_fortschritt") : ""}</span></div><div><span class="muted">${_t(d.current ? "wk.fertig_heute" : "wk.fertig_we")}</span><b>${d.current && shipYardBlock(p) ? _t("common.werft_fehlt", { n: shipYardBlock(p).yard }) : etaTxt(fcE)}</b><span class="muted">${shift}</span></div><div><span class="muted">${_t("common.engpass")}</span><b>${fcE && fcE.driver ? escAttr(fcE.driver.replace("7★ ", "")) : "–"}</b><span class="muted">${fcE && fcE.packs != null ? (fcE.packs ? _t("wk.bis_ziel_n", { n: fcE.packs }) : _t("wk.bis_ziel_0")) + ` <button class="linkBtn" type="button" data-wkshop="1">${_t("dash.hero_get_link")}</button>` : shipPackMissingText(p) ? (p.ship && p.ship.key === "other" ? _t("common.kein_pack_anderes") : _t("common.schiffspack_fehlt")) : packEmptyFor(p) ? _t("common.stationspack_fehlt") : _t("common.keine_packrechnung")}</span></div></div>`;
+  h += `<section class="panel"><h3>${_t("wk.res_titel")}</h3>${d.s0 && d.s1 && d.s1.t > d.s0.t ? `<p class="muted" style="margin:4px 0 8px;font-size:12px">${_t("wk.vergleich_snaps", { a: fdt(d.s0.t), b: fdt(d.s1.t) })}</p><div class="histWrap"><table class="histTable" style="width:100%"><thead><tr><th>${_t("common.material")}</th><th>${_t("wk.bestand_anfang")}</th><th>${_t("wk.bestand_ende")}</th><th>${_t("wk.veraenderung")}</th><th>${_t("wk.verbaut")}</th><th>${_t("common.einkommen")}</th><th>${_t("wk.pro_tag")}</th><th>${_t("wk.avg_vorwoche")}</th><th>${_t("common.trend")}</th></tr></thead><tbody id="wkRes">${d.res.map((r) => `<tr><td>${escAttr(r.m)}</td><td>${fmt(r.a)}</td><td>${fmt(r.b)}</td><td class="${r.delta >= 0 ? "green" : "red"}">${r.delta > 0 ? "+" : ""}${fmt(r.delta)}</td><td>${r.built ? fmt(r.built) : "–"}</td><td>${r.inc > 0 ? "+" : ""}${fmt(r.inc)}</td><td>${r.perDay == null ? "< " + FC_GAP_H + " h" : (r.perDay > 0 ? "+" : "") + wkF(r.perDay)}</td>${wkTrend(r.perDay, prevPer[r.m])}</tr>`).join("")}</tbody></table></div>` : `<p class="muted">${_t("wk.keine_zwei_snaps")}${d.s1 ? _t("wk.letzter_stand", { d: fdt(d.s1.t) }) : ""}.</p>`}</section>`;
   // ab 2.1: Effizienz-Zeile unter der Ressourcentabelle
   h = h.replace(/<\/section>$/, wkEffLine(p, W.a, d.end) + "</section>");
   if (d.current) h += wkOutlook(p);
@@ -181,7 +185,8 @@ function renderWeekly() {
           .sort((a, b) => a.t - b.t)
           .map(
             (e) =>
-              `<tr><td>${e.type === "manual" ? new Date(e.t).toLocaleDateString(LOC()) : fdt(e.t)}</td><td><span class="evTag" style="border-left:3px solid ${EV_COL[e.type]}">${escAttr(EV_LAB[e.type])}</span></td><td style="white-space:normal">${escAttr(e.text)}</td></tr>`,
+              // ab 5.10: kurzes Datum, Art als Chip wie im Protokoll
+              `<tr><td class="wkEvT">${new Date(e.t).toLocaleDateString(LOC(), { weekday: "short", day: "numeric", month: "numeric" })}${e.type === "manual" ? "" : " " + new Date(e.t).toLocaleTimeString(LOC(), { hour: "2-digit", minute: "2-digit" })}</td><td><span class="logBadge" style="color:${EV_COL[e.type] || "#4fd6ff"}">${escAttr(EV_LAB[e.type])}</span></td><td style="white-space:normal">${escAttr(e.text)}</td></tr>`,
           )
           .join("")}</tbody></table>`
       : `<p class="muted">${_t("wk.keine_ereignisse")}</p>`
@@ -189,6 +194,9 @@ function renderWeekly() {
   h +=
     `<div class="chartNote" style="margin-top:10px">${_t("wk.note")}</div>`;
   $("wkBody").innerHTML = h;
+  $("wkBody")
+    .querySelectorAll("[data-wkshop]")
+    .forEach((b) => (b.onclick = () => $("navShop").click()));
 }
 
 // Ab 2.1 (F19): Vergleich mit dem Ø-Einkommen der Vorwoche
@@ -196,10 +204,10 @@ function wkTrend(now, prev) {
   if (now == null || prev == null) return `<td class="muted">–</td><td class="muted">${_t("common.kein_vergleich")}</td>`;
   const d = now - prev;
   return (
-    `<td>${prev > 0 ? "+" : ""}${fmt(prev)}</td>` +
+    `<td>${prev > 0 ? "+" : ""}${wkF(prev)}</td>` +
     (Math.abs(d) < 0.05
       ? `<td class="muted">${_t("wk.gleich")}</td>`
-      : `<td class="${d > 0 ? "green" : "red"}">${d > 0 ? "▲ +" : "▼ −"}${fmt(Math.abs(d))}</td>`)
+      : `<td class="${d > 0 ? "green" : "red"}">${d > 0 ? "▲ +" : "▼ −"}${wkF(Math.abs(d))}</td>`)
   );
 }
 // Ab 2.1 (F19): Ausblick auf die kommende Woche, nur in der laufenden Woche

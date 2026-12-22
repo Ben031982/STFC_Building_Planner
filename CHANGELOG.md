@@ -29,6 +29,7 @@ Neue Optik „Kommando-HUD“ – Teil 1: Grundgerüst für alle Seiten.
 - **Protokoll:** Snapshot-Zeilen zeigen die drei größten Änderungen statt „24 von 24 Werten geändert“. Sprünge und Bau ohne Liste aller heutigen Pläne (sie betreffen das ganze Konto). Plan-Import zeigt beim Aufklappen Stufen vorher/nachher statt der kontoweiten Σ-Bestände. „(laut JSON)“ bei Gebäudeänderungen entfällt. Häkchen zum Vergleichen erst nach „Vergleichen“. Art als farbiger Chip, Filter kantig.
 - **Bau-Reihenfolge:** Art als Chip, Pfeile ↑ ↓ erscheinen erst beim Darüberfahren (Ziehen geht weiter), erledigte Schritte ohne Pfeile und ab drei am Stück eingeklappt. Regeltext unter „ⓘ So wird sortiert“.
 - **Ressourcen & Effizienzen:** Chip „knapp“ (mit Erklärung) statt eines unerklärten Strichs bei den Materialien, die nach dem Engpass als Nächstes knapp werden. Materialien ohne Bedarf zeigen „nicht nötig“ statt „0 · gedeckt · 100 %“. Stand-Zeile nur einmal, wenn 7★ und Σ aus demselben Import kommen. Zahlen in Mono, „Effizienzen: Wirkung“ als Kennzahlen, Entwicklungs-Hinweis „ab Version 2.1“ entfernt.
+- **Wochenbericht:** Karten als Kennzahlen; in der Engpass-Karte „Bis zum Ziel: ca. n Packs“ mit Link zum Shop statt „Packs bis zum Ziel“. Ø-Werte ab 1.000 ohne Nachkommastelle, Zahlen in Mono. Ereignisse mit farbigem Chip und kurzem Datum („Mi., 16.12. 10:11“). Entwicklungs-Hinweis „ab 1.8.4“ entfernt.
 
 ### Behoben (Bau-Reihenfolge)
 - „Kosten gedeckt“ rundete die Tage auf – der letzte Schritt lag dadurch bis zu einen Tag hinter dem Fertigdatum im Kopf.

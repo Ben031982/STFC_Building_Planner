@@ -1643,7 +1643,7 @@ def ziel_erreicht_plan_abschliessen(b, html, tmp):
     check(len(a.js("()=>s.goals")) == 1, "„Ziel erreicht“ nach erneutem Öffnen verloren")
     a.click("#nwk")
     a.wait_for_timeout(300)
-    check("Ziel erreicht" in a.text("#wkEv") and main_name + " abgeschlossen" in a.text("#wkEv"), "Wochenbericht zeigt „Ziel erreicht“ nicht")
+    check("ziel erreicht" in a.text("#wkEv").casefold() and main_name + " abgeschlossen" in a.text("#wkEv"), "Wochenbericht zeigt „Ziel erreicht“ nicht")
     # ab 3.3: Liste „Erreichte Ziele“ unter Verlauf, Eintrag löschbar
     a.click("#nd")
     a.click("#navHist")
