@@ -73,7 +73,7 @@ figcaption{font-size:8.8pt;color:var(--muted);margin-top:1.6mm}
 .cover{height:297mm;background:var(--navy);color:#E7EEF5;padding:24mm 20mm 18mm;display:flex;flex-direction:column;position:relative;overflow:hidden}
 .cover .mark{display:flex;align-items:center;gap:5mm}
 .cover .wm{display:flex;flex-direction:column;line-height:1.08;font-family:Oxanium,sans-serif}
-.cover .wm .a{font-size:10pt;letter-spacing:.28em;color:#F4A53A;font-weight:600}
+.cover .wm .a{font-size:10pt;letter-spacing:.28em;color:#FFB347;font-weight:600}
 .cover .wm .b{font-size:24pt;font-weight:700}
 .cover .wm .c{font-size:12pt;letter-spacing:.32em;color:#93A7B9}
 .cover h1{color:#fff;font-size:42pt;margin:22mm 0 3mm}

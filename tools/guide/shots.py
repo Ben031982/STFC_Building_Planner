@@ -11,6 +11,7 @@ import argparse
 import datetime as dt
 import io
 import json
+import os
 import pathlib
 import subprocess
 import sys
@@ -63,6 +64,11 @@ class Page:
     def nav(self, nid):
         self.p.click("#" + nid)
         self.p.wait_for_timeout(350)
+
+    def more(self, btn):
+        """Aktion aus dem ⋯-Menü der Kopf-Karte (ab 5.7)."""
+        self.p.click("#heroMore > summary")
+        self.p.click("#" + btn)
 
     def plan(self, name):
         self.js("n=>{const q=s.plans.find(x=>x.name===n);s.active=q.id;render()}", name)
@@ -215,27 +221,6 @@ def exporte_uebernehmen(b, html, lang):
 
 
 @shot
-def packs_daten(b, html, lang):
-    a = Page(b, html, lang)
-    a.nav("ni")
-    sec = a.locator("#packSummary >> xpath=ancestor::section[1]")
-    sec.scroll_into_view_if_needed()
-    bb, tb = sec.bounding_box(), a.locator("#shipPackRows").bounding_box()
-    a.save("packs_daten", clip={"x": bb["x"], "y": bb["y"], "width": bb["width"], "height": tb["y"] + tb["height"] - bb["y"] + 14})
-    a.close()
-
-
-@shot
-def schiffs_pack_bearbeiten(b, html, lang):
-    a = Page(b, html, lang)
-    a.nav("ni")
-    a.click("#shipPackRows button >> nth=1")
-    a.wait_for_selector("#packModal.on")
-    a.save("schiffs_pack_bearbeiten", "#packModal .box")
-    a.close()
-
-
-@shot
 def sicherung(b, html, lang):
     a = Page(b, html, lang)
     a.nav("ni")
@@ -254,7 +239,7 @@ def sprache(b, html, lang):
 # ---------------------------------------------------------------- Pläne anlegen und importieren
 
 def ops_wizard(a, step):
-    a.click("#managePlanBtn")
+    a.more("managePlanBtn")
     a.click("#openOcrBtn")
     a.wait_for_selector("#ocrModal.on")
     from demo import OPS_UP, included  # noqa
@@ -301,7 +286,7 @@ def schiff_anlegen(b, html, lang):
 def schiff_import(b, html, lang):
     a = Page(b, html, lang)
     a.plan("Snakehead T3")
-    a.click("#managePlanBtn")
+    a.more("managePlanBtn")
     a.click("#openOcrBtn")
     a.wait_for_selector("#ocrModal.on")
     st = demo()
@@ -320,7 +305,7 @@ def schiff_import(b, html, lang):
 @shot
 def plandaten_ziel_erreicht(b, html, lang):
     a = Page(b, html, lang)
-    a.click("#managePlanBtn")
+    a.more("managePlanBtn")
     a.wait_for_selector("#planDataModal.on")
     a.locator("#completePlanBtn").scroll_into_view_if_needed()
     a.wait_for_timeout(150)
@@ -372,15 +357,6 @@ def schiff_prognose(b, html, lang):
     a.plan("Snakehead T3")
     a.nav("navFc")
     a.save("schiff_prognose", "#fcRows >> xpath=ancestor::section[1]")
-    a.close()
-
-
-@shot
-def schiff_packs_bis_ziel(b, html, lang):
-    a = Page(b, html, lang)
-    a.plan("Snakehead T3")
-    a.nav("navFc")
-    a.save("schiff_packs_bis_ziel", "#packPanel")
     a.close()
 
 
@@ -436,7 +412,8 @@ def abschnitte(b, html, lang):
     sec = a.locator("#fcIntervals >> xpath=ancestor::section[1]")
     sec.scroll_into_view_if_needed()
     bb = sec.bounding_box()
-    row = a.locator("#fcIntervals tr >> nth=11").bounding_box()
+    n = a.locator("#fcIntervals tr").count()
+    row = a.locator(f"#fcIntervals tr >> nth={min(11, n - 1)}").bounding_box()
     out = a.save("abschnitte", "#fcIntervals >> xpath=ancestor::section[1]")
     im = Image.open(out)
     im.crop((0, 0, im.width, int((row["y"] + row["height"] - bb["y"] + 8) * 2))).save(out, "JPEG", quality=86)
@@ -461,19 +438,7 @@ def qualitaet_vorlaeufig(b, html, lang):
     a.close()
 
 
-# ---------------------------------------------------------------- Was-wäre-wenn, Zieltermin
-
-@shot
-def was_waere_wenn(b, html, lang):
-    a = Page(b, html, lang, height=1100)
-    a.nav("nw")
-    a.fill("#wifWeek", "1")
-    a.dispatch_event("#wifWeek", "input")
-    a.wait_for_timeout(200)
-    bb, tb = a.locator("#wifView").bounding_box(), a.locator("#tdPanel").bounding_box()
-    a.save("was_waere_wenn", clip={"x": bb["x"], "y": bb["y"], "width": bb["width"], "height": tb["y"] - bb["y"] - 6})
-    a.close()
-
+# ---------------------------------------------------------------- Zieltermin
 
 @shot
 def zieltermin(b, html, lang):
@@ -481,9 +446,7 @@ def zieltermin(b, html, lang):
     for q in st["plans"]:
         q["targetDate"] = {"Operations 76": "2026-12-24", "Shipyard 76": "2027-01-31", "Snakehead T3": "2027-01-15"}[q["name"]]
     a = Page(b, html, lang, state=st, height=1500)
-    a.nav("nw")
-    a.click("#tdCards .plan >> nth=0")
-    a.wait_for_timeout(200)
+    a.nav("navFc")
     a.save("zieltermin", "#tdPanel")
     a.close()
 
@@ -532,7 +495,6 @@ def einkommen_woche(b, html, lang):
 @shot
 def ressourcenentwicklung(b, html, lang):
     a = Page(b, html, lang)
-    a.nav("navHist")
     a.save("ressourcenentwicklung", "#chartPanel")
     a.close()
 
@@ -541,15 +503,18 @@ def ressourcenentwicklung(b, html, lang):
 def erreichte_ziele(b, html, lang):
     a = Page(b, html, lang)
     a.nav("navHist")
+    a.js("()=>document.querySelectorAll('#goalPanel details').forEach(d=>d.open=true)")
+    a.wait_for_timeout(200)
     a.save("erreichte_ziele", "#goalPanel")
     a.close()
 
 
 @shot
 def protokoll(b, html, lang):
-    a = Page(b, html, lang, height=1500)
+    a = Page(b, html, lang, height=1000)
     a.nav("navLog")
-    a.save("protokoll", "#pane-log")
+    a.wait_for_timeout(200)
+    a.save("protokoll", clip={"x": 240, "y": 0, "width": 1200, "height": 1000})
     a.close()
 
 
@@ -557,14 +522,90 @@ def protokoll(b, html, lang):
 def packkaeufe(b, html, lang):
     a = Page(b, html, lang)
     a.nav("navLog")
-    a.save("packkaeufe", "#packBuyPanel")
+    a.click("#logPbBtn")
+    a.wait_for_timeout(200)
+    a.save("packkaeufe", "#logPbForm", pad=8)
+    a.close()
+
+
+# ---------------------------------------------------------------- Shop (ab 5.8), Dateien aus der Mod
+
+@shot
+def dateien_mod(b, html, lang):
+    a = Page(b, html, lang)
+    a.nav("ni")
+    a.save("dateien_mod", "#impShopBtn >> xpath=ancestor::section[1]")
+    a.close()
+
+
+@shot
+def shop(b, html, lang):
+    a = Page(b, html, lang, height=1300)
+    a.nav("navShop")
+    a.save("shop", "#pane-shop")
+    a.close()
+
+
+@shot
+def shop_auswahl(b, html, lang):
+    a = Page(b, html, lang, height=1300)
+    a.nav("navShop")
+    a.click('#getSel [data-gst="pulls:max"]')
+    a.click('#getSel [data-gst^="pack"][data-gst$=":1"]')
+    a.click('#getSel [data-gst^="pack"][data-gst$=":1"]')
+    a.wait_for_timeout(300)
+    a.save("shop_auswahl", "#getSelPanel")
+    a.close()
+
+
+@shot
+def shop_katalog(b, html, lang):
+    a = Page(b, html, lang, height=1300)
+    a.nav("navShop")
+    a.select_option("#getCatPanel select", index=0)
+    a.wait_for_timeout(300)
+    a.save("shop_katalog", "#getCatPanel")
+    a.close()
+
+
+@shot
+def shop_pflege(b, html, lang):
+    a = Page(b, html, lang, height=1300)
+    a.nav("navShop")
+    a.click("#getCareDetails > summary")
+    a.wait_for_timeout(200)
+    a.save("shop_pflege", "#getCareDetails", pad=6)
+    a.close()
+
+
+# ---------------------------------------------------------------- Fraktionsruf (ab 5.4), Snapshot-Vergleich
+
+@shot
+def fraktionsruf(b, html, lang):
+    a = Page(b, html, lang)
+    a.nav("navHist")
+    a.save("fraktionsruf", "#repPanel")
+    a.close()
+
+
+@shot
+def protokoll_vergleich(b, html, lang):
+    a = Page(b, html, lang, height=1200)
+    a.nav("navLog")
+    a.click("#logCmpBtn")
+    a.wait_for_timeout(200)
+    boxes = a.locator("#pane-log input[type=checkbox]")
+    boxes.nth(0).check()
+    boxes.nth(2).check()
+    a.wait_for_timeout(300)
+    a.save("protokoll_vergleich", clip={"x": 240, "y": 0, "width": 1200, "height": 1200})
     a.close()
 
 
 # ---------------------------------------------------------------- Teilen
 
 def share(a, plan=None, coarse=False):
-    a.click("#shareBtn")
+    a.more("shareBtn")
     a.wait_for_selector("#shareModal.on")
     if plan:
         a.select_option("#shPlan", plan)
@@ -622,7 +663,7 @@ def main():
         for lang in o.lang:
             # Datumsfelder richten sich nach der Sprache des Browsers selbst, nicht nach der Seite
             loc = LOCALE[lang].replace("-", "_")
-            b = pw.chromium.launch(args=[f"--lang={LOCALE[lang]}"], env={"LANG": loc + ".UTF-8", "LANGUAGE": lang})
+            b = pw.chromium.launch(executable_path=os.environ.get("CHROME") or None, args=[f"--lang={LOCALE[lang]}", "--no-sandbox"], env={"LANG": loc + ".UTF-8", "LANGUAGE": lang})
             for fn in SHOTS:
                 if o.k not in fn.__name__:
                     continue

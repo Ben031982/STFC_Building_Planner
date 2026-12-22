@@ -129,14 +129,18 @@ function renderTimeline() {
     if (r.kind === "doneRow") {
       // ab 5.10: kurze Beschriftung („14.11. · 3“), nur bei nahen Nachbarn versetzt; Namen im Tooltip
       let lastX = -999,
+        lastW = 0,
         lane = 0;
       g += r.clusters
         .map((c) => {
           const x = X(c.t),
             n = c.items.length,
             lab = vzFmtD(c.t) + " · " + (n > 1 ? n : c.items[0].name);
-          lane = x - lastX < 120 ? 1 - lane : 0;
+          // Breite grob schätzen (Mono ~6,3 px je Zeichen); überlappt das Label den Nachbarn, eine Zeile tiefer
+          const w = lab.length * 6.3;
+          lane = x - lastX < (w + lastW) / 2 + 10 ? 1 - lane : 0;
           lastX = x;
+          lastW = w;
           return (
             `<g class="vzDoneMark"><title>${escAttr(_t("vz.erreicht", { d: vzFmtDY(c.t) }) + ": " + c.items.map((x2) => x2.name).join(", "))}</title><circle cx="${x}" cy="${y + 16}" r="10" class="vzDoneDot"/>` +
             `<text x="${x}" y="${y + 20}" class="vzOk" text-anchor="middle">${n > 1 ? n : "✓"}</text>` +

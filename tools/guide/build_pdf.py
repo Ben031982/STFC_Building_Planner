@@ -25,19 +25,19 @@ LANG = {
                sub="Was du brauchst, wie du es einmalig einrichtest und wie du den Planner danach Woche für Woche "
                    "mit Daten versorgst – für Gebäude und G7-Schiffe.",
                left="Für Star Trek Fleet Command · Daten aus next.spocks.club",
-               right=f"Version {MAJOR_MINOR} · November 2026", foot="Ben's G7 STFC Progress Planner · Userguide",
+               right=f"Version {MAJOR_MINOR} · Dezember 2026", foot="Ben's G7 STFC Progress Planner · Userguide",
                note="Alle Bilder zeigen erfundene Beispieldaten."),
     "en": dict(out="STFC_Planner_Userguide_EN.pdf", toc="Contents", guide="User Guide",
                sub="What you need, how to set it up once, and how to feed the planner with data week by week – "
                    "for buildings and G7 ships.",
                left="For Star Trek Fleet Command · Data from next.spocks.club",
-               right=f"Version {MAJOR_MINOR} · November 2026", foot="Ben's G7 STFC Progress Planner · User Guide",
+               right=f"Version {MAJOR_MINOR} · December 2026", foot="Ben's G7 STFC Progress Planner · User Guide",
                note="All pictures show made-up sample data."),
 }
 LOGO = ('<svg width="24mm" height="24mm" viewBox="0 0 42 42" aria-hidden="true"><path d="M21 2 L38 11.5 V30.5 L21 40 '
-        'L4 30.5 V11.5 Z" fill="none" stroke="#46C2EE" stroke-width="1.8"/><rect x="12" y="24" width="4.5" height="7" '
-        'rx="1" fill="#46C2EE"/><rect x="18.75" y="19" width="4.5" height="12" rx="1" fill="#46C2EE"/><rect x="25.5" '
-        'y="13" width="4.5" height="18" rx="1" fill="#F4A53A"/></svg>')
+        'L4 30.5 V11.5 Z" fill="none" stroke="#4FD6FF" stroke-width="1.8"/><rect x="12" y="24" width="4.5" height="7" '
+        'rx="1" fill="#4FD6FF"/><rect x="18.75" y="19" width="4.5" height="12" rx="1" fill="#4FD6FF"/><rect x="25.5" '
+        'y="13" width="4.5" height="18" rx="1" fill="#FFB347"/></svg>')
 
 
 def compose(lang):
@@ -48,13 +48,13 @@ def compose(lang):
     def number(m):
         nonlocal n
         n += 1
-        titles.append(re.sub(r"<[^>]+>", "", m.group(2)))
+        titles.append(H.unescape(re.sub(r"<[^>]+>", "", m.group(2))))
         return f'<h2{m.group(1)}><span class="no">{n}</span>{m.group(2)}</h2>'
 
     body = re.sub(r"<h2([^>]*)>(.*?)</h2>", number, body, flags=re.S)
     toc = "".join(f"<li><span>{i}</span>{H.escape(t, quote=False)}</li>" for i, t in enumerate(titles, 1))
     cover = f"""<section class="cover">
-  <svg class="hexbg" width="320mm" height="320mm" viewBox="0 0 42 42" aria-hidden="true"><path d="M21 2 L38 11.5 V30.5 L21 40 L4 30.5 V11.5 Z" fill="none" stroke="#46C2EE" stroke-width=".5"/></svg>
+  <svg class="hexbg" width="320mm" height="320mm" viewBox="0 0 42 42" aria-hidden="true"><path d="M21 2 L38 11.5 V30.5 L21 40 L4 30.5 V11.5 Z" fill="none" stroke="#4FD6FF" stroke-width=".5"/></svg>
   <div class="mark">{LOGO}<div class="wm"><span class="a">BEN'S G7</span><span class="b">STFC PROGRESS</span><span class="c">PLANNER</span></div></div>
   <h1>{L['guide']}</h1>
   <p class="sub">{L['sub']}</p>
