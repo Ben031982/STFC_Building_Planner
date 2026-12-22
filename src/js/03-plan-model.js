@@ -44,11 +44,10 @@ function resourceSourceNote(p, rows) {
       rows.filter((r) => g(r[0])).some((r) => r[4] === "snapshot")
         ? _t("model.src_snap", { d: f(snapTime(snap)), x: snapHasExport(snap) ? "" : _t("model.importzeit") })
         : _t("model.src_plan", { d: f(d.importedAt) });
+  const s7 = src((n) => n.startsWith("7★")),
+    sS = src((n) => n.startsWith("Σ"));
   return (
-    _t("model.stand7") +
-    src((n) => n.startsWith("7★")) +
-    " · Σ " +
-    src((n) => n.startsWith("Σ")) +
+    (s7 === sS ? _t("model.stand_beide", { s: s7 }) : _t("model.stand7") + s7 + " · Σ " + sS) +
     (rows.some((r) => r[0].startsWith("Σ") && r[4] === "snapshot")
       ? _t("model.sigma_calc")
       : "") +

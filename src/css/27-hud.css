@@ -1119,6 +1119,42 @@ table.fcIv th:nth-child(4) {
   margin-top: 6px;
 }
 
+/* Ressourcen & Effizienzen (5.10): Chip „knapp“ statt Strich, Zahlen in Mono, Wirkung als Kennzahlen */
+.resSlow td:first-child {
+  box-shadow: none !important;
+}
+.bnTag.slowTag {
+  background: transparent;
+  color: var(--am);
+  border: 1px solid rgba(255, 179, 71, 0.55);
+  opacity: 0.85;
+  cursor: help;
+}
+#resTbl td:nth-child(n + 2),
+#resRows td:nth-child(n + 2) {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12.5px;
+}
+#resTbl .esMiss.muted,
+#resTbl .esMiss.green {
+  font-family: "IBM Plex Sans", sans-serif;
+}
+.effK {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+.effK > div b {
+  font-size: 18px !important;
+  white-space: normal !important;
+}
+.effK > div > .muted:last-child {
+  font-size: 12px;
+}
+@media (max-width: 800px) {
+  .effK {
+    grid-template-columns: 1fr !important;
+  }
+}
+
 /* Checkboxen im HUD-Stil (für den ganzen Planner) */
 input[type="checkbox"] {
   appearance: none;

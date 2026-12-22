@@ -98,7 +98,7 @@ function renderEffPanel(p) {
     }
   }
   box.innerHTML =
-    `<div class="wifSum effSum"><div><span class="muted">${_t("eff.ersparnis")}</span><b>${fmt(big.base - big.cost)} ${escAttr(big.m)}</b><span class="muted">${_t("eff.kosten_statt", { a: fmt(big.cost), b: fmt(big.base) })}</span></div>` +
+    `<div class="wifSum effSum chartStats chK4 effK"><div><span class="muted">${_t("eff.ersparnis")}</span><b>${fmt(big.base - big.cost)} ${escAttr(big.m)}</b><span class="muted">${_t("eff.kosten_statt", { a: fmt(big.cost), b: fmt(big.base) })}</span></div>` +
     `<div><span class="muted">${_t("eff.seit_vorigem")}</span><b>${chTxt[0]}</b><span class="muted">${chTxt[1]}</span></div>` +
     `<div><span class="muted">${_t("eff.einfluss")}</span><b>${etaB}</b><span class="muted">${escAttr(etaS)}</span></div></div>` +
     `<div class="chartNote" style="margin-top:8px">${_t("eff.note")}</div>`;
@@ -172,7 +172,10 @@ function renderResMerged(p, planRows, bn) {
               ? '<span class="muted">±0</span>'
               : `<span class="${x.eff > o ? "green" : "red"}">${x.eff > o ? "+" : "−"}${_t("eff.pp", { n: fx(Math.abs(x.eff - o)) })}</span>`,
         save = x ? x.base - x.cost : null;
-      h += `<tr data-m="${escAttr(r[0])}" class="${com ? "resCommon" : ""}${isB ? " resBn" : slow.has(r[0]) ? " resSlow" : ""}"><td>${r[0]}${isB ? ` <span class="bnTag">${_t("dash.engpass_tag")}</span>` : ""}</td><td>${fmt(r[1])}</td><td>${fmt(r[2])}</td><td class="esMiss ${m ? (isB ? "amber" : "") : "green"}">${m ? fmt(m) : _t("common.gedeckt")}</td><td><span class="prog${m ? "" : " done"}"><i style="width:${pc}%"></i></span> ${pc}%</td>`;
+      // ab 5.10: „knapp“ als Chip mit Erklärung statt eines unerklärten Strichs; ohne Bedarf „nicht nötig“
+      const none = !(r[2] > 0),
+        knapp = !isB && slow.has(r[0]) ? ` <span class="bnTag slowTag" title="${escAttr(_t("res.knapp_tip"))}">${_t("res.knapp")}</span>` : "";
+      h += `<tr data-m="${escAttr(r[0])}" class="${com ? "resCommon" : ""}${isB ? " resBn" : slow.has(r[0]) ? " resSlow" : ""}${none ? " resNone" : ""}"><td>${r[0]}${isB ? ` <span class="bnTag">${_t("dash.engpass_tag")}</span>` : ""}${knapp}</td><td>${fmt(r[1])}</td><td>${none ? "–" : fmt(r[2])}</td><td class="esMiss ${none ? "muted" : m ? (isB ? "amber" : "") : "green"}">${none ? _t("res.nicht_noetig") : m ? fmt(m) : _t("common.gedeckt")}</td><td>${none ? '<span class="muted">–</span>' : `<span class="prog${m ? "" : " done"}"><i style="width:${pc}%"></i></span> ${pc}%`}</td>`;
       if (on)
         h += x
           ? `<td><input class="esIn" type="number" step="any" min="0" inputmode="decimal" value="${sim[r[0]] || ""}" placeholder="0" aria-label="${_t("eff.aria", { m: escAttr(r[0]) })}"></td>`
