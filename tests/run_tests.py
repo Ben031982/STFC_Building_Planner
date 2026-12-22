@@ -1066,7 +1066,7 @@ def packkauf_eintragen_und_loeschen(b, html, tmp):
     a.click("#pbAdd")
     a.wait_for_timeout(200)
     check(a.js("()=>s.packBuys.length") == 1 and a.js("()=>s.packBuys[0].n") == 2, "Packkauf nicht gespeichert")
-    check("Pack gekauft" in a.text("#logList") and "2× Stationspack" in a.text("#logList"), "Packkauf fehlt im Journal")
+    check("pack gekauft" in a.text("#logList").casefold() and "2× Stationspack" in a.text("#logList"), "Packkauf fehlt im Journal")
     check(a.js("()=>s.logs.at(-1)").startswith("Packkauf eingetragen"), "Kein Protokolleintrag")
     a.click("#logList [data-pb]")
     a.wait_for_timeout(200)
@@ -2356,7 +2356,10 @@ def journal_und_verlauf_5_9(b, html, tmp):
     # gleiche Sprung-/Bau-Markierung in zwei Plänen ergibt einen Eintrag
     dup = a.js("()=>{const E=journalEntries();const k=e=>e.type+'|'+e.t+'|'+e.text;const seen={};let d=0;for(const e of E.filter(e=>e.type==='spike'||e.type==='bau')){if(seen[k(e)])d++;seen[k(e)]=1}return d}")
     check(dup == 0, "Sprünge mehrfach im Journal")
-    # Vergleich: zwei Snapshots anhaken
+    # Vergleich: ab 5.10 erst „Vergleichen“, dann zwei Snapshots anhaken
+    check(a.locator("#logList .logCb").count() == 0, "Häkchen ohne Vergleichsmodus sichtbar")
+    a.click("#logCmpBtn")
+    check(a.locator("#logList .logCb").count() == n_snap, "Häkchen im Vergleichsmodus fehlen")
     a.click("#logList .logCb >> nth=0")
     check("Noch einen Snapshot" in a.text("#logCmp"), "Hinweis bei einem gewählten Snapshot fehlt")
     a.click("#logList .logCb >> nth=1")
