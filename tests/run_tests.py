@@ -2330,6 +2330,20 @@ def prognose_5_10(b, html, tmp):
 
 
 @test
+def bau_reihenfolge_5_10(b, html, tmp):
+    """5.10: Bau-Reihenfolge – keine Pfeile bei erledigten Schritten, Datum der letzten Zeile = Fertigdatum im Kopf."""
+    a = App(b, html, tmp, state=load_v10_state())
+    a.click("#navBld")
+    a.wait_for_timeout(200)
+    check(a.js("()=>[...document.querySelectorAll('#seqRows tr.seqDone')].every(r=>!r.querySelector('[data-sm]'))"), "Erledigte Schritte haben noch Pfeile")
+    last = a.js("()=>{const d=[...document.querySelectorAll('#seqRows .cvrD')].map(x=>x.textContent).pop();return d||''}")
+    eta = a.js("()=>$('etaValue').textContent.trim()")
+    if last and last.startswith("ab ") and eta[:1].isdigit():
+        check(last[3:] == eta, f"Letzter Schritt ({last}) weicht vom Fertigdatum ({eta}) ab")
+    a.done()
+
+
+@test
 def journal_und_verlauf_5_9(b, html, tmp):
     """5.9: Protokoll als Journal (Filter, Zusammenfassen über Pläne, Snapshot-Vergleich und -Löschen), Verlauf mit Zeile „Erreicht“."""
     a = App(b, html, tmp)

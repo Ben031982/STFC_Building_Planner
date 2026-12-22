@@ -80,13 +80,24 @@ const KIND_LABEL = {
     return _t("seq.zielgebaeude");
   },
 };
+var seqShowDone = false;
 function seqRowsHtml(seq, limit, onlyOpen, ctl, share, cover) {
   let html = "",
     ph = null,
     n = 0,
     shown = 0;
   const cs = ctl ? 6 : 4;
-  for (const x of seq) {
+  // ab 5.10: in der großen Tabelle Läufe von mindestens drei erledigten Schritten einklappen
+  const hide = new Set();
+  if (ctl && !seqShowDone)
+    for (let i = 0; i < seq.length; ) {
+      let j = i;
+      while (j < seq.length && seq[j].done && seq[j].phase === seq[i].phase) j++;
+      if (j - i >= 3) for (let k = i; k < j; k++) hide.add(k);
+      i = j > i ? j : i + 1;
+    }
+  let foldShown = false;
+  for (const [idx, x] of seq.entries()) {
     n++;
     if (onlyOpen && x.done) continue;
     if (limit && shown >= limit) break;
@@ -95,12 +106,24 @@ function seqRowsHtml(seq, limit, onlyOpen, ctl, share, cover) {
       ph = x.phase;
       html += `<tr class="seqPhase"><td colspan="${cs}">${escAttr(ph)}</td></tr>`;
     }
+    if (hide.has(idx)) {
+      if (!hide.has(idx - 1) || seq[idx - 1].phase !== x.phase) {
+        let k = idx;
+        while (hide.has(k) && seq[k].phase === x.phase) k++;
+        html += `<tr class="seqFold"><td colspan="${cs}"><button type="button" class="linkBtn" data-seqfold="1">▸ ${_t("seq.erledigt_an", { n: k - idx })}</button></td></tr>`;
+      }
+      continue;
+    }
+    if (ctl && seqShowDone && x.done && !foldShown && seq.filter((z) => z.done).length >= 3) {
+      foldShown = true;
+      html += `<tr class="seqFold"><td colspan="${cs}"><button type="button" class="linkBtn" data-seqfold="1">▾ ${_t("seq.erledigt_aus")}</button></td></tr>`;
+    }
     const part =
       x.kind === "block" && Number.isFinite(x.now) && x.now > x.from && x.now < x.to
         ? ` <span class="muted">(${_t("seq.jetzt", { n: x.now })})</span>`
         : "";
     html +=
-      `<tr class="${x.kind === "ops" || x.kind === "target" ? "seqOps" : ""}${x.done ? " seqDone" : ""}"><td>${x.done ? "✓" : n}</td><td>${escAttr(x.name)}${share && !x.done ? ((o) => (o.length ? `<span class="seqShare">${_t("seq.auch_in", { list: escAttr(o.join(", ")) })}</span>` : ""))(share(x)) : ""}</td><td>${x.from} → ${x.to}${part}</td><td>${x.done ? _t("common.erledigt") : KIND_LABEL[x.kind]}</td>${ctl ? coverCell(x, cover) : ""}${ctl ? `<td class="seqMv"><button data-sm="-1" data-k="${escAttr(seqKey(x))}" aria-label="${_t("seq.nach_oben")}"${n === 1 ? " disabled" : ""}>↑</button><button data-sm="1" data-k="${escAttr(seqKey(x))}" aria-label="${_t("seq.nach_unten")}"${n === seq.length ? " disabled" : ""}>↓</button></td>` : ""}</tr>`.replace(
+      `<tr class="${x.kind === "ops" || x.kind === "target" ? "seqOps" : ""}${x.done ? " seqDone" : ""}"><td>${x.done ? "✓" : n}</td><td>${escAttr(x.name)}${share && !x.done ? ((o) => (o.length ? `<span class="seqShare">${_t("seq.auch_in", { list: escAttr(o.join(", ")) })}</span>` : ""))(share(x)) : ""}</td><td>${x.from} → ${x.to}${part}</td><td>${x.done ? `<span class="seqKind done">${_t("common.erledigt")}</span>` : `<span class="seqKind k-${x.kind}">${KIND_LABEL[x.kind]}</span>`}</td>${ctl ? coverCell(x, cover) : ""}${ctl && x.done ? '<td class="seqMv"></td>' : ""}${ctl && !x.done ? `<td class="seqMv"><button data-sm="-1" data-k="${escAttr(seqKey(x))}" aria-label="${_t("seq.nach_oben")}"${n === 1 ? " disabled" : ""}>↑</button><button data-sm="1" data-k="${escAttr(seqKey(x))}" aria-label="${_t("seq.nach_unten")}"${n === seq.length ? " disabled" : ""}>↓</button></td>` : ""}</tr>`.replace(
         "<tr class=",
         ctl ? `<tr draggable="true" data-sk="${escAttr(seqKey(x))}" class=` : "<tr class=",
       );
@@ -177,7 +200,8 @@ function coverMap(p, seq) {
 }
 const COVER_ICON = { ok: "✓", warn: "!", bad: "✗" };
 function coverDate(base, d) {
-  return Number.isFinite(d) ? (fcTooFar(d) ? _t("fc.far") : fcDate(base, Math.ceil(d))) : null;
+  // ab 5.10 nicht mehr aufgerundet – sonst lag der letzte Schritt bis zu einen Tag hinter dem Fertigdatum im Kopf
+  return Number.isFinite(d) ? (fcTooFar(d) ? _t("fc.far") : fcDate(base, d)) : null;
 }
 function coverCell(x, cover) {
   if (x.done || !cover) return '<td class="cvr"></td>';

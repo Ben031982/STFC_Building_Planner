@@ -27,6 +27,10 @@ Neue Optik „Kommando-HUD“ – Teil 1: Grundgerüst für alle Seiten.
 - **Verlauf:** In der Zeitleiste steht bei gedeckten Plänen „gedeckt seit …“ statt „voraussichtlich“ mit vergangenem Datum. Band und „heute“-Linie wie in den Diagrammen (Cyan statt Gelb). Kennzahlen der Treffsicherheit im neuen Stil.
 - **Verlauf – Aufbau:** Zeitleiste: erreichte Ziele kurz beschriftet („14.11. · 3“), nur bei nahen Nachbarn versetzt, Namen im Tooltip; gedeckte Pläne grün. „Einkommen je Woche“ und „Fraktionsruf“ stehen jeweils über die volle Breite. Einkommen je Woche: lesbare Schrift, Ausbauten als Leiste unter der Achse (Details beim Darüberfahren), unsichere Wochen schraffiert, Ø-Linie. Fraktionsruf: Prognose groß rechts, vier Kennzahlen (neu: Fortschritt), beide Diagramme nebeneinander im neuen Stil. Treffsicherheit „stark daneben“ orange statt rot.
 - **Protokoll:** Snapshot-Zeilen zeigen die drei größten Änderungen statt „24 von 24 Werten geändert“. Sprünge und Bau ohne Liste aller heutigen Pläne (sie betreffen das ganze Konto). Plan-Import zeigt beim Aufklappen Stufen vorher/nachher statt der kontoweiten Σ-Bestände. „(laut JSON)“ bei Gebäudeänderungen entfällt. Häkchen zum Vergleichen erst nach „Vergleichen“. Art als farbiger Chip, Filter kantig.
+- **Bau-Reihenfolge:** Art als Chip, Pfeile ↑ ↓ erscheinen erst beim Darüberfahren (Ziehen geht weiter), erledigte Schritte ohne Pfeile und ab drei am Stück eingeklappt. Regeltext unter „ⓘ So wird sortiert“.
+
+### Behoben (Bau-Reihenfolge)
+- „Kosten gedeckt“ rundete die Tage auf – der letzte Schritt lag dadurch bis zu einen Tag hinter dem Fertigdatum im Kopf.
 
 ### Behoben (Prognose)
 - Abschnitte: Die Spalte „Behandlung“ (Automatisch/Nicht mitrechnen) lag rechts außerhalb des sichtbaren Bereichs, weil lange Markierungen die Tabelle verbreiterten.

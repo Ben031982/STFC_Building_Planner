@@ -295,6 +295,15 @@ function render() {
     : "";
   $("allStepsBtn").style.display = seq.length > 6 ? "" : "none";
   $("seqRows")
+    .querySelectorAll("[data-seqfold]")
+    .forEach(
+      (b) =>
+        (b.onclick = () => {
+          seqShowDone = !seqShowDone;
+          render();
+        }),
+    );
+  $("seqRows")
     .querySelectorAll("[data-sm]")
     .forEach(
       (b) =>

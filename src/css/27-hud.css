@@ -1065,6 +1065,60 @@ table.fcIv th:nth-child(4) {
   }
 }
 
+/* Bau-Reihenfolge (5.10): Art als Chip, Pfeile nur beim Darüberfahren, erledigte Läufe eingeklappt, Regel zum Aufklappen */
+.seqKind {
+  display: inline-block;
+  font: 600 10.5px Oxanium, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  padding: 0 6px;
+  color: var(--m);
+  white-space: nowrap;
+}
+.seqKind.k-step {
+  color: var(--a);
+}
+.seqKind.k-ops,
+.seqKind.k-target {
+  color: var(--am);
+}
+.seqKind.done {
+  color: var(--g);
+  border-color: transparent;
+  padding-left: 0;
+}
+@media (hover: hover) {
+  #seqRows .seqMv button {
+    opacity: 0;
+    transition: opacity 0.12s;
+  }
+  #seqRows tr:hover .seqMv button,
+  #seqRows .seqMv button:focus-visible {
+    opacity: 1;
+  }
+}
+#seqRows td:nth-child(3),
+#seqRows .cvrD {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12.5px;
+}
+.seqFold td {
+  padding: 7px 8px !important;
+}
+.seqRule {
+  margin-top: 10px;
+}
+.seqRule > summary {
+  cursor: pointer;
+  color: var(--a);
+  font-size: 13px;
+}
+.seqRule[open] .seqNote {
+  margin-top: 6px;
+}
+
 /* Checkboxen im HUD-Stil (für den ganzen Planner) */
 input[type="checkbox"] {
   appearance: none;
